@@ -1,0 +1,294 @@
+/* ==========================================================================
+   ABOUT ORIGIN STORY STYLES
+   Editorial 2-Column Story, Quote Callout, Archival Framing
+   ========================================================================== */
+
+.storySection {
+  position: relative;
+  width: 100%;
+  padding: 6.5rem 0 7.5rem;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (min-width: 768px) {
+  .storySection {
+    padding: 7.5rem 0 8.5rem;
+  }
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+.sectionHeader {
+  text-align: center;
+  margin: 0 auto 3.75rem;
+  max-width: 840px;
+}
+
+.figureEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  color: #0066ff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.725rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.06);
+}
+
+.sectionTitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #0f172a;
+  letter-spacing: -0.028em;
+  margin: 0 0 1rem 0;
+}
+
+.gradientAccent {
+  background: linear-gradient(135deg, #0056e0 0%, #0066ff 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.sectionDescription {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
+}
+
+/* 2-Column Story Grid */
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3.75rem;
+  align-items: center;
+}
+
+/* Left Narrative Column */
+.narrativeCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.storyParagraph {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chapterTitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.018em;
+  margin: 0;
+}
+
+.storyParagraph p {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0;
+}
+
+.storyParagraph strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Quote Card */
+.quoteCard {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0066ff;
+  border-radius: 14px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  margin-top: 0.75rem;
+}
+
+.quoteIcon {
+  color: #93c5fd;
+  margin-bottom: 0.85rem;
+  opacity: 0.8;
+}
+
+.quoteText {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: #1e293b;
+  margin: 0 0 1.25rem 0;
+}
+
+.quoteAuthor {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.85rem;
+}
+
+.authorInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.authorInfo strong {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.authorInfo span {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.74rem;
+  color: #0066ff;
+  font-weight: 600;
+}
+
+/* Right Visual Column */
+.visualCol {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.compositeFrame {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.08);
+}
+
+.mainImageWrap {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+.compositeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.compositeFrame:hover .compositeImg {
+  transform: scale(1.03);
+}
+
+.imgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.7) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.archivalStamp {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  background-color: rgba(6, 23, 51, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #ffffff;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* 3 Heritage Pillars */
+.heritagePillars {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.pillarItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pillarIconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #eff6ff;
+  color: #0066ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #bfdbfe;
+}
+
+.pillarText {
+  display: flex;
+  flex-direction: column;
+}
+
+.pillarText strong {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pillarText span {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.pillarDivider {
+  height: 1px;
+  background-color: #f1f5f9;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .storyGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}

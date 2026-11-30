@@ -1,0 +1,398 @@
+/* ==========================================================================
+   ABOUT 10-YEAR EVOLUTION TIMELINE STYLES
+   Plus Jakarta Sans, Vivid I-Medita Blue, Slate-50 Background, 16px/20px Radii
+   ========================================================================== */
+
+.timelineSection {
+  position: relative;
+  width: 100%;
+  padding: 6.5rem 0 7.5rem;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (min-width: 768px) {
+  .timelineSection {
+    padding: 7.5rem 0 8.5rem;
+  }
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+.sectionHeader {
+  text-align: center;
+  margin: 0 auto 3.75rem;
+  max-width: 840px;
+}
+
+.figureEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  color: #0066ff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.725rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.06);
+}
+
+.sectionTitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #0f172a;
+  letter-spacing: -0.028em;
+  margin: 0 0 1rem 0;
+}
+
+.gradientAccent {
+  background: linear-gradient(135deg, #0056e0 0%, #0066ff 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.sectionDescription {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Year Selector Tabs */
+.yearTabsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2.75rem;
+  flex-wrap: wrap;
+}
+
+.yearTabBtn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.yearTabBtn:hover {
+  border-color: #93c5fd;
+  transform: translateY(-2px);
+}
+
+.tabYear {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.tabLabel {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.yearTabActive {
+  background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+  border-color: #0066ff;
+  box-shadow: 0 6px 18px rgba(0, 102, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.yearTabActive .tabYear {
+  color: #ffffff;
+}
+
+.yearTabActive .tabLabel {
+  color: #bfdbfe;
+}
+
+/* Milestone Display Card */
+.milestoneDisplayCard {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 3rem 2.75rem;
+  box-shadow: 0 12px 36px -6px rgba(15, 23, 42, 0.08);
+}
+
+.milestoneContentGrid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 3.5rem;
+  align-items: center;
+  animation: stageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes stageFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Left Year Column */
+.yearCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.25rem 1.75rem;
+  background: linear-gradient(145deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+}
+
+.hugeYearDisplay {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 3.85rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #0066ff;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.stageIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #475569;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+}
+
+.stageIcon {
+  color: #0066ff;
+}
+
+.metricCallout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  color: #0f172a;
+}
+
+/* Right Narrative Column */
+.narrativeCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.yearBadge {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #0066ff;
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.puneHeritageTag {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.74rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.milestoneHeading {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.45rem 0;
+}
+
+.milestoneSubtitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0284c7;
+  margin: 0 0 1.25rem 0;
+}
+
+.milestoneDesc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0 0 1.5rem 0;
+}
+
+.tagsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.techTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.tagCheck {
+  color: #0066ff;
+}
+
+/* Nav Controls */
+.timelineNavControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dotsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dotBtn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.dotActive {
+  background-color: #0066ff;
+  width: 24px;
+  border-radius: 9999px;
+}
+
+.prevNextBtns {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.prevNextBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.prevNextBtn:hover:not(:disabled) {
+  border-color: #0066ff;
+  color: #0066ff;
+}
+
+.prevNextBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btnNext {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+  color: #0066ff;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .milestoneContentGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .yearCol {
+    padding: 1.5rem;
+  }
+
+  .hugeYearDisplay {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .milestoneDisplayCard {
+    padding: 1.5rem;
+  }
+
+  .timelineNavControls {
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+}

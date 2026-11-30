@@ -1,0 +1,335 @@
+/* ==========================================================================
+   ABOUT MISSION, VISION & CORE VALUES STYLES
+   Plus Jakarta Sans, Vivid I-Medita Blue, Slate-50 Background, 16px/20px Radii
+   ========================================================================== */
+
+.mvvSection {
+  position: relative;
+  width: 100%;
+  padding: 6.5rem 0 7.5rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (min-width: 768px) {
+  .mvvSection {
+    padding: 7.5rem 0 8.5rem;
+  }
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+.sectionHeader {
+  text-align: center;
+  margin: 0 auto 3.75rem;
+  max-width: 840px;
+}
+
+.figureEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  color: #0066ff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.725rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.06);
+}
+
+.sectionTitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #0f172a;
+  letter-spacing: -0.028em;
+  margin: 0 0 1rem 0;
+}
+
+.gradientAccent {
+  background: linear-gradient(135deg, #0056e0 0%, #0066ff 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.sectionDescription {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Mission & Vision 2-Column Grid */
+.missionVisionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-bottom: 5rem;
+}
+
+.mvCard {
+  position: relative;
+  border-radius: 20px;
+  padding: 2.75rem 2.5rem;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+  overflow: hidden;
+}
+
+.mvCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px -8px rgba(0, 102, 255, 0.12);
+}
+
+.missionCard {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #bfdbfe;
+}
+
+.visionCard {
+  background: linear-gradient(145deg, #061733 0%, #0b1f44 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #ffffff;
+}
+
+.mvCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.mvIconWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.missionCard .mvIconWrap {
+  background-color: #eff6ff;
+  color: #0066ff;
+}
+
+.visionCard .mvIconWrap {
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.mvTag {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.missionCard .mvTag {
+  color: #0066ff;
+}
+
+.visionCard .mvTag {
+  color: #38bdf8;
+}
+
+.mvTitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.02em;
+}
+
+.missionCard .mvTitle {
+  color: #0f172a;
+}
+
+.visionCard .mvTitle {
+  color: #ffffff;
+}
+
+.mvStatement {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.missionCard .mvStatement {
+  color: #475569;
+}
+
+.visionCard .mvStatement {
+  color: #cbd5e1;
+}
+
+.mvAccentLine {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.missionCard .mvAccentLine {
+  background: linear-gradient(90deg, #0066ff, #0284c7);
+}
+
+.visionCard .mvAccentLine {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+/* Values Header */
+.valuesSectionHeader {
+  text-align: center;
+  margin: 0 auto 3rem;
+  max-width: 680px;
+}
+
+.valuesTitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem 0;
+}
+
+.valuesSubtitle {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
+}
+
+/* 4 Values Grid */
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.valueCard {
+  position: relative;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.85rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.25s ease, 
+              border-color 0.25s ease,
+              background-color 0.25s ease;
+  overflow: hidden;
+}
+
+.valueCard:hover {
+  background-color: #ffffff;
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px -6px rgba(0, 102, 255, 0.1);
+  border-color: #93c5fd;
+}
+
+.valueCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.valueIconBox {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: #eff6ff;
+  color: #0066ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.valueCard:hover .valueIconBox {
+  transform: scale(1.1);
+}
+
+.valueNum {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+.valueBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.valueTag {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #0066ff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.valueHeading {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.55rem 0;
+}
+
+.valueDesc {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .missionVisionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .mvCard {
+    padding: 2rem 1.5rem;
+  }
+}
