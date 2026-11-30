@@ -88,15 +88,15 @@ export function AboutHero({ onOpenDemo }) {
       details: 'Layer 7 App-ID inspection, WildFire zero-day cloud sandboxing & stateful failover.'
     },
     {
-      id: 'mentorship',
+      id: 'patching',
       fig: 'FIG. 04',
-      title: 'CCIE Working Mentors',
-      role: 'Dual & Triple Certified Architects',
-      spec: '15+ Yrs Industry Deployment Exp.',
-      top: '46%',
-      left: '26%',
-      cardPlacement: 'cardRight',
-      details: 'Personal guidance from Saurabh Yadav #46962 and Baldev Singh #37094.'
+      title: 'Structured Fiber & Console Hub',
+      role: 'Multi-Vendor Datacenter Cabling',
+      spec: 'Cat6A / Single-Mode LC Optical Fiber',
+      top: '84%',
+      left: '76%',
+      cardPlacement: 'cardLeft',
+      details: 'Students physically route, terminate, and test real fiber and copper console interconnects.'
     }
   ];
 
@@ -309,51 +309,70 @@ export function AboutHero({ onOpenDemo }) {
                   fetchPriority="high"
                 />
 
-                {/* 2. Blueprint Wireframe SVG Overlay (Active in 'blueprint' and 'hybrid' modes) */}
+                {/* 2. Architectural CAD Wireframe Overlay (Made Good style fine perspective lines) */}
                 <svg 
                   className={`${styles.blueprintSvgOverlay} ${viewMode === 'hardware' ? styles.svgHidden : ''}`}
                   viewBox="0 0 600 420" 
                   fill="none" 
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  {/* Isometric Corner Drafting Crosshairs */}
-                  <g opacity="0.5" stroke="#0ea5e9" strokeWidth="1">
-                    <path d="M15 15 L35 15 M15 15 L15 35" />
-                    <path d="M585 15 L565 15 M585 15 L585 35" />
-                    <path d="M15 405 L35 405 M15 405 L15 385" />
-                    <path d="M585 405 L565 405 M585 405 L585 385" />
+                  {/* Subtle Precision Registration Marks */}
+                  <g opacity="0.4" stroke="currentColor">
+                    {/* Top-Left */}
+                    <path d="M12 24 H28 M20 16 V32" strokeWidth="1" />
+                    {/* Top-Right */}
+                    <path d="M572 24 H588 M580 16 V32" strokeWidth="1" />
+                    {/* Bottom-Left */}
+                    <path d="M12 396 H28 M20 388 V404" strokeWidth="1" />
+                    {/* Bottom-Right */}
+                    <path d="M572 396 H588 M580 388 V404" strokeWidth="1" />
                   </g>
 
-                  {/* Architectural 3D Perspective Wireframe Box around 42U Rack */}
-                  <rect x="370" y="45" width="180" height="330" stroke="#0ea5e9" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.9" />
-                  <rect x="385" y="30" width="180" height="330" stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.75" />
-                  
-                  {/* Perspective Projection Connectors */}
-                  <line x1="370" y1="45" x2="385" y2="30" stroke="#0ea5e9" strokeWidth="1.2" opacity="0.8" />
-                  <line x1="550" y1="45" x2="565" y2="30" stroke="#0ea5e9" strokeWidth="1.2" opacity="0.8" />
-                  <line x1="370" y1="375" x2="385" y2="360" stroke="#0ea5e9" strokeWidth="1.2" opacity="0.8" />
-                  <line x1="550" y1="375" x2="565" y2="360" stroke="#0ea5e9" strokeWidth="1.2" opacity="0.8" />
+                  {/* Floor Isometric Baseline Perspective */}
+                  <path 
+                    d="M30 400 L240 370 L570 370" 
+                    stroke="currentColor" 
+                    strokeWidth="0.8" 
+                    strokeDasharray="3 3" 
+                    opacity="0.3" 
+                  />
 
-                  {/* Rack Unit Slots Isometric Divisions */}
-                  <line x1="375" y1="95" x2="545" y2="95" stroke="#38bdf8" strokeWidth="1" strokeDasharray="2 2" opacity="0.75" />
-                  <line x1="375" y1="165" x2="545" y2="165" stroke="#38bdf8" strokeWidth="1" strokeDasharray="2 2" opacity="0.75" />
-                  <line x1="375" y1="235" x2="545" y2="235" stroke="#38bdf8" strokeWidth="1" strokeDasharray="2 2" opacity="0.75" />
-                  <line x1="375" y1="305" x2="545" y2="305" stroke="#38bdf8" strokeWidth="1" strokeDasharray="2 2" opacity="0.75" />
+                  {/* 42U Rack Isometric Enclosure (Clean architectural bounding box) */}
+                  <g opacity="0.85">
+                    {/* Front Face */}
+                    <rect x="380" y="40" width="170" height="340" stroke="currentColor" strokeWidth="1" strokeDasharray="5 3" />
+                    {/* Perspective Depth Projection */}
+                    <line x1="380" y1="40" x2="410" y2="20" stroke="currentColor" strokeWidth="0.8" />
+                    <line x1="550" y1="40" x2="580" y2="20" stroke="currentColor" strokeWidth="0.8" />
+                    <line x1="410" y1="20" x2="580" y2="20" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" />
+                    <line x1="550" y1="380" x2="580" y2="360" stroke="currentColor" strokeWidth="0.8" />
+                    <line x1="580" y1="20" x2="580" y2="360" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" />
+                  </g>
 
-                  {/* Mentorship Area Wireframe Box */}
-                  <rect x="70" y="140" width="190" height="190" stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.85" />
-                  <line x1="165" y1="140" x2="165" y2="70" stroke="#10b981" strokeWidth="1" strokeDasharray="2 2" opacity="0.7" />
-                  <circle cx="165" cy="70" r="3.5" fill="#10b981" />
-                  <text x="76" y="128" fill="#10b981" fontSize="9" fontFamily="monospace" fontWeight="bold" letterSpacing="0.5">
-                    ZONE: CCIE MENTORSHIP POD
-                  </text>
+                  {/* RU Bay Divisions (Subtle slot markers) */}
+                  <g opacity="0.5" stroke="currentColor" strokeWidth="0.7" strokeDasharray="2 3">
+                    <line x1="385" y1="100" x2="545" y2="100" />
+                    <line x1="385" y1="170" x2="545" y2="170" />
+                    <line x1="385" y1="240" x2="545" y2="240" />
+                    <line x1="385" y1="310" x2="545" y2="310" />
+                  </g>
 
-                  {/* Dimension Lines */}
-                  <line x1="575" y1="45" x2="575" y2="375" stroke="#f59e0b" strokeWidth="1.2" opacity="0.85" />
-                  <line x1="570" y1="45" x2="580" y2="45" stroke="#f59e0b" strokeWidth="1.2" opacity="0.85" />
-                  <line x1="570" y1="375" x2="580" y2="375" stroke="#f59e0b" strokeWidth="1.2" opacity="0.85" />
-                  <text x="550" y="215" fill="#f59e0b" fontSize="10" fontFamily="monospace" fontWeight="bold" transform="rotate(-90 575 215)">
-                    DIM: 42U (2,000mm)
+                  {/* Datacenter Dimension Annotation */}
+                  <g opacity="0.75" stroke="#f59e0b">
+                    <line x1="565" y1="40" x2="565" y2="380" strokeWidth="0.9" />
+                    <path d="M560 40 H570 M560 380 H570" strokeWidth="0.9" />
+                  </g>
+                  <text 
+                    x="565" 
+                    y="210" 
+                    fill="#f59e0b" 
+                    fontSize="9" 
+                    fontFamily="monospace" 
+                    fontWeight="600" 
+                    transform="rotate(-90 565 210)"
+                    letterSpacing="0.8"
+                  >
+                    42U (2,000mm)
                   </text>
                 </svg>
 

@@ -19,19 +19,21 @@
   margin: 0 auto 52px;
 }
 
-.eyebrowBadge {
+.figureEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background-color: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  font-size: 0.75rem;
+  background-color: #ffffff;
+  border: 1px solid #dbeafe;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #0b63e5;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(11, 99, 229, 0.06);
 }
 
 .badgeIcon {
@@ -39,15 +41,18 @@
 }
 
 .sectionHeading {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.15;
   margin-bottom: 18px;
 }
 
-.headingAccent {
+.headingItalic {
+  font-style: italic;
+  font-weight: 600;
   color: #0b63e5;
 }
 

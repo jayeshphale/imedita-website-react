@@ -10,13 +10,14 @@ import {
   ArrowRight, 
   Sparkles, 
   Server, 
-  Award,
-  Globe2,
-  Check,
-  Zap,
-  Layers,
-  ChevronRight,
-  ExternalLink
+  Award, 
+  Globe2, 
+  Check, 
+  Zap, 
+  Layers, 
+  ChevronRight, 
+  ExternalLink,
+  Compass
 } from 'lucide-react';
 import styles from './AboutImpactStats.module.css';
 
@@ -90,18 +91,19 @@ export function AboutImpactStats() {
         
         {/* Section Header */}
         <div className={styles.header}>
-          <div className={styles.eyebrowBadge}>
-            <TrendingUp size={13} className={styles.badgeIcon} />
-            <span>OUR JOURNEY &amp; IMPACT • 2014 - 2026</span>
+          <div className={styles.figureEyebrow}>
+            <Compass size={12} className={styles.badgeIcon} />
+            <span>FIG. 04 · INSTITUTIONAL IMPACT OBSERVATORY · 2014 - 2026</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            Building Skills. <span className={styles.headingAccent}>Creating Opportunities.</span>
+            Building Skills. Creating Opportunities. <br />
+            <span className={styles.headingItalic}>A Decade of Measurable Enterprise Impact.</span>
           </h2>
 
           <p className={styles.sectionDescription}>
-            With more than a decade of experience in professional technology training, I-Medita helps individuals, 
-            institutions, and global enterprises develop practical, production-ready infrastructure capabilities.
+            With more than a decade of experience in professional technology training, I-Medita empowers individuals, 
+            institutions, and global enterprises to build practical, production-ready infrastructure capabilities.
           </p>
         </div>
 

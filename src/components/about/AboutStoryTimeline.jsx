@@ -11,7 +11,8 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Quote
+  Quote,
+  Compass
 } from 'lucide-react';
 import styles from './AboutStoryTimeline.module.css';
 
@@ -97,17 +98,19 @@ export function AboutStoryTimeline() {
         
         {/* Header */}
         <div className={styles.header}>
-          <div className={styles.eyebrowBadge}>
-            <Calendar size={13} className={styles.badgeIcon} />
-            <span>THE 10-YEAR JOURNEY (2014 – 2026)</span>
+          <div className={styles.figureEyebrow}>
+            <Compass size={12} className={styles.badgeIcon} />
+            <span>FIG. 02 · THE 10-YEAR ARCHITECTURAL CHRONICLE · 2014 TO 2026</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            From a Single Rack to <span className={styles.headingAccent}>India's Premier Datacenter Lab</span>
+            From a Two-Rack Lab in Baner <br />
+            <span className={styles.headingItalic}>To Maharashtra’s #1 Datacenter Facility.</span>
           </h2>
 
           <p className={styles.sectionDescription}>
-            Explore the key milestones that shaped I-Medita into Maharashtra’s most trusted technology training destination.
+            A decade of relentless refusal to compromise on real physical hardware. Explore how 
+            I-Medita evolved from an ambitious networking academy into India’s benchmark training institution.
           </p>
 
           {/* Chapter Stepper Navigation */}

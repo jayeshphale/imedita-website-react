@@ -1,610 +1,659 @@
 /* =========================================================================
    AboutVirtualLabExplorer.module.css
-   Interactive 42U Datacenter Rack & Equipment Inspection Cockpit
-   Harmonized equalized column heights, dense enterprise styling
+   Made Good Inspired Axonometric Datacenter Assembly
+   Warm Ivory Architectural Canvas | 3D SVG Isometric Rack | Sticky Layout
    ========================================================================= */
 
-.labSection {
+.assemblySection {
   position: relative;
-  background-color: #f8fafc;
-  padding: 88px 0;
-  border-bottom: 1px solid var(--color-border-subtle, #e2e8f0);
+  background-color: #faf9f6; /* Architectural Drafting Alabaster */
+  padding: 88px 0 96px;
+  border-bottom: 1px solid #e7e5de;
+  overflow: hidden;
+}
+
+.isometricGrid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  z-index: 0;
 }
 
 .container {
-  max-width: 1240px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
+  position: relative;
+  z-index: 2;
 }
 
-/* Header */
-.header {
+/* Section Header */
+.sectionHeader {
   text-align: center;
-  max-width: 820px;
+  max-width: 840px;
   margin: 0 auto 52px;
 }
 
-.eyebrowBadge {
+.figureEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  font-size: 0.75rem;
+  border: 1px solid #dbeafe;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #0b63e5;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(11, 99, 229, 0.06);
 }
 
-.badgeIcon { color: #0b63e5; }
+.badgeIcon {
+  color: #0b63e5;
+}
 
 .sectionHeading {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.15;
   margin-bottom: 18px;
 }
 
-.headingAccent { color: #0b63e5; }
+.headingItalic {
+  font-style: italic;
+  font-weight: 600;
+  color: #0b63e5;
+}
 
 .sectionDescription {
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font-size: clamp(1rem, 1.12vw, 1.1rem);
   line-height: 1.65;
   color: #475569;
 }
 
-/* Explorer Layout - Equalized heights using align-items: stretch */
-.explorerContainer {
+/* Master Grid */
+.stageGrid {
   display: grid;
-  grid-template-columns: 1.08fr 1.52fr;
-  gap: 28px;
-  align-items: stretch;
-  margin-bottom: 36px;
-}
-
-/* LEFT: 42U Server Rack Cabinet */
-.rackCol {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.rackCabinet {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #0a0f1d;
-  border: 2px solid #1e293b;
-  border-radius: 20px;
-  padding: 16px;
-  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.4), inset 0 0 24px rgba(0, 0, 0, 0.85);
-  box-sizing: border-box;
-}
-
-/* Rack Header Rail */
-.rackHeaderRail {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 12px;
-  border-bottom: 2px dashed #1e293b;
-  margin-bottom: 12px;
-}
-
-.rackTitleGroup {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.rackTitleIcon {
-  color: #38bdf8;
-}
-
-.rackBrand {
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: #38bdf8;
-  letter-spacing: 0.08em;
-  font-family: 'Fira Code', monospace, sans-serif;
-}
-
-.rackUnitsIndicator {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #64748b;
-  font-family: 'Fira Code', monospace, sans-serif;
-}
-
-/* Rack Units Vertical Stack */
-.rackUnitsList {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  justify-content: space-between;
-}
-
-.rackSlotBtn {
-  background: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 10px;
-  padding: 9px 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.rackSlotBtn:hover {
-  background: #1e293b;
-  border-color: #38bdf8;
-  transform: translateX(3px);
-}
-
-.slotActive {
-  background: linear-gradient(90deg, #1e293b 0%, #0f2b48 100%) !important;
-  border-color: #0b63e5 !important;
-  box-shadow: 0 0 16px rgba(11, 99, 229, 0.35);
-}
-
-.slotMountEarLeft,
-.slotMountEarRight {
-  width: 4px;
-  height: 16px;
-  background: #334155;
-  border-radius: 2px;
-  flex-shrink: 0;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
-}
-
-.slotUGroup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-  min-width: 48px;
-}
-
-.slotU {
-  font-size: 0.66rem;
-  font-weight: 800;
-  color: #64748b;
-  font-family: 'Fira Code', monospace;
-  letter-spacing: -0.02em;
-}
-
-.slotLed {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #10b981;
-  box-shadow: 0 0 6px #10b981;
-  transition: all 0.2s ease;
-}
-
-.slotActive .slotLed {
-  background-color: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8;
-  animation: ledBlink 1.4s infinite;
-}
-
-.slotMainInfo {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  overflow: hidden;
-}
-
-.slotTopRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.slotName {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #f8fafc;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.slotActive .slotName {
-  color: #ffffff;
-  font-weight: 800;
-}
-
-.slotBadgePill {
-  font-size: 0.58rem;
-  font-weight: 700;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  padding: 1px 6px;
-  border-radius: 4px;
-  white-space: nowrap;
-  letter-spacing: 0.04em;
-  font-family: 'Fira Code', monospace;
-}
-
-.slotRole {
-  font-size: 0.7rem;
-  color: #94a3b8;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Rack Telemetry Footer Dock */
-.rackTelemetryDock {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid #1e293b;
-  border-radius: 10px;
-  margin-top: 12px;
-  font-size: 0.68rem;
-  font-family: 'Fira Code', monospace;
-  color: #94a3b8;
-}
-
-.telemetryItem {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.teleIcon { color: #38bdf8; flex-shrink: 0; }
-.teleIconAmber { color: #f59e0b; flex-shrink: 0; }
-.teleIconGreen { color: #10b981; flex-shrink: 0; }
-
-.telemetryDivider {
-  color: #334155;
-}
-
-/* RIGHT: Selected Equipment Inspection Cockpit */
-.inspectionCol {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.cockpitCard {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 26px 28px;
-  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.08);
-  box-sizing: border-box;
-}
-
-/* Cockpit Header */
-.cockpitHeader {
-  display: flex;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 52px;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 48px;
 }
 
-.cockpitInfo {
-  flex: 1;
-}
-
-.deviceBadgeRow {
+/* Narrative Column (Left) */
+.narrativeCol {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
 }
 
-.categoryBadge {
+.stageTitleBlock {
+  margin-bottom: 18px;
+}
+
+.stageEyebrow {
+  font-family: 'Fira Code', monospace;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 800;
   color: #0b63e5;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  padding: 2px 9px;
-  border-radius: 6px;
-  letter-spacing: 0.04em;
-  font-family: 'Fira Code', monospace;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
 }
 
-.slotUIndicator {
-  font-size: 0.7rem;
+.stageNumberRow {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.stageBigNumber {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(2.8rem, 4.5vw, 3.8rem);
   font-weight: 700;
-  color: #64748b;
-  font-family: 'Fira Code', monospace;
-  background: #f1f5f9;
-  padding: 2px 8px;
-  border-radius: 6px;
+  color: #b45309;
+  line-height: 1;
 }
 
-.statusPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #047857;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-
-.greenPulseDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #10b981;
-}
-
-.deviceName {
-  font-size: 1.55rem;
+.stageMainTitle {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
   font-weight: 800;
   color: #0f172a;
-  letter-spacing: -0.02em;
-  margin-bottom: 3px;
-  line-height: 1.25;
-}
-
-.deviceRole {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #64748b;
   margin: 0;
+  letter-spacing: -0.02em;
 }
 
-.practiceBtn {
+.stageLeadParagraph {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #475569;
+  margin-bottom: 24px;
+}
+
+/* Inspector Tabs */
+.inspectorTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e7e5de;
+  padding-bottom: 8px;
+}
+
+.tabBtn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: #0b63e5;
-  color: #ffffff;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.74rem;
   font-weight: 700;
-  font-size: 0.82rem;
-  padding: 9px 16px;
-  border-radius: 10px;
-  border: none;
+  color: #64748b;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(11, 99, 229, 0.3);
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  flex-shrink: 0;
+  transition: all 0.18s ease;
 }
 
-.practiceBtn:hover {
-  background: #0952c4;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(11, 99, 229, 0.4);
+.tabBtn:hover {
+  color: #0f172a;
+  background: #f1efe9;
 }
 
-.playIcon { fill: currentColor; }
+.tabActive {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
 
-/* Specifications Grid */
-.specsRow {
+/* Specs Panel */
+.specsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.specsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 10px 16px;
-  margin-bottom: 16px;
 }
 
-.specItem {
+.specBox {
+  background: #ffffff;
+  border: 1px solid #e7e5de;
+  border-radius: 10px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
-.specLabel {
-  font-size: 0.66rem;
-  font-weight: 600;
+.specBoxLabel {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
   color: #64748b;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 2px;
 }
 
-.specValue {
-  font-size: 0.92rem;
+.specBoxValue {
+  font-size: 0.88rem;
   font-weight: 800;
   color: #0f172a;
 }
 
-/* Real CLI Terminal Window */
-.terminalBox {
-  background: #0a0f1d;
+.skillsBox {
+  background: #ffffff;
+  border: 1px solid #e7e5de;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.skillsHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0b63e5;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.skillsCheckIcon {
+  color: #059669;
+}
+
+.skillsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skillItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.skillArrow {
+  color: #0b63e5;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* CLI Panel */
+.cliPanel {
+  background: #0f172a;
   border: 1px solid #1e293b;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
-  margin-bottom: 16px;
-  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
 }
 
 .terminalHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #1e293b;
-  padding: 8px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 9px 14px;
+  background: #090d16;
+  border-bottom: 1px solid #1e293b;
 }
 
 .terminalDots {
   display: flex;
-  align-items: center;
   gap: 5px;
 }
 
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
-.dotRed { background-color: #ef4444; }
-.dotYellow { background-color: #f59e0b; }
-.dotGreen { background-color: #10b981; }
+.dotRed { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; }
+.dotYellow { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+.dotGreen { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
 
 .terminalTitle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.72rem;
   font-family: 'Fira Code', monospace;
-  color: #cbd5e1;
-  font-weight: 600;
+  font-size: 0.68rem;
+  color: #94a3b8;
 }
 
-.terminalIcon { color: #38bdf8; }
-
-.copyCliBtn {
+.copyBtn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
   color: #cbd5e1;
-  font-size: 0.68rem;
   font-family: 'Fira Code', monospace;
-  padding: 2px 8px;
-  border-radius: 5px;
+  font-size: 0.64rem;
+  padding: 3px 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
 
-.copyCliBtn:hover {
-  background: rgba(255, 255, 255, 0.18);
+.copyBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
 }
 
-.terminalCode {
-  padding: 12px 16px;
+.terminalBody {
   margin: 0;
-  font-family: 'Fira Code', 'Courier New', monospace;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: #e2e8f0;
+  padding: 14px 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: #38bdf8;
   overflow-x: auto;
-  max-height: 125px;
+  max-height: 220px;
 }
 
-/* Skills Section - Compact Grid */
-.skillsSection {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 14px 18px;
+/* Practice CTA */
+.stageActionRow {
+  margin-top: 24px;
 }
 
-.skillsHeading {
-  display: flex;
+.practiceBtn {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.84rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 10px;
-}
-
-.checkIcon { color: #059669; flex-shrink: 0; }
-
-.skillsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 8px;
-}
-
-.skillCard {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 7px 10px;
-  font-size: 0.75rem;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.86rem;
   font-weight: 600;
-  color: #334155;
-  line-height: 1.35;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
 }
 
-.skillArrow {
-  color: #0b63e5;
-  flex-shrink: 0;
-  margin-top: 2px;
+.practiceBtn:hover {
+  background: #0b63e5;
+  border-color: #0b63e5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(11, 99, 229, 0.3);
 }
 
-/* Bottom Guarantee Banner */
-.bottomLabBanner {
-  margin-top: 28px;
+.playIcon {
+  fill: currentColor;
 }
 
-.bannerInner {
+/* =========================================================================
+   RIGHT: 3D AXONOMETRIC DRAWING CANVAS
+   ========================================================================= */
+
+.axonometricFrame {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px -15px rgba(15, 23, 42, 0.1);
+}
+
+.frameHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+}
+
+.frameMeta {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
-  padding: 14px 20px;
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: #1e3a8a;
 }
 
-.bannerIconBox {
+.frameDwg {
+  font-weight: 800;
   color: #0b63e5;
-  flex-shrink: 0;
+}
+
+.frameScale {
+  font-weight: 600;
+  color: #64748b;
+}
+
+.frameLiveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #059669;
+}
+
+.beaconDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulseBeacon 2s infinite;
+}
+
+@keyframes pulseBeacon {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Canvas Viewport */
+.canvasViewport {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: #fdfbf7;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-@keyframes ledBlink {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.9); }
+.axonometricSvg {
+  width: 100%;
+  height: 100%;
+  max-width: 580px;
+}
+
+.applianceG {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+/* Photo Climax Viewport (Stage 5) */
+.photoClimaxWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.photoClimaxImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.climaxOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+}
+
+.climaxQuote {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.climaxFacility {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.05em;
+}
+
+/* Made Good Style: Corner Photographic Cutaway Preview */
+.cornerPhotoPreview {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 160px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+  z-index: 5;
+}
+
+.cornerImg {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  display: block;
+}
+
+.cornerLabel {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 8px;
+  background: #ffffff;
+}
+
+.cornerFig {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #0b63e5;
+}
+
+.cornerText {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frameFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.65rem;
+  color: #64748b;
+}
+
+.footerApplianceName {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* =========================================================================
+   MADE GOOD SIGNATURE STEPPER PROGRESS BARS (DASH SEGMENT INDICATOR)
+   ========================================================================= */
+
+.stepperContainer {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.stepperBarsRow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.stepBarBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.stepTrack {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background-color: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stepFill {
+  position: absolute;
+  inset: 0;
+  background-color: #0b63e5;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.stepBarPassed .stepFill {
+  transform: scaleX(1);
+  background-color: #94a3b8;
+}
+
+.stepBarActive .stepFill {
+  transform: scaleX(1);
+  background-color: #0b63e5;
+}
+
+.stepLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepNum {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #94a3b8;
+  transition: color 0.2s ease;
+}
+
+.stepTitle {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #64748b;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stepBarActive .stepNum {
+  color: #0b63e5;
+}
+
+.stepBarActive .stepTitle {
+  color: #0f172a;
+  font-weight: 700;
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
-  .explorerContainer {
+@media (max-width: 1050px) {
+  .stageGrid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 40px;
   }
-  .cockpitCard { padding: 22px 20px; }
-  .specsRow { grid-template-columns: repeat(3, 1fr); }
+  .stepperBarsRow {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-@media (max-width: 640px) {
-  .labSection { padding: 60px 0; }
-  .specsRow { grid-template-columns: 1fr; }
-  .bannerInner { flex-direction: column; align-items: flex-start; }
+@media (max-width: 768px) {
+  .assemblySection {
+    padding: 60px 0;
+  }
+  .canvasViewport {
+    height: 360px;
+  }
+  .stepperBarsRow {
+    grid-template-columns: 1fr;
+  }
 }

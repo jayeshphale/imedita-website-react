@@ -11,7 +11,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Cpu,
-  Layers
+  Layers,
+  Compass
 } from 'lucide-react';
 import { campusImages } from '../../data/campusLifeData';
 import styles from './AboutLearningEnvironment.module.css';
@@ -98,17 +99,18 @@ export function AboutLearningEnvironment() {
         
         {/* Section Header */}
         <div className={styles.header}>
-          <div className={styles.eyebrowBadge}>
-            <Building size={13} className={styles.badgeIcon} />
-            <span>CAMPUS &amp; LAB INFRASTRUCTURE</span>
+          <div className={styles.figureEyebrow}>
+            <Compass size={12} className={styles.badgeIcon} />
+            <span>FIG. 08 · CAMPUS &amp; PHYSICAL LAB PHOTOTHEQUE · BANER, PUNE</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            A Great Place to <span className={styles.headingAccent}>Learn and Grow</span>
+            An Architectural Space Built for Mastery <br />
+            <span className={styles.headingItalic}>Inside Maharashtra’s Premier Datacenter Lab.</span>
           </h2>
 
           <p className={styles.sectionDescription}>
-            Experience a collaborative, high-tech learning environment designed to encourage practical knowledge, 
+            Experience a collaborative, high-tech learning environment designed to foster practical knowledge, 
             hands-on experimentation, and professional confidence with physical Cisco enterprise hardware.
           </p>
 

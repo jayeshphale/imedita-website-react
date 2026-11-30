@@ -119,13 +119,14 @@ export function AboutWhyChoose({ onOpenDemo }) {
         
         {/* Section Header */}
         <div className={styles.header}>
-          <div className={styles.eyebrowBadge}>
-            <Sparkles size={13} className={styles.badgeIcon} />
-            <span>THE I-MEDITA ADVANTAGE</span>
+          <div className={styles.figureEyebrow}>
+            <Compass size={12} className={styles.badgeIcon} />
+            <span>FIG. 06 · ARCHITECTURAL DIFFERENTIATORS · THE I-MEDITA ADVANTAGE</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            Why Professionals Choose <span className={styles.headingAccent}>I-Medita</span>
+            Why Professionals Choose I-Medita <br />
+            <span className={styles.headingItalic}>The Decisive Architectural Difference.</span>
           </h2>
 
           <p className={styles.sectionDescription}>

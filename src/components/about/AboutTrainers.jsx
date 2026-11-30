@@ -6,7 +6,8 @@ import {
   ArrowRight, 
   ShieldCheck, 
   Sparkles,
-  CheckCircle2
+  CheckCircle2,
+  Compass
 } from 'lucide-react';
 import { trainersData } from '../../data/trainersData';
 import styles from './AboutTrainers.module.css';
@@ -45,18 +46,19 @@ export function AboutTrainers() {
         
         {/* Header */}
         <div className={styles.header}>
-          <div className={styles.eyebrowBadge}>
-            <Award size={13} className={styles.badgeIcon} />
-            <span>LEARN FROM INDUSTRY EXPERTS</span>
+          <div className={styles.figureEyebrow}>
+            <Compass size={12} className={styles.badgeIcon} />
+            <span>FIG. 05 · CERTIFIED CHIEF ARCHITECTS · CCIE MENTORSHIP</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            Mentorship by <span className={styles.headingAccent}>Certified Architects</span>
+            Mentorship by Certified Architects <br />
+            <span className={styles.headingItalic}>Dual & Triple CCIE Industry Veterans.</span>
           </h2>
 
           <p className={styles.sectionDescription}>
-            Get trained by experienced professionals who bring real-world enterprise expertise, 
-            globally recognized Cisco certifications, and practical network engineering knowledge into every class.
+            Learn directly from working enterprise architects who bring 15+ years of production 
+            datacenter engineering, global Cisco certification badges, and live lab mastery into every session.
           </p>
 
           {/* Filter Tabs */}

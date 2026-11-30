@@ -8,7 +8,8 @@ import {
   MessageSquare,
   Sparkles,
   ShieldCheck,
-  Star
+  Star,
+  Compass
 } from 'lucide-react';
 import styles from './AboutFinalCTA.module.css';
 
@@ -34,12 +35,13 @@ export function AboutFinalCTA({ onOpenDemo }) {
             <div className={styles.textContent}>
               
               <div className={styles.eyebrowBadge}>
-                <Sparkles size={13} className={styles.badgeIcon} />
-                <span>START YOUR CAREER TRANSFORMATION</span>
+                <Compass size={12} className={styles.badgeIcon} />
+                <span>FIG. 09 · ARCHITECTURAL CAREER LAUNCHPAD · BANER, PUNE</span>
               </div>
 
               <h2 className={styles.heading}>
-                Your Next Career Milestone <span className={styles.headingAccent}>Starts Here.</span>
+                Your Next Career Milestone <br />
+                <span className={styles.headingItalic}>Starts on Physical Hardware in Pune.</span>
               </h2>
 
               <p className={styles.description}>

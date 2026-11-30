@@ -67,12 +67,13 @@
   align-items: center;
   gap: 7px;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 6px 14px;
-  border-radius: 9999px;
-  font-size: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #38bdf8;
   margin-bottom: 20px;
   width: fit-content;
@@ -83,18 +84,19 @@
 }
 
 .heading {
-  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.3rem, 3.8vw, 3.2rem);
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.025em;
-  line-height: 1.18;
+  line-height: 1.15;
   margin-bottom: 20px;
 }
 
-.headingAccent {
-  background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.headingItalic {
+  font-style: italic;
+  font-weight: 600;
+  color: #38bdf8;
 }
 
 .description {
