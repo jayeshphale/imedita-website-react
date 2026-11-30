@@ -1,9 +1,9 @@
 /* =========================================================================
    AboutImpactStats.module.css
-   Creative Bento Grid Layout for Our Journey & Impact
+   Reimagined: Enterprise Impact Observatory & Ecosystem Console
    ========================================================================= */
 
-.statsSection {
+.impactSection {
   position: relative;
   background-color: #ffffff;
   padding: 88px 0;
@@ -19,8 +19,8 @@
 /* Header */
 .header {
   text-align: center;
-  max-width: 780px;
-  margin: 0 auto 52px;
+  max-width: 800px;
+  margin: 0 auto 44px;
 }
 
 .eyebrowBadge {
@@ -36,6 +36,7 @@
   letter-spacing: 0.08em;
   color: #0b63e5;
   margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .badgeIcon {
@@ -61,458 +62,955 @@
   color: #475569;
 }
 
-/* Bento Grid */
-.bentoGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 40px;
+/* =========================================================================
+   Interactive Segmented Pillar Switcher (Tabs)
+   ========================================================================= */
+.pillarNavWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
 }
 
-.bentoCard {
-  position: relative;
-  background-color: #ffffff;
+.pillarNav {
+  display: inline-flex;
+  background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 28px 24px;
+  border-radius: 18px;
+  padding: 6px;
+  gap: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
+}
+
+.pillarTabBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pillarTabBtn:hover {
+  background: #f1f5f9;
+}
+
+.pillarActive {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.pillarIconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.pillarActive .pillarIconBox {
+  background: #0b63e5;
+  color: #ffffff;
+}
+
+.pillarLabelGroup {
   display: flex;
   flex-direction: column;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.pillarLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.25;
+}
+
+.pillarActive .pillarLabel {
+  color: #0f172a;
+}
+
+.pillarMetric {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+  font-family: 'Fira Code', monospace;
+}
+
+.pillarActive .pillarMetric {
+  color: #0b63e5;
+}
+
+/* =========================================================================
+   Dynamic Stage Card
+   ========================================================================= */
+.stageCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 38px 40px;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.07);
+  margin-bottom: 36px;
+  position: relative;
   overflow: hidden;
 }
 
-.bentoCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.08), 0 0 0 1px #cbd5e1;
-  border-color: #cbd5e1;
+.pillarStageGrid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 40px;
+  align-items: start;
 }
 
-/* Header Row in Card */
-.cardHeaderRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 18px;
-}
-
-.bentoBadge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #0b63e5;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  padding: 4px 10px;
-  border-radius: 9999px;
-}
-
-.bentoBadgeGold {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #b45309;
-  background: #fef3c7;
-  border: 1px solid #fde68a;
-  padding: 4px 10px;
-  border-radius: 9999px;
-}
-
-.bentoBadgeEmerald {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #047857;
-  background: #d1fae5;
-  border: 1px solid #a7f3d0;
-  padding: 4px 10px;
-  border-radius: 9999px;
-}
-
-/* Icon Boxes */
-.iconBoxBlue {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: #eff6ff;
-  color: #0b63e5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.iconBoxIndigo {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: #eef2ff;
-  color: #4f46e5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.iconBoxAmber {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: #fffbeb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.iconBoxSky {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: #f0f9ff;
-  color: #0284c7;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.iconBoxEmerald {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: #ecfdf5;
-  color: #059669;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.iconBoxViolet {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: #f5f3ff;
-  color: #7c3aed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* BENTO CARD 1: Hero Alumni Card (Span 2) */
-.cardHeroAlumni {
-  grid-column: span 2;
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  border-color: #dbeafe;
-}
-
-.heroMetricRow {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-bottom: 24px;
-}
-
-.heroNumber {
-  font-size: 3.2rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  color: #0b63e5;
-  font-variant-numeric: tabular-nums;
-}
-
-.heroLabelGroup {
+/* Left Narrative Column */
+.stageNarrativeCol {
   display: flex;
   flex-direction: column;
 }
 
-.heroTitle {
-  font-size: 1.3rem;
+.stageBadgePill,
+.stageBadgePillEmerald,
+.stageBadgePillSky,
+.stageBadgePillGold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  width: fit-content;
+  margin-bottom: 16px;
+}
+
+.stageBadgePill {
+  background: #eff6ff;
+  color: #0b63e5;
+  border: 1px solid #dbeafe;
+}
+
+.stageBadgePillEmerald {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.stageBadgePillSky {
+  background: #f0f9ff;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+}
+
+.stageBadgePillGold {
+  background: #fefce8;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.bigMetricRow {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.bigHeroNumber,
+.bigHeroNumberEmerald,
+.bigHeroNumberSky,
+.bigHeroNumberGold {
+  font-size: clamp(2.8rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.bigHeroNumber { color: #0b63e5; }
+.bigHeroNumberEmerald { color: #059669; }
+.bigHeroNumberSky { color: #0284c7; }
+.bigHeroNumberGold { color: #d97706; }
+
+.goldMax {
+  font-size: 1.8rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.bigHeroMeta {
+  flex: 1;
+  min-width: 220px;
+}
+
+.stageTitle {
+  font-size: 1.25rem;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.015em;
   margin-bottom: 4px;
 }
 
-.heroSubtitle {
-  font-size: 0.92rem;
-  color: #475569;
-  line-height: 1.5;
-}
-
-.alumniSection {
-  padding-top: 18px;
-  border-top: 1px dashed #e2e8f0;
-}
-
-.alumniHeading {
-  font-size: 0.8rem;
-  font-weight: 600;
+.stageSubtitle {
+  font-size: 0.88rem;
+  font-weight: 500;
   color: #64748b;
-  margin-bottom: 12px;
+  line-height: 1.45;
+  margin: 0;
 }
 
-.alumniChipsGrid {
+.narrativeBody {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #475569;
+  margin-bottom: 24px;
+}
+
+/* Technical Domain Breakdown Bars */
+.specializationBox {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+}
+
+.specHeading {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.specBarsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.specBarItem {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.specBarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.specBarHeader strong {
+  font-size: 0.82rem;
+  color: #0f172a;
+  font-family: 'Fira Code', monospace;
+}
+
+.progressBarTrack {
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #0b63e5);
+  border-radius: 9999px;
+  transition: width 0.8s ease;
+}
+
+.progressBarFillEmerald {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #059669);
+  border-radius: 9999px;
+  transition: width 0.8s ease;
+}
+
+.progressBarFillIndigo {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #4f46e5);
+  border-radius: 9999px;
+  transition: width 0.8s ease;
+}
+
+/* Employer Footprint */
+.employerFootprint {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.employerFootprintLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.employerChips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.companyChip {
+.employerChip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  padding: 5px 12px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #1e293b;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-}
-
-.chipCheck {
-  color: #059669;
-}
-
-.cardAuraBlue {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 220px;
-  height: 220px;
-  background: radial-gradient(circle, rgba(12, 107, 245, 0.06) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-/* BENTO CARD 2: Milestones Card */
-.cardMilestones {
-  background: #ffffff;
-}
-
-.milestoneTitle {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 16px;
-}
-
-.timelineTabs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-bottom: 16px;
   background: #f1f5f9;
-  padding: 4px;
-  border-radius: 12px;
-}
-
-.timelineTabBtn {
-  background: transparent;
-  border: none;
+  border: 1px solid #e2e8f0;
   border-radius: 8px;
-  padding: 6px 4px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #334155;
   transition: all 0.2s ease;
 }
 
-.tabYear {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: #475569;
-}
-
-.tabTag {
-  font-size: 0.65rem;
-  color: #64748b;
-  font-weight: 600;
-}
-
-.tabActive {
-  background: #ffffff;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-}
-
-.tabActive .tabYear {
+.employerChip:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
   color: #0b63e5;
 }
 
-.activeMilestoneBox {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 14px 16px;
-  flex: 1;
+.chipCheckIcon {
+  color: #0b63e5;
 }
 
-.milestoneBoxHeader {
+/* =========================================================================
+   Right Column: Visual Career Velocity Blueprint Card
+   ========================================================================= */
+.stageVisualCol {
+  height: 100%;
+}
+
+.blueprintCard {
+  background: #0a0f1d;
+  border: 1px solid #1e293b;
+  border-radius: 20px;
+  padding: 26px 24px;
+  color: #f8fafc;
+  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.4), inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.blueprintHeader {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 6px;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #1e293b;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.sparkleIcon {
-  color: #0b63e5;
+.blueprintTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
-.activeYearBadge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #0b63e5;
+.blueprintZapIcon {
+  color: #38bdf8;
 }
 
-.activeTitle {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 6px;
-}
-
-.activeDesc {
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: #64748b;
-}
-
-/* BENTO CARD 3: Rating Card */
-.cardRating {
-  background: #ffffff;
-}
-
-.ratingNumber {
-  font-size: 2.75rem;
+.blueprintTag {
+  font-size: 0.74rem;
   font-weight: 800;
-  color: #0f172a;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin-bottom: 8px;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  font-family: 'Fira Code', monospace;
 }
 
-.ratingMax {
-  font-size: 1.25rem;
+.blueprintSubtag {
+  font-size: 0.68rem;
   color: #94a3b8;
   font-weight: 600;
 }
 
-.starsRow {
+.velocitySteps {
   display: flex;
-  gap: 4px;
-  margin-bottom: 12px;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
-.ratingTitle {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 6px;
-}
-
-.ratingDesc {
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: #64748b;
-}
-
-/* Compact Bento Cards (4, 5, 6) */
-.compactNumber {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: #0f172a;
-  line-height: 1;
-  letter-spacing: -0.025em;
-  margin-bottom: 10px;
-}
-
-.compactTitle {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 8px;
-}
-
-.compactDesc {
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: #64748b;
-}
-
-/* Assurance Banner */
-.assuranceBanner {
+.velocityStep {
   display: flex;
-  justify-content: center;
+  gap: 14px;
 }
 
-.assuranceInner {
-  display: inline-flex;
+.stepNumCol {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  padding: 12px 24px;
-  border-radius: 9999px;
-  max-width: 860px;
-}
-
-.assuranceIcon {
-  color: #059669;
   flex-shrink: 0;
 }
 
-.assuranceText {
-  font-size: 0.85rem;
-  color: #64748b;
-  font-weight: 500;
-  line-height: 1.4;
+.stepCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: 'Fira Code', monospace;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .bentoGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.stepCircleActive {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #059669;
+  border: 1px solid #10b981;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: 'Fira Code', monospace;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
 
-  .cardHeroAlumni {
-    grid-column: span 2;
+.stepConnector {
+  width: 2px;
+  flex: 1;
+  background: #1e293b;
+  margin: 6px 0;
+  min-height: 20px;
+}
+
+.stepInfo {
+  flex: 1;
+}
+
+.stepTitle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 3px;
+}
+
+.stepDesc {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.stepBadge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-family: 'Fira Code', monospace;
+}
+
+.stepBadgeSuccess {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-family: 'Fira Code', monospace;
+}
+
+.blueprintFooterNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px dashed #1e293b;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  font-family: 'Fira Code', monospace;
+}
+
+.shieldFootIcon {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   Pillar 2: Enterprise Styles
+   ========================================================================= */
+.enterpriseCapabilityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.capCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.capIconBlue { color: #0b63e5; margin-bottom: 8px; }
+.capIconIndigo { color: #4f46e5; margin-bottom: 8px; }
+.capIconEmerald { color: #059669; margin-bottom: 8px; }
+.capIconAmber { color: #d97706; margin-bottom: 8px; }
+
+.capTitle {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.capDesc {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #64748b;
+  margin: 0;
+}
+
+.enterpriseShowcaseCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.entCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.entCardTitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.entCardBadge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #059669;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.entFeaturesList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.entFeatureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.entFeatureIconBox {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #0b63e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.entFeatureText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.entFeatureText strong {
+  color: #0f172a;
+}
+
+.corporateQuoteBox {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #0b63e5;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.corporateQuoteText {
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.corporateQuoteAuthor {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  display: block;
+}
+
+/* =========================================================================
+   Pillar 3: Academic Styles
+   ========================================================================= */
+.academicStatsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.acadStatCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.acadStatVal {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0284c7;
+  font-family: 'Fira Code', monospace;
+  margin-bottom: 4px;
+}
+
+.acadStatLabel {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #475569;
+  font-weight: 600;
+}
+
+.academicHighlightCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.acadCardTitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.acadPillarsList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.acadPillarItem {
+  display: flex;
+  gap: 12px;
+}
+
+.acadPillarNumber {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0284c7;
+  font-family: 'Fira Code', monospace;
+  flex-shrink: 0;
+  width: 24px;
+}
+
+.acadPillarContent strong {
+  font-size: 0.82rem;
+  color: #0f172a;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.acadPillarContent p {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #475569;
+  margin: 0;
+}
+
+.acadFooterBox {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.74rem;
+  color: #0369a1;
+  font-weight: 600;
+}
+
+/* =========================================================================
+   Pillar 4: Trust Styles
+   ========================================================================= */
+.platformRatingGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.platformCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.platformHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.platformName {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.platformRatingVal {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #d97706;
+  font-family: 'Fira Code', monospace;
+}
+
+.platformBar {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.platformBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+  border-radius: 9999px;
+}
+
+.platformCount {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.trustPledgeCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.pledgeHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 18px;
+}
+
+.pledgeShieldIcon {
+  color: #0b63e5;
+  flex-shrink: 0;
+}
+
+.pledgeTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.pledgeSubtitle {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.pledgeList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pledgeList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.pledgeList strong {
+  display: block;
+  color: #0f172a;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.pledgeCheck {
+  color: #059669;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* =========================================================================
+   Panoramic Bottom Metrics Strip
+   ========================================================================= */
+.panoramicStrip {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.stripGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.stripItem {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.stripItem:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background-color: #cbd5e1;
+}
+
+.stripValue {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.stripLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b63e5;
+  margin-bottom: 2px;
+}
+
+.stripSub {
+  font-size: 0.7rem;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+/* Footer Assurance Note */
+.footerNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #64748b;
+  text-align: center;
+}
+
+.footerShieldIcon {
+  color: #0b63e5;
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   Responsive Breakpoints
+   ========================================================================= */
+@media (max-width: 1024px) {
+  .pillarStageGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .stripGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 16px;
+  }
+  .stripItem:nth-child(3)::after {
+    display: none;
   }
 }
 
 @media (max-width: 768px) {
-  .statsSection {
+  .impactSection {
     padding: 60px 0;
   }
-
-  .bentoGrid {
+  .stageCard {
+    padding: 24px 20px;
+  }
+  .enterpriseCapabilityGrid {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
-
-  .cardHeroAlumni {
-    grid-column: span 1;
+  .academicStatsRow {
+    grid-template-columns: 1fr;
   }
-
-  .heroMetricRow {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .heroNumber {
-    font-size: 2.5rem;
-  }
-
-  .timelineTabs {
+  .stripGrid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
   }
-
-  .assuranceInner {
-    border-radius: 14px;
-    padding: 12px 16px;
-    align-items: flex-start;
+  .stripItem::after {
+    display: none !important;
   }
 }
