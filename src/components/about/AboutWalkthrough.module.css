@@ -1,0 +1,378 @@
+/* ==========================================================================
+   MADE GOOD INSPIRED: SCROLL TO WALK THROUGH (DOCUMENTARY WALK)
+   Cinematic Architectural Ink Theme (#141c24 / #0f1722)
+   High-contrast, large photograph storytelling with synchronized editorial cards
+   ========================================================================== */
+
+.walkTrack {
+  position: relative;
+  width: 100%;
+  height: 480vh; /* Smooth multi-stage scrub */
+  background-color: #121921;
+}
+
+/* Sticky 100vh Viewport */
+.stickyScreen {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 4.5rem 3.5rem 2rem 3.5rem;
+  overflow: hidden;
+  background-color: #121921;
+  color: #f8fafc;
+}
+
+/* Subtle Film Grain / Grid Backdrop */
+.screenBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(circle at 50% 20%, rgba(11, 99, 229, 0.08) 0%, transparent 60%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  z-index: 1;
+}
+
+/* Header Strip */
+.walkHeader {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+}
+
+.headerEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+}
+
+.beaconDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+
+.headerCounter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Main Visual Stage Grid (Large Featured Image + Editorial Inset) */
+.stageGrid {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 3.5rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  min-height: 0;
+}
+
+/* Large Featured Photograph Frame */
+.featuredPhotoWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 600px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #0b1118;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.featuredImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+.photoVignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 17, 24, 0.7) 0%, transparent 40%),
+              linear-gradient(to right, rgba(11, 17, 24, 0.4) 0%, transparent 30%);
+  pointer-events: none;
+}
+
+.photoMetaTag {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  background-color: rgba(18, 25, 33, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #e2e8f0;
+  text-transform: uppercase;
+}
+
+.photoLocation {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Right Editorial Story Inset */
+.storyColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: rgba(22, 31, 41, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+.storyEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 0.75rem;
+}
+
+.storyTitle {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+}
+
+.storyDescription {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0 0 1.5rem 0;
+}
+
+.storyHighlightsList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1rem;
+}
+
+.storyHighlightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+.highlightBullet {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* Action Row (Prev / Next Buttons) */
+.storyNavRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.25rem;
+}
+
+.navBtnGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navArrowBtn {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navArrowBtn:hover:not(:disabled) {
+  background-color: #0b63e5;
+  border-color: #0b63e5;
+  color: #ffffff;
+}
+
+.navArrowBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.navCueText {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #64748b;
+  letter-spacing: 0.05em;
+}
+
+/* Bottom Progress Stepper Bar (Made Good signature: 6 dash segments) */
+.bottomStepper {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+}
+
+.dashSegmentsRow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+}
+
+.dashBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+}
+
+.dashTrack {
+  width: 100%;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dashFill {
+  height: 100%;
+  width: 0%;
+  background-color: #38bdf8;
+  transition: width 0.3s ease;
+}
+
+.dashActive .dashFill {
+  width: 100%;
+}
+
+.dashPassed .dashFill {
+  width: 100%;
+  background-color: #64748b;
+}
+
+.dashLabelRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.dashActive .dashLabelRow {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.dashTitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .stageGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .featuredPhotoWrapper {
+    max-height: 420px;
+  }
+  
+  .storyColumn {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .walkTrack {
+    height: auto;
+  }
+  
+  .stickyScreen {
+    position: relative;
+    height: auto;
+    padding: 3rem 1.25rem 2rem 1.25rem;
+  }
+  
+  .dashSegmentsRow {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 0.75rem;
+  }
+}

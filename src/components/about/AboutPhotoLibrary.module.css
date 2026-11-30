@@ -1,0 +1,328 @@
+/* ==========================================================================
+   MADE GOOD INSPIRED: ABOUT PHOTO LIBRARY (THE I-MEDITA EXPERIENCE)
+   Asymmetric Architectural Photo Grid, Warm Linen Canvas (#faf9f6)
+   ========================================================================== */
+
+.librarySection {
+  position: relative;
+  width: 100%;
+  padding: 8rem 0;
+  background-color: #faf9f6;
+  border-bottom: 1px solid rgba(24, 32, 38, 0.08);
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+/* Header */
+.sectionHeader {
+  margin-bottom: 4rem;
+  max-width: 820px;
+}
+
+.figureEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0b63e5;
+  margin-bottom: 1.25rem;
+}
+
+.sectionTitle {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #182026;
+  margin: 0 0 1.5rem 0;
+}
+
+.sectionTitle em {
+  font-style: italic;
+  font-weight: 400;
+  color: #0b63e5;
+}
+
+.sectionDescription {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0;
+}
+
+/* Category Filter Tabs */
+.filterRow {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  border: 1px solid rgba(24, 32, 38, 0.1);
+  background-color: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterBtn:hover {
+  border-color: #0b63e5;
+  color: #0b63e5;
+}
+
+.filterBtnActive {
+  background-color: #182026;
+  border-color: #182026;
+  color: #ffffff;
+}
+
+/* Asymmetrical Made Good Style Photo Grid */
+.asymmGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+}
+
+/* Varied Card Proportions */
+.cardCol4 { grid-column: span 4; }
+.cardCol6 { grid-column: span 6; }
+.cardCol8 { grid-column: span 8; }
+.cardCol12 { grid-column: span 12; }
+
+.photoItem {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid rgba(24, 32, 38, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.photoItem:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.photoWrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #182026;
+}
+
+.aspectStandard { height: 280px; }
+.aspectTall { height: 420px; }
+.aspectWide { height: 380px; }
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photoItem:hover .cardImg {
+  transform: scale(1.04);
+}
+
+.cardHoverOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18, 25, 33, 0.6) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+}
+
+.photoItem:hover .cardHoverOverlay {
+  opacity: 1;
+}
+
+.zoomPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #182026;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+}
+
+.cardCaptionBlock {
+  padding: 1.25rem 1.5rem;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cardFigTag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #0b63e5;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #182026;
+  margin: 0;
+}
+
+.cardMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+/* Lightbox Modal */
+.lightboxModal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 17, 24, 0.92);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+}
+
+.lightboxContent {
+  position: relative;
+  max-width: 1000px;
+  width: 100%;
+  background-color: #182026;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.lightboxCloseBtn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: background-color 0.2s ease;
+}
+
+.lightboxCloseBtn:hover {
+  background-color: #0b63e5;
+}
+
+.lightboxImgWrapper {
+  width: 100%;
+  max-height: 560px;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxImg {
+  max-width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+}
+
+.lightboxFooter {
+  padding: 1.5rem 2rem;
+  background-color: #182026;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lightboxFooterTitle {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin: 0 0 0.25rem 0;
+}
+
+.lightboxFooterMeta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cardCol4, .cardCol6, .cardCol8 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .librarySection {
+    padding: 5rem 0;
+  }
+  
+  .container {
+    padding: 0 1.25rem;
+  }
+  
+  .sectionTitle {
+    font-size: 2.5rem;
+  }
+  
+  .asymmGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cardCol4, .cardCol6, .cardCol8, .cardCol12 {
+    grid-column: span 1;
+  }
+  
+  .aspectStandard, .aspectTall, .aspectWide {
+    height: 240px;
+  }
+  
+  .lightboxModal {
+    padding: 1rem;
+  }
+}

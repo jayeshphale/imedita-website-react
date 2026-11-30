@@ -1,0 +1,280 @@
+/* ==========================================================================
+   MADE GOOD INSPIRED: ABOUT CLOSING STORY & LAUNCHPAD CTA
+   Cinematic Deep Navy Enclosure (#0e1724 / #0a111a) with Warm Linen Margins
+   ========================================================================== */
+
+.closingSection {
+  position: relative;
+  width: 100%;
+  padding: 6rem 0 8rem 0;
+  background-color: #f7f5f0;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+.navyEnclosure {
+  position: relative;
+  background: linear-gradient(135deg, #0e1724 0%, #121e30 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 5rem 4.5rem;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+  color: #ffffff;
+}
+
+.glowOrb {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(11, 99, 229, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contentGrid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* Left Narrative */
+.narrativeCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.figureEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #38bdf8;
+  margin-bottom: 1.25rem;
+}
+
+.heading {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 0 1.5rem 0;
+}
+
+.heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: #38bdf8;
+}
+
+.description {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+  margin: 0 0 2.5rem 0;
+  max-width: 580px;
+}
+
+/* Action Buttons */
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #0b63e5;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.9rem 1.75rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(11, 99, 229, 0.4);
+}
+
+.primaryBtn:hover {
+  background-color: #094eb8;
+  transform: translateY(-2px);
+}
+
+.expertBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.9rem 1.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.expertBtn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Trust Indicators */
+.trustStrip {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.trustItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.checkIcon {
+  color: #38bdf8;
+}
+
+/* Right Admissions Counselor Card */
+.counselorCard {
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.counselorHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #facc15;
+}
+
+.counselorTitle {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 1.85rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0;
+}
+
+.counselorDesc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.contactOption {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.contactOption:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #38bdf8;
+}
+
+.optionIcon {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+}
+
+.optionLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.optionValue {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .navyEnclosure {
+    padding: 3.5rem 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .closingSection {
+    padding: 4rem 0 6rem 0;
+  }
+  
+  .container {
+    padding: 0 1.25rem;
+  }
+  
+  .navyEnclosure {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .heading {
+    font-size: 2.5rem;
+  }
+}

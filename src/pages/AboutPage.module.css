@@ -1,8 +1,11 @@
-/* AboutPage CSS Module */
+/* AboutPage CSS Module - Made Good Warm Linen Monograph Palette */
 .pageWrapper {
   width: 100%;
   min-height: 100vh;
-  background-color: #ffffff;
+  background-color: #f7f5f0;
   display: flex;
   flex-direction: column;
+  color: #182026;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: clip;
 }

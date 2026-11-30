@@ -1,21 +1,26 @@
 import React, { useEffect } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { AboutHero } from '../components/about/AboutHero';
-import { AboutEnterpriseExpertise } from '../components/about/AboutEnterpriseExpertise';
-import { AboutStoryTimeline } from '../components/about/AboutStoryTimeline';
-import { AboutTrainers } from '../components/about/AboutTrainers';
-import { AboutVirtualLabExplorer } from '../components/about/AboutVirtualLabExplorer';
-import { AboutEcosystem } from '../components/about/AboutEcosystem';
-import { AboutCorporatePresence } from '../components/about/AboutCorporatePresence';
-import { AboutImpactStats } from '../components/about/AboutImpactStats';
-import { AboutLearningEnvironment } from '../components/about/AboutLearningEnvironment';
-import { AboutWhyChoose } from '../components/about/AboutWhyChoose';
-import { AboutFinalCTA } from '../components/about/AboutFinalCTA';
+import { AboutEcosystemBuilder } from '../components/about/AboutEcosystemBuilder';
+import { AboutWalkthrough } from '../components/about/AboutWalkthrough';
+import { AboutTrainersEditorial } from '../components/about/AboutTrainersEditorial';
+import { AboutEnterprisePartners } from '../components/about/AboutEnterprisePartners';
+import { AboutPhotoLibrary } from '../components/about/AboutPhotoLibrary';
+import { AboutClosingStory } from '../components/about/AboutClosingStory';
 import styles from './AboutPage.module.css';
 
 /**
- * I-Medita About Us Page - Creative Storytelling & Visual Lab Tour Edition
- * Fully responsive, alternating Slate ⇄ White themes, zero dummy data.
+ * I-Medita About Us Page — Made Good Inspired Immersive Scroll Redesign
+ * 
+ * Philosophy:
+ * - Warm Linen & Alabaster Canvas (#f7f5f0 / #faf9f6)
+ * - Deep Charcoal & Slate Typography (#182026 / #0f172a)
+ * - Restrained, high-impact Electric Blue accents (#0b63e5)
+ * - Experience A: "Scroll to Rebuild the I-Medita Ecosystem" (Isometric Academy Cutaway)
+ * - Experience B: "Scroll to Walk Through" (Cinematic Documentary Walkthrough)
+ * - Editorial Expert Trainers (Verified CCIE architects #46962, #43614, #37094)
+ * - Enterprise Partners (59 real corporate logos + capabilities)
+ * - Archival Photo Library (Asymmetric editorial grid with lightbox)
+ * - Final Brand Story Career Launchpad CTA
  */
 export function AboutPage() {
   const context = useOutletContext() || {};
@@ -23,7 +28,7 @@ export function AboutPage() {
 
   // Set document title & SEO meta tags
   useEffect(() => {
-    document.title = "About Us | I-Medita - The 10-Year Story & Maharashtra's #1 Cisco Lab";
+    document.title = "About Us | I-Medita — Inside the Technology Learning Ecosystem (Baner, Pune)";
     
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -31,7 +36,7 @@ export function AboutPage() {
       metaDesc.name = 'description';
       document.head.appendChild(metaDesc);
     }
-    metaDesc.content = "Explore the I-Medita story: From 2014 genesis to Maharashtra's largest physical Cisco datacenter lab. Inspect our hardware racks, meet dual & triple CCIE architects, and join 10,000+ alumni.";
+    metaDesc.content = "Explore the I-Medita Technology Learning Ecosystem: An immersive scroll journey through Maharashtra's largest physical Cisco datacenter lab, dual & triple CCIE mentors, and 10,000+ alumni across 20+ countries.";
 
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
@@ -74,38 +79,23 @@ export function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
       />
 
-      {/* CHAPTER 01: The Technology Blueprint */}
-      <AboutHero onOpenDemo={handleOpenDemo} />
+      {/* 1. MAIN EXPERIENCE A: SCROLL TO REBUILD THE I-MEDITA ECOSYSTEM */}
+      <AboutEcosystemBuilder onOpenDemo={handleOpenDemo} />
 
-      {/* CHAPTER 02: Building Enterprise Expertise (Learn Beyond Theory) */}
-      <AboutEnterpriseExpertise onOpenDemo={handleOpenDemo} />
+      {/* 2. MAIN EXPERIENCE B: SCROLL TO WALK THROUGH (DOCUMENTARY) */}
+      <AboutWalkthrough />
 
-      {/* RETROSPECTIVE BRIDGE: The 10-Year Evolution (2014 to 2026) */}
-      <AboutStoryTimeline />
+      {/* 3. EDITORIAL FACULTY: MEET THE EXPERTS BEHIND THE LEARNING */}
+      <AboutTrainersEditorial />
 
-      {/* CHAPTER 03: Learn From Industry Experts (Dual & Triple CCIE Architects) */}
-      <AboutTrainers />
+      {/* 4. ENTERPRISE CAPABILITY: CONNECTING EXPERTISE WITH ENTERPRISE TECHNOLOGY */}
+      <AboutEnterprisePartners />
 
-      {/* CHAPTER 04: The Power of Hands-on Learning (Axonometric Datacenter Assembly) */}
-      <AboutVirtualLabExplorer onOpenDemo={handleOpenDemo} />
+      {/* 5. PHOTOGRAPHIC ARCHIVE: THE I-MEDITA EXPERIENCE */}
+      <AboutPhotoLibrary />
 
-      {/* CHAPTER 05: A Multi-Technology Learning Ecosystem */}
-      <AboutEcosystem onOpenDemo={handleOpenDemo} />
-
-      {/* CHAPTER 06: Supporting Enterprise Technology Teams (Global Presence & 59 Logos) */}
-      <AboutCorporatePresence />
-
-      {/* IMPACT HUB: Institutional Impact Observatory (10,000+ Alumni, 200+ Colleges, 100+ Corporates) */}
-      <AboutImpactStats />
-
-      {/* CHAPTER 07: The People and Community Behind I-Medita (Campus & Lab Phototheque) */}
-      <AboutLearningEnvironment />
-
-      {/* THE ZERO-SIMULATOR STANDARD: Direct Architectural Comparison Matrix */}
-      <AboutWhyChoose onOpenDemo={handleOpenDemo} />
-
-      {/* CHAPTER 08: Final Brand Story */}
-      <AboutFinalCTA onOpenDemo={handleOpenDemo} />
+      {/* 6. FINAL BRAND STORY: YOUR JOURNEY STARTS HERE */}
+      <AboutClosingStory onOpenDemo={handleOpenDemo} />
     </main>
   );
 }

@@ -1,0 +1,257 @@
+/* ==========================================================================
+   MADE GOOD INSPIRED: ABOUT ENTERPRISE PARTNERS
+   Title: "Connecting Expertise With Enterprise Technology"
+   Warm Linen Palette (#f7f5f0 / #faf9f6), Deep Charcoal Typography (#182026)
+   ========================================================================== */
+
+.partnersSection {
+  position: relative;
+  width: 100%;
+  padding: 8rem 0;
+  background-color: #f7f5f0;
+  border-bottom: 1px solid rgba(24, 32, 38, 0.08);
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+/* Header */
+.sectionHeader {
+  margin-bottom: 4rem;
+  max-width: 860px;
+}
+
+.figureEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0b63e5;
+  margin-bottom: 1.25rem;
+}
+
+.sectionTitle {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #182026;
+  margin: 0 0 1.5rem 0;
+}
+
+.sectionTitle em {
+  font-style: italic;
+  font-weight: 400;
+  color: #0b63e5;
+}
+
+.sectionDescription {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0;
+}
+
+/* Telemetry Metrics Bar */
+.telemetryBar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 2rem 2.5rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(24, 32, 38, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02);
+  margin-bottom: 4.5rem;
+}
+
+.telemetryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.telemetryNum {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 2.75rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #182026;
+}
+
+.telemetryLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0b63e5;
+}
+
+.telemetrySub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Dual-Row Infinite Logo Marquee */
+.marqueeContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 1.5rem 0;
+  margin-bottom: 5rem;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marqueeRow {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  width: max-content;
+}
+
+.marqueeForward {
+  animation: scrollLeft 45s linear infinite;
+}
+
+.marqueeReverse {
+  animation: scrollRight 48s linear infinite;
+}
+
+.marqueeContainer:hover .marqueeRow {
+  animation-play-state: paused;
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.logoCard {
+  width: 170px;
+  height: 80px;
+  background-color: #ffffff;
+  border: 1px solid rgba(24, 32, 38, 0.08);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.logoCard:hover {
+  transform: translateY(-2px);
+  border-color: #0b63e5;
+}
+
+.logoImg {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%) opacity(0.7);
+  transition: filter 0.3s ease;
+}
+
+.logoCard:hover .logoImg {
+  filter: grayscale(0%) opacity(1);
+}
+
+/* 3 Enterprise Capability Pillars */
+.capabilitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.capabilityCard {
+  background-color: #ffffff;
+  border: 1px solid rgba(24, 32, 38, 0.08);
+  border-radius: 8px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+}
+
+.capabilityHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.capabilityIcon {
+  color: #0b63e5;
+}
+
+.capabilityFig {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.capabilityTitle {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #182026;
+  margin: 0 0 1rem 0;
+}
+
+.capabilityDesc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .telemetryBar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .capabilitiesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .partnersSection {
+    padding: 5rem 0;
+  }
+  
+  .container {
+    padding: 0 1.25rem;
+  }
+  
+  .sectionTitle {
+    font-size: 2.5rem;
+  }
+  
+  .telemetryBar {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+}
