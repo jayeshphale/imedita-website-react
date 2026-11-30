@@ -1,82 +1,81 @@
 import React, { useState } from 'react';
-import { 
-  Award, 
-  Users, 
-  Server, 
-  Compass,
-  CheckCircle2,
-  XCircle,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Check,
-  X,
-  Cpu
-} from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { 
+  Server, 
+  Users, 
+  Clock, 
+  ShieldCheck, 
+  Check, 
+  X, 
+  ArrowRight,
+  Compass,
+  Cpu,
+  Award,
+  CheckCircle2
+} from 'lucide-react';
 import styles from './AboutWhyChoose.module.css';
 
 /**
- * Creative Why Choose I-Medita:
- * Features:
- * - Interactive Switcher: "I-Medita Real Hardware Labs" vs "Ordinary Institutes (Simulators)"
- * - 4 Premium Feature Cards with micro-badges and verified highlights
- * - Live Demo Booking Strip
+ * THE I-MEDITA ADVANTAGE & COMPARISON MATRIX WITH ANIMATIONS
+ * Matching Existing I-Medita Design System:
+ * - Plus Jakarta Sans Bold Editorial
+ * - Vivid I-Medita Blue + Slate-50 Background
+ * - Staggered card reveals & interactive view switching
  */
 export function AboutWhyChoose({ onOpenDemo }) {
   const [activeTab, setActiveTab] = useState('imedita'); // 'imedita' | 'comparison'
 
   const cards = [
     {
-      id: 'decade',
+      id: 'infrastructure',
       number: '01',
-      title: 'A Decade of Expertise',
-      subtitle: '10+ Years of Proven Industry Excellence',
-      description: 'More than 10 years of experience delivering professional technology training. Trusted by multinational corporations, premier academic institutions, and thousands of successful network engineers worldwide.',
-      icon: Award,
-      color: 'blue',
-      highlights: [
-        'Established in 2014 in Pune',
-        'Maharashtra’s pioneering Cisco center',
-        'Alumni working at Cisco, TCS, Orange & Wipro'
-      ]
-    },
-    {
-      id: 'trainers',
-      number: '02',
-      title: 'Industry Expert Trainers',
-      subtitle: 'Dual & Triple CCIE Certified Mentors',
-      description: 'Learn from certified professionals with practical industry experience and globally recognized credentials. Our faculty brings decades of live network deployment experience into every lecture.',
-      icon: Users,
-      color: 'indigo',
-      highlights: [
-        'CCIE Certified full-time faculty',
-        'Direct architect mentorship',
-        'Active enterprise consulting engineers'
-      ]
-    },
-    {
-      id: 'lab',
-      number: '03',
-      title: '24×7 Lab Access',
-      subtitle: 'Real Multi-Vendor Hardware Racks',
-      description: 'Practice and strengthen your technical skills with round-the-clock lab access. Work on physical Cisco Nexus 9000, ISR 4331, Catalyst 3850, and next-gen firewalls, backed by unlimited cloud pods.',
+      title: 'Maharashtra’s Largest Physical Cisco Lab',
+      subtitle: 'Zero Packet Simulators Guaranteed',
       icon: Server,
-      color: 'emerald',
+      color: 'blue',
+      description: 'We invest heavily in physical enterprise datacenter racks loaded with genuine Cisco Nexus 9000, Catalyst 9300 switches, ISR 4000 edge routers, and multi-vendor Palo Alto firewalls.',
       highlights: [
-        'Maharashtra’s largest Cisco rack farm',
-        'Zero-simulator true physical command line',
-        '24/7 remote lab access anytime, anywhere'
+        'Real Cat6A & LC optical fiber patching practice',
+        'Physical console access via RS-232 & USB terminals',
+        'Direct encounter with live hardware error codes & link outages'
       ]
     },
     {
-      id: 'learning',
+      id: 'faculty',
+      number: '02',
+      title: 'Direct Mentorship by CCIE Working Architects',
+      subtitle: 'Dual & Triple CCIE Certified Mentors',
+      icon: Award,
+      color: 'indigo',
+      description: 'Learn directly from veterans like Baldev Singh (CCIE #37094) and Saurabh Yadav (Triple CCIE #46962) with 15+ years of production experience architecting complex enterprise backbones.',
+      highlights: [
+        'Publicly verifiable Cisco CCIE badge numbers',
+        'Actual production outage case studies and topologies',
+        'No junior or theoretical slide-reading trainers'
+      ]
+    },
+    {
+      id: 'access',
+      number: '03',
+      title: '24×7 Practical Laboratory Access',
+      subtitle: 'Unlimited Practice Round the Clock',
+      icon: Clock,
+      color: 'emerald',
+      description: 'Mastery demands muscle memory. We keep our Baner, Pune physical laboratory open 24 hours a day, supported by high-speed remote hardware console pods accessible from anywhere.',
+      highlights: [
+        'Physical classroom lab seats available anytime in Pune',
+        'Dedicated remote low-latency hardware rack pods',
+        'Zero artificial limits on practice hours or topology reboots'
+      ]
+    },
+    {
+      id: 'placements',
       number: '04',
-      title: 'Industry-Focused Learning',
-      subtitle: 'Job-Ready Curriculum & Blueprints',
-      description: 'Practical, certification-oriented training designed around real-world technology requirements. Rigorous hands-on topologies matching Fortune 500 network environments and vendor standards.',
-      icon: Compass,
+      title: 'Job-Oriented Rigor & Enterprise Placement',
+      subtitle: 'Enterprise Career Acceleration',
+      icon: ShieldCheck,
       color: 'amber',
+      description: 'Our training goes far beyond passing a multiple-choice exam. We prepare engineers for grueling L2/L3 technical interview rounds, packet trace reviews, and live whiteboard topology challenges.',
       highlights: [
         'Strictly aligned with official Cisco exam blueprints',
         'Real-world enterprise network design projects',
@@ -118,7 +117,7 @@ export function AboutWhyChoose({ onOpenDemo }) {
       <div className={styles.container}>
         
         {/* Section Header */}
-        <div className={styles.header}>
+        <div className={`${styles.header} scroll-header`}>
           <div className={styles.figureEyebrow}>
             <Compass size={12} className={styles.badgeIcon} />
             <span>THE ZERO-SIMULATOR STANDARD · PHYSICAL HARDWARE VS SIMULATORS</span>
@@ -157,7 +156,7 @@ export function AboutWhyChoose({ onOpenDemo }) {
 
         {/* VIEW 1: 4 Core Pillars Grid */}
         {activeTab === 'imedita' && (
-          <div className={styles.cardsGrid}>
+          <div className={`${styles.cardsGrid} scroll-stagger-cards ${styles.viewFadeIn}`}>
             {cards.map((card) => {
               const Icon = card.icon;
               return (
@@ -194,7 +193,7 @@ export function AboutWhyChoose({ onOpenDemo }) {
 
         {/* VIEW 2: Interactive Real Labs vs Simulators Comparison Matrix */}
         {activeTab === 'comparison' && (
-          <div className={styles.comparisonTableWrapper}>
+          <div className={`${styles.comparisonTableWrapper} ${styles.viewFadeIn}`}>
             <div className={styles.comparisonHeaderRow}>
               <div className={styles.colFeature}>Training Feature</div>
               <div className={styles.colImedita}>
@@ -209,7 +208,7 @@ export function AboutWhyChoose({ onOpenDemo }) {
 
             <div className={styles.comparisonBody}>
               {comparisonData.map((row, idx) => (
-                <div key={idx} className={styles.comparisonRow}>
+                <div key={idx} className={styles.comparisonRow} style={{ animationDelay: `${idx * 0.08}s` }}>
                   <div className={styles.rowFeatureName}>
                     <strong>{row.feature}</strong>
                   </div>
@@ -232,7 +231,7 @@ export function AboutWhyChoose({ onOpenDemo }) {
         )}
 
         {/* Interactive CTA strip */}
-        <div className={styles.bottomBar}>
+        <div className={`${styles.bottomBar} scroll-reveal`}>
           <div className={styles.bottomContent}>
             <h4 className={styles.bottomTitle}>Ready to experience the I-Medita difference firsthand?</h4>
             <p className={styles.bottomSubtitle}>Join a free live classroom or online interactive session before making any commitment.</p>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   INTERACTIVE DATACENTER & ACADEMY FACILITY SHOWCASE
+   INTERACTIVE DATACENTER & ACADEMY FACILITY SHOWCASE WITH ANIMATIONS
    Matching Existing I-Medita Design System:
    Slate-50 Background (#f8fafc), White Enclosure Card, Plus Jakarta Sans
    ========================================================================== */
@@ -49,6 +49,20 @@
   box-shadow: 0 2px 6px rgba(0, 102, 255, 0.06);
 }
 
+.eyebrowPulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #0066ff;
+  box-shadow: 0 0 6px rgba(0, 102, 255, 0.8);
+  animation: pulseBeacon 2s infinite ease-in-out;
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.5; }
+}
+
 .sectionTitle {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(2rem, 3.5vw, 2.75rem);
@@ -62,6 +76,7 @@
 .gradientAccent {
   background: linear-gradient(135deg, #0056e0 0%, #0066ff 50%, #0284c7 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
 }
@@ -85,10 +100,11 @@
 }
 
 .zoneTabBtn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.65rem 1.25rem;
+  padding: 0.7rem 1.35rem 0.8rem;
   border-radius: 9999px;
   border: 1px solid #e2e8f0;
   background-color: #ffffff;
@@ -98,31 +114,58 @@
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
 }
 
 .zoneTabBtn:hover {
   border-color: #93c5fd;
   color: #0066ff;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.1);
 }
 
 .zoneTabBtnActive {
-  background-color: #0066ff;
+  background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
   border-color: #0066ff;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(0, 102, 255, 0.25);
+  box-shadow: 0 6px 18px rgba(0, 102, 255, 0.28);
   font-weight: 700;
 }
 
 .zoneTabBtnActive:hover {
-  background-color: #0052cc;
-  border-color: #0052cc;
+  background: linear-gradient(135deg, #0052cc 0%, #004099 100%);
   color: #ffffff;
+}
+
+/* Active Tab Bottom Progress Bar Animation */
+.tabProgressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.75);
+  animation: tabProgressFill 9s linear infinite;
+  transform-origin: left;
+}
+
+.tabProgressPaused {
+  animation-play-state: paused;
+}
+
+@keyframes tabProgressFill {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
 }
 
 .tabIcon {
   flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.zoneTabBtn:hover .tabIcon {
+  transform: scale(1.1);
 }
 
 /* Active Zone Display Card */
@@ -131,12 +174,12 @@
   border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 2.5rem;
-  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 12px 36px -6px rgba(15, 23, 42, 0.08);
 }
 
 .zoneGrid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   gap: 3.5rem;
   align-items: center;
 }
@@ -145,6 +188,20 @@
 .visualCol {
   position: relative;
   width: 100%;
+  animation: zoneImgEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes zoneImgEnter {
+  0% {
+    opacity: 0.35;
+    transform: scale(1.025);
+    filter: brightness(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
 }
 
 .imageWrapper {
@@ -155,6 +212,7 @@
   overflow: hidden;
   border: 1px solid #e2e8f0;
   background-color: #0f172a;
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.15);
 }
 
 .facilityImg {
@@ -162,58 +220,195 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.imageWrapper:hover .facilityImg {
+  transform: scale(1.02);
 }
 
 .imgVignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.75) 0%, transparent 40%),
-              linear-gradient(to right, rgba(15, 23, 42, 0.25) 0%, transparent 30%);
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, transparent 45%),
+              linear-gradient(to right, rgba(15, 23, 42, 0.3) 0%, transparent 35%);
   pointer-events: none;
 }
 
+/* Interactive Hotspots */
+.hotspotContainer {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+}
+
+.hotspotTrigger {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.hotspotCore {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #0066ff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px rgba(0, 102, 255, 0.9);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hotspotPing {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background-color: rgba(0, 102, 255, 0.45);
+  animation: hotspotRadar 2s infinite ease-out;
+}
+
+@keyframes hotspotRadar {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.hotspotTrigger:hover .hotspotCore,
+.hotspotTriggerActive .hotspotCore {
+  background-color: #38bdf8;
+  transform: scale(1.35);
+}
+
+.hotspotTooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(6, 23, 51, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #ffffff;
+  padding: 0.65rem 0.95rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px -3px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  z-index: 20;
+  animation: tooltipSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tooltipSlide {
+  0% { opacity: 0; transform: translate(-50%, 6px); }
+  100% { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.hotspotTooltip strong {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.hotspotTooltip span {
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.68rem;
+  color: #cbd5e1;
+}
+
+/* Status Badge with Blinking Server LEDs */
 .statusBadge {
   position: absolute;
   top: 1rem;
   left: 1rem;
-  background-color: rgba(6, 23, 51, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(6, 23, 51, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 0.35rem 0.85rem;
+  padding: 0.4rem 0.95rem;
   border-radius: 9999px;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
   color: #ffffff;
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+  z-index: 5;
 }
 
-.beaconDot {
+.serverLeds {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ledGreen {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background-color: #10b981;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+  box-shadow: 0 0 6px #10b981;
+  animation: ledBlinkGreen 1.2s infinite steps(2, start);
+}
+
+.ledBlue {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+  box-shadow: 0 0 6px #38bdf8;
+  animation: ledBlinkBlue 2.4s infinite ease-in-out;
+}
+
+.ledOrange {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #f59e0b;
+  box-shadow: 0 0 4px #f59e0b;
+}
+
+@keyframes ledBlinkGreen {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes ledBlinkBlue {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }
 
 .locationPill {
   position: absolute;
   bottom: 1rem;
   left: 1rem;
-  background-color: rgba(6, 23, 51, 0.75);
-  backdrop-filter: blur(6px);
+  background-color: rgba(6, 23, 51, 0.82);
+  backdrop-filter: blur(8px);
   color: #cbd5e1;
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.72rem;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 5;
+}
+
+.pinIcon {
+  color: #38bdf8;
 }
 
 /* Right Details Column */
@@ -258,7 +453,7 @@
   margin: 0 0 1.5rem 0;
 }
 
-/* Specs Grid (2x2) */
+/* Specs Grid (2x2) with Stagger Animation */
 .specsGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -269,11 +464,31 @@
 .specBox {
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
+  transition: all 0.2s ease;
+  animation: specSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes specSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.specBox:hover {
+  background-color: #ffffff;
+  border-color: #bfdbfe;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.08);
 }
 
 .specLabel {
@@ -319,7 +534,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .skillItem {
@@ -330,6 +545,12 @@
   font-size: 0.85rem;
   color: #475569;
   line-height: 1.45;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.skillItem:hover {
+  color: #0066ff;
+  transform: translateX(3px);
 }
 
 .skillCheck {
@@ -348,23 +569,31 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: #0066ff;
+  background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
   color: #ffffff;
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 14px;
-  font-weight: 600;
-  padding: 10px 20px;
-  border-radius: 8px;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 10px;
   border: none;
   cursor: pointer;
   box-shadow: 0 6px 18px -3px rgba(0, 102, 255, 0.4);
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btnArrow {
+  transition: transform 0.25s ease;
 }
 
 .scheduleTourBtn:hover {
-  background-color: #0052cc;
-  transform: translateY(-1.5px);
+  background: linear-gradient(135deg, #0052cc 0%, #004099 100%);
+  transform: translateY(-2px);
   box-shadow: 0 10px 24px -3px rgba(0, 102, 255, 0.55);
+}
+
+.scheduleTourBtn:hover .btnArrow {
+  transform: translateX(4px);
 }
 
 /* Responsive */

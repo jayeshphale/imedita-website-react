@@ -28,7 +28,7 @@ export function AboutClosingStory({ onOpenDemo }) {
       aria-label="Build Your Future in Technology"
     >
       <div className={styles.container}>
-        <div className={styles.navyEnclosure}>
+        <div className={`${styles.navyEnclosure} scroll-reveal`}>
           
           <div className={styles.glowOrb} aria-hidden="true" />
 

@@ -5,20 +5,22 @@ import {
   Globe2, 
   ShieldCheck 
 } from 'lucide-react';
+import { useCountUp } from '../../hooks/useCountUp';
 import { clientLogos } from '../../data/clientLogos';
 import styles from './AboutEnterprisePartners.module.css';
 
 /**
- * MADE GOOD INSPIRED: ABOUT ENTERPRISE PARTNERS
+ * MADE GOOD INSPIRED: ABOUT ENTERPRISE PARTNERS WITH ANIMATIONS
  * Headline: "Connecting Expertise With Enterprise Technology"
  * 
  * Features:
- * - 4 verified institutional proof points (Zero unverified placement claims)
- * - 59 verified corporate logos in smooth dual-row infinite marquee
+ * - 4 verified institutional proof points with animated numbers
+ * - 59 verified corporate logos in smooth dual-row infinite marquee with hover pause
  * - 3 enterprise training capabilities
  * - Warm linen architectural backdrop (#f7f5f0)
  */
 export function AboutEnterprisePartners() {
+  const [yearsCount, yearsRef] = useCountUp(10, 1400);
   const midPoint = Math.ceil(clientLogos.length / 2);
   const row1 = clientLogos.slice(0, midPoint);
   const row2 = clientLogos.slice(midPoint);
@@ -32,7 +34,7 @@ export function AboutEnterprisePartners() {
       <div className={styles.container}>
         
         {/* Section Header */}
-        <div className={styles.sectionHeader}>
+        <div className={`${styles.sectionHeader} scroll-header`}>
           <div className={styles.figureEyebrow}>
             <Compass size={13} />
             <span>ENTERPRISE COLLABORATION · ADVANCED INFRASTRUCTURE TRAINING</span>
@@ -51,9 +53,9 @@ export function AboutEnterprisePartners() {
         </div>
 
         {/* Established Institutional Trust Signals (Zero Unverified Claims) */}
-        <div className={styles.telemetryBar}>
-          <div className={styles.telemetryItem}>
-            <span className={styles.telemetryNum}>10+</span>
+        <div className={`${styles.telemetryBar} scroll-reveal`}>
+          <div className={styles.telemetryItem} ref={yearsRef}>
+            <span className={styles.telemetryNum}>{yearsCount}+</span>
             <span className={styles.telemetryLabel}>Years of Excellence</span>
             <span className={styles.telemetrySub}>Founded in 2014 in Pune with continuous physical lab investment</span>
           </div>

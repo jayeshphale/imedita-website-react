@@ -157,7 +157,7 @@ export function AboutPhotoLibrary() {
       <div className={styles.container}>
         
         {/* Section Header */}
-        <div className={styles.sectionHeader}>
+        <div className={`${styles.sectionHeader} scroll-header`}>
           <div className={styles.figureEyebrow}>
             <Compass size={13} />
             <span>ARCHITECTURAL ARCHIVE · AUTHENTIC CAMPUS &amp; LAB PHOTOGRAPHY</span>
@@ -222,7 +222,7 @@ export function AboutPhotoLibrary() {
         </div>
 
         {/* Photo Grid */}
-        <div className={styles.photoGrid}>
+        <div className={`${styles.photoGrid} scroll-stagger-cards`}>
           {filteredPhotos.map(photo => (
             <article 
               key={photo.id} 

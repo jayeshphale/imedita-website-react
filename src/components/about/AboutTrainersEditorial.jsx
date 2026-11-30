@@ -101,7 +101,7 @@ export function AboutTrainersEditorial() {
       <div className={styles.container}>
         
         {/* Section Header */}
-        <div className={styles.sectionHeader}>
+        <div className={`${styles.sectionHeader} scroll-header`}>
           <div className={styles.figureEyebrow}>
             <Award size={14} />
             <span>VERIFIED FACULTY · CCIE CERTIFIED ENTERPRISE ARCHITECTS</span>
@@ -119,7 +119,7 @@ export function AboutTrainersEditorial() {
         </div>
 
         {/* Uniform 4-Column Editorial Trainer Grid */}
-        <div className={styles.trainersGrid}>
+        <div className={`${styles.trainersGrid} scroll-stagger-cards`}>
           {verifiedFaculty.map(t => (
             <article key={t.id} className={styles.trainerCard}>
               <div className={styles.portraitWrapper}>
@@ -152,7 +152,7 @@ export function AboutTrainersEditorial() {
         </div>
 
         {/* Verification Standards Notice */}
-        <div className={styles.standardsNotice}>
+        <div className={`${styles.standardsNotice} scroll-reveal`}>
           <p className={styles.standardsText}>
             <strong>Zero Simulated Instructors:</strong> Every lead instructor at I-Medita maintains active Cisco CCIE or vendor-certified credentials. Verification numbers (#46962, #37094, #41212, #60346, #58858) can be confirmed directly via Cisco Certification Verification Portal.
           </p>

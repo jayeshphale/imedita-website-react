@@ -1,6 +1,6 @@
 /* =========================================================================
    AboutWhyChoose.module.css
-   Creative Pillars & Interactive Real Labs vs Simulators Comparison
+   Creative Pillars & Interactive Real Labs vs Simulators Comparison with Animations
    ========================================================================= */
 
 .whySection {
@@ -58,6 +58,7 @@
 .gradientAccent {
   background: linear-gradient(135deg, #0056e0 0%, #0066ff 50%, #0284c7 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
 }
@@ -91,7 +92,7 @@
   padding: 10px 20px;
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .switchBtn:hover {
@@ -100,8 +101,25 @@
 
 .switchActive {
   background-color: #ffffff;
-  color: #0b63e5;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  color: #0066ff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+  transform: translateY(-1px);
+}
+
+/* View Fade In Keyframe */
+.viewFadeIn {
+  animation: viewFadeAnim 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes viewFadeAnim {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* 4 Cards (2x2 Grid) */
@@ -126,9 +144,9 @@
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.09), 0 0 0 1px #cbd5e1;
-  border-color: #cbd5e1;
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px -10px rgba(0, 102, 255, 0.12), 0 0 0 1px #93c5fd;
+  border-color: #93c5fd;
 }
 
 .cardHeader {
@@ -149,7 +167,7 @@
 }
 
 .card:hover .iconBox {
-  transform: scale(1.08);
+  transform: scale(1.1) rotate(-3deg);
 }
 
 .cardNumber {
@@ -161,7 +179,7 @@
 }
 
 /* Theming for cards */
-.theme_blue .iconBox { background-color: #eff6ff; color: #0b63e5; }
+.theme_blue .iconBox { background-color: #eff6ff; color: #0066ff; }
 .theme_indigo .iconBox { background-color: #eef2ff; color: #4f46e5; }
 .theme_emerald .iconBox { background-color: #ecfdf5; color: #059669; }
 .theme_amber .iconBox { background-color: #fffbeb; color: #d97706; }
@@ -182,7 +200,7 @@
 .cardSubtitle {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #0b63e5;
+  color: #0066ff;
   margin-bottom: 14px;
 }
 
@@ -208,6 +226,11 @@
   font-size: 0.875rem;
   color: #334155;
   font-weight: 500;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.card:hover .highlightItem {
+  transform: translateX(2px);
 }
 
 .checkIcon {
@@ -220,12 +243,12 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 4px;
   background-color: transparent;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.25s ease, height 0.25s ease;
 }
 
-.theme_blue:hover .cardBorderAccent { background-color: #0b63e5; }
+.theme_blue:hover .cardBorderAccent { background-color: #0066ff; }
 .theme_indigo:hover .cardBorderAccent { background-color: #4f46e5; }
 .theme_emerald:hover .cardBorderAccent { background-color: #059669; }
 .theme_amber:hover .cardBorderAccent { background-color: #d97706; }
@@ -236,7 +259,7 @@
   border: 1px solid #e2e8f0;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
   margin-bottom: 48px;
 }
 
@@ -298,7 +321,19 @@
   padding: 20px 28px;
   align-items: center;
   border-bottom: 1px solid #f1f5f9;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.18s ease;
+  animation: rowSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rowSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .comparisonRow:hover {
@@ -335,6 +370,13 @@
   justify-content: center;
   flex-shrink: 0;
   margin-top: 2px;
+  animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  75% { transform: scale(1.25); }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 .rowOthersCol {
@@ -369,7 +411,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
 }
 
 .bottomContent {
@@ -398,21 +440,23 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: #0b63e5;
+  background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
   color: #ffffff;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9rem;
-  padding: 11px 20px;
+  padding: 11px 22px;
   border-radius: 10px;
   border: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 102, 255, 0.28);
   white-space: nowrap;
 }
 
 .demoBtn:hover {
-  background-color: #0952c4;
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #0052cc 0%, #004099 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 102, 255, 0.38);
 }
 
 .coursesBtn {
@@ -426,13 +470,14 @@
   border-radius: 10px;
   text-decoration: none;
   border: 1px solid #e2e8f0;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
 }
 
 .coursesBtn:hover {
   background-color: #e2e8f0;
   border-color: #cbd5e1;
+  transform: translateY(-1px);
 }
 
 /* Responsive */

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Server, 
   Shield, 
@@ -10,19 +10,26 @@ import {
   MapPin,
   Cpu,
   Layers,
-  ChevronRight
+  ChevronRight,
+  Radio,
+  Zap,
+  Info
 } from 'lucide-react';
 import styles from './AboutFacilityTour.module.css';
 
 /**
- * INTERACTIVE DATACENTER & ACADEMY FACILITY SHOWCASE
- * Matching Existing I-Medita Design System:
- * - Clean Slate-50 / White Theme (#f8fafc / #ffffff)
- * - 4 Rich Interactive Zones with 100% Authentic Photos & Technical Hardware Specs
- * - Smooth zone switching without browser scroll-jacking
+ * INTERACTIVE DATACENTER & ACADEMY FACILITY SHOWCASE WITH RICH ANIMATIONS
+ * - Interactive Pulsing Hotspots on Hardware Racks with popover specs
+ * - Smooth Auto-Play Progress Bar with hover pause
+ * - Hardware-accelerated image fade/scale transitions on tab change
+ * - Live server rack traffic blinkers (Tx/Rx, 100G, STP status)
+ * - Staggered technical specs & hands-on checklist reveals
  */
 export function AboutFacilityTour({ onOpenDemo }) {
   const [activeZone, setActiveZone] = useState(0);
+  const [activeHotspot, setActiveHotspot] = useState(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const timerRef = useRef(null);
 
   const zones = [
     {
@@ -45,6 +52,11 @@ export function AboutFacilityTour({ onOpenDemo }) {
         'Physical cable patching, transceiver handling & link diagnostics',
         'Cisco NX-OS & IOS-XE command-line configuration from scratch',
         'Enterprise OSPF, BGP multi-homing & Cisco SD-WAN orchestration'
+      ],
+      hotspots: [
+        { id: 'h1', x: 28, y: 32, title: 'Cisco Nexus 9300 Spine', desc: '100G wire-speed spine-leaf switching fabric' },
+        { id: 'h2', x: 74, y: 55, title: 'Edge Routing & Firewalls', desc: 'Palo Alto PA-3220 & Cisco ISR 4451-X SD-WAN' },
+        { id: 'h3', x: 48, y: 82, title: 'Fiber Patch Array', desc: 'Single-mode LC optical transceivers & Cat6A bays' }
       ]
     },
     {
@@ -67,6 +79,10 @@ export function AboutFacilityTour({ onOpenDemo }) {
         'Configuring active-passive stateful firewall failover clusters',
         'Creating Layer 7 App-ID, SSL decryption & URL filtering rules',
         'Analyzing zero-day malware attacks and intrusion prevention logs'
+      ],
+      hotspots: [
+        { id: 'h4', x: 38, y: 35, title: 'Palo Alto PA-3220 HA', desc: 'Active/Passive stateful cluster with WildFire' },
+        { id: 'h5', x: 65, y: 65, title: 'FortiGate Security Fabric', desc: 'Hardware-accelerated deep packet inspection' }
       ]
     },
     {
@@ -89,6 +105,10 @@ export function AboutFacilityTour({ onOpenDemo }) {
         'Real-time network topology design and architectural whiteboard reviews',
         'Live group troubleshooting of simulated enterprise outages',
         'Interactive question-and-answer sessions with Dual and Triple CCIE mentors'
+      ],
+      hotspots: [
+        { id: 'h6', x: 50, y: 38, title: '4K Projection Canvas', desc: 'Live architectural topologies & packet traces' },
+        { id: 'h7', x: 30, y: 75, title: 'Student Console Desks', desc: 'Direct wired hardware rack terminal feeds' }
       ]
     },
     {
@@ -111,9 +131,22 @@ export function AboutFacilityTour({ onOpenDemo }) {
         'Configuring complex multi-protocol routing topologies at your own pace',
         'Stress-testing failover and convergence times without time restrictions',
         'Mastering hands-on CCNA, CCNP, and CCIE lab exam scenarios'
+      ],
+      hotspots: [
+        { id: 'h8', x: 45, y: 50, title: '24×7 Hardware Console', desc: 'Direct serial terminal connection to physical routers' }
       ]
     }
   ];
+
+  // Optional subtle auto-advance every 8 seconds when not paused
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setActiveZone((prev) => (prev + 1) % zones.length);
+      setActiveHotspot(null);
+    }, 9000);
+    return () => clearInterval(interval);
+  }, [isPaused, zones.length]);
 
   const current = zones[activeZone];
 
@@ -122,12 +155,15 @@ export function AboutFacilityTour({ onOpenDemo }) {
       className={styles.tourSection} 
       id="facility-tour" 
       aria-label="Inside Maharashtra's Premier Cisco Datacenter Lab"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
       <div className={styles.container}>
         
-        {/* Section Header */}
-        <div className={styles.sectionHeader}>
+        {/* Section Header with Scroll Reveal */}
+        <div className={`${styles.sectionHeader} scroll-header`}>
           <div className={styles.figureEyebrow}>
+            <span className={styles.eyebrowPulse} />
             <Sparkles size={13} />
             <span>INTERACTIVE ACADEMY TOUR · BANER, PUNE</span>
           </div>
@@ -144,7 +180,7 @@ export function AboutFacilityTour({ onOpenDemo }) {
           </p>
         </div>
 
-        {/* Zone Selector Tabs (Pill Navigation) */}
+        {/* Zone Selector Tabs (Pill Navigation with Progress Animation) */}
         <div className={styles.zoneTabsRow}>
           {zones.map((zone, idx) => {
             const Icon = zone.icon;
@@ -153,22 +189,32 @@ export function AboutFacilityTour({ onOpenDemo }) {
               <button
                 key={zone.id}
                 type="button"
-                onClick={() => setActiveZone(idx)}
+                onClick={() => {
+                  setActiveZone(idx);
+                  setActiveHotspot(null);
+                }}
                 className={`${styles.zoneTabBtn} ${isActive ? styles.zoneTabBtnActive : ''}`}
+                title={`View ${zone.title}`}
               >
                 <Icon size={16} className={styles.tabIcon} />
                 <span className={styles.tabTitle}>{zone.title}</span>
+                {isActive && (
+                  <span 
+                    className={`${styles.tabProgressBar} ${isPaused ? styles.tabProgressPaused : ''}`} 
+                    aria-hidden="true" 
+                  />
+                )}
               </button>
             );
           })}
         </div>
 
         {/* Active Zone Display Card */}
-        <div className={styles.zoneDisplayCard}>
+        <div className={`${styles.zoneDisplayCard} scroll-reveal`}>
           <div className={styles.zoneGrid}>
             
-            {/* Left: Real High-Resolution Facility Photograph */}
-            <div className={styles.visualCol}>
+            {/* Left: Real High-Resolution Facility Photograph with Interactive Hotspots */}
+            <div className={styles.visualCol} key={activeZone}>
               <div className={styles.imageWrapper}>
                 <img 
                   src={current.image} 
@@ -177,16 +223,50 @@ export function AboutFacilityTour({ onOpenDemo }) {
                   loading="eager"
                 />
                 <div className={styles.imgVignette} />
+
+                {/* Interactive Pulsing Hotspots */}
+                {current.hotspots && current.hotspots.map((h) => {
+                  const isHotspotActive = activeHotspot === h.id;
+                  return (
+                    <div 
+                      key={h.id} 
+                      className={styles.hotspotContainer}
+                      style={{ top: `${h.y}%`, left: `${h.x}%` }}
+                      onMouseEnter={() => setActiveHotspot(h.id)}
+                      onMouseLeave={() => setActiveHotspot(null)}
+                    >
+                      <button 
+                        type="button"
+                        className={`${styles.hotspotTrigger} ${isHotspotActive ? styles.hotspotTriggerActive : ''}`}
+                        aria-label={h.title}
+                      >
+                        <span className={styles.hotspotPing} />
+                        <span className={styles.hotspotCore} />
+                      </button>
+
+                      {isHotspotActive && (
+                        <div className={styles.hotspotTooltip}>
+                          <strong>{h.title}</strong>
+                          <span>{h.desc}</span>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
                 
-                {/* Status Badge */}
+                {/* Live Server Traffic Telemetry Badge */}
                 <div className={styles.statusBadge}>
-                  <span className={styles.beaconDot} />
+                  <div className={styles.serverLeds}>
+                    <span className={styles.ledGreen} title="Port Traffic: Active" />
+                    <span className={styles.ledBlue} title="Backbone: 100G Sync" />
+                    <span className={styles.ledOrange} title="HA Status: Normal" />
+                  </div>
                   <span>{current.status}</span>
                 </div>
 
                 {/* Location Pill */}
                 <div className={styles.locationPill}>
-                  <MapPin size={13} />
+                  <MapPin size={13} className={styles.pinIcon} />
                   <span>I-Medita Academy · 3rd Floor, Baner Road, Pune</span>
                 </div>
               </div>
@@ -204,10 +284,10 @@ export function AboutFacilityTour({ onOpenDemo }) {
 
               <p className={styles.zoneDesc}>{current.description}</p>
 
-              {/* Hardware Specifications 2x2 Grid */}
-              <div className={styles.specsGrid}>
+              {/* Hardware Specifications 2x2 Grid with Staggered Entrance */}
+              <div className={styles.specsGrid} key={`specs-${activeZone}`}>
                 {current.specs.map((spec, i) => (
-                  <div key={i} className={styles.specBox}>
+                  <div key={i} className={styles.specBox} style={{ animationDelay: `${i * 0.08}s` }}>
                     <span className={styles.specLabel}>{spec.label}</span>
                     <strong className={styles.specValue}>{spec.value}</strong>
                   </div>
@@ -235,7 +315,7 @@ export function AboutFacilityTour({ onOpenDemo }) {
                   className={styles.scheduleTourBtn}
                 >
                   <span>Book In-Person Campus Tour</span>
-                  <ArrowRight size={15} />
+                  <ArrowRight size={15} className={styles.btnArrow} />
                 </button>
               </div>
 
