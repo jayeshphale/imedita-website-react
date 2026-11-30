@@ -1,11 +1,11 @@
-/* AboutPage CSS Module - Made Good Warm Linen Monograph Palette */
+/* AboutPage CSS Module — Matching Existing I-Medita Design System */
 .pageWrapper {
   width: 100%;
   min-height: 100vh;
-  background-color: #f7f5f0;
+  background-color: #ffffff;
   display: flex;
   flex-direction: column;
-  color: #182026;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--color-text-body, #475569);
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   overflow-x: clip;
 }

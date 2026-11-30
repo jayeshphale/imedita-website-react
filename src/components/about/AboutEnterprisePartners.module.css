@@ -1,62 +1,76 @@
 /* ==========================================================================
-   MADE GOOD INSPIRED: ABOUT ENTERPRISE PARTNERS
-   Title: "Connecting Expertise With Enterprise Technology"
-   Warm Linen Palette (#f7f5f0 / #faf9f6), Deep Charcoal Typography (#182026)
+   I-MEDITA ENTERPRISE TRUST & PARTNERS SECTION
+   Matching Existing I-Medita Design System:
+   Crisp White Canvas, Plus Jakarta Sans, I-Medita Blue #0066ff, 14px Card Radii
    ========================================================================== */
 
 .partnersSection {
   position: relative;
   width: 100%;
-  padding: 8rem 0;
-  background-color: #f7f5f0;
-  border-bottom: 1px solid rgba(24, 32, 38, 0.08);
+  padding: 6.5rem 0 7.5rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (min-width: 768px) {
+  .partnersSection {
+    padding: 7rem 0 8.5rem;
+  }
 }
 
 .container {
-  max-width: 1360px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 2.5rem;
+  padding: 0 1.5rem;
 }
 
 /* Header */
 .sectionHeader {
-  margin-bottom: 4rem;
-  max-width: 860px;
+  text-align: center;
+  margin: 0 auto 3.75rem;
+  max-width: 820px;
 }
 
 .figureEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  color: #0066ff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.725rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #0b63e5;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.06);
 }
 
 .sectionTitle {
-  font-family: 'Newsreader', 'Playfair Display', serif;
-  font-size: 3.5rem;
-  font-weight: 400;
-  line-height: 1.15;
-  color: #182026;
-  margin: 0 0 1.5rem 0;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #0f172a;
+  letter-spacing: -0.028em;
+  margin: 0 0 1rem 0;
 }
 
-.sectionTitle em {
-  font-style: italic;
-  font-weight: 400;
-  color: #0b63e5;
+.gradientAccent {
+  background: linear-gradient(135deg, #0056e0 0%, #0066ff 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
 
 .sectionDescription {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.15rem;
-  line-height: 1.7;
-  color: #475569;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #64748b;
   margin: 0;
 }
 
@@ -65,11 +79,11 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
-  padding: 2rem 2.5rem;
-  background-color: #ffffff;
-  border: 1px solid rgba(24, 32, 38, 0.08);
-  border-radius: 8px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02);
+  padding: 2.25rem 2.5rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   margin-bottom: 4.5rem;
 }
 
@@ -80,25 +94,25 @@
 }
 
 .telemetryNum {
-  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 2.75rem;
-  font-weight: 400;
+  font-weight: 800;
   line-height: 1;
-  color: #182026;
+  color: #0066ff;
+  letter-spacing: -0.03em;
 }
 
 .telemetryLabel {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #0b63e5;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .telemetrySub {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.85rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: #64748b;
 }
 
@@ -107,16 +121,16 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 1.5rem 0;
+  padding: 1rem 0;
   margin-bottom: 5rem;
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 .marqueeRow {
   display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
   width: max-content;
 }
 
@@ -143,23 +157,24 @@
 }
 
 .logoCard {
-  width: 170px;
-  height: 80px;
+  width: 160px;
+  height: 76px;
   background-color: #ffffff;
-  border: 1px solid rgba(24, 32, 38, 0.08);
-  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.25rem;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .logoCard:hover {
   transform: translateY(-2px);
-  border-color: #0b63e5;
+  border-color: #93c5fd;
+  box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.06);
 }
 
 .logoImg {
@@ -167,7 +182,7 @@
   max-height: 100%;
   object-fit: contain;
   filter: grayscale(100%) opacity(0.7);
-  transition: filter 0.3s ease;
+  transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
 .logoCard:hover .logoImg {
@@ -178,18 +193,25 @@
 .capabilitiesGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
+  gap: 1.75rem;
 }
 
 .capabilityCard {
   background-color: #ffffff;
-  border: 1px solid rgba(24, 32, 38, 0.08);
-  border-radius: 8px;
-  padding: 2.5rem 2rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 2.25rem 1.85rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.capabilityCard:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
 }
 
 .capabilityHeader {
@@ -200,28 +222,31 @@
 }
 
 .capabilityIcon {
-  color: #0b63e5;
+  color: #0066ff;
 }
 
 .capabilityFig {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: #64748b;
+  font-weight: 600;
 }
 
 .capabilityTitle {
-  font-family: 'Newsreader', 'Playfair Display', serif;
-  font-size: 1.75rem;
-  font-weight: 500;
-  color: #182026;
-  margin: 0 0 1rem 0;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.85rem 0;
 }
 
 .capabilityDesc {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.92rem;
-  line-height: 1.65;
+  line-height: 1.6;
   color: #64748b;
   margin: 0;
 }
@@ -247,7 +272,7 @@
   }
   
   .sectionTitle {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
   }
   
   .telemetryBar {

@@ -1,7 +1,8 @@
 import React from 'react';
 import { 
-  Compass, 
-  ArrowUpRight 
+  Award, 
+  ArrowUpRight,
+  Clock 
 } from 'lucide-react';
 import styles from './AboutTrainersEditorial.module.css';
 
@@ -102,13 +103,13 @@ export function AboutTrainersEditorial() {
         {/* Section Header */}
         <div className={styles.sectionHeader}>
           <div className={styles.figureEyebrow}>
-            <Compass size={13} />
+            <Award size={14} />
             <span>VERIFIED FACULTY · CCIE CERTIFIED ENTERPRISE ARCHITECTS</span>
           </div>
 
           <h2 className={styles.sectionTitle}>
             Meet the Experts <br />
-            <em>Behind the Learning.</em>
+            <span className={styles.gradientAccent}>Behind the Learning.</span>
           </h2>
 
           <p className={styles.sectionDescription}>
@@ -135,9 +136,14 @@ export function AboutTrainersEditorial() {
 
               <div className={styles.cardDetails}>
                 <div className={styles.topInfoBlock}>
-                  <span className={styles.expTag}>{t.experience}</span>
+                  <div className={styles.expTag}>
+                    <Clock size={12} />
+                    <span>{t.experience}</span>
+                  </div>
                   <h3 className={styles.trainerName}>{t.name}</h3>
-                  <span className={styles.trainerSpecialization}>{t.specialization}</span>
+                  <div className={styles.specializationBox}>
+                    <span className={styles.trainerSpecialization}>{t.specialization}</span>
+                  </div>
                 </div>
                 <p className={styles.trainerBio}>{t.bio}</p>
               </div>

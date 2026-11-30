@@ -165,7 +165,7 @@ export function AboutPhotoLibrary() {
 
           <h2 className={styles.sectionTitle}>
             The I-Medita Experience <br />
-            <em>A Photographic Library.</em>
+            <span className={styles.gradientAccent}>A Photographic Library.</span>
           </h2>
 
           <p className={styles.sectionDescription}>

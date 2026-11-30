@@ -40,7 +40,7 @@ export function AboutEnterprisePartners() {
 
           <h2 className={styles.sectionTitle}>
             Connecting Expertise <br />
-            <em>With Enterprise Technology.</em>
+            <span className={styles.gradientAccent}>With Enterprise Technology.</span>
           </h2>
 
           <p className={styles.sectionDescription}>

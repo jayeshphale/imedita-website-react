@@ -152,7 +152,7 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
               <span className={styles.stageNumeral}>{current.number}</span>
               <h2 className={styles.stageTitle}>
                 {current.title} <br />
-                <em>{current.headlineItalic}</em>
+                <span className={styles.titleGradient}>{current.headlineItalic}</span>
               </h2>
             </div>
 
@@ -193,15 +193,15 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <defs>
-                    {/* Architectural Linear Gradients for Real Depth */}
+                    {/* Architectural Linear Gradients for Clean Tech Realism */}
                     <linearGradient id="concreteFloor" x1="380" y1="145" x2="380" y2="505" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="#f8f6f0" />
-                      <stop offset="100%" stopColor="#eae5d8" />
+                      <stop offset="0%" stopColor="#ffffff" />
+                      <stop offset="100%" stopColor="#f1f5f9" />
                     </linearGradient>
 
                     <linearGradient id="wallGlass" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.15" />
-                      <stop offset="100%" stopColor="#0b63e5" stopOpacity="0.05" />
+                      <stop offset="0%" stopColor="#0066ff" stopOpacity="0.14" />
+                      <stop offset="100%" stopColor="#0284c7" stopOpacity="0.04" />
                     </linearGradient>
 
                     <linearGradient id="rackMetal" x1="0" y1="0" x2="1" y2="1">

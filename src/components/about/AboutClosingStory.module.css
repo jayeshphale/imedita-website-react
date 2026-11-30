@@ -1,29 +1,33 @@
 /* ==========================================================================
-   MADE GOOD INSPIRED: ABOUT CLOSING STORY & LAUNCHPAD CTA
-   Cinematic Deep Navy Enclosure (#0e1724 / #0a111a) with Warm Linen Margins
+   I-MEDITA CLOSING STORY & LAUNCHPAD CTA
+   Matching Existing I-Medita Design System:
+   Deep Tech Navy Enclosure (#061733), Plus Jakarta Sans, I-Medita Buttons
    ========================================================================== */
 
 .closingSection {
   position: relative;
   width: 100%;
-  padding: 6rem 0 8rem 0;
-  background-color: #f7f5f0;
+  padding: 5.5rem 0 6.5rem 0;
+  background-color: #ffffff;
 }
 
 .container {
-  max-width: 1360px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 2.5rem;
+  padding: 0 1.5rem;
 }
 
 .navyEnclosure {
   position: relative;
-  background: linear-gradient(135deg, #0e1724 0%, #121e30 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 5rem 4.5rem;
+  background: 
+    radial-gradient(ellipse 90% 75% at 85% 18%, rgba(26, 95, 185, 0.42) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 60% at 15% 80%, rgba(12, 50, 105, 0.38) 0%, transparent 70%),
+    linear-gradient(145deg, #09234d 0%, #061836 50%, #041026 100%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 20px;
+  padding: 4.5rem 4rem;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
   color: #ffffff;
 }
 
@@ -31,10 +35,10 @@
   position: absolute;
   top: -20%;
   right: -10%;
-  width: 600px;
-  height: 600px;
+  width: 500px;
+  height: 500px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(11, 99, 229, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 102, 255, 0.25) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -43,7 +47,7 @@
   z-index: 10;
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  gap: 4rem;
+  gap: 3.5rem;
   align-items: center;
 }
 
@@ -57,240 +61,291 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background-color: rgba(0, 102, 255, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.4);
   color: #38bdf8;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.725rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   margin-bottom: 1.25rem;
+  align-self: flex-start;
+  box-shadow: 0 0 16px rgba(0, 102, 255, 0.25);
 }
 
 .heading {
-  font-family: 'Newsreader', 'Playfair Display', serif;
-  font-size: 3.5rem;
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.18;
   color: #ffffff;
-  margin: 0 0 1.5rem 0;
+  letter-spacing: -0.028em;
+  margin: 0 0 1.25rem 0;
 }
 
-.heading em {
-  font-style: italic;
-  font-weight: 400;
-  color: #38bdf8;
+.gradientAccent {
+  background: linear-gradient(135deg, #38bdf8 0%, #0066ff 50%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
 
 .description {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.15rem;
-  line-height: 1.7;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  line-height: 1.65;
   color: #cbd5e1;
-  margin: 0 0 2.5rem 0;
-  max-width: 580px;
+  margin: 0 0 2.25rem 0;
+  max-width: 540px;
 }
 
-/* Action Buttons */
+/* Action Buttons (Standard I-Medita Button Styles) */
 .actionRow {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
   flex-wrap: wrap;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .primaryBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  background-color: #0b63e5;
+  justify-content: center;
+  gap: 8px;
+  background-color: #0066ff;
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.95rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 15px;
   font-weight: 600;
-  padding: 0.9rem 1.75rem;
-  border-radius: 6px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 8px;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -4px rgba(0, 102, 255, 0.45);
   transition: all 0.2s ease;
-  box-shadow: 0 4px 16px rgba(11, 99, 229, 0.4);
+  white-space: nowrap;
 }
 
 .primaryBtn:hover {
-  background-color: #094eb8;
-  transform: translateY(-2px);
+  background-color: #0052cc;
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 30px -4px rgba(0, 102, 255, 0.6);
+  color: #ffffff;
 }
 
 .expertBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-content: center;
+  gap: 8px;
   background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 500;
-  padding: 0.9rem 1.75rem;
-  border-radius: 6px;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .expertBtn:hover {
   background-color: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1.5px);
 }
 
 /* Trust Indicators */
 .trustStrip {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
+  gap: 1rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.8rem;
   color: #94a3b8;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 1.5rem;
   flex-wrap: wrap;
 }
 
 .trustItem {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  color: #cbd5e1;
 }
 
 .checkIcon {
   color: #38bdf8;
+  flex-shrink: 0;
 }
 
 /* Right Admissions Counselor Card */
 .counselorCard {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(6, 23, 51, 0.7);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 16px;
+  padding: 2.25rem 2rem;
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  padding: 2.5rem 2rem;
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
 }
 
 .counselorHeader {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  margin-bottom: 1.5rem;
 }
 
 .ratingRow {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  gap: 0.45rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: #facc15;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
 }
 
 .counselorTitle {
-  font-family: 'Newsreader', 'Playfair Display', serif;
-  font-size: 1.85rem;
-  font-weight: 500;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.35rem;
+  font-weight: 800;
   color: #ffffff;
-  margin: 0;
+  margin: 0 0 0.5rem 0;
 }
 
 .counselorDesc {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: #cbd5e1;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #94a3b8;
   margin: 0;
 }
 
-.contactOption {
+.counselorChannels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.callCta {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
-  text-decoration: none;
+  gap: 0.85rem;
+  padding: 0.85rem 1.15rem;
+  background-color: #0066ff;
+  border-radius: 8px;
   color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 102, 255, 0.35);
 }
 
-.contactOption:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: #38bdf8;
+.callCta:hover {
+  background-color: #0052cc;
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 24px rgba(0, 102, 255, 0.5);
+  color: #ffffff;
 }
 
-.optionIcon {
-  color: #38bdf8;
+.waCta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.15rem;
+  background-color: #128c7e;
+  border-radius: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(18, 140, 126, 0.3);
+}
+
+.waCta:hover {
+  background-color: #075e54;
+  transform: translateY(-1.5px);
+  color: #ffffff;
+}
+
+.channelIconWrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
-.optionText {
+.channelInfo {
   display: flex;
   flex-direction: column;
 }
 
-.optionLabel {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  color: #94a3b8;
+.channelLabel {
+  font-size: 0.7rem;
   text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
 }
 
-.optionValue {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+.channelValue {
   font-size: 0.95rem;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
-.locationSnippet {
+.campusAddressSnippet {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.75rem;
   color: #94a3b8;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 0.75rem;
 }
 
-.locationIcon {
+.campusAddressSnippet svg {
   color: #38bdf8;
   flex-shrink: 0;
 }
 
 /* Responsive */
-@media (max-width: 1080px) {
+@media (max-width: 1024px) {
   .contentGrid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
   
   .navyEnclosure {
-    padding: 3.5rem 2.5rem;
+    padding: 3rem 2rem;
   }
 }
 
-@media (max-width: 768px) {
-  .closingSection {
-    padding: 4rem 0 6rem 0;
-  }
-  
-  .container {
-    padding: 0 1.25rem;
-  }
-  
-  .navyEnclosure {
-    padding: 2.5rem 1.5rem;
-  }
-  
+@media (max-width: 640px) {
   .heading {
-    font-size: 2.5rem;
+    font-size: 2.15rem;
+  }
+  
+  .trustStrip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 }

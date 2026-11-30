@@ -1,64 +1,80 @@
 /* ==========================================================================
-   MADE GOOD INSPIRED: ABOUT TRAINERS EDITORIAL (UNIFORM SYSTEM)
-   Palette: Alabaster (#faf9f6), Warm Neutral Card (#ffffff), Deep Slate (#182026)
-   Accent: Controlled Electric Blue (#0b63e5)
-   Zero purple/cyan gradients. 100% uniform editorial portrait system.
+   I-MEDITA EXPERT FACULTY SECTION
+   Matching Existing I-Medita Design System:
+   Slate-50 Background (#f8fafc), White Dossier Cards, Plus Jakarta Sans, I-Medita Blue
    ========================================================================== */
 
 .trainersSection {
   position: relative;
   width: 100%;
-  padding: 7.5rem 0;
-  background-color: #faf9f6;
-  border-top: 1px solid rgba(24, 32, 38, 0.08);
-  border-bottom: 1px solid rgba(24, 32, 38, 0.08);
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(0, 102, 255, 0.04) 0%, transparent 55%),
+    radial-gradient(circle at 90% 85%, rgba(2, 132, 199, 0.03) 0%, transparent 45%);
+  padding: 5.5rem 1.5rem 6.5rem;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .trainersSection {
+    padding: 7rem 2rem 8rem;
+  }
 }
 
 .container {
-  max-width: 1360px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 2.5rem;
 }
 
-/* Header */
+/* Section Header */
 .sectionHeader {
-  margin-bottom: 4rem;
-  max-width: 820px;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3.75rem;
 }
 
 .figureEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  color: #0066ff;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.725rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #0b63e5;
   margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.06);
 }
 
 .sectionTitle {
-  font-family: 'Newsreader', 'Playfair Display', serif;
-  font-size: 3.25rem;
-  font-weight: 400;
-  line-height: 1.15;
-  color: #182026;
-  margin: 0 0 1.25rem 0;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #0f172a;
+  letter-spacing: -0.028em;
+  margin: 0 0 1rem 0;
 }
 
-.sectionTitle em {
-  font-style: italic;
-  font-weight: 400;
-  color: #0b63e5;
+.gradientAccent {
+  background: linear-gradient(135deg, #0056e0 0%, #0066ff 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
 
 .sectionDescription {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.1rem;
-  line-height: 1.65;
-  color: #475569;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #64748b;
   margin: 0;
 }
 
@@ -66,34 +82,34 @@
 .trainersGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .trainerCard {
   background-color: #ffffff;
-  border: 1px solid rgba(24, 32, 38, 0.08);
-  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .trainerCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-  border-color: rgba(11, 99, 229, 0.3);
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+  border-color: #93c5fd;
 }
 
-/* Uniform Portrait Matting (No colorful gradients!) */
+/* Uniform Portrait Matting (Clean Light Slate Matting) */
 .portraitWrapper {
   position: relative;
   width: 100%;
-  height: 280px;
-  background-color: #f5f3ec; /* Warm architectural paper tone */
+  height: 270px;
+  background-color: #f1f5f9; /* Slate-100 neutral clean matting */
   overflow: hidden;
-  border-bottom: 1px solid rgba(24, 32, 38, 0.06);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .portraitImg {
@@ -101,34 +117,34 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(100%) contrast(1.1) brightness(0.98);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  filter: grayscale(100%) contrast(1.08) brightness(0.98);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
 }
 
 .trainerCard:hover .portraitImg {
   transform: scale(1.03);
-  filter: grayscale(20%) contrast(1.05);
+  filter: grayscale(15%) contrast(1.05);
 }
 
 .credentialsBadge {
   position: absolute;
   bottom: 0.75rem;
   left: 0.75rem;
-  background-color: rgba(24, 32, 38, 0.9);
-  backdrop-filter: blur(6px);
+  background-color: #0066ff;
   color: #ffffff;
   padding: 0.3rem 0.65rem;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  font-weight: 600;
+  border-radius: 6px;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.3);
 }
 
 /* Card Content Details */
 .cardDetails {
-  padding: 1.5rem 1.35rem;
+  padding: 1.25rem 1.15rem 1.35rem;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -138,115 +154,119 @@
 .topInfoBlock {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 0.85rem;
 }
 
 .expTag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  color: #64748b;
-  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #0284c7;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
 }
 
 .trainerName {
-  font-family: 'Newsreader', 'Playfair Display', serif;
-  font-size: 1.65rem;
-  font-weight: 500;
-  line-height: 1.2;
-  color: #182026;
-  margin: 0;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.45rem 0;
+}
+
+.specializationBox {
+  margin-bottom: 0.75rem;
 }
 
 .trainerSpecialization {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem;
+  display: inline-block;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #0b63e5;
-  margin-top: 0.15rem;
+  color: #0066ff;
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
 }
 
 .trainerBio {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: #64748b;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #475569;
   margin: 0;
 }
 
-/* Bottom Verification Standards Banner */
+/* Verification Standards Notice Box */
 .standardsNotice {
   margin-top: 3.5rem;
-  padding: 1.5rem 2rem;
   background-color: #ffffff;
-  border: 1px solid rgba(24, 32, 38, 0.08);
-  border-left: 3px solid #0b63e5;
-  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem 1.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .standardsText {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  line-height: 1.55;
   color: #475569;
   margin: 0;
 }
 
 .standardsText strong {
-  color: #182026;
+  color: #0f172a;
 }
 
 .standardsLink {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #0b63e5;
-  text-decoration: none;
-  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0066ff;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.45rem 0.85rem;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
 .standardsLink:hover {
-  text-decoration: underline;
+  background-color: #0066ff;
+  border-color: #0066ff;
+  color: #ffffff;
 }
 
 /* Responsive */
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
   .trainersGrid {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-
-@media (max-width: 768px) {
-  .trainersSection {
-    padding: 4.5rem 0;
-  }
-
-  .container {
-    padding: 0 1.25rem;
-  }
-
-  .sectionTitle {
-    font-size: 2.35rem;
-  }
-
-  .trainersGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .portraitWrapper {
-    height: 320px;
-  }
-
+  
   .standardsNotice {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .trainersGrid {
+    grid-template-columns: 1fr;
   }
 }

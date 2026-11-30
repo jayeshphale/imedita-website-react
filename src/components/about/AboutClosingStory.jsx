@@ -43,7 +43,7 @@ export function AboutClosingStory({ onOpenDemo }) {
 
               <h2 className={styles.heading}>
                 Build Your Future <br />
-                <em>In Technology.</em>
+                <span className={styles.gradientAccent}>In Technology.</span>
               </h2>
 
               <p className={styles.description}>
@@ -106,34 +106,40 @@ export function AboutClosingStory({ onOpenDemo }) {
                 </p>
               </div>
 
-              <a 
-                href="tel:+918750004411" 
-                className={styles.contactOption}
-                title="Call Admissions Desk"
-              >
-                <PhoneCall size={20} className={styles.optionIcon} />
-                <div className={styles.optionText}>
-                  <span className={styles.optionLabel}>Direct Admissions Desk</span>
-                  <span className={styles.optionValue}>+91 8750004411</span>
-                </div>
-              </a>
+              <div className={styles.counselorChannels}>
+                <a 
+                  href="tel:+918750004411" 
+                  className={styles.callCta}
+                  title="Call Admissions Desk"
+                >
+                  <div className={styles.channelIconWrap}>
+                    <PhoneCall size={18} />
+                  </div>
+                  <div className={styles.channelInfo}>
+                    <span className={styles.channelLabel}>Direct Admissions Desk</span>
+                    <span className={styles.channelValue}>+91 8750004411</span>
+                  </div>
+                </a>
 
-              <a 
-                href="https://wa.me/918750004411?text=Hi%20I-Medita,%20I%20want%20to%20learn%20more%20about%20your%20networking%20and%20cybersecurity%20training." 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className={styles.contactOption}
-                title="Chat on WhatsApp"
-              >
-                <MessageSquare size={20} className={styles.optionIcon} />
-                <div className={styles.optionText}>
-                  <span className={styles.optionLabel}>Instant WhatsApp Support</span>
-                  <span className={styles.optionValue}>Chat with Counselor</span>
-                </div>
-              </a>
+                <a 
+                  href="https://wa.me/918750004411?text=Hi%20I-Medita,%20I%20want%20to%20learn%20more%20about%20your%20networking%20and%20cybersecurity%20training." 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className={styles.waCta}
+                  title="Chat on WhatsApp"
+                >
+                  <div className={styles.channelIconWrap}>
+                    <MessageSquare size={18} />
+                  </div>
+                  <div className={styles.channelInfo}>
+                    <span className={styles.channelLabel}>Instant WhatsApp Support</span>
+                    <span className={styles.channelValue}>Chat with Counselor</span>
+                  </div>
+                </a>
+              </div>
 
-              <div className={styles.locationSnippet}>
-                <MapPin size={14} className={styles.locationIcon} />
+              <div className={styles.campusAddressSnippet}>
+                <MapPin size={15} />
                 <span>3rd Floor, Aditi Samruddhi Building, Baner Road, Baner, Pune</span>
               </div>
             </div>
