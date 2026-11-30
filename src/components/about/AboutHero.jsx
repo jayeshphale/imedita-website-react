@@ -170,21 +170,21 @@ export function AboutHero({ onOpenDemo }) {
             {/* Figure Tag */}
             <div className={styles.figureEyebrow}>
               <Compass size={13} className={styles.compassIcon} />
-              <span>FIG. 00 · ARCHITECTURAL PROSPECTUS · EST. 2014</span>
+              <span>FIG. 01 · CHAPTER 01 · THE TECHNOLOGY BLUEPRINT</span>
             </div>
 
             {/* Monumental Editorial Headline */}
             <h1 className={styles.editorialHeadline}>
-              Where Network Blueprints <br />
+              Where Technology <br />
               <span className={styles.editorialItalic}>
-                Become Live Production Hardware.
+                Meets Expertise.
               </span>
             </h1>
 
             {/* Architectural Subtitle */}
             <p className={styles.leadNarrative}>
-              At I-Medita, we bridge the divide between theoretical textbook slides and mission-critical 
-              enterprise engineering. Step inside Maharashtra's premier physical Cisco datacenter lab in Baner, Pune—where 
+              Building practical technology skills through expert-led learning and real-world infrastructure. 
+              Step inside Maharashtra's premier physical Cisco datacenter lab in Baner, Pune—where 
               every topology is cabled, configured, and troubleshot directly on live multi-vendor hardware.
             </p>
 

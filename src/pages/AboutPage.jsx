@@ -1,13 +1,15 @@
 import React, { useEffect } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { AboutHero } from '../components/about/AboutHero';
+import { AboutEnterpriseExpertise } from '../components/about/AboutEnterpriseExpertise';
 import { AboutStoryTimeline } from '../components/about/AboutStoryTimeline';
-import { AboutVirtualLabExplorer } from '../components/about/AboutVirtualLabExplorer';
-import { AboutImpactStats } from '../components/about/AboutImpactStats';
-import { AboutWhyChoose } from '../components/about/AboutWhyChoose';
 import { AboutTrainers } from '../components/about/AboutTrainers';
+import { AboutVirtualLabExplorer } from '../components/about/AboutVirtualLabExplorer';
+import { AboutEcosystem } from '../components/about/AboutEcosystem';
 import { AboutCorporatePresence } from '../components/about/AboutCorporatePresence';
+import { AboutImpactStats } from '../components/about/AboutImpactStats';
 import { AboutLearningEnvironment } from '../components/about/AboutLearningEnvironment';
+import { AboutWhyChoose } from '../components/about/AboutWhyChoose';
 import { AboutFinalCTA } from '../components/about/AboutFinalCTA';
 import styles from './AboutPage.module.css';
 
@@ -72,31 +74,37 @@ export function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
       />
 
-      {/* SECTION 1: Cinematic Vision Story Hero (Slate #f8fafc) */}
+      {/* CHAPTER 01: The Technology Blueprint */}
       <AboutHero onOpenDemo={handleOpenDemo} />
 
-      {/* SECTION 2: The 10-Year Interactive Story Timeline: 2014 to 2026 (Pure White #ffffff) */}
+      {/* CHAPTER 02: Building Enterprise Expertise (Learn Beyond Theory) */}
+      <AboutEnterpriseExpertise onOpenDemo={handleOpenDemo} />
+
+      {/* RETROSPECTIVE BRIDGE: The 10-Year Evolution (2014 to 2026) */}
       <AboutStoryTimeline />
 
-      {/* SECTION 3: Virtual Lab & Datacenter Rack Explorer (Soft Slate #f8fafc) */}
-      <AboutVirtualLabExplorer onOpenDemo={handleOpenDemo} />
-
-      {/* SECTION 4: Our Journey & Bento Impact Metrics Hub (Pure White #ffffff) */}
-      <AboutImpactStats />
-
-      {/* SECTION 5: Why Professionals Choose I-Medita & Comparison Matrix (Soft Slate #f8fafc) */}
-      <AboutWhyChoose onOpenDemo={handleOpenDemo} />
-
-      {/* SECTION 6: Meet Our Expert CCIE Certified Architects (Pure White #ffffff) */}
+      {/* CHAPTER 03: Learn From Industry Experts (Dual & Triple CCIE Architects) */}
       <AboutTrainers />
 
-      {/* SECTION 7: Global Corporate Presence & 59 Enterprise Logos (Soft Slate #f8fafc) */}
+      {/* CHAPTER 04: The Power of Hands-on Learning (Axonometric Datacenter Assembly) */}
+      <AboutVirtualLabExplorer onOpenDemo={handleOpenDemo} />
+
+      {/* CHAPTER 05: A Multi-Technology Learning Ecosystem */}
+      <AboutEcosystem onOpenDemo={handleOpenDemo} />
+
+      {/* CHAPTER 06: Supporting Enterprise Technology Teams (Global Presence & 59 Logos) */}
       <AboutCorporatePresence />
 
-      {/* SECTION 8: Campus & Virtual Lab Tour Photo Gallery with Lightbox (Pure White #ffffff) */}
+      {/* IMPACT HUB: Institutional Impact Observatory (10,000+ Alumni, 200+ Colleges, 100+ Corporates) */}
+      <AboutImpactStats />
+
+      {/* CHAPTER 07: The People and Community Behind I-Medita (Campus & Lab Phototheque) */}
       <AboutLearningEnvironment />
 
-      {/* SECTION 9: Closing Career Milestone Launchpad CTA (Navy Enclosure Box) */}
+      {/* THE ZERO-SIMULATOR STANDARD: Direct Architectural Comparison Matrix */}
+      <AboutWhyChoose onOpenDemo={handleOpenDemo} />
+
+      {/* CHAPTER 08: Final Brand Story */}
       <AboutFinalCTA onOpenDemo={handleOpenDemo} />
     </main>
   );

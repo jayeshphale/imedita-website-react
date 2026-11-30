@@ -48,17 +48,17 @@ export function AboutTrainers() {
         <div className={styles.header}>
           <div className={styles.figureEyebrow}>
             <Compass size={12} className={styles.badgeIcon} />
-            <span>FIG. 05 · CERTIFIED CHIEF ARCHITECTS · CCIE MENTORSHIP</span>
+            <span>FIG. 03 · CHAPTER 03 · LEARN FROM INDUSTRY EXPERTS</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            Mentorship by Certified Architects <br />
-            <span className={styles.headingItalic}>Dual & Triple CCIE Industry Veterans.</span>
+            Learn From Industry Experts <br />
+            <span className={styles.headingItalic}>Dual & Triple CCIE Certified Architects.</span>
           </h2>
 
           <p className={styles.sectionDescription}>
-            Learn directly from working enterprise architects who bring 15+ years of production 
-            datacenter engineering, global Cisco certification badges, and live lab mastery into every session.
+            Mentorship by verified industry authorities with active Cisco credentials (CCIE #46962, #37094, #43614) 
+            who bring 15+ years of live datacenter engineering, global badges, and real-world mastery into every session.
           </p>
 
           {/* Filter Tabs */}

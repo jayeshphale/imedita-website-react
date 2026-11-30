@@ -1,0 +1,430 @@
+/* =========================================================================
+   AboutEnterpriseExpertise.module.css
+   Chapter 02: Building Enterprise Expertise
+   Editorial Serif | 3D Interactive Topology Board | Monospace Metadata
+   ========================================================================= */
+
+.expertiseSection {
+  position: relative;
+  background-color: #faf9f6; /* Architectural Alabaster */
+  padding: 88px 0 96px;
+  border-bottom: 1px solid #e7e5de;
+  overflow: hidden;
+}
+
+.isometricGrid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  z-index: 0;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto 48px;
+}
+
+.figureEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: #ffffff;
+  border: 1px solid #dbeafe;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #0b63e5;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(11, 99, 229, 0.06);
+}
+
+.badgeIcon {
+  color: #0b63e5;
+}
+
+.sectionHeading {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.headingItalic {
+  font-style: italic;
+  font-weight: 600;
+  color: #0b63e5;
+}
+
+.sectionDescription {
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font-size: clamp(1rem, 1.12vw, 1.1rem);
+  line-height: 1.65;
+  color: #475569;
+}
+
+/* Layer Selector Bar */
+.layerSelectorBar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.layerTabBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #e7e5de;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.layerTabBtn:hover {
+  border-color: #93c5fd;
+  transform: translateY(-2px);
+}
+
+.layerTabActive {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16) !important;
+}
+
+.layerFig {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #0b63e5;
+  letter-spacing: 0.06em;
+}
+
+.layerTabActive .layerFig {
+  color: #38bdf8;
+}
+
+.layerTitle {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.layerTabActive .layerTitle {
+  color: #ffffff;
+}
+
+/* Main Stage Board */
+.stageBoard {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+/* Left Topology Viewport */
+.topologyViewport {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 48px -15px rgba(15, 23, 42, 0.1);
+}
+
+.viewportHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+}
+
+.viewportMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.metaDwg {
+  font-weight: 800;
+  color: #0b63e5;
+}
+
+.metaBadge {
+  font-weight: 600;
+  color: #059669;
+}
+
+.viewportStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #0b63e5;
+}
+
+.livePulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #0b63e5;
+  box-shadow: 0 0 8px #0b63e5;
+}
+
+.svgCanvas {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  background: #fdfbf7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.topologySvg {
+  width: 100%;
+  height: 100%;
+}
+
+.viewportFooter {
+  padding: 8px 18px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.65rem;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Right Inspector Column */
+.inspectorCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inspectorHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inspectorEyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #0b63e5;
+  letter-spacing: 0.05em;
+}
+
+.inspectorTitle {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.inspectorSub {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0b63e5;
+  margin: 0;
+}
+
+.inspectorDesc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+/* Nodes List */
+.nodesWrapper {
+  background: #ffffff;
+  border: 1px solid #e7e5de;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.nodesHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.nodeIcon {
+  color: #0b63e5;
+}
+
+.nodesList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nodeItem {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.nodeItem:hover,
+.nodeSelected {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.nodeTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.nodeName {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.nodeTypeBadge {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #0b63e5;
+  background: #dbeafe;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.nodeBottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.nodeIp {
+  font-family: 'Fira Code', monospace;
+}
+
+/* Takeaway Card */
+.takeawayCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.takeawayIcon {
+  color: #16a34a;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.takeawayContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.takeawayTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.takeawayText {
+  font-size: 0.76rem;
+  color: #166534;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Action Button */
+.demoActionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+}
+
+.demoActionBtn:hover {
+  background: #0b63e5;
+  border-color: #0b63e5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 99, 229, 0.3);
+}
+
+@media (max-width: 1000px) {
+  .layerSelectorBar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stageBoard {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .layerSelectorBar {
+    grid-template-columns: 1fr;
+  }
+}

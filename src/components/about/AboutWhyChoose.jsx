@@ -121,7 +121,7 @@ export function AboutWhyChoose({ onOpenDemo }) {
         <div className={styles.header}>
           <div className={styles.figureEyebrow}>
             <Compass size={12} className={styles.badgeIcon} />
-            <span>FIG. 06 · ARCHITECTURAL DIFFERENTIATORS · THE I-MEDITA ADVANTAGE</span>
+            <span>THE ZERO-SIMULATOR STANDARD · PHYSICAL HARDWARE VS SIMULATORS</span>
           </div>
 
           <h2 className={styles.sectionHeading}>

@@ -35,11 +35,11 @@ export function AboutCorporatePresence() {
         <div className={styles.header}>
           <div className={styles.figureEyebrow}>
             <Compass size={12} className={styles.badgeIcon} />
-            <span>FIG. 07 · GLOBAL ENTERPRISE CLIENTELE · ALUMNI ROSTER</span>
+            <span>FIG. 06 · CHAPTER 06 · SUPPORTING ENTERPRISE TECHNOLOGY TEAMS</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            Supporting World-Class Enterprises <br />
+            Supporting Enterprise Technology Teams <br />
             <span className={styles.headingItalic}>Across 20+ Global Nations.</span>
           </h2>
 

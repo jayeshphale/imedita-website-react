@@ -101,17 +101,17 @@ export function AboutLearningEnvironment() {
         <div className={styles.header}>
           <div className={styles.figureEyebrow}>
             <Compass size={12} className={styles.badgeIcon} />
-            <span>FIG. 08 · CAMPUS &amp; PHYSICAL LAB PHOTOTHEQUE · BANER, PUNE</span>
+            <span>FIG. 07 · CHAPTER 07 · THE PEOPLE AND COMMUNITY BEHIND I-MEDITA</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            An Architectural Space Built for Mastery <br />
+            The People &amp; Community Behind I-Medita <br />
             <span className={styles.headingItalic}>Inside Maharashtra’s Premier Datacenter Lab.</span>
           </h2>
 
           <p className={styles.sectionDescription}>
-            Experience a collaborative, high-tech learning environment designed to foster practical knowledge, 
-            hands-on experimentation, and professional confidence with physical Cisco enterprise hardware.
+            Explore authentic classroom, laboratory, and training activities. Experience a collaborative, 
+            high-touch learning environment built on physical Cisco racks and interactive peer community in Baner, Pune.
           </p>
 
           {/* Interactive Category Filter Pills */}

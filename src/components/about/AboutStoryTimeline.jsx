@@ -100,7 +100,7 @@ export function AboutStoryTimeline() {
         <div className={styles.header}>
           <div className={styles.figureEyebrow}>
             <Compass size={12} className={styles.badgeIcon} />
-            <span>FIG. 02 · THE 10-YEAR ARCHITECTURAL CHRONICLE · 2014 TO 2026</span>
+            <span>ARCHITECTURAL CHRONICLE · 2014 TO 2026 · THE I-MEDITA DECADE</span>
           </div>
 
           <h2 className={styles.sectionHeading}>

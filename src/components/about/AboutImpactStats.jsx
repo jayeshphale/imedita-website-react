@@ -93,7 +93,7 @@ export function AboutImpactStats() {
         <div className={styles.header}>
           <div className={styles.figureEyebrow}>
             <Compass size={12} className={styles.badgeIcon} />
-            <span>FIG. 04 · INSTITUTIONAL IMPACT OBSERVATORY · 2014 - 2026</span>
+            <span>INSTITUTIONAL IMPACT OBSERVATORY · VERIFIED ALUMNI &amp; CORPORATE TELEMETRY</span>
           </div>
 
           <h2 className={styles.sectionHeading}>

@@ -198,17 +198,17 @@ Simulators Used: 0% (Strictly Physical Cisco, Palo Alto & Check Point Hardware)`
         <div className={styles.sectionHeader}>
           <div className={styles.figureEyebrow}>
             <Compass size={12} className={styles.badgeIcon} />
-            <span>FIG. 03 · THE AXONOMETRIC DATACENTER ASSEMBLY · SCALE 1:1</span>
+            <span>FIG. 04 · CHAPTER 04 · THE POWER OF HANDS-ON LEARNING · SCALE 1:1</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            From Raw Topology Blueprint <br />
-            <span className={styles.headingItalic}>To 42U Live Datacenter Fabric.</span>
+            Experience Technology. <br />
+            <span className={styles.headingItalic}>Not Just Theory.</span>
           </h2>
 
           <p className={styles.sectionDescription}>
-            In enterprise networking, textbook diagrams don’t stay on paper. Step through each layer 
-            of a live physical datacenter pod assembled and configured at I-Medita, Baner, Pune.
+            Step into Maharashtra’s largest physical datacenter lab with verified 24x7 access. 
+            Inspect real Cisco routers, switches, and next-gen firewalls assembled and configured by students at I-Medita, Baner, Pune.
           </p>
         </div>
 

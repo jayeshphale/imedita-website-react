@@ -36,23 +36,22 @@ export function AboutFinalCTA({ onOpenDemo }) {
               
               <div className={styles.eyebrowBadge}>
                 <Compass size={12} className={styles.badgeIcon} />
-                <span>FIG. 09 · ARCHITECTURAL CAREER LAUNCHPAD · BANER, PUNE</span>
+                <span>FIG. 08 · CHAPTER 08 · FINAL BRAND STORY</span>
               </div>
 
               <h2 className={styles.heading}>
-                Your Next Career Milestone <br />
-                <span className={styles.headingItalic}>Starts on Physical Hardware in Pune.</span>
+                Your Journey Into the World of Technology <br />
+                <span className={styles.headingItalic}>Starts Here.</span>
               </h2>
 
               <p className={styles.description}>
-                Whether you're starting your technology journey or advancing your professional skills, 
-                I-Medita provides the hands-on hardware training, expert mentorship, and industry credentials to help you move forward.
+                Learn from experts, gain practical experience and take the next step in your technology journey with I-Medita.
               </p>
 
               {/* Action Buttons */}
               <div className={styles.actionRow}>
                 <Link 
-                  to="/courses/ccna-training" 
+                  to="/courses" 
                   className={styles.primaryBtn}
                   title="Explore Cisco and Cyber Security training programs"
                 >
@@ -62,12 +61,12 @@ export function AboutFinalCTA({ onOpenDemo }) {
 
                 <button 
                   type="button" 
-                  onClick={() => onOpenDemo && onOpenDemo('About Us Final CTA')}
+                  onClick={() => onOpenDemo && onOpenDemo('About Us Final Brand Story')}
                   className={styles.demoBtn}
-                  title="Book a free live classroom or online demo session"
+                  title="Talk to an expert trainer or education advisor"
                 >
-                  <Calendar size={16} />
-                  <span>Book a Free Demo</span>
+                  <PhoneCall size={16} />
+                  <span>Talk to an Expert</span>
                 </button>
               </div>
 
