@@ -1,13 +1,13 @@
 /* ==========================================================================
    MADE GOOD INSPIRED: ABOUT ECOSYSTEM BUILDER (SCROLL TO REBUILD)
-   Palette: Warm Linen (#f7f5f0 / #faf9f6), Deep Slate (#182026), Muted Gray (#64748b)
+   Palette: Warm Linen (#f7f5f0 / #faf9f5), Deep Charcoal Typography (#182026)
    Accent: Controlled Electric Blue (#0b63e5)
    ========================================================================== */
 
 .scrollTrack {
   position: relative;
   width: 100%;
-  height: 480vh; /* Smooth multi-stage scroll scrub */
+  height: 480vh; /* Smooth multi-stage scrub */
   background-color: #f7f5f0;
 }
 
@@ -21,26 +21,25 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
   box-sizing: border-box;
-  padding: 4.5rem 3rem 2rem 3rem;
+  padding: 4.5rem 2.5rem 1.5rem 2.5rem;
+  overflow: hidden;
   background-color: #f7f5f0;
 }
 
-/* Subtle Architectural Grid Overlay */
-.blueprintGrid {
+/* Architectural Drafting Grid Overlay */
+.draftingGrid {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image: 
-    linear-gradient(to right, rgba(24, 32, 38, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 32, 38, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  opacity: 0.8;
+    linear-gradient(to right, rgba(24, 32, 38, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 32, 38, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
   z-index: 1;
 }
 
-/* Top Navigation / Stage Header */
+/* Top Meta Header Strip */
 .topMetaBar {
   position: relative;
   z-index: 10;
@@ -48,37 +47,31 @@
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid rgba(24, 32, 38, 0.08);
-  padding-bottom: 1rem;
+  padding-bottom: 0.85rem;
 }
 
 .metaBreadcrumb {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #64748b;
 }
 
-.metaDot {
+.beaconDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background-color: #0b63e5;
-  box-shadow: 0 0 8px rgba(11, 99, 229, 0.5);
-  animation: pulseBeacon 2s infinite ease-in-out;
-}
-
-@keyframes pulseBeacon {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
+  box-shadow: 0 0 8px rgba(11, 99, 229, 0.6);
 }
 
 .metaCue {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: #64748b;
   display: flex;
@@ -86,16 +79,16 @@
   gap: 0.5rem;
 }
 
-/* Main Split Viewport: Left Editorial + Right Architectural Academy Cutaway */
+/* Main Split Viewport: 32% Left Editorial + 68% Right Architectural Canvas */
 .stageContentGrid {
   position: relative;
   z-index: 10;
   flex: 1;
   display: grid;
-  grid-template-columns: 460px 1fr;
-  gap: 3.5rem;
+  grid-template-columns: 380px 1fr;
+  gap: 2.5rem;
   align-items: center;
-  padding: 1rem 0;
+  padding: 0.75rem 0;
   min-height: 0;
 }
 
@@ -109,35 +102,35 @@
 .stageEyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: #0b63e5;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .stageNumeralRow {
   display: flex;
   align-items: baseline;
-  gap: 1.25rem;
-  margin-bottom: 0.75rem;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .stageNumeral {
   font-family: 'Newsreader', 'Playfair Display', serif;
-  font-size: 3.75rem;
+  font-size: 3.25rem;
   font-weight: 400;
   line-height: 1;
   color: #182026;
-  opacity: 0.3;
+  opacity: 0.35;
 }
 
 .stageTitle {
   font-family: 'Newsreader', 'Playfair Display', serif;
-  font-size: 2.5rem;
+  font-size: 2.35rem;
   font-weight: 500;
   line-height: 1.15;
   color: #182026;
@@ -152,26 +145,26 @@
 
 .stageDescription {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: #475569;
-  margin: 1.25rem 0 1.5rem 0;
-  max-width: 420px;
+  margin: 1rem 0 1.25rem 0;
+  max-width: 360px;
 }
 
-/* Technologies / Badges */
+/* Technology Badges */
 .techTagsRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.75rem;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
 }
 
 .techTag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  padding: 0.35rem 0.75rem;
+  padding: 0.3rem 0.65rem;
   border-radius: 4px;
   background-color: #ffffff;
   border: 1px solid rgba(24, 32, 38, 0.1);
@@ -179,17 +172,17 @@
   letter-spacing: 0.02em;
 }
 
-/* Key Takeaway / Feature Callout */
+/* Feature Callout */
 .featureCallout {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  background-color: rgba(255, 255, 255, 0.7);
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  background-color: rgba(255, 255, 255, 0.8);
   border: 1px solid rgba(24, 32, 38, 0.08);
   border-left: 3px solid #0b63e5;
   border-radius: 4px;
-  max-width: 420px;
+  max-width: 360px;
 }
 
 .featureIcon {
@@ -200,17 +193,17 @@
 
 .featureText {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: #334155;
 }
 
-/* Right Architectural Academy Canvas Container */
+/* Right Architectural Canvas Container (68% width) */
 .canvasColumn {
   position: relative;
   width: 100%;
   height: 100%;
-  max-height: 620px;
+  max-height: 640px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -223,7 +216,7 @@
   background-color: #ffffff;
   border: 1px solid rgba(24, 32, 38, 0.1);
   border-radius: 8px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -233,11 +226,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1.25rem;
+  padding: 0.65rem 1.25rem;
   background-color: #faf9f6;
   border-bottom: 1px solid rgba(24, 32, 38, 0.08);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #64748b;
@@ -247,22 +240,28 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  color: #10b981;
+  color: #0b63e5;
 }
 
-.liveDot {
+.liveIndicatorDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #10b981;
+  background-color: #0b63e5;
+  animation: pulseIndicator 2s infinite ease-in-out;
 }
 
-/* Main Vector SVG Academy Cutaway Viewport */
+@keyframes pulseIndicator {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* SVG Cutaway Viewport */
 .svgViewport {
   position: relative;
   flex: 1;
   width: 100%;
-  min-height: 380px;
+  min-height: 400px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -273,71 +272,16 @@
 .academySvg {
   width: 100%;
   height: 100%;
-  max-height: 480px;
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 540px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Floating Corner Photo Cutaway (Made Good signature: "Every drawing ends in a photograph") */
-.cornerPhotoCutaway {
-  position: absolute;
-  bottom: 1.25rem;
-  right: 1.25rem;
-  width: 220px;
-  background-color: #ffffff;
-  border: 1px solid rgba(24, 32, 38, 0.12);
-  border-radius: 6px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  z-index: 20;
-  transition: transform 0.4s ease, opacity 0.4s ease;
-}
-
-.cutawayImgWrapper {
-  position: relative;
-  width: 100%;
-  height: 130px;
-  overflow: hidden;
-  background-color: #182026;
-}
-
-.cutawayImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cutawayMeta {
-  padding: 0.6rem 0.75rem;
-  background-color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.cutawayFig {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #0b63e5;
-  text-transform: uppercase;
-}
-
-.cutawayCaption {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: #334155;
-  line-height: 1.3;
-}
-
-/* Bottom Progress Stepper Bar (Made Good dash segment indicator) */
+/* Bottom Progress Stepper Bar */
 .bottomStepperBar {
   position: relative;
   z-index: 10;
   border-top: 1px solid rgba(24, 32, 38, 0.08);
-  padding-top: 1rem;
+  padding-top: 0.85rem;
 }
 
 .stepperTracks {
@@ -354,7 +298,7 @@
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
   transition: opacity 0.3s ease;
 }
 
@@ -385,9 +329,9 @@
 .stepInfoRow {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.4rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.05em;
   color: #64748b;
 }
@@ -409,11 +353,11 @@
   text-overflow: ellipsis;
 }
 
-/* Responsive Media Queries */
-@media (max-width: 1080px) {
+/* Responsive */
+@media (max-width: 1120px) {
   .stageContentGrid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.75rem;
   }
   
   .editorialColumn {
@@ -421,7 +365,7 @@
   }
   
   .canvasColumn {
-    max-height: 420px;
+    max-height: 440px;
   }
 }
 
@@ -439,11 +383,5 @@
   .stepperTracks {
     grid-template-columns: repeat(3, 1fr);
     row-gap: 0.75rem;
-  }
-  
-  .cornerPhotoCutaway {
-    position: static;
-    width: 100%;
-    margin-top: 1rem;
   }
 }

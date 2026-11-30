@@ -1,28 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Compass, 
-  Network, 
-  ShieldCheck, 
-  Users, 
-  Server, 
-  Layers, 
-  ArrowRight, 
-  CheckCircle2, 
-  Activity,
-  Play
+  CheckCircle2 
 } from 'lucide-react';
 import styles from './AboutEcosystemBuilder.module.css';
 
 /**
- * MADE GOOD INSPIRED: Scroll to Rebuild the I-Medita Ecosystem
+ * MADE GOOD INSPIRED: SCROLL TO BUILD THE I-MEDITA ECOSYSTEM
  * Visual Concept: "An Evolving Isometric Technology Academy"
  * 
  * Features:
  * - 480vh scroll track with a pinned 100vh sticky viewport
  * - 6 progressive architectural stages (Stage 00 to Stage 05)
- * - Cohesive architectural cutaway of the I-Medita Technology Academy in Baner, Pune
- * - Real photographic cutaway at every stage
- * - Dash stepper progress bar with direct click jumping
+ * - Rich architectural cutaway visualization of the I-Medita Academy (Baner, Pune)
+ * - 68% viewport visual dominance with minimal empty space
+ * - Dash stepper progress bar with direct click navigation
  */
 export function AboutEcosystemBuilder({ onOpenDemo }) {
   const [activeStage, setActiveStage] = useState(0);
@@ -31,79 +23,67 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
   const stages = [
     {
       number: '00',
-      id: 'foundation',
-      fig: 'FIG. 00 · ARCHITECTURAL BLUEPRINT',
+      id: 'blueprint',
+      fig: 'STAGE 00 · ARCHITECTURAL BLUEPRINT',
       title: 'Where Technology Meets Expertise',
       headlineItalic: 'The Foundation Blueprint.',
-      description: 'An environment designed to transform technology knowledge into practical professional skills. Discover the architectural blueprint of Maharashtra’s premier technology academy in Baner, Pune.',
-      tags: ['Architectural Cutaway', 'Floor Plan', '5,000+ Sq. Ft.', 'EIA-310-D Standards'],
-      featureText: 'Clean blueprint foundation with dedicated wings for Enterprise Networking, Cybersecurity Operations, and 24x7 Student Labs.',
-      photo: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_72.jpg',
-      photoCaption: 'Architectural Blueprint · Baner Pune Facility'
+      description: 'An environment designed to transform technology knowledge into practical professional skills. Explore the architectural blueprint of Maharashtra’s premier technology academy in Baner, Pune.',
+      tags: ['CAD Floor Plan', '5,000+ Sq. Ft.', 'EIA-310-D Standards', 'Zoned Infrastructure'],
+      featureText: 'Precision architectural plan featuring dedicated wings for datacenter racks, cybersecurity operations, lecture theaters, and 24x7 student pods.'
     },
     {
       number: '01',
-      id: 'networking',
-      fig: 'FIG. 01 · ENTERPRISE NETWORKING WING',
-      title: 'Built Around Real Technology',
-      headlineItalic: 'Spine-Leaf & Multi-Vendor Racks.',
-      description: 'Explore the world of enterprise networking through structured professional training and hands-on learning. Physical routers, switches, and high-density 42U rack enclosures.',
-      tags: ['Cisco CCNA (200-301)', 'CCNP Enterprise', 'CCIE EI v1.1', 'Cisco SD-WAN'],
-      featureText: 'Line-rate Cisco Nexus 9300-FX3 switches, ISR 4451-X enterprise routers, and Catalyst 3850 PoE+ stacks.',
-      photo: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_71.jpg',
-      photoCaption: 'Physical Cisco Hardware Pods In Rack'
+      id: 'architecture',
+      fig: 'STAGE 01 · BUILDING ARCHITECTURE',
+      title: 'An Environment Built',
+      headlineItalic: 'For Technical Mastery.',
+      description: 'Structural steel columns, acoustic interior partitions, and raised-floor cable raceways rise on the foundation. Every room is engineered for collaborative hardware engineering.',
+      tags: ['Raised Access Floors', 'Acoustic Partitions', 'Overhead Cable Trays', 'Dual Redundant Power'],
+      featureText: 'Perimeter glass curtain walls with zoned interior partitions isolating high-heat server pods from quiet lecture amphitheaters.'
     },
     {
       number: '02',
-      id: 'security',
-      fig: 'FIG. 02 · CYBERSECURITY OPERATIONS WING',
-      title: 'Understanding Security',
-      headlineItalic: 'From the Inside Out.',
-      description: 'The cybersecurity environment progressively illuminates inside the academy. Security infrastructure, multi-vendor firewalls, and real-world perimeter protection.',
-      tags: ['Palo Alto PCNSE', 'Fortinet NSE 4/7', 'Check Point CCSE', 'EC-Council CEH'],
-      featureText: 'Palo Alto PA-3220 HA clusters with Layer 7 App-ID inspection, WildFire zero-day cloud sandboxing, and stateful failovers.',
-      photo: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071302/imedita_68.jpg',
-      photoCaption: 'Palo Alto & Check Point Security Farm'
+      id: 'networking',
+      fig: 'STAGE 02 · ENTERPRISE NETWORKING CORE',
+      title: 'Built Around Real Technology',
+      headlineItalic: 'Physical Cisco Hardware Racks.',
+      description: 'Physical 42U cold-rolled server racks, line-rate Cisco Nexus 9300 100G spine-leaf switches, ISR 4451-X edge routers, and structured single-mode optical fiber patch bays.',
+      tags: ['Cisco CCNA (200-301)', 'CCNP Enterprise', 'CCIE EI v1.1', 'Cisco SD-WAN'],
+      featureText: 'Students configure true Cisco NX-OS and IOS-XE syntax directly on physical appliances with zero packet tracer shortcuts.'
     },
     {
       number: '03',
-      id: 'mentorship',
-      fig: 'FIG. 03 · CCIE MENTORSHIP THEATER',
-      title: 'Learn From Industry Experts',
-      headlineItalic: 'Dual & Triple CCIE Architects.',
-      description: 'Reveal the instructor and learning environment. Dual-screen teaching amphitheater, live topology whiteboards, and personal guidance from certified enterprise network architects.',
-      tags: ['Saurabh Yadav (CCIE #46962)', 'Baldev Singh (CCIE #37094)', 'Praveen Mishra (CCIE #43614)'],
-      featureText: 'Direct mentorship from working architects with 15+ years of live production datacenter engineering experience.',
-      photo: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_70.jpg',
-      photoCaption: 'CCIE Mentorship & Live Topology Session'
+      id: 'security',
+      fig: 'STAGE 03 · CYBERSECURITY OPERATIONS',
+      title: 'Understanding Security',
+      headlineItalic: 'From the Inside Out.',
+      description: 'The cybersecurity operations wing illuminates. Dedicated high-availability clusters of Palo Alto PA-3220 next-gen firewalls, Check Point Quantum gateways, and real-time threat monitoring.',
+      tags: ['Palo Alto PCNSE', 'Fortinet NSE 4/7', 'Check Point CCSE', 'EC-Council CEH'],
+      featureText: 'Active-passive stateful failover sync links, Layer 7 App-ID inspection policies, and WildFire zero-day malware sandboxing.'
     },
     {
       number: '04',
-      id: 'laboratory',
-      fig: 'FIG. 04 · 24/7 PRACTICAL HARDWARE LAB',
+      id: 'learning',
+      fig: 'STAGE 04 · EXPERT LEARNING SPACES',
       title: 'Practice Beyond the Classroom',
-      headlineItalic: 'Verified 24×7 Hardware Access.',
-      description: 'Reveal the complete practical laboratory environment. Real Cisco hardware, physical fiber patch bays, zero packet tracer simulators, and round-the-clock student workstations.',
-      tags: ['24x7 Lab Access', 'Zero Simulators', 'Physical Patching', 'Dedicated Remote Pods'],
-      featureText: 'Students configure true CLI syntax directly on physical devices in Baner, Pune or via remote hardware console pods.',
-      photo: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071303/imedita_64.jpg',
-      photoCaption: 'Late Evening 24/7 Hands-on Lab Practice'
+      headlineItalic: 'Mentorship & 24×7 Student Pods.',
+      description: 'The CCIE mentorship amphitheater and round-the-clock student workstations come to life. Dual interactive 4K topology screens, presenter podiums, and dedicated serial console links.',
+      tags: ['CCIE Mentorship', '24x7 Lab Access', 'Physical Console Pods', 'Multi-Screen Lecture Hall'],
+      featureText: 'Round-the-clock physical classroom lab access in Baner, Pune, backed by dedicated low-latency remote hardware pods.'
     },
     {
       number: '05',
       id: 'ecosystem',
-      fig: 'FIG. 05 · COMPLETE ENTERPRISE ECOSYSTEM',
+      fig: 'STAGE 05 · COMPLETE ACADEMY',
       title: 'One Ecosystem.',
       headlineItalic: 'Multiple Technology Paths.',
-      description: 'Complete the architectural transformation. Networking, cybersecurity, cloud infrastructure, and network automation unite into one coherent, live enterprise technology academy.',
-      tags: ['AWS / Azure Cloud', 'Python Automation', 'Cisco DevNet', '10,000+ Alumni'],
-      featureText: 'Every network drawing ends in live production hardware. Over 10,000 alumni powering global networks across 20+ countries.',
-      photo: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071302/imedita_66.jpg',
-      photoCaption: 'Completed Academy · Baner, Pune'
+      description: 'The complete technology learning ecosystem is revealed. Enterprise networking, cybersecurity, cloud infrastructure, and network automation unite into one coherent living academy.',
+      tags: ['Unified Academy', 'Multi-Vendor Labs', 'Zero Simulators', 'Baner, Pune'],
+      featureText: 'Every network blueprint ends in live production hardware. Complete facility online 24×7 for engineering excellence.'
     }
   ];
 
-  // Scroll scrubbing listener
+  // Scroll listener for smooth stage scrubbing
   useEffect(() => {
     const handleScroll = () => {
       if (!trackRef.current) return;
@@ -114,7 +94,6 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
       const scrolled = -rect.top;
       const rawProgress = Math.min(Math.max(scrolled / trackHeight, 0), 1);
       
-      // Map progress to 0..5
       const stageIndex = Math.min(Math.floor(rawProgress * 6), 5);
       setActiveStage(stageIndex);
     };
@@ -139,19 +118,18 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
       ref={trackRef} 
       id="scroll-to-build" 
       className={styles.scrollTrack} 
-      aria-label="Scroll to Rebuild the I-Medita Technology Academy"
+      aria-label="Scroll to Build the I-Medita Technology Academy"
     >
-      {/* Sticky 100vh Viewport */}
       <div className={styles.stickyViewport}>
         
-        {/* Architectural Background Grid */}
-        <div className={styles.blueprintGrid} aria-hidden="true" />
+        {/* Architectural Drafting Grid */}
+        <div className={styles.draftingGrid} aria-hidden="true" />
 
-        {/* Top Metadata Bar */}
+        {/* Top Header Bar */}
         <div className={styles.topMetaBar}>
           <div className={styles.metaBreadcrumb}>
-            <span className={styles.metaDot} />
-            <span>I-MEDITA ACADEMY · BANER, PUNE · 18.5590° N, 73.7788° E</span>
+            <span className={styles.beaconDot} />
+            <span>I-MEDITA TECHNOLOGY ACADEMY · BANER, PUNE · 18.5590° N, 73.7788° E</span>
           </div>
           <div className={styles.metaCue}>
             <Compass size={13} />
@@ -159,7 +137,7 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
           </div>
         </div>
 
-        {/* Main Stage Grid */}
+        {/* Main Stage Grid (32% Left Editorial + 68% Right Architectural Canvas) */}
         <div className={styles.stageContentGrid}>
           
           {/* LEFT: Synchronized Editorial Content */}
@@ -180,14 +158,12 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
 
             <p className={styles.stageDescription}>{current.description}</p>
 
-            {/* Badges / Tech Tags */}
             <div className={styles.techTagsRow}>
               {current.tags.map((tag, idx) => (
                 <span key={idx} className={styles.techTag}>{tag}</span>
               ))}
             </div>
 
-            {/* Key Feature Callout */}
             <div className={styles.featureCallout}>
               <CheckCircle2 size={16} className={styles.featureIcon} />
               <span className={styles.featureText}>{current.featureText}</span>
@@ -195,269 +171,342 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
 
           </div>
 
-          {/* RIGHT: Evolving Isometric Technology Academy Canvas */}
+          {/* RIGHT: Sophisticated Architectural Cutaway Visualization (68% width) */}
           <div className={styles.canvasColumn}>
             <div className={styles.architecturalFrame}>
               
-              {/* Frame Technical Header */}
+              {/* Technical Drawing Header */}
               <div className={styles.frameHeader}>
-                <span>AXONOMETRIC CUTAWAY · DWG: IMD-ACADEMY-SEC-{current.number}</span>
+                <span>AXONOMETRIC CUTAWAY · DWG: IMD-ACADEMY-SEC-{current.number} · SCALE 1:50</span>
                 <div className={styles.frameStatus}>
-                  <span className={styles.liveDot} />
-                  <span>ONLINE 24/7 · BANER LAB</span>
+                  <span className={styles.liveIndicatorDot} />
+                  <span>FACILITY ONLINE 24/7 · BANER, PUNE</span>
                 </div>
               </div>
 
-              {/* Viewport with Isometric SVG Cutaway */}
+              {/* Viewport with Detailed Isometric SVG Academy */}
               <div className={styles.svgViewport}>
                 <svg 
                   className={styles.academySvg} 
-                  viewBox="0 0 700 520" 
+                  viewBox="0 0 760 540" 
                   fill="none" 
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  {/* Isometric Ground Base Plate */}
+                  <defs>
+                    {/* Architectural Linear Gradients for Real Depth */}
+                    <linearGradient id="concreteFloor" x1="380" y1="145" x2="380" y2="505" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#f8f6f0" />
+                      <stop offset="100%" stopColor="#eae5d8" />
+                    </linearGradient>
+
+                    <linearGradient id="wallGlass" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.15" />
+                      <stop offset="100%" stopColor="#0b63e5" stopOpacity="0.05" />
+                    </linearGradient>
+
+                    <linearGradient id="rackMetal" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#1e293b" />
+                      <stop offset="100%" stopColor="#0f172a" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* ============================================================== */}
+                  {/* BASE: 3D ISOMETRIC CONCRETE FOUNDATION SLAB (Stages 00+)       */}
+                  {/* ============================================================== */}
+                  {/* Ground Shadow */}
                   <polygon 
-                    points="350,490 650,320 350,150 50,320" 
-                    fill="#f4f1ea" 
+                    points="380,520 730,335 380,155 30,335" 
+                    fill="#000000" 
+                    opacity="0.06" 
+                  />
+
+                  {/* Top Slab Surface */}
+                  <polygon 
+                    points="380,505 710,325 380,145 50,325" 
+                    fill="url(#concreteFloor)" 
                     stroke="#cbd5e1" 
                     strokeWidth="1.5" 
                   />
+
+                  {/* Slab Front-Left Edge */}
                   <polygon 
-                    points="50,320 350,490 350,510 50,340" 
-                    fill="#e5e0d5" 
-                    stroke="#94a3b8" 
-                    strokeWidth="1.2" 
-                  />
-                  <polygon 
-                    points="350,490 650,320 650,340 350,510" 
-                    fill="#dad4c7" 
+                    points="50,325 380,505 380,525 50,345" 
+                    fill="#d9d4c7" 
                     stroke="#94a3b8" 
                     strokeWidth="1.2" 
                   />
 
-                  {/* Grid Lines on Floor */}
-                  <g stroke="#cbd5e1" strokeWidth="0.8" opacity="0.6">
-                    <line x1="200" y1="235" x2="500" y2="405" />
-                    <line x1="125" y1="278" x2="425" y2="448" />
-                    <line x1="200" y1="405" x2="500" y2="235" />
-                    <line x1="275" y1="448" x2="575" y2="278" />
+                  {/* Slab Front-Right Edge */}
+                  <polygon 
+                    points="380,505 710,325 710,345 380,525" 
+                    fill="#cdc6b7" 
+                    stroke="#94a3b8" 
+                    strokeWidth="1.2" 
+                  />
+
+                  {/* Precision Drafting Grid on Ground Slab */}
+                  <g stroke="#cbd5e1" strokeWidth="0.8" opacity="0.65">
+                    <line x1="215" y1="235" x2="545" y2="415" />
+                    <line x1="132" y1="280" x2="462" y2="460" />
+                    <line x1="297" y1="190" x2="627" y2="370" />
+                    <line x1="215" y1="415" x2="545" y2="235" />
+                    <line x1="132" y1="370" x2="462" y2="190" />
+                    <line x1="297" y1="460" x2="627" y2="280" />
                   </g>
 
-                  {/* Outer Architectural Glass & Steel Structural Columns */}
-                  <g stroke="#64748b" strokeWidth="1.2">
-                    {/* Perimeter Columns */}
-                    <line x1="50" y1="320" x2="50" y2="180" strokeDasharray="3 3" opacity="0.5" />
-                    <line x1="650" y1="320" x2="650" y2="180" strokeDasharray="3 3" opacity="0.5" />
-                    <line x1="350" y1="150" x2="350" y2="30" strokeDasharray="3 3" opacity="0.5" />
-                    <line x1="350" y1="490" x2="350" y2="350" stroke="#0f172a" />
+                  {/* Central Atrium & Room Dividing Axis Lines */}
+                  <g stroke="#94a3b8" strokeWidth="1" strokeDasharray="4 3" opacity="0.7">
+                    <line x1="380" y1="145" x2="380" y2="505" />
+                    <line x1="50" y1="325" x2="710" y2="325" />
                   </g>
 
                   {/* ============================================================== */}
-                  {/* ROOM 1: ENTERPRISE NETWORKING WING (North-West Room)          */}
-                  {/* Reveals in Stage 01+                                         */}
+                  {/* STAGE 00: CAD BLUEPRINT FOUNDATION LINEWORK                     */}
                   {/* ============================================================== */}
-                  <g 
-                    opacity={activeStage >= 1 ? "1" : "0.25"} 
-                    style={{ transition: 'opacity 0.6s ease, transform 0.6s ease' }}
-                  >
-                    {/* Room Floor Boundary */}
-                    <polygon 
-                      points="200,235 350,150 240,215 90,298" 
-                      fill={activeStage >= 1 ? "#e0f2fe" : "#f1efe9"} 
-                      stroke={activeStage >= 1 ? "#0284c7" : "#cbd5e1"} 
-                      strokeWidth="1" 
-                    />
+                  <g opacity={activeStage === 0 ? "1" : "0.3"} style={{ transition: 'opacity 0.5s ease' }}>
+                    {/* Dimension Arrows */}
+                    <line x1="40" y1="340" x2="370" y2="520" stroke="#0b63e5" strokeWidth="1" opacity="0.8" />
+                    <text x="160" y="445" fill="#0b63e5" fontSize="8" fontFamily="monospace" fontWeight="bold">
+                      DIM: 48.5m [EAST-WEST AXIS]
+                    </text>
                     
-                    {/* 42U Server Rack Enclosures in Networking Wing */}
-                    <g transform="translate(140, 230)">
-                      {/* Rack 01 */}
-                      <path d="M0,40 L0,-40 L25,-55 L25,25 Z" fill="#1e293b" stroke="#0f172a" strokeWidth="1" />
-                      <path d="M25,-55 L70,-30 L70,50 L25,25 Z" fill="#334155" stroke="#0f172a" strokeWidth="1" />
-                      <polygon points="0,-40 45,-65 70,-30 25,-55" fill="#475569" stroke="#0f172a" strokeWidth="1" />
+                    <line x1="390" y1="520" x2="720" y2="340" stroke="#0b63e5" strokeWidth="1" opacity="0.8" />
+                    <text x="520" y="445" fill="#0b63e5" fontSize="8" fontFamily="monospace" fontWeight="bold">
+                      DIM: 36.2m [NORTH-SOUTH AXIS]
+                    </text>
+
+                    {/* Room Boundary Blueprint Footprints */}
+                    <polygon points="215,235 380,145 270,210 105,300" fill="none" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 2" />
+                    <polygon points="380,145 545,235 435,300 270,210" fill="none" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 2" />
+                    <polygon points="380,505 545,415 655,350 490,440" fill="none" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 2" />
+                    <polygon points="215,415 380,505 270,440 105,350" fill="none" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4 2" />
+
+                    <text x="140" y="270" fill="#64748b" fontSize="8" fontFamily="monospace">ZONE A: DATACENTER</text>
+                    <text x="410" y="225" fill="#64748b" fontSize="8" fontFamily="monospace">ZONE B: CYBERSECURITY</text>
+                    <text x="480" y="410" fill="#64748b" fontSize="8" fontFamily="monospace">ZONE C: CCIE THEATER</text>
+                    <text x="160" y="390" fill="#64748b" fontSize="8" fontFamily="monospace">ZONE D: 24/7 LABS</text>
+                  </g>
+
+                  {/* ============================================================== */}
+                  {/* STAGE 01+: ARCHITECTURAL STRUCTURE & GLASS WALLS               */}
+                  {/* ============================================================== */}
+                  <g opacity={activeStage >= 1 ? "1" : "0"} style={{ transition: 'opacity 0.6s ease' }}>
+                    {/* Perimeter Structural Steel I-Columns */}
+                    <g stroke="#334155" strokeWidth="1.5">
+                      <line x1="50" y1="325" x2="50" y2="175" />
+                      <line x1="710" y1="325" x2="710" y2="175" />
+                      <line x1="380" y1="145" x2="380" y2="30" />
+                      <line x1="380" y1="505" x2="380" y2="355" stroke="#0f172a" strokeWidth="2" />
                       
-                      {/* Rack Glowing LEDs */}
-                      {activeStage >= 1 && (
-                        <g>
-                          <circle cx="35" cy="-20" r="2" fill="#22c55e" />
-                          <circle cx="45" cy="-15" r="2" fill="#38bdf8" />
-                          <circle cx="35" cy="0" r="2" fill="#22c55e" />
-                          <circle cx="45" cy="5" r="2" fill="#22c55e" />
-                          <circle cx="35" cy="20" r="2" fill="#38bdf8" />
-                          {/* Cisco Nexus label */}
-                          <text x="30" y="-35" fill="#ffffff" fontSize="7" fontFamily="monospace" fontWeight="bold">NEXUS 9300</text>
-                        </g>
-                      )}
+                      {/* Intermediate Structural Columns */}
+                      <line x1="215" y1="235" x2="215" y2="110" opacity="0.6" strokeDasharray="3 3" />
+                      <line x1="545" y1="235" x2="545" y2="110" opacity="0.6" strokeDasharray="3 3" />
+                      <line x1="215" y1="415" x2="215" y2="285" />
+                      <line x1="545" y1="415" x2="545" y2="285" />
                     </g>
 
-                    {/* Overhead Fiber Cable Tray */}
-                    {activeStage >= 1 && (
-                      <path 
-                        d="M210,195 L270,230 L350,185" 
-                        stroke="#0284c7" 
-                        strokeWidth="2" 
-                        strokeDasharray="4 2" 
-                        fill="none" 
-                      />
-                    )}
-
-                    <text x="110" y="290" fill="#0284c7" fontSize="9" fontFamily="monospace" fontWeight="bold">
-                      WING A: NETWORKING LAB
-                    </text>
-                  </g>
-
-                  {/* ============================================================== */}
-                  {/* ROOM 2: CYBERSECURITY OPERATIONS WING (North-East Room)        */}
-                  {/* Reveals in Stage 02+                                         */}
-                  {/* ============================================================== */}
-                  <g 
-                    opacity={activeStage >= 2 ? "1" : "0.25"} 
-                    style={{ transition: 'opacity 0.6s ease, transform 0.6s ease' }}
-                  >
-                    {/* Room Floor Boundary */}
+                    {/* Exterior Glass Curtain Facade (Transparent Sheer) */}
                     <polygon 
-                      points="350,150 500,235 390,298 240,215" 
-                      fill={activeStage >= 2 ? "#ffedd5" : "#f1efe9"} 
-                      stroke={activeStage >= 2 ? "#ea580c" : "#cbd5e1"} 
+                      points="50,325 380,505 380,355 50,175" 
+                      fill="url(#wallGlass)" 
+                      stroke="#94a3b8" 
+                      strokeWidth="1" 
+                    />
+                    <polygon 
+                      points="380,505 710,325 710,175 380,355" 
+                      fill="url(#wallGlass)" 
+                      stroke="#94a3b8" 
                       strokeWidth="1" 
                     />
 
-                    {/* Palo Alto NGFW Appliance Enclosure */}
-                    <g transform="translate(360, 190)">
-                      <path d="M0,35 L0,-25 L20,-35 L20,25 Z" fill="#7c2d12" stroke="#9a3412" strokeWidth="1" />
-                      <path d="M20,-35 L60,-15 L60,45 L20,25 Z" fill="#ea580c" stroke="#9a3412" strokeWidth="1" />
-                      <polygon points="0,-25 40,-45 60,-15 20,-35" fill="#c2410c" stroke="#9a3412" strokeWidth="1" />
+                    {/* Interior Wall Cutaways (Revealing Inside) */}
+                    <path d="M380,355 L380,470 L240,390 L240,285" stroke="#475569" strokeWidth="1.2" fill="none" />
+                    <path d="M380,355 L380,470 L520,390 L520,285" stroke="#475569" strokeWidth="1.2" fill="none" />
+                  </g>
+
+                  {/* ============================================================== */}
+                  {/* STAGE 02+: WING A — ENTERPRISE NETWORKING CORE (West Wing)      */}
+                  {/* ============================================================== */}
+                  <g 
+                    opacity={activeStage >= 2 ? "1" : "0"} 
+                    style={{ transition: 'opacity 0.6s ease' }}
+                  >
+                    {/* Floor Area Tone */}
+                    <polygon points="215,235 380,145 270,210 105,300" fill="#e0f2fe" opacity="0.6" />
+
+                    {/* 42U Server Rack 01 (Detailed Spine-Leaf Rack) */}
+                    <g transform="translate(145, 230)">
+                      {/* Left Side Panel */}
+                      <path d="M0,50 L0,-45 L30,-62 L30,33 Z" fill="url(#rackMetal)" stroke="#0f172a" strokeWidth="1.2" />
+                      {/* Front Perforated Mesh Door */}
+                      <path d="M30,-62 L85,-32 L85,60 L30,33 Z" fill="#334155" stroke="#0f172a" strokeWidth="1.2" />
+                      {/* Roof Plate */}
+                      <polygon points="0,-45 55,-77 85,-32 30,-62" fill="#475569" stroke="#0f172a" strokeWidth="1.2" />
                       
-                      {activeStage >= 2 && (
-                        <g>
-                          <circle cx="28" cy="-10" r="2.5" fill="#22c55e" />
-                          <circle cx="36" cy="-6" r="2.5" fill="#facc15" />
-                          <circle cx="44" cy="-2" r="2.5" fill="#22c55e" />
-                          <text x="25" y="-20" fill="#ffffff" fontSize="7" fontFamily="monospace" fontWeight="bold">PALO ALTO HA</text>
-                        </g>
-                      )}
+                      {/* Cisco Nexus 9300 Switch (U40-U42) */}
+                      <polygon points="34,-25 80,-1 80,15 34,-9" fill="#0284c7" stroke="#0369a1" strokeWidth="1" />
+                      <circle cx="44" cy="-14" r="2" fill="#22c55e" />
+                      <circle cx="52" cy="-10" r="2" fill="#38bdf8" />
+                      <circle cx="60" cy="-6" r="2" fill="#38bdf8" />
+                      <circle cx="68" cy="-2" r="2" fill="#22c55e" />
+                      <text x="40" y="8" fill="#ffffff" fontSize="6.5" fontFamily="monospace" fontWeight="bold">NEXUS 9300</text>
+
+                      {/* Cisco ISR 4451 Router (U32-U34) */}
+                      <polygon points="34,16 80,40 80,54 34,30" fill="#0369a1" stroke="#075985" strokeWidth="1" />
+                      <circle cx="44" cy="26" r="2" fill="#22c55e" />
+                      <circle cx="52" cy="30" r="2" fill="#22c55e" />
+                      <text x="40" y="48" fill="#ffffff" fontSize="6" fontFamily="monospace">ISR 4451-X</text>
                     </g>
 
-                    {/* Threat Radar Ring */}
-                    {activeStage >= 2 && (
-                      <ellipse cx="400" cy="240" rx="35" ry="18" fill="none" stroke="#ea580c" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.8" />
-                    )}
+                    {/* 42U Server Rack 02 (Campus Distribution Stack) */}
+                    <g transform="translate(205, 195)">
+                      <path d="M0,45 L0,-40 L25,-55 L25,30 Z" fill="#1e293b" stroke="#0f172a" strokeWidth="1.2" />
+                      <path d="M25,-55 L75,-27 L75,55 L25,30 Z" fill="#334155" stroke="#0f172a" strokeWidth="1.2" />
+                      <polygon points="0,-40 50,-68 75,-27 25,-55" fill="#475569" stroke="#0f172a" strokeWidth="1.2" />
 
-                    <text x="390" y="270" fill="#ea580c" fontSize="9" fontFamily="monospace" fontWeight="bold">
-                      WING B: CYBERSECURITY SOC
+                      {/* Catalyst 3850 PoE+ Stack */}
+                      <polygon points="28,-18 70,5 70,18 28,-5" fill="#2563eb" stroke="#1d4ed8" strokeWidth="1" />
+                      <circle cx="38" cy="-8" r="1.8" fill="#22c55e" />
+                      <circle cx="46" cy="-4" r="1.8" fill="#22c55e" />
+                      <circle cx="54" cy="0" r="1.8" fill="#facc15" />
+                    </g>
+
+                    {/* Overhead Yellow Fiber Raceway Tray */}
+                    <path 
+                      d="M210,195 L275,232 L350,190" 
+                      stroke="#facc15" 
+                      strokeWidth="3" 
+                      fill="none" 
+                    />
+                    <path 
+                      d="M210,195 L275,232 L350,190" 
+                      stroke="#0284c7" 
+                      strokeWidth="1.2" 
+                      strokeDasharray="4 2" 
+                      fill="none" 
+                    />
+
+                    <text x="125" y="300" fill="#0284c7" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
+                      ENTERPRISE NETWORKING CORE
                     </text>
                   </g>
 
                   {/* ============================================================== */}
-                  {/* ROOM 3: CCIE MENTORSHIP THEATER (South-East Room)             */}
-                  {/* Reveals in Stage 03+                                         */}
+                  {/* STAGE 03+: WING B — CYBERSECURITY OPERATIONS (North Wing)      */}
                   {/* ============================================================== */}
                   <g 
-                    opacity={activeStage >= 3 ? "1" : "0.25"} 
-                    style={{ transition: 'opacity 0.6s ease, transform 0.6s ease' }}
+                    opacity={activeStage >= 3 ? "1" : "0"} 
+                    style={{ transition: 'opacity 0.6s ease' }}
                   >
-                    {/* Room Floor Boundary */}
-                    <polygon 
-                      points="350,490 500,405 610,342 460,425" 
-                      fill={activeStage >= 3 ? "#ecfdf5" : "#f1efe9"} 
-                      stroke={activeStage >= 3 ? "#10b981" : "#cbd5e1"} 
-                      strokeWidth="1" 
-                    />
+                    {/* Floor Area Tone */}
+                    <polygon points="380,145 545,235 435,300 270,210" fill="#ffedd5" opacity="0.65" />
 
-                    {/* Lecture Auditorium Display Board & Instructor Podium */}
-                    <g transform="translate(480, 320)">
-                      {/* Big Display Screen */}
-                      <polygon points="0,0 70,-40 70,-100 0,-60" fill="#064e3b" stroke="#047857" strokeWidth="1" />
-                      {activeStage >= 3 && (
-                        <g>
-                          <line x1="10" y1="-50" x2="60" y2="-80" stroke="#34d399" strokeWidth="1.5" />
-                          <circle cx="35" cy="-65" r="4" fill="#6ee7b7" />
-                          <text x="12" y="-20" fill="#ffffff" fontSize="6.5" fontFamily="monospace">CCIE TOPOLOGY</text>
-                        </g>
-                      )}
-                      {/* Instructor Podium */}
-                      <polygon points="20,10 40,-2 40,20 20,32" fill="#047857" stroke="#065f46" strokeWidth="1" />
+                    {/* Glass Security Partitions */}
+                    <polygon points="290,220 405,285 405,230 290,165" fill="#ea580c" opacity="0.08" stroke="#ea580c" strokeWidth="1" />
+
+                    {/* Palo Alto PA-3220 HA Pair Appliance */}
+                    <g transform="translate(390, 185)">
+                      <path d="M0,40 L0,-30 L25,-45 L25,25 Z" fill="#7c2d12" stroke="#9a3412" strokeWidth="1.2" />
+                      <path d="M25,-45 L75,-17 L75,52 L25,25 Z" fill="#ea580c" stroke="#9a3412" strokeWidth="1.2" />
+                      <polygon points="0,-30 50,-58 75,-17 25,-45" fill="#c2410c" stroke="#9a3412" strokeWidth="1.2" />
+
+                      {/* Palo Alto Faceplate */}
+                      <circle cx="36" cy="-8" r="2" fill="#22c55e" />
+                      <circle cx="44" cy="-4" r="2" fill="#facc15" />
+                      <circle cx="52" cy="0" r="2" fill="#22c55e" />
+                      <text x="32" y="15" fill="#ffffff" fontSize="7" fontFamily="monospace" fontWeight="bold">PA-3220 HA</text>
+                      <text x="32" y="27" fill="#fde047" fontSize="5.5" fontFamily="monospace">ACTIVE/PASSIVE</text>
                     </g>
 
-                    <text x="470" y="440" fill="#10b981" fontSize="9" fontFamily="monospace" fontWeight="bold">
-                      WING C: CCIE MENTORSHIP
+                    {/* Security Radar Pulse Rings */}
+                    <ellipse cx="430" cy="245" rx="42" ry="22" fill="none" stroke="#ea580c" strokeWidth="1.2" strokeDasharray="4 3" opacity="0.8" />
+                    <ellipse cx="430" cy="245" rx="22" ry="11" fill="none" stroke="#ea580c" strokeWidth="1" opacity="0.5" />
+
+                    <text x="410" y="275" fill="#ea580c" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
+                      CYBERSECURITY SOC &amp; NGFW
                     </text>
                   </g>
 
                   {/* ============================================================== */}
-                  {/* ROOM 4: 24/7 STUDENT PRACTICE LAB (South-West Room)            */}
-                  {/* Reveals in Stage 04+                                         */}
+                  {/* STAGE 04+: WINGS C & D — CCIE THEATER & 24/7 STUDENT PODS      */}
                   {/* ============================================================== */}
                   <g 
-                    opacity={activeStage >= 4 ? "1" : "0.25"} 
-                    style={{ transition: 'opacity 0.6s ease, transform 0.6s ease' }}
+                    opacity={activeStage >= 4 ? "1" : "0"} 
+                    style={{ transition: 'opacity 0.6s ease' }}
                   >
-                    {/* Room Floor Boundary */}
-                    <polygon 
-                      points="200,405 350,490 200,405 90,342" 
-                      fill={activeStage >= 4 ? "#eff6ff" : "#f1efe9"} 
-                      stroke={activeStage >= 4 ? "#3b82f6" : "#cbd5e1"} 
-                      strokeWidth="1" 
-                    />
+                    {/* WING C: CCIE MENTORSHIP THEATER (East Wing) */}
+                    <polygon points="380,505 545,415 655,350 490,440" fill="#ecfdf5" opacity="0.65" />
 
-                    {/* Student Console Workstations */}
-                    <g transform="translate(160, 370)">
+                    {/* Stepped Lecture Seating Tiers */}
+                    <g transform="translate(500, 360)">
+                      {/* Tier 1 */}
+                      <polygon points="0,20 60,-15 75,-7 15,28" fill="#10b981" opacity="0.3" stroke="#059669" strokeWidth="1" />
+                      {/* Tier 2 */}
+                      <polygon points="20,10 80,-25 95,-17 35,18" fill="#10b981" opacity="0.4" stroke="#059669" strokeWidth="1" />
+                    </g>
+
+                    {/* Dual 4K Interactive Presentation Display Boards */}
+                    <g transform="translate(520, 305)">
+                      <polygon points="0,25 75,-18 75,-65 0,-22" fill="#064e3b" stroke="#047857" strokeWidth="1.5" />
+                      <line x1="12" y1="-10" x2="65" y2="-40" stroke="#34d399" strokeWidth="1.5" />
+                      <circle cx="38" cy="-25" r="3.5" fill="#6ee7b7" />
+                      <text x="8" y="10" fill="#ffffff" fontSize="6.5" fontFamily="monospace">CCIE TOPOLOGY</text>
+                    </g>
+
+                    {/* Presenter Podium */}
+                    <polygon points="485,380 505,368 505,395 485,407" fill="#047857" stroke="#065f46" strokeWidth="1" />
+                    <text x="510" y="445" fill="#10b981" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
+                      CCIE MENTORSHIP THEATER
+                    </text>
+
+                    {/* WING D: 24/7 PRACTICAL STUDENT CONSOLE LAB (South Wing) */}
+                    <polygon points="215,415 380,505 270,440 105,350" fill="#eff6ff" opacity="0.65" />
+
+                    {/* Student Configuration Pod Desks with Dual Monitors */}
+                    <g transform="translate(180, 375)">
                       {/* Pod Desk 01 */}
-                      <polygon points="0,0 40,-22 65,-8 25,14" fill="#3b82f6" stroke="#1d4ed8" strokeWidth="1" />
-                      <polygon points="0,0 25,14 25,28 0,14" fill="#1d4ed8" stroke="#1e40af" strokeWidth="1" />
-                      <polygon points="25,14 65,-8 65,6 25,28" fill="#1e40af" stroke="#172554" strokeWidth="1" />
+                      <polygon points="0,0 45,-25 75,-8 30,17" fill="#3b82f6" stroke="#1d4ed8" strokeWidth="1.2" />
+                      <polygon points="0,0 30,17 30,32 0,15" fill="#1d4ed8" stroke="#1e40af" strokeWidth="1" />
+                      <polygon points="30,17 75,-8 75,7 30,32" fill="#1e40af" stroke="#172554" strokeWidth="1" />
 
-                      {/* Monitor Screen */}
-                      <polygon points="15,-10 30,-18 30,-35 15,-27" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" />
-                      {activeStage >= 4 && (
-                        <circle cx="22" cy="-22" r="2" fill="#22c55e" />
-                      )}
+                      {/* Dual Monitor Displays */}
+                      <polygon points="18,-12 36,-22 36,-42 18,-32" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
+                      <polygon points="40, -1 58,-11 58,-31 40,-21" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
+                      <circle cx="27" cy="-27" r="1.5" fill="#22c55e" />
+                      <circle cx="49" cy="-16" r="1.5" fill="#22c55e" />
                     </g>
 
-                    <text x="120" y="415" fill="#3b82f6" fontSize="9" fontFamily="monospace" fontWeight="bold">
-                      WING D: 24/7 STUDENT PODS
+                    <text x="135" y="425" fill="#3b82f6" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
+                      24×7 STUDENT CONSOLE PODS
                     </text>
                   </g>
 
                   {/* ============================================================== */}
-                  {/* STAGE 05 CLIMAX: INTERCONNECTED ECOSYSTEM PULSE BEAMS          */}
+                  {/* STAGE 05+: COMPLETE ACADEMY & CONVERGENCE BEAMS               */}
                   {/* ============================================================== */}
                   {activeStage >= 5 && (
-                    <g stroke="#0b63e5" strokeWidth="2" strokeDasharray="4 3" opacity="0.9">
-                      {/* Central Convergence Hub */}
-                      <circle cx="350" cy="320" r="14" fill="#0b63e5" fillOpacity="0.15" stroke="#0b63e5" strokeWidth="2" />
-                      <circle cx="350" cy="320" r="5" fill="#0b63e5" />
-                      
-                      {/* Beams connecting all 4 wings */}
-                      <line x1="200" y1="230" x2="350" y2="320" />
-                      <line x1="420" y1="220" x2="350" y2="320" stroke="#ea580c" />
-                      <line x1="510" y1="350" x2="350" y2="320" stroke="#10b981" />
-                      <line x1="200" y1="390" x2="350" y2="320" stroke="#3b82f6" />
+                    <g>
+                      {/* Central Data Convergence Core Hub */}
+                      <circle cx="380" cy="325" r="16" fill="#0b63e5" fillOpacity="0.15" stroke="#0b63e5" strokeWidth="2" />
+                      <circle cx="380" cy="325" r="6" fill="#0b63e5" />
+                      <circle cx="380" cy="325" r="2.5" fill="#ffffff" />
+
+                      {/* Optical Pulse Beams Interconnecting All 4 Wings */}
+                      <g stroke="#0b63e5" strokeWidth="2.5" strokeDasharray="5 3" opacity="0.9">
+                        <line x1="210" y1="230" x2="380" y2="325" />
+                        <line x1="450" y1="220" x2="380" y2="325" stroke="#ea580c" />
+                        <line x1="550" y1="360" x2="380" y2="325" stroke="#10b981" />
+                        <line x1="225" y1="395" x2="380" y2="325" stroke="#3b82f6" />
+                      </g>
+
+                      {/* Academy Badge Tag */}
+                      <rect x="290" y="30" width="180" height="26" rx="4" fill="#182026" stroke="#0b63e5" strokeWidth="1" />
+                      <text x="380" y="47" fill="#ffffff" fontSize="8.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle">
+                        I-MEDITA TECHNOLOGY ACADEMY
+                      </text>
                     </g>
                   )}
-
-                  {/* Central Dimensional Callout */}
-                  <line x1="50" y1="340" x2="350" y2="510" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
-                  <text x="170" y="450" fill="#64748b" fontSize="8" fontFamily="monospace">
-                    5,000+ SQ. FT. DATACENTER ACADEMY
-                  </text>
                 </svg>
-
-                {/* Made Good Signature: Corner Photo Cutaway with FIG. Label */}
-                <div className={styles.cornerPhotoCutaway}>
-                  <div className={styles.cutawayImgWrapper}>
-                    <img 
-                      src={current.photo} 
-                      alt={current.photoCaption} 
-                      className={styles.cutawayImg} 
-                    />
-                  </div>
-                  <div className={styles.cutawayMeta}>
-                    <span className={styles.cutawayFig}>{current.fig}</span>
-                    <span className={styles.cutawayCaption}>{current.photoCaption}</span>
-                  </div>
-                </div>
-
               </div>
 
             </div>
@@ -465,7 +514,7 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
 
         </div>
 
-        {/* Bottom Stepper Bar (Made Good Dash Segments) */}
+        {/* Bottom Stepper Progress Bar */}
         <div className={styles.bottomStepperBar}>
           <div className={styles.stepperTracks}>
             {stages.map((st, idx) => (
@@ -474,7 +523,7 @@ export function AboutEcosystemBuilder({ onOpenDemo }) {
                 type="button"
                 onClick={() => jumpToStage(idx)}
                 className={`${styles.stepBtn} ${idx === activeStage ? styles.stepBtnActive : ''} ${idx < activeStage ? styles.stepBtnPassed : ''}`}
-                aria-label={`Jump to ${st.fig}`}
+                aria-label={`Jump to stage ${st.number}`}
               >
                 <div className={styles.stepProgressTrack}>
                   <div className={styles.stepProgressFill} />

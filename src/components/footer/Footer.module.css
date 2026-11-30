@@ -1,191 +1,210 @@
+/* ==========================================================================
+   MODERNIZED EDITORIAL FOOTER
+   Clean hierarchy, readable typography, generous spacing, zero SEO clutter
+   Palette: Deep Charcoal (#12161c), Warm Slate (#94a3b8), Accent (#0b63e5)
+   ========================================================================== */
+
 .footerRoot {
   width: 100%;
-  background-color: #161616;
-  color: #a3a3a3;
-  padding: 4.5rem 1.5rem 3rem;
+  background-color: #0f141c;
+  color: #94a3b8;
+  padding: 5.5rem 2rem 3rem 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footerContainer {
-  max-width: 1200px;
+  max-width: 1360px;
   margin: 0 auto;
 }
 
-/* --- Top Tier --- */
-.topTier {
+/* Top Brand & Contact Row */
+.brandRow {
   display: grid;
-  grid-template-columns: 2fr 1.2fr 1.4fr 1.4fr 1.6fr;
-  gap: 2rem;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem;
   align-items: start;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   margin-bottom: 3.5rem;
 }
 
-@media (max-width: 1024px) {
-  .topTier {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .topTier {
-    grid-template-columns: 1fr;
-  }
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .logoImg {
-  max-width: 170px;
+  max-width: 180px;
   height: auto;
   display: block;
 }
 
-.linkCol {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+.brandTagline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-width: 480px;
+  margin: 0;
 }
 
-.topLink {
-  color: #d4d4d4;
-  font-size: 0.85rem;
-  text-decoration: none;
-  transition: color 150ms ease;
-  width: fit-content;
-}
-
-.topLink:hover {
-  color: #ffffff;
-}
-
-/* App Buttons */
 .appCol {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  gap: 0.85rem;
 }
 
-@media (max-width: 1024px) {
-  .appCol {
-    align-items: flex-start;
-  }
+.appLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  text-transform: uppercase;
 }
 
-.appButtonGroup {
+.appButtonsRow {
   display: flex;
-  flex-direction: column;
-  width: 180px;
-  border: 1px solid #404040;
-  border-radius: 6px;
-  overflow: hidden;
+  gap: 0.85rem;
 }
 
 .appBtn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.65rem 0.75rem;
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 600;
+  gap: 0.6rem;
+  padding: 0.6rem 1.15rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
   text-decoration: none;
-  background-color: transparent;
-  transition: background-color 150ms ease;
-}
-
-.appBtn:first-child {
-  border-bottom: 1px solid #404040;
+  transition: all 0.2s ease;
 }
 
 .appBtn:hover {
-  background-color: #262626;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #38bdf8;
+  color: #ffffff;
 }
 
-/* Divider */
-.divider {
-  width: 100%;
-  height: 1px;
-  background-color: #262626;
-  margin-bottom: 3.5rem;
+/* 4-Column Organized Navigation */
+.navGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3rem;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 3rem;
 }
 
-/* --- Bottom Tier --- */
-.bottomTier {
+.navCol {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  margin-bottom: 3.5rem;
+  gap: 1rem;
 }
 
-.categoryBlock {
+.colHeading {
+  font-family: 'Newsreader', 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+}
+
+.linksList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.categoryTitle {
-  font-size: 0.925rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0;
-}
-
-.inlineLinksList {
-  font-size: 0.8rem;
-  line-height: 1.8;
-  color: #737373;
-}
-
-.inlineLink {
-  color: #8c8c8c;
+.navLink {
+  color: #94a3b8;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.4;
   text-decoration: none;
-  transition: color 150ms ease;
+  transition: color 0.15s ease;
+  width: fit-content;
 }
 
-.inlineLink:hover {
-  color: #ffffff;
-  text-decoration: underline;
+.navLink:hover {
+  color: #38bdf8;
 }
 
-.separator {
-  color: #525252;
-  margin: 0 0.5rem;
-  user-select: none;
-}
-
-/* Footer Base */
+/* Bottom Footer Base (Address & Copyright) */
 .footerBase {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 0.35rem;
-  padding-top: 1rem;
+  justify-content: space-between;
+  gap: 2rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.6;
 }
 
-.addressHeading {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 0.2rem;
-}
-
-.addressLine {
-  font-size: 0.8rem;
-  color: #d4d4d4;
+.addressText {
   margin: 0;
-  line-height: 1.5;
+  max-width: 540px;
 }
 
-.copyrightNotice {
+.addressText strong {
+  color: #cbd5e1;
+}
+
+.copyrightText {
+  margin: 0;
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
-  color: #ffffff;
-  font-weight: 600;
-  margin-top: 0.75rem;
 }
 
+/* Responsive */
+@media (max-width: 1024px) {
+  .brandRow {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .appCol {
+    align-items: flex-start;
+  }
+  
+  .navGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+  
+  .footerBase {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .copyrightText {
+    text-align: left;
+  }
+}
 
 @media (max-width: 640px) {
   .footerRoot {
-    padding: 3rem 1rem 2rem;
+    padding: 4rem 1.25rem 2.5rem 1.25rem;
+  }
+  
+  .navGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .appButtonsRow {
+    flex-direction: column;
+    width: 100%;
   }
 }

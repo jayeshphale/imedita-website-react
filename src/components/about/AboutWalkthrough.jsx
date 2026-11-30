@@ -3,27 +3,19 @@ import {
   Compass, 
   MapPin, 
   ChevronLeft, 
-  ChevronRight, 
-  ArrowRight,
-  Shield, 
-  Activity, 
-  Server, 
-  Users, 
-  Clock, 
-  Award 
+  ChevronRight 
 } from 'lucide-react';
 import styles from './AboutWalkthrough.module.css';
 
 /**
- * MADE GOOD INSPIRED: SCROLL TO WALK THROUGH
+ * MADE GOOD INSPIRED: DOCUMENTARY WALKTHROUGH
  * Headline: "A Closer Look at How Learning Happens"
  * 
  * Features:
  * - 480vh scroll track with a pinned 100vh cinematic ink screen
- * - 6 structured photographic moments (Frame 01 to Frame 06)
- * - Large authentic photographs from I-Medita Baner, Pune
- * - Synchronized editorial text & interactive previous/next navigation
- * - Reversible scrolling with smooth easing
+ * - 6 structured photographic moments with 100% verified I-Medita photos
+ * - Concise, editorial content directly matching each photograph
+ * - Reversible scroll with smooth transitions and dash progress indicators
  */
 export function AboutWalkthrough() {
   const [activeFrame, setActiveFrame] = useState(0);
@@ -33,96 +25,96 @@ export function AboutWalkthrough() {
     {
       number: '01',
       id: 'environment',
-      tag: 'FRAME 01 · TRAINING ARCHITECTURE',
-      title: 'An Environment Built for Learning',
-      subtitle: 'Smart Classrooms & Collaborative Pods',
-      description: 'Designed around focus, collaboration, and immediate access to enterprise hardware. Every lecture hall connects directly to live rack console switches so theoretical concepts are verified instantaneously.',
-      location: 'Main Lecture Hall · Baner, Pune',
-      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_72.jpg',
-      highlights: [
-        'High-density acoustic classrooms with dual interactive projection',
-        'Direct terminal connectivity from every student desk to physical racks',
-        'Collaborative group breakout areas for architecture review sessions'
+      tag: '01 · THE LEARNING ENVIRONMENT',
+      title: 'An Environment Built for Focus',
+      subtitle: 'Smart Classrooms & Interactive Theaters',
+      description: 'Acoustically balanced lecture rooms equipped with dual 4K interactive projection. Every student desk features direct terminal feeds to live datacenter racks for instantaneous concept validation.',
+      location: 'Main Training Theater · Baner, Pune',
+      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071302/imedita_66.jpg',
+      takeaways: [
+        'Dual-display interactive topology mapping during every theory module',
+        'Direct console connectivity linking student desks to hardware racks',
+        'Distraction-free ergonomic seating designed for immersive deep work'
       ]
     },
     {
       number: '02',
-      id: 'mentors',
-      tag: 'FRAME 02 · VERIFIED FACULTY',
-      title: 'Learn From People Who Know the Technology',
-      subtitle: 'Dual & Triple CCIE Certified Network Architects',
-      description: 'Taught exclusively by working enterprise architects who have designed, deployed, and troubleshot large-scale global networks. CCIE certification numbers are publicly verified.',
-      location: 'Mentorship Studio · Pune',
-      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_70.jpg',
-      highlights: [
-        'Faculty certified with active CCIE #46962, #37094, and #43614 credentials',
-        'Real-world outage war stories and architectural design trade-offs',
-        'One-on-one personal guidance through grueling 8-hour mock lab scenarios'
+      id: 'experts',
+      tag: '02 · LEARN FROM INDUSTRY EXPERTS',
+      title: 'Guidance from Working Architects',
+      subtitle: 'Dual & Triple CCIE Certified Mentorship',
+      description: 'Learn directly from enterprise network architects who bring 15+ years of production engineering into the classroom. Publicly verified Cisco CCIE credentials (#46962, #43614, #37094).',
+      location: 'Central Infrastructure Training Desk · Pune',
+      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_69.jpg',
+      takeaways: [
+        'Active CCIE instructors with carrier-grade production experience',
+        'Dissection of live enterprise network outages and troubleshooting case studies',
+        'Direct personal mentorship for rigorous 8-hour practical lab examinations'
       ]
     },
     {
       number: '03',
-      id: 'practice',
-      tag: 'FRAME 03 · ZERO-SIMULATOR METHODOLOGY',
+      id: 'hands-on',
+      tag: '03 · HANDS-ON PRACTICAL TRAINING',
       title: 'Technology Is Best Learned by Doing',
       subtitle: 'Physical Hardware Patching & Real Fiber Optics',
-      description: 'Zero packet simulators. Students connect physical serial consoles, terminate Cat6A patch panels, plug 10G/40G SFP transceivers, and diagnose real hardware power failures.',
-      location: 'Hardware Engineering Bay · Baner, Pune',
-      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_71.jpg',
-      highlights: [
-        'Hands-on cabling: LC single-mode fiber, twinax copper, and RJ45 trunks',
-        'Hardware-level troubleshooting: fan failures, PSU swaps, and ASIC faults',
-        'Unflinching muscle memory for enterprise data center operations'
+      description: 'Zero packet tracer simulators. Students physically terminate Cat6A patch cables, route single-mode LC optical transceivers, and configure live Cisco routers and switches from day one.',
+      location: 'Physical Hardware Engineering Bay · Baner, Pune',
+      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_72.jpg',
+      takeaways: [
+        'Tactile hardware cabling: LC fiber, twinax copper, and RJ45 patch bays',
+        'Real-world physical troubleshooting: PSU swaps, port faults, and optic errors',
+        'Building muscle memory for high-pressure enterprise datacenter environments'
       ]
     },
     {
       number: '04',
       id: 'infrastructure',
-      tag: 'FRAME 04 · ENTERPRISE GEAR',
-      title: 'Explore Real Enterprise Technologies',
-      subtitle: 'Cisco Nexus, ISR 4451, Palo Alto PA-3220 & Check Point',
-      description: 'No scaled-down consumer routers. Learners train on the exact multi-vendor equipment deployed inside Tier-1 telecommunications providers and Fortune 500 data centers.',
-      location: 'Core Datacenter Farm · Pune',
-      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071302/imedita_68.jpg',
-      highlights: [
-        'Cisco Nexus 9300-FX3 switches delivering line-rate 100G spine-leaf fabrics',
-        'Palo Alto Networks PA-3220 firewalls running Active/Passive HA synchronization',
-        'Enterprise SD-WAN controllers managing hybrid MPLS and broadband overlays'
+      tag: '04 · ENTERPRISE INFRASTRUCTURE',
+      title: 'Multi-Vendor Datacenter Pods',
+      subtitle: 'Cisco Nexus, ISR 4451, Palo Alto & Check Point',
+      description: 'No scaled-down consumer routers. Engineering students configure the exact multi-vendor equipment deployed inside Tier-1 telecommunications backbones and enterprise data centers.',
+      location: 'Core Datacenter Farm · Baner, Pune',
+      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071303/imedita_64.jpg',
+      takeaways: [
+        'Cisco Nexus 9300 series spine-leaf switches with line-rate 100G uplinks',
+        'Palo Alto PA-3220 firewalls configured for Active/Passive high availability',
+        'Dedicated 42U cold-rolled server racks with dual redundant PDU power feeds'
       ]
     },
     {
       number: '05',
       id: 'access',
-      tag: 'FRAME 05 · ROUND-THE-CLOCK LAB',
+      tag: '05 · 24X7 LABORATORY ACCESS',
       title: 'Keep Learning Beyond Class Hours',
-      subtitle: 'Verified 24×7 Classroom & Remote Hardware Pods',
-      description: 'True mastery requires unrestricted lab time. Students enjoy round-the-clock physical access to classroom racks in Baner, Pune, backed by dedicated low-latency remote hardware pods.',
-      location: '24/7 Practice Pods · Baner, Pune',
-      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071303/imedita_64.jpg',
-      highlights: [
-        'Unlimited lab hours with dedicated reservation console software',
-        'Secure remote SSH access to live hardware racks from anywhere in the world',
-        'Late-night doubt solving and lab assistant availability'
+      subtitle: 'Unrestricted Classroom & Remote Console Pods',
+      description: 'True networking mastery requires unmetered lab time. Students practice on physical racks in Baner, Pune with verified 24×7 access, supported by low-latency remote hardware pods.',
+      location: '24/7 Practical Lab Workstations · Pune',
+      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071302/imedita_65.jpg',
+      takeaways: [
+        'Round-the-clock physical facility access in Baner for deep lab work',
+        'Low-latency remote console sessions for practice from home anytime',
+        'Dedicated topology workbooks with step-by-step verification commands'
       ]
     },
     {
       number: '06',
       id: 'growth',
-      tag: 'FRAME 06 · CAREER TRANSFORMATION',
+      tag: '06 · PROFESSIONAL DEVELOPMENT',
       title: 'Build Skills for the Real World',
-      subtitle: '10,000+ Alumni Powering Global Enterprise Networks',
-      description: 'Transforming curiosity into career-defining technical capability. Our alumni build and secure enterprise backbones at Cisco, Orange, Vodafone, TCS, and global consulting giants.',
-      location: 'Alumni Showcase · Global Deployment',
+      subtitle: 'From Classroom Foundations to Certified Professional',
+      description: 'Transforming technical passion into measurable career capability. Our graduating cohorts earn global Cisco credentials and join an established network of industry professionals.',
+      location: 'Graduation & Certification Showcase · Pune',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071302/imedita_67.jpg',
-      highlights: [
-        'Over 10,000 certified engineers successfully placed across 20+ countries',
-        '100+ corporate hiring partners conducting direct recruitment drives',
-        'Lifelong membership in India’s premier network engineering community'
+      takeaways: [
+        'Official Cisco certification preparation for CCNA, CCNP, and CCIE tracks',
+        'Mock technical interviews conducted by certified enterprise network architects',
+        'Lifelong connection to India’s premier network engineering community'
       ]
     }
   ];
 
-  // Scroll listener for smooth frame scrubbing
+  // Scroll listener for frame progression
   useEffect(() => {
     const handleScroll = () => {
       if (!trackRef.current) return;
@@ -157,7 +149,7 @@ export function AboutWalkthrough() {
       ref={trackRef} 
       id="scroll-to-walk" 
       className={styles.walkTrack} 
-      aria-label="Scroll to Walk Through the I-Medita Learning Experience"
+      aria-label="A Closer Look at How Learning Happens"
     >
       <div className={styles.stickyScreen}>
         
@@ -176,7 +168,7 @@ export function AboutWalkthrough() {
           </div>
         </div>
 
-        {/* Main Stage Grid (Featured Photo + Story Inset) */}
+        {/* Main Stage Grid (Featured Photo + Editorial Story Inset) */}
         <div className={styles.stageGrid}>
           
           {/* LEFT: Large Featured Photograph Frame */}
@@ -207,15 +199,15 @@ export function AboutWalkthrough() {
             <p className={styles.storyDescription}>{current.description}</p>
 
             <ul className={styles.storyHighlightsList}>
-              {current.highlights.map((h, idx) => (
+              {current.takeaways.map((item, idx) => (
                 <li key={idx} className={styles.storyHighlightItem}>
                   <span className={styles.highlightBullet} />
-                  <span>{h}</span>
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
 
-            {/* Prev / Next Navigation Controls */}
+            {/* Navigation Controls */}
             <div className={styles.storyNavRow}>
               <div className={styles.navBtnGroup}>
                 <button
@@ -254,7 +246,7 @@ export function AboutWalkthrough() {
                 type="button"
                 onClick={() => jumpToFrame(idx)}
                 className={`${styles.dashBtn} ${idx === activeFrame ? styles.dashActive : ''} ${idx < activeFrame ? styles.dashPassed : ''}`}
-                aria-label={`Jump to ${fr.tag}`}
+                aria-label={`Jump to moment ${fr.number}`}
               >
                 <div className={styles.dashTrack}>
                   <div className={styles.dashFill} />

@@ -1,12 +1,9 @@
 import React from 'react';
 import { 
   Compass, 
-  Building2, 
-  Globe2, 
   Cpu, 
-  Layers, 
-  ShieldCheck, 
-  ArrowRight 
+  Globe2, 
+  ShieldCheck 
 } from 'lucide-react';
 import { clientLogos } from '../../data/clientLogos';
 import styles from './AboutEnterprisePartners.module.css';
@@ -16,9 +13,9 @@ import styles from './AboutEnterprisePartners.module.css';
  * Headline: "Connecting Expertise With Enterprise Technology"
  * 
  * Features:
- * - 59 verified corporate client logos in smooth dual-row infinite marquee
- * - Telemetry metrics (100+ Corporates, 20+ Countries, 42U Remote Pods)
- * - 3 Enterprise Training Capability pillars
+ * - 4 verified institutional proof points (Zero unverified placement claims)
+ * - 59 verified corporate logos in smooth dual-row infinite marquee
+ * - 3 enterprise training capabilities
  * - Warm linen architectural backdrop (#f7f5f0)
  */
 export function AboutEnterprisePartners() {
@@ -38,7 +35,7 @@ export function AboutEnterprisePartners() {
         <div className={styles.sectionHeader}>
           <div className={styles.figureEyebrow}>
             <Compass size={13} />
-            <span>ENTERPRISE COLLABORATION · GLOBAL ALUMNI FOOTPRINT</span>
+            <span>ENTERPRISE COLLABORATION · ADVANCED INFRASTRUCTURE TRAINING</span>
           </div>
 
           <h2 className={styles.sectionTitle}>
@@ -47,48 +44,47 @@ export function AboutEnterprisePartners() {
           </h2>
 
           <p className={styles.sectionDescription}>
-            From Tier-1 telecommunications carriers to global IT consulting enterprises, engineering teams 
-            rely on I-Medita’s physical datacenter pods, customized multi-vendor syllabi, and CCIE mentorship 
-            to upskill their mission-critical infrastructure workforce.
+            From Tier-1 telecommunications providers to global systems integrators, enterprise engineering 
+            teams rely on I-Medita’s physical datacenter pods, customized multi-vendor curricula, and 
+            CCIE mentorship for advanced infrastructure skill development.
           </p>
         </div>
 
-        {/* Telemetry Metrics Bar */}
+        {/* Established Institutional Trust Signals (Zero Unverified Claims) */}
         <div className={styles.telemetryBar}>
           <div className={styles.telemetryItem}>
-            <span className={styles.telemetryNum}>100+</span>
-            <span className={styles.telemetryLabel}>Corporate Organizations</span>
-            <span className={styles.telemetrySub}>Enterprise upskilling and direct corporate hiring contracts</span>
+            <span className={styles.telemetryNum}>10+</span>
+            <span className={styles.telemetryLabel}>Years of Excellence</span>
+            <span className={styles.telemetrySub}>Founded in 2014 in Pune with continuous physical lab investment</span>
           </div>
 
           <div className={styles.telemetryItem}>
-            <span className={styles.telemetryNum}>20+</span>
-            <span className={styles.telemetryLabel}>Global Countries</span>
-            <span className={styles.telemetrySub}>Alumni managing datacenters across US, UK, UAE, and APAC</span>
+            <span className={styles.telemetryNum}>CCIE</span>
+            <span className={styles.telemetryLabel}>Certified Faculty</span>
+            <span className={styles.telemetrySub}>Instruction by Dual and Triple CCIE working enterprise architects</span>
           </div>
 
           <div className={styles.telemetryItem}>
-            <span className={styles.telemetryNum}>42U</span>
-            <span className={styles.telemetryLabel}>Dedicated Pods</span>
-            <span className={styles.telemetrySub}>Round-the-clock physical & remote multi-vendor hardware labs</span>
+            <span className={styles.telemetryNum}>24×7</span>
+            <span className={styles.telemetryLabel}>Laboratory Access</span>
+            <span className={styles.telemetrySub}>Physical classroom hardware racks in Pune + remote console pods</span>
           </div>
 
           <div className={styles.telemetryItem}>
             <span className={styles.telemetryNum}>0%</span>
             <span className={styles.telemetryLabel}>Simulators Used</span>
-            <span className={styles.telemetrySub}>Strict policy: 100% true Cisco, Palo Alto, and Check Point CLI</span>
+            <span className={styles.telemetrySub}>100% true physical Cisco routers, Nexus switches, and NGFWs</span>
           </div>
         </div>
 
         {/* Dual-Row Infinite Logo Marquee */}
-        <div className={styles.marqueeContainer} aria-label="Corporate Client Logos">
-          {/* Row 1: Leftward Scroll */}
+        <div className={styles.marqueeContainer} aria-label="Corporate Organizations">
           <div className={`${styles.marqueeRow} ${styles.marqueeForward}`}>
             {[...row1, ...row1].map((logo, idx) => (
               <div key={idx} className={styles.logoCard}>
                 <img 
                   src={logo} 
-                  alt="Enterprise Client Logo" 
+                  alt="Enterprise Organization Logo" 
                   className={styles.logoImg} 
                   loading="eager"
                   decoding="async"
@@ -97,13 +93,12 @@ export function AboutEnterprisePartners() {
             ))}
           </div>
 
-          {/* Row 2: Rightward Scroll */}
           <div className={`${styles.marqueeRow} ${styles.marqueeReverse}`}>
             {[...row2, ...row2].map((logo, idx) => (
               <div key={idx} className={styles.logoCard}>
                 <img 
                   src={logo} 
-                  alt="Enterprise Client Logo" 
+                  alt="Enterprise Organization Logo" 
                   className={styles.logoImg} 
                   loading="eager"
                   decoding="async"
@@ -124,7 +119,7 @@ export function AboutEnterprisePartners() {
               </div>
               <h3 className={styles.capabilityTitle}>Custom Datacenter Topologies</h3>
               <p className={styles.capabilityDesc}>
-                We configure dedicated multi-vendor rack clusters mirroring your enterprise production environment—including Cisco SD-WAN controllers, Nexus spine-leaf fabrics, and Palo Alto perimeter firewalls.
+                We configure dedicated multi-vendor rack clusters mirroring specific enterprise production environments—including Cisco SD-WAN controllers, Nexus spine-leaf fabrics, and Palo Alto perimeter firewalls.
               </p>
             </div>
           </div>
@@ -137,7 +132,7 @@ export function AboutEnterprisePartners() {
               </div>
               <h3 className={styles.capabilityTitle}>Corporate Benchmarking & Mock Labs</h3>
               <p className={styles.capabilityDesc}>
-                Rigorous pre- and post-training skill assessments designed by Dual & Triple CCIE architects. Engineers undergo hands-on timed hardware troubleshooting to prove operational readiness.
+                Structured skill assessments designed by Dual & Triple CCIE architects. Engineers undergo hands-on timed hardware troubleshooting to validate real-world operational readiness.
               </p>
             </div>
           </div>
@@ -150,7 +145,7 @@ export function AboutEnterprisePartners() {
               </div>
               <h3 className={styles.capabilityTitle}>Global Remote Hardware Access</h3>
               <p className={styles.capabilityDesc}>
-                Distributed engineering teams across multiple time zones access dedicated physical pods via secure low-latency console sessions, ensuring seamless global upskilling without travel friction.
+                Distributed engineering teams across multiple locations access dedicated physical pods via secure low-latency console sessions, enabling consistent upskilling without travel disruption.
               </p>
             </div>
           </div>

@@ -6,24 +6,26 @@ import {
   PhoneCall, 
   MessageSquare, 
   CheckCircle2, 
-  Star 
+  Star,
+  MapPin
 } from 'lucide-react';
 import styles from './AboutClosingStory.module.css';
 
 /**
  * MADE GOOD INSPIRED: ABOUT CLOSING STORY & CAREER LAUNCHPAD
- * Headline: "Your Journey Into the World of Technology Starts Here."
+ * Headline: "Build Your Future in Technology."
+ * Supporting copy: "Discover professional training, expert guidance and practical learning experiences at I-Medita."
  * 
  * Features:
- * - Selective cinematic deep navy enclosure (#0e1724) on warm linen background
- * - Direct admissions desk contact options (+91 8750004411 and WhatsApp)
- * - Verified public ratings (4.9/5 from 11,200+ reviews)
+ * - Architectural deep navy enclosure (#0e1724) on warm linen background
+ * - Clear contact channels (direct admissions desk + instant WhatsApp)
+ * - Established trust signals (zero unverified claims)
  */
 export function AboutClosingStory({ onOpenDemo }) {
   return (
     <section 
       className={styles.closingSection} 
-      aria-label="Start Your Technology Career Journey"
+      aria-label="Build Your Future in Technology"
     >
       <div className={styles.container}>
         <div className={styles.navyEnclosure}>
@@ -36,18 +38,18 @@ export function AboutClosingStory({ onOpenDemo }) {
             <div className={styles.narrativeCol}>
               <div className={styles.figureEyebrow}>
                 <Compass size={13} />
-                <span>FINAL BRAND STORY · YOUR TECHNOLOGY CAREER LAUNCHPAD</span>
+                <span>FINAL BRAND CHAPTER · YOUR TECHNOLOGY CAREER LAUNCHPAD</span>
               </div>
 
               <h2 className={styles.heading}>
-                Your Journey Into the <br />
-                World of Technology <br />
-                <em>Starts Here.</em>
+                Build Your Future <br />
+                <em>In Technology.</em>
               </h2>
 
               <p className={styles.description}>
-                Learn from experts, gain practical experience and take the next step in your technology journey with I-Medita. 
-                Whether starting from networking foundations or mastering multi-cloud security, our physical datacenter labs in Baner, Pune are ready for you.
+                Discover professional training, expert guidance and practical learning experiences at I-Medita. 
+                Whether building foundational networking knowledge or mastering multi-cloud security, 
+                our physical datacenter laboratories in Baner, Pune are ready for you.
               </p>
 
               {/* Action Buttons */}
@@ -81,7 +83,7 @@ export function AboutClosingStory({ onOpenDemo }) {
                 <span>•</span>
                 <div className={styles.trustItem}>
                   <CheckCircle2 size={14} className={styles.checkIcon} />
-                  <span>Direct CCIE Architect Q&A</span>
+                  <span>Direct CCIE Architect Q&amp;A</span>
                 </div>
                 <span>•</span>
                 <div className={styles.trustItem}>
@@ -96,11 +98,11 @@ export function AboutClosingStory({ onOpenDemo }) {
               <div className={styles.counselorHeader}>
                 <div className={styles.ratingRow}>
                   <Star size={13} fill="#facc15" />
-                  <span>4.9 / 5.0 RATING · 11,200+ PUBLIC REVIEWS</span>
+                  <span>PREMIER CISCO &amp; SECURITY TRAINING ACADEMY</span>
                 </div>
                 <h3 className={styles.counselorTitle}>Connect with an Advisor</h3>
                 <p className={styles.counselorDesc}>
-                  Need guidance on curriculum syllabus, upcoming batch schedules, or fee plans? Our certified education counselors are here to help.
+                  Need guidance on course curriculum, upcoming batch schedules, or fee plans? Our certified education counselors are here to help.
                 </p>
               </div>
 
@@ -129,6 +131,11 @@ export function AboutClosingStory({ onOpenDemo }) {
                   <span className={styles.optionValue}>Chat with Counselor</span>
                 </div>
               </a>
+
+              <div className={styles.locationSnippet}>
+                <MapPin size={14} className={styles.locationIcon} />
+                <span>3rd Floor, Aditi Samruddhi Building, Baner Road, Baner, Pune</span>
+              </div>
             </div>
 
           </div>
