@@ -126,7 +126,7 @@ export function AboutWhyChoose({ onOpenDemo }) {
 
           <h2 className={styles.sectionHeading}>
             Why Professionals Choose I-Medita <br />
-            <span className={styles.headingItalic}>The Decisive Architectural Difference.</span>
+            <span className={styles.gradientAccent}>The Decisive Architectural Difference.</span>
           </h2>
 
           <p className={styles.sectionDescription}>
