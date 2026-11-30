@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Sparkles, 
-  ArrowUpRight, 
   ArrowRight, 
   Users, 
   ChevronRight, 
@@ -12,21 +11,23 @@ import {
   CheckCircle2,
   Play,
   ShieldCheck,
+  Star,
   Activity,
+  Layers,
+  MapPin,
   Cpu,
-  MapPin
+  BadgeCheck
 } from 'lucide-react';
 import styles from './AboutHero.module.css';
 
 /**
- * GRAND CORPORATE ABOUT HERO
- * Matches the website's signature Deep Obsidian Tech Design System:
- * - Deep Obsidian Slate Canvas (#0b0f19)
- * - Atmospheric Radial Aurora Glow & Concentric Rotating Orbit Rings
- * - Monumental Two-Tone Headline with Vivid Cyan-Blue Highlights
- * - Commanding Visual Showcase with Real I-Medita Datacenter Infrastructure
- * - Layered Floating Glass Telemetry Badges & Floating Tech Particles
- * - Instant Scroll Actions to Virtual Lab, CCIE Mentors, & Free Demo
+ * REFINED MODERN PROFESSIONAL ABOUT HERO
+ * Designed to feel like a true enterprise hero section:
+ * - Expansive proportions with generous breathing room
+ * - Modern typography with clean Title Case and vivid royal blue gradient
+ * - Large, cinematic physical hardware lab visual (Baner, Pune) with glassmorphic telemetry
+ * - Integrated 4-pillar institutional metrics dock at the base of the hero
+ * - Subtle ambient tech lighting, floating bubbles, and radar pulses
  */
 export function AboutHero({ onOpenDemo }) {
   const scrollToSection = (id) => {
@@ -43,22 +44,28 @@ export function AboutHero({ onOpenDemo }) {
   return (
     <section className={styles.heroSection} aria-label="About I-Medita Corporate Hero">
       
-      {/* 1. ATMOSPHERIC BACKGROUND GRAPHICS & VECTOR ORBITS */}
-      <div className={styles.radialGlow} aria-hidden="true" />
-      <div className={styles.gridOverlay} aria-hidden="true" />
-      <div className={styles.orbitInner} aria-hidden="true" />
-      <div className={styles.orbitOuter} aria-hidden="true" />
+      {/* Ambient Modern Atmosphere */}
+      <div className={styles.meshGlow} aria-hidden="true" />
+      <div className={styles.blueprintGrid} aria-hidden="true" />
 
-      {/* Floating Glowing Tech Dots */}
-      <div className={styles.ambientDots} aria-hidden="true">
-        <span className={`${styles.glowingDot} ${styles.dotBlue}`} />
-        <span className={`${styles.glowingDot} ${styles.dotCyan}`} />
-        <span className={`${styles.glowingDot} ${styles.dotEmerald}`} />
+      {/* Floating Ambient Tech Bubbles (Requested by user) */}
+      <div className={styles.ambientAtmosphere} aria-hidden="true">
+        <div className={`${styles.glowOrb} ${styles.glowOrb1}`} />
+        <div className={`${styles.glowOrb} ${styles.glowOrb2}`} />
+        <div className={`${styles.techBubble} ${styles.bubble1}`} />
+        <div className={`${styles.techBubble} ${styles.bubble2}`} />
+        <div className={`${styles.techBubble} ${styles.bubble3}`} />
+        <div className={`${styles.radarPulse} ${styles.pulseLeft}`}>
+          <span className={styles.pulseRing} />
+        </div>
+        <div className={`${styles.radarPulse} ${styles.pulseRight}`}>
+          <span className={styles.pulseRing} />
+        </div>
       </div>
 
       <div className={styles.container}>
         
-        {/* Breadcrumb Navigation (Subtle Translucent Pill) */}
+        {/* Breadcrumb Navigation */}
         <nav className={styles.breadcrumbNav} aria-label="Breadcrumb">
           <ol className={styles.breadcrumbList}>
             <li className={styles.breadcrumbItem}>
@@ -76,43 +83,44 @@ export function AboutHero({ onOpenDemo }) {
           </ol>
         </nav>
 
-        {/* Two-Column Grid */}
-        <div className={styles.heroGrid}>
+        {/* Primary Two-Column Hero Stage */}
+        <div className={styles.heroMainStage}>
           
-          {/* LEFT COLUMN: Monumental Typography & Authoritative Identity */}
+          {/* LEFT: Authoritative Brand Headline & CTAs */}
           <div className={styles.contentCol}>
             
-            {/* Pill Eyebrow Badge */}
+            {/* Chic Eyebrow Badge */}
             <div className={styles.eyebrowBadge}>
-              <span className={styles.pulseDot} aria-hidden="true" />
+              <span className={styles.beaconDot} aria-hidden="true" />
               <Sparkles size={13} className={styles.badgeIcon} />
               <span className={styles.badgeText}>ABOUT I-MEDITA • EST. 2014</span>
             </div>
 
-            {/* Monumental Two-Tone Headline */}
+            {/* Expansive Headline */}
             <h1 className={styles.headline}>
-              EMPOWERING PROFESSIONALS. <br />
-              <span className={styles.headlineHighlight}>BUILDING TOMORROW'S</span> <br />
-              TECHNOLOGY LEADERS.
+              Empowering Professionals.{' '}
+              <span className={styles.headlineHighlight}>
+                Building Tomorrow's Technology Leaders.
+              </span>
             </h1>
 
-            {/* Supporting Corporate Mission Description */}
+            {/* Supporting Description */}
             <p className={styles.description}>
               At I-Medita, we bridge the gap between classroom theory and mission-critical enterprise engineering. 
-              Train directly on Maharashtra's largest physical multi-vendor datacenter lab under the mentorship 
-              of dual and triple CCIE certified architects.
+              Train directly on Maharashtra's largest physical multi-vendor datacenter lab under the personal mentorship 
+              of dual and triple CCIE certified network architects.
             </p>
 
-            {/* Primary Action Button Trio */}
-            <div className={styles.ctaRow}>
+            {/* Action Trio */}
+            <div className={styles.actionGroup}>
               <button 
                 type="button"
                 onClick={() => scrollToSection('virtual-lab-tour')}
                 className={styles.primaryBtn}
-                title="Inspect our physical Cisco hardware racks in the interactive lab tour"
+                title="Explore our physical Cisco hardware racks in the interactive lab tour"
               >
                 <span>Explore Training Programs</span>
-                <ArrowUpRight size={17} className={styles.btnIcon} />
+                <ArrowRight size={16} className={styles.btnArrow} />
               </button>
 
               <button 
@@ -132,25 +140,20 @@ export function AboutHero({ onOpenDemo }) {
                 title="Book a free live classroom or online demo session"
               >
                 <Play size={13} className={styles.playIcon} />
-                <span>Book Free Demo</span>
+                <span>Book a Free Demo</span>
               </button>
             </div>
 
-            {/* Trust Marker Strip */}
-            <div className={styles.trustStrip}>
+            {/* Micro Trust Checklist */}
+            <div className={styles.microTrustList}>
               <div className={styles.trustItem}>
                 <CheckCircle2 size={15} className={styles.trustCheckIcon} />
-                <span>10+ Years Legacy (2014–2026)</span>
+                <span>Maharashtra's #1 Cisco Lab</span>
               </div>
               <div className={styles.trustDivider}>•</div>
               <div className={styles.trustItem}>
                 <CheckCircle2 size={15} className={styles.trustCheckIcon} />
-                <span>10,000+ Certified Alumni</span>
-              </div>
-              <div className={styles.trustDivider}>•</div>
-              <div className={styles.trustItem}>
-                <CheckCircle2 size={15} className={styles.trustCheckIcon} />
-                <span>4.9/5 Rating (11.2K+ Reviews)</span>
+                <span>Dual &amp; Triple CCIE Mentors</span>
               </div>
               <div className={styles.trustDivider}>•</div>
               <div className={styles.trustItem}>
@@ -161,84 +164,122 @@ export function AboutHero({ onOpenDemo }) {
 
           </div>
 
-          {/* RIGHT COLUMN: Cinematic Visual Showcase & Floating Glass Telemetry */}
+          {/* RIGHT: Expansive Cinematic Visual Showcase */}
           <div className={styles.visualCol}>
             
-            {/* Ambient Halo behind visual */}
-            <div className={styles.visualHalo} aria-hidden="true" />
-
-            {/* Master Visual Frame */}
-            <div className={styles.visualCard}>
+            {/* Visual Frame */}
+            <div className={styles.cinematicCard}>
               
-              {/* High-Resolution Physical Lab & Datacenter Imagery */}
-              <div className={styles.imageContainer}>
-                <img 
-                  src="https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_71.jpg" 
-                  alt="I-Medita Cisco Datacenter Lab & Training Batch in Baner, Pune" 
-                  className={styles.labImage}
-                  loading="eager"
-                />
-                
-                {/* Cinematic Vignette Overlay */}
-                <div className={styles.imageOverlay} />
-
-                {/* Top Left Status Badge */}
-                <div className={styles.statusBadgeLive}>
-                  <span className={styles.liveGreenDot} />
-                  <span>MAHARASHTRA'S #1 CISCO LAB • BANER, PUNE</span>
+              {/* Header Bar */}
+              <div className={styles.cardHeaderBar}>
+                <div className={styles.windowControls}>
+                  <span className={`${styles.controlDot} ${styles.dotRed}`} />
+                  <span className={`${styles.controlDot} ${styles.dotYellow}`} />
+                  <span className={`${styles.controlDot} ${styles.dotGreen}`} />
                 </div>
-
-                {/* Floating Glass Telemetry Card 1 (Top Right) */}
-                <div className={styles.floatCardTop}>
-                  <div className={styles.floatCardHeader}>
-                    <div className={styles.floatIconBoxCyan}>
-                      <Cpu size={16} />
-                    </div>
-                    <div>
-                      <h4 className={styles.floatCardTitle}>42U Physical Racks</h4>
-                      <p className={styles.floatCardSub}>Nexus 9K, ISR 4451, Palo Alto PA-3220</p>
-                    </div>
-                  </div>
-                  <div className={styles.hardwareOnlineTag}>
-                    <Activity size={12} className={styles.activityPulse} />
-                    <span>24/7 DEDICATED HARDWARE CONSOLE</span>
-                  </div>
+                <div className={styles.headerLabel}>
+                  <Server size={12} className={styles.serverIcon} />
+                  <span>I-MEDITA DATACENTER LAB • BANER, PUNE</span>
                 </div>
-
-                {/* Floating Glass Telemetry Card 2 (Bottom Left) */}
-                <div className={styles.floatCardBottom}>
-                  <div className={styles.floatIconBoxBlue}>
-                    <Award size={18} />
-                  </div>
-                  <div className={styles.floatCardContent}>
-                    <h4 className={styles.floatCardTitle}>Dual &amp; Triple CCIE Mentors</h4>
-                    <p className={styles.floatCardSub}>15+ Yrs Industry Experience • Real Topologies</p>
-                  </div>
+                <div className={styles.statusLivePill}>
+                  <span className={styles.livePulseDot} />
+                  <span>LIVE HARDWARE</span>
                 </div>
-
               </div>
 
-              {/* Bottom Telemetry Bar */}
-              <div className={styles.visualFooter}>
-                <div className={styles.locationTag}>
-                  <MapPin size={13} className={styles.pinIcon} />
-                  <span>3rd Floor, Aditi Samruddhi Building, Baner Road, Pune</span>
-                </div>
+              {/* Main Photo (Student Engineer inside 42U Cisco Rack) */}
+              <div className={styles.photoContainer}>
+                <img 
+                  src="https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_72.jpg" 
+                  alt="Student engineer configuring physical Cisco datacenter rack at I-Medita Baner Pune" 
+                  className={styles.heroPhoto}
+                  loading="eager"
+                  fetchPriority="high"
+                />
                 
-                <button 
-                  type="button" 
-                  onClick={() => scrollToSection('virtual-lab-tour')}
-                  className={styles.tourLinkBtn}
-                >
-                  <span>Inspect Hardware Pods</span>
-                  <ArrowRight size={13} />
-                </button>
+                {/* Subtle vignette gradient */}
+                <div className={styles.photoGradientOverlay} />
+
+                {/* Overlaid Facility Location Tag */}
+                <div className={styles.locationTag}>
+                  <MapPin size={12} className={styles.mapPinIcon} />
+                  <span>5,000+ Sq. Ft. Datacenter Facility • Baner Road, Pune</span>
+                </div>
+              </div>
+
+              {/* FLOATING GLASS BADGE 1: 10+ Years Training Excellence (Top Right) */}
+              <div className={styles.floatingBadgeTop}>
+                <div className={styles.badgeIconBoxGold}>
+                  <Award size={18} />
+                </div>
+                <div className={styles.badgeMeta}>
+                  <span className={styles.badgeMetaTitle}>10+ Years</span>
+                  <span className={styles.badgeMetaSub}>Training Excellence</span>
+                </div>
+              </div>
+
+              {/* FLOATING GLASS BADGE 2: 10,000+ Alumni (Bottom Left) */}
+              <div className={styles.floatingBadgeBottom}>
+                <div className={styles.badgeIconBoxBlue}>
+                  <Users size={18} />
+                </div>
+                <div className={styles.badgeMeta}>
+                  <span className={styles.badgeMetaTitle}>10,000+ Alumni</span>
+                  <span className={styles.badgeMetaSub}>Placed at Cisco, Orange &amp; TCS</span>
+                </div>
               </div>
 
             </div>
 
           </div>
 
+        </div>
+
+        {/* INTEGRATED INSTITUTIONAL TELEMETRY STRIP (Anchors the Hero) */}
+        <div className={styles.heroTelemetryDock}>
+          <div className={styles.telemetryGrid}>
+            
+            <div className={styles.telemetryCard}>
+              <div className={styles.telemetryIconBox}>
+                <Award size={18} />
+              </div>
+              <div className={styles.telemetryContent}>
+                <span className={styles.telemetryValue}>10+ Years</span>
+                <span className={styles.telemetryLabel}>Institutional Legacy (Est. 2014)</span>
+              </div>
+            </div>
+
+            <div className={styles.telemetryCard}>
+              <div className={styles.telemetryIconBox}>
+                <Users size={18} />
+              </div>
+              <div className={styles.telemetryContent}>
+                <span className={styles.telemetryValue}>10,000+</span>
+                <span className={styles.telemetryLabel}>Certified Network Engineers</span>
+              </div>
+            </div>
+
+            <div className={styles.telemetryCard}>
+              <div className={styles.telemetryIconBox}>
+                <Star size={18} fill="#f59e0b" color="#f59e0b" />
+              </div>
+              <div className={styles.telemetryContent}>
+                <span className={styles.telemetryValue}>4.9 / 5.0</span>
+                <span className={styles.telemetryLabel}>11,200+ Verified Public Reviews</span>
+              </div>
+            </div>
+
+            <div className={styles.telemetryCard}>
+              <div className={styles.telemetryIconBox}>
+                <ShieldCheck size={18} />
+              </div>
+              <div className={styles.telemetryContent}>
+                <span className={styles.telemetryValue}>100% Physical</span>
+                <span className={styles.telemetryLabel}>Zero-Simulator Policy Guarantee</span>
+              </div>
+            </div>
+
+          </div>
         </div>
 
       </div>
