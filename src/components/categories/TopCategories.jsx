@@ -12,106 +12,108 @@ import {
   Layers
 } from 'lucide-react';
 import styles from './TopCategories.module.css';
+import { getAllCategories, getCategoryBySlug } from '../../data/categories';
+import { getAllCourses } from '../../data/courses';
 
 const categories = [
-  { 
-    id: "cisco", 
-    name: "Cisco", 
-    subtext: "CCNA, CCNP & CCIE Tracks",
-    badge: "18 Courses",
-    logoText: "CISCO", 
-    bg: "#F0F9FF", 
-    border: "#BAE6FD", 
-    color: "#0284C7", 
-    href: "/courses/ccna-training" 
+  {
+    id: 'cisco',
+    categorySlug: 'cisco-certifications',
+    name: 'Cisco',
+    subtext: 'CCNA, CCNP & CCIE Tracks',
+    logoText: 'CISCO',
+    bg: '#F0F9FF',
+    border: '#BAE6FD',
+    color: '#0284C7',
+    href: '/course-category/cisco-certifications/'
   },
-  { 
-    id: "job-guarantee", 
-    name: "100 % Job Gurantee Program", 
-    subtext: "Classroom & Placement Assurance",
-    badge: "Guaranteed",
-    logoText: "100%", 
-    bg: "#F5F3FF", 
-    border: "#DDD6FE", 
-    color: "#7C3AED", 
-    href: "https://imedita.com/courses/job-guaranteed-training-for-network-engineers/" 
+  {
+    id: 'job-guarantee',
+    categorySlug: 'job-guarantee-courses',
+    name: '100% Job Guarantee Program',
+    subtext: 'Classroom & Placement Assurance',
+    logoText: '100%',
+    bg: '#F5F3FF',
+    border: '#DDD6FE',
+    color: '#7C3AED',
+    href: '/course-category/job-guarantee-courses/'
   },
-  { 
-    id: "cyber-security", 
-    name: "Cyber Security", 
-    subtext: "Perimeter Defense & SOC Operations",
-    badge: "Trending",
-    logoText: "SEC", 
-    bg: "#F0FDF4", 
-    border: "#BBF7D0", 
-    color: "#16A34A", 
-    href: "https://imedita.com/courses/multi-vendor-training/" 
+  {
+    id: 'cyber-security',
+    categorySlug: 'cyber-security',
+    name: 'Cyber Security',
+    subtext: 'Perimeter Defense & SOC Operations',
+    logoText: 'SEC',
+    bg: '#F0FDF4',
+    border: '#BBF7D0',
+    color: '#16A34A',
+    href: '/course-category/cyber-security/'
   },
-  { 
-    id: "checkpoint", 
-    name: "CheckPoint", 
-    subtext: "CCSA & CCSE Quantum Gateways",
-    badge: "Firewall",
-    logoText: "CP", 
-    bg: "#FFF1F2", 
-    border: "#FECDD3", 
-    color: "#E11D48", 
-    href: "https://imedita.com/courses/checkpoint-firewall-training/" 
+  {
+    id: 'checkpoint',
+    categorySlug: 'checkpoint-certifications',
+    name: 'CheckPoint',
+    subtext: 'CCSA & CCSE Quantum Gateways',
+    logoText: 'CP',
+    bg: '#FFF1F2',
+    border: '#FECDD3',
+    color: '#E11D48',
+    href: '/course-category/checkpoint-certifications/'
   },
-  { 
-    id: "ec-council", 
-    name: "EC Council", 
-    subtext: "CEH v13 & Threat Analysis",
-    badge: "Certified",
-    logoText: "EC", 
-    bg: "#FEF2F2", 
-    border: "#FECACA", 
-    color: "#DC2626", 
-    href: "https://imedita.com/courses/ethical-hacking-training/" 
+  {
+    id: 'ec-council',
+    categorySlug: 'ec-council-certifications',
+    name: 'EC Council',
+    subtext: 'CEH v13 & Threat Analysis',
+    logoText: 'EC',
+    bg: '#FEF2F2',
+    border: '#FECACA',
+    color: '#DC2626',
+    href: '/course-category/ec-council-certifications/'
   },
-  { 
-    id: "f5-networks", 
-    name: "F5 Networks", 
-    subtext: "BIG-IP LTM & Traffic Management",
-    badge: "Application",
-    logoText: "F5", 
-    bg: "#FFF1F2", 
-    border: "#FECDD3", 
-    color: "#E11D48", 
-    href: "https://imedita.com/courses/f5-training/" 
+  {
+    id: 'f5-networks',
+    categorySlug: 'f5-networks-certifications',
+    name: 'F5 Networks',
+    subtext: 'BIG-IP LTM & Traffic Management',
+    logoText: 'F5',
+    bg: '#FFF1F2',
+    border: '#FECDD3',
+    color: '#E11D48',
+    href: '/course-category/f5-networks-certifications/'
   },
-  { 
-    id: "palo-alto", 
-    name: "Palo Alto Networks", 
-    subtext: "PCNSA & PCNSE Dedicated Pods",
-    badge: "Enterprise",
-    logoText: "PA", 
-    bg: "#FFF7ED", 
-    border: "#FED7AA", 
-    color: "#EA580C", 
-    href: "https://imedita.com/courses/palo-alto-firewall-training/" 
+  {
+    id: 'palo-alto',
+    categorySlug: 'palo-alto-certifications',
+    name: 'Palo Alto Networks',
+    subtext: 'PCNSA & PCNSE Dedicated Pods',
+    logoText: 'PA',
+    bg: '#FFF7ED',
+    border: '#FED7AA',
+    color: '#EA580C',
+    href: '/course-category/palo-alto-certifications/'
   },
-  { 
-    id: "network-automation", 
-    name: "Network Automation", 
-    subtext: "Python, Ansible & Cisco DevNet",
-    badge: "Automation",
-    logoText: "AUTO", 
-    bg: "#FDF4FF", 
-    border: "#F5D0FE", 
-    color: "#C026D3", 
-    href: "/courses/ccna-automation-training" 
+  {
+    id: 'network-automation',
+    categorySlug: 'network-automation-certifications',
+    name: 'Network Automation',
+    subtext: 'Python, Ansible & Cisco DevNet',
+    logoText: 'AUTO',
+    bg: '#FDF4FF',
+    border: '#F5D0FE',
+    color: '#C026D3',
+    href: '/course-category/network-automation-certifications/'
   },
-  { 
-    id: "aws", 
-    name: "Amazon Web Services", 
-    subtext: "Solutions Architect & Cloud VPCs",
-    badge: "Cloud",
-    logoText: "AWS", 
-    bg: "#FFFBEB", 
-    border: "#FDE68A", 
-    color: "#D97706", 
-    href: "https://imedita.com/courses/aws-solution-architect-associate-training/" 
+  {
+    id: 'aws',
+    categorySlug: 'aws-certifications',
+    name: 'Amazon Web Services',
+    subtext: 'Solutions Architect & Cloud VPCs',
+    logoText: 'AWS',
+    bg: '#FFFBEB',
+    border: '#FDE68A',
+    color: '#D97706',
+    href: '/course-category/aws-certifications/'
   }
 ];
 
@@ -123,7 +125,10 @@ const pillars = [
   { id: "lab-access", title: "24x7 Lab Access", sub: "Physical Hardware Pods", Icon: Monitor }
 ];
 
-export function TopCategories({ onOpenDemo }) {
+export function TopCategories({ onOpenDemo: _onOpenDemo }) {
+  const totalCourses = getAllCourses().length;
+  const totalCategories = getAllCategories().length;
+
   return (
     <section className={styles.topCategoriesSection} id="categories">
       <div className={styles.sectionContainer}>
@@ -131,11 +136,11 @@ export function TopCategories({ onOpenDemo }) {
         {/* Modern SaaS Header */}
         <div className={`${styles.headerBlock} scroll-header`}>
           <div className={styles.eyebrowBadge}>
-            <Sparkles size={14} />
-            <span>Curated Tracks & Specializations</span>
+            <Sparkles size={14} aria-hidden="true" />
+            <span>Curated Tracks &amp; Specializations</span>
           </div>
           <h2 className={styles.sectionHeading}>
-            Top Categories & <span className={styles.gradientAccent}>Training Domains</span>
+            Top Categories &amp; <span className={styles.gradientAccent}>Training Domains</span>
           </h2>
           <p className={styles.sectionSubtext}>
             Industry-aligned learning paths architected to take you from foundational enterprise routing to expert multi-vendor mastery.
@@ -148,36 +153,36 @@ export function TopCategories({ onOpenDemo }) {
           {/* 3x3 Responsive Grid */}
           <div className={`${styles.categoriesGrid} scroll-stagger-cards`}>
             {categories.map((item) => {
-              const isInternal = item.href && item.href.startsWith('/');
-              const CardTag = isInternal ? Link : 'a';
-              const linkProps = isInternal 
-                ? { to: item.href } 
-                : { href: item.href, target: "_blank", rel: "noreferrer" };
+              const categoryData = getCategoryBySlug(item.categorySlug);
+              const courseCount = categoryData ? categoryData.listings.length : 0;
+              const badgeText = `${courseCount} ${courseCount === 1 ? 'Course' : 'Courses'}`;
 
               return (
-                <CardTag
+                <Link
                   key={item.id}
-                  {...linkProps}
+                  to={item.href}
                   className={styles.categoryCard}
                   style={{ '--card-accent': item.color }}
+                  aria-label={`${item.name} (${badgeText}) — Explore category courses`}
                 >
                   <div className={styles.cardHeaderRow}>
-                    <div 
+                    <div
                       className={styles.iconCircle}
-                      style={{ 
-                        backgroundColor: item.bg, 
+                      style={{
+                        backgroundColor: item.bg,
                         color: item.color,
-                        border: `1px solid ${item.border}` 
+                        border: `1px solid ${item.border}`
                       }}
+                      aria-hidden="true"
                     >
                       {item.logoText}
                     </div>
-                    
+
                     <div className={styles.cardMetaGroup}>
-                      <span className={styles.badgePill}>{item.badge}</span>
-                      <div className={styles.arrowCircle}>
+                      <span className={styles.badgePill}>{badgeText}</span>
+                      <span className={styles.arrowCircle} aria-hidden="true">
                         <ArrowUpRight size={14} strokeWidth={2.5} />
-                      </div>
+                      </span>
                     </div>
                   </div>
 
@@ -189,32 +194,36 @@ export function TopCategories({ onOpenDemo }) {
                       {item.subtext}
                     </p>
                   </div>
-                </CardTag>
+                </Link>
               );
             })}
           </div>
 
           {/* Right Dark Focus Showcase Card */}
-          <a href="#courses" className={`${styles.moreCoursesCard} scroll-reveal-right`}>
+          <a
+            href="#courses"
+            className={`${styles.moreCoursesCard} scroll-reveal-right`}
+            aria-label={`Explore ${totalCourses} verified certification courses across ${totalCategories} categories on homepage`}
+          >
             <div className={styles.moreTopArea}>
               <div className={styles.liveBeaconPill}>
-                <span className={styles.beaconDot}></span>
-                <span>112+ Live Programs</span>
+                <span className={styles.beaconDot} aria-hidden="true"></span>
+                <span>{totalCourses} Live Programs</span>
               </div>
-              
-              <div className={styles.iconOrb}>
+
+              <div className={styles.iconOrb} aria-hidden="true">
                 <Layers size={32} strokeWidth={1.8} />
               </div>
-              
-              <h3 className={styles.moreCoursesTitle}>112 More Courses</h3>
+
+              <h3 className={styles.moreCoursesTitle}>{totalCourses} Core Courses</h3>
               <p className={styles.moreCoursesDesc}>
-                Explore full multi-vendor curriculum, custom corporate pods, and bootcamps.
+                Explore full multi-vendor curriculum across {totalCategories} specialized domains and career bootcamps.
               </p>
             </div>
 
             <span className={styles.getStartedBtn}>
-              <span>Browse Full Catalog</span>
-              <ArrowRight size={15} strokeWidth={2.2} className={styles.ctaArrow} />
+              <span>Browse Popular Courses</span>
+              <ArrowRight size={15} strokeWidth={2.2} className={styles.ctaArrow} aria-hidden="true" />
             </span>
           </a>
 

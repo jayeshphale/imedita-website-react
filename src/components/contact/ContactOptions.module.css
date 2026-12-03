@@ -313,3 +313,17 @@
 .ctaBtn:hover .btnArrow {
   transform: translate(2px, -2px);
 }
+
+@media (max-width: 639px) {
+  .section {
+    padding: 3.5rem 1rem 4rem;
+  }
+
+  .card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .channelValue {
+    word-break: break-word;
+  }
+}

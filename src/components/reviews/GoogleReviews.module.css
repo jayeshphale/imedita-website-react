@@ -120,20 +120,20 @@
 
 .tickerGrid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   height: 100%;
 }
 
 @media (min-width: 640px) {
   .tickerGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .tickerGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;
   }
 }
@@ -312,6 +312,42 @@
 }
 
 @media (max-width: 639px) {
+  .reviewsSection {
+    padding: 3.5rem 1rem 4rem;
+  }
+
+  .headerBlock {
+    margin-bottom: 2.25rem;
+  }
+
+  .googlePill {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 0.6rem;
+    border-radius: 16px;
+    padding: 0.5rem 0.85rem;
+    max-width: 100%;
+  }
+
+  .ratingCount {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .tickerStage {
+    height: 500px;
+  }
+
+  .reviewCard {
+    padding: 1.15rem;
+  }
+
+  .cardHeader,
+  .cardFooter {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
   .columnTrack:nth-child(2) {
     display: none;
   }

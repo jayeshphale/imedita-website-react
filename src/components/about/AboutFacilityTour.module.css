@@ -179,7 +179,7 @@
 
 .zoneGrid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 3.5rem;
   align-items: center;
 }
@@ -188,6 +188,7 @@
 .visualCol {
   position: relative;
   width: 100%;
+  min-width: 0;
   animation: zoneImgEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -415,6 +416,7 @@
 .detailsCol {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .zoneEyebrow {
@@ -609,6 +611,14 @@
 }
 
 @media (max-width: 640px) {
+  .tourSection {
+    padding: 4.5rem 0 5.5rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
   .zoneTabsRow {
     flex-direction: column;
     align-items: stretch;
@@ -619,10 +629,21 @@
   }
   
   .specsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .imageWrapper {
-    height: 280px;
+    height: 260px;
+  }
+
+  .hotspotTooltip {
+    white-space: normal;
+    width: 170px;
+    text-align: center;
+  }
+
+  .scheduleTourBtn {
+    width: 100%;
+    justify-content: center;
   }
 }

@@ -8,6 +8,14 @@ import './styles/scroll-animations.css';
 import { MainLayout } from './components/layout/MainLayout';
 import { HomePage } from './pages/HomePage';
 
+const CoursePage = lazy(() =>
+  import('./pages/courses/CoursePage').then((m) => ({ default: m.CoursePage || m.default }))
+);
+const CourseCategoryPage = lazy(() =>
+  import('./pages/categories/CourseCategoryPage').then((m) => ({
+    default: m.CourseCategoryPage || m.default
+  }))
+);
 const CCNACoursePage = lazy(() =>
   import('./pages/CCNACoursePage').then((m) => ({ default: m.CCNACoursePage || m.default }))
 );
@@ -22,6 +30,14 @@ const ContactPage = lazy(() =>
 );
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage || m.default }))
+);
+const SuccessStoriesPage = lazy(() =>
+  import('./pages/SuccessStoriesPage').then((m) => ({
+    default: m.SuccessStoriesPage || m.default
+  }))
+);
+const TrainerProfilePage = lazy(() =>
+  import('./pages/TrainerProfilePage').then((m) => ({ default: m.TrainerProfilePage || m.default }))
 );
 
 const PageFallback = () => (
@@ -47,7 +63,47 @@ export default function App() {
           <Route index element={<HomePage />} />
           
           <Route
+            path="courses/:courseSlug"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <CoursePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="courses/:courseSlug/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <CoursePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="course-category/:categorySlug"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <CourseCategoryPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="course-category/:categorySlug/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <CourseCategoryPage />
+              </Suspense>
+            }
+          />
+          <Route
             path="courses/ccna-training"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <CCNACoursePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="courses/ccna-training/"
             element={
               <Suspense fallback={<PageFallback />}>
                 <CCNACoursePage />
@@ -58,9 +114,25 @@ export default function App() {
             path="courses/ccna-automation-training"
             element={
               <Suspense fallback={<PageFallback />}>
-                <CCNAAutomationCoursePage />
+                <CoursePage explicitSlug="ccna-automation-training" />
               </Suspense>
             }
+          />
+          <Route
+            path="courses/ccna-automation-training/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <CoursePage explicitSlug="ccna-automation-training" />
+              </Suspense>
+            }
+          />
+          <Route
+            path="courses/cisco-ccnp-security-training"
+            element={<Navigate to="/courses/ccnp-security-training/" replace />}
+          />
+          <Route
+            path="courses/cisco-ccnp-security-training/"
+            element={<Navigate to="/courses/ccnp-security-training/" replace />}
           />
           <Route
             path="blog/aws-certification-cost"
@@ -147,6 +219,60 @@ export default function App() {
             }
           />
           
+          {/* Success Stories Page */}
+          <Route
+            path="success-stories"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <SuccessStoriesPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="success-stories/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <SuccessStoriesPage />
+              </Suspense>
+            }
+          />
+          <Route path="success-story" element={<Navigate to="/success-stories/" replace />} />
+          <Route path="success-story/" element={<Navigate to="/success-stories/" replace />} />
+
+          {/* Trainers & Individual Instructor Profile Pages */}
+          <Route
+            path="trainers"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <TrainerProfilePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="trainers/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <TrainerProfilePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="trainers/:trainerId"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <TrainerProfilePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="trainers/:trainerId/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <TrainerProfilePage />
+              </Suspense>
+            }
+          />
+
           {/* SEO & Alternative URL Alias Redirects for CCNA */}
           <Route path="courses/ccna-course" element={<Navigate to="/courses/ccna-training" replace />} />
           <Route path="courses/ccna" element={<Navigate to="/courses/ccna-training" replace />} />

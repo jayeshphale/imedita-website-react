@@ -144,6 +144,14 @@
 [data-delay="400"] { transition-delay: 0.4s !important; }
 [data-delay="500"] { transition-delay: 0.5s !important; }
 
+/* Mobile & tablet optimization: avoid horizontal translateX overflow before reveal */
+@media (max-width: 1024px) {
+  .scroll-reveal-left,
+  .scroll-reveal-right {
+    transform: translateY(24px);
+  }
+}
+
 /* 8. Fallback for Accessibility / Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal,

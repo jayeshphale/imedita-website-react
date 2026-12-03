@@ -44,6 +44,18 @@ const iconMap = {
   CloudLightning
 };
 
+const CATEGORY_ROUTE_MAP = {
+  'job-guarantee': '/course-category/job-guarantee-courses/',
+  cisco: '/course-category/cisco-certifications/',
+  'palo-alto': '/course-category/palo-alto-certifications/',
+  fortinet: '/course-category/cyber-security/',
+  checkpoint: '/course-category/checkpoint-certifications/',
+  'ec-council': '/course-category/ec-council-certifications/',
+  'f5-networks': '/course-category/f5-networks-certifications/',
+  aws: '/course-category/aws-certifications/',
+  'network-automation': '/course-category/network-automation-certifications/'
+};
+
 export const LiveTrainingMegaMenu = ({ isOpen, onClose, onOpenDemo }) => {
   const [activeCategoryId, setActiveCategoryId] = useState('cisco');
 
@@ -52,6 +64,8 @@ export const LiveTrainingMegaMenu = ({ isOpen, onClose, onOpenDemo }) => {
   const currentCategory =
     liveTrainingCategories.find((cat) => cat.id === activeCategoryId) ||
     liveTrainingCategories[0];
+
+  const categoryPagePath = CATEGORY_ROUTE_MAP[currentCategory.id];
 
   const promo = currentCategory.promo || liveTrainingCategories[0].promo;
 
@@ -100,8 +114,32 @@ export const LiveTrainingMegaMenu = ({ isOpen, onClose, onOpenDemo }) => {
             COLUMN 2: COURSES (MIDDLE - 2-COLUMN GRID)
             ========================================================================= */}
         <div className="mega-menu-col mega-col-courses">
-          <div className="mega-col-label">
-            {currentCategory.name.toUpperCase()} COURSES ({currentCategory.courses.length} AVAILABLE)
+          <div
+            className="mega-col-label"
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}
+          >
+            <span>
+              {currentCategory.name.toUpperCase()} COURSES ({currentCategory.courses.length} AVAILABLE)
+            </span>
+            {categoryPagePath && (
+              <Link
+                to={categoryPagePath}
+                onClick={onClose}
+                style={{
+                  color: '#0b63e5',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '3px',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                <span>View Category</span>
+                <ArrowRight size={11} />
+              </Link>
+            )}
           </div>
 
           <div className="mega-courses-list">

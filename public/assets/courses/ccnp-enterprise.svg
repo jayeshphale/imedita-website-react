@@ -13,7 +13,7 @@
     </filter>
   </defs>
 
-  <!-- Background Grid & Gradient -->
+  <!-- Background Grid &amp; Gradient -->
   <rect width="640" height="360" fill="url(#grid_ccnp)"/>
   <rect width="640" height="360" fill="url(#grad_ccnp)"/>
   
@@ -66,7 +66,7 @@
     <text x="45" y="46" fill="#94A3B8" font-family="'Courier New', monospace" font-size="9" text-anchor="middle">VRF_GUEST</text>
   </g>
 
-  <!-- Central MPLS & Segment Routing Badge -->
+  <!-- Central MPLS &amp; Segment Routing Badge -->
   <g transform="translate(265, 160)">
     <rect width="110" height="38" rx="6" fill="#0B0F19" stroke="#0066FF" stroke-width="1.5"/>
     <text x="55" y="18" fill="#38BDF8" font-family="'Courier New', monospace" font-size="9" font-weight="bold" text-anchor="middle">MPLS / SRv6</text>

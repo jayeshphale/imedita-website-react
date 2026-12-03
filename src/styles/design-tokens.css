@@ -58,3 +58,15 @@
   --transition-fast: 150ms ease;
   --transition-normal: 200ms ease;
 }
+
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --container-padding: 16px;
+  }
+}

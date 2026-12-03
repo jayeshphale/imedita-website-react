@@ -21,7 +21,7 @@ export const originalCoursesData = [
       "Resume Sculpting & Mock HR / Technical Drills"
     ],
     duration: "4 - 6 Months",
-    href: "https://www.imedita.com/courses/job-guaranteed-training-for-network-engineers/"
+    href: "/courses/job-guaranteed-training-for-network-engineers/"
   },
   {
     id: "job-guarantee-cyber-security",
@@ -37,7 +37,7 @@ export const originalCoursesData = [
       "Senior CCIE Security Mentor Allocation"
     ],
     duration: "6 Months",
-    href: "https://www.imedita.com/courses/job-guaranteed-training-for-cyber-security-engineers/"
+    href: "/courses/job-guaranteed-training-for-cyber-security-engineers/"
   },
   {
     id: "job-guarantee-multi-vendor",
@@ -53,7 +53,7 @@ export const originalCoursesData = [
       "Interview Clear Guarantee"
     ],
     duration: "5 Months",
-    href: "https://www.imedita.com/courses/multi-vendor-training/"
+    href: "/courses/multi-vendor-training/"
   },
 
   // Popular Network Security Programs
@@ -71,7 +71,7 @@ export const originalCoursesData = [
       "Multi-Platform Packet Tracing"
     ],
     duration: "80 Hours",
-    href: "https://www.imedita.com/courses/multi-vendor-training/"
+    href: "/courses/multi-vendor-training/"
   },
   {
     id: "palo-alto-training",
@@ -87,7 +87,7 @@ export const originalCoursesData = [
       "SSL Decryption & Threat Profiles"
     ],
     duration: "45 Hours",
-    href: "https://www.imedita.com/courses/palo-alto-firewall-training/"
+    href: "/courses/palo-alto-firewall-training/"
   },
   {
     id: "checkpoint-training",
@@ -103,7 +103,7 @@ export const originalCoursesData = [
       "Official CCSE Curriculum"
     ],
     duration: "40 Hours",
-    href: "https://www.imedita.com/courses/checkpoint-firewall-training/"
+    href: "/courses/checkpoint-firewall-training/"
   },
   {
     id: "fortinet-training",
@@ -119,7 +119,7 @@ export const originalCoursesData = [
       "Network Security Expert Track"
     ],
     duration: "40 Hours",
-    href: "https://www.imedita.com/courses/fortinet-firewall-training/"
+    href: "/courses/fortinet-firewall-training/"
   },
   {
     id: "cisco-asa-training",
@@ -167,7 +167,7 @@ export const originalCoursesData = [
       "Exam Preparation & Vouchers"
     ],
     duration: "45 Hours",
-    href: "https://www.imedita.com/courses/ethical-hacking-training/"
+    href: "/courses/ethical-hacking-training/"
   },
 
   // Popular Trending Courses
@@ -185,7 +185,7 @@ export const originalCoursesData = [
       "Global Exam Code 200-301 Focus"
     ],
     duration: "60 Hours",
-    href: "/courses/ccna-training"
+    href: "/courses/ccna-training/"
   },
   {
     id: "cisco-ccnp-enterprise",
@@ -201,7 +201,7 @@ export const originalCoursesData = [
       "Placement Support Included"
     ],
     duration: "120 Hours",
-    href: "https://www.imedita.com/courses/ccnp-training/"
+    href: "/courses/ccnp-training/"
   },
   {
     id: "cisco-ccie-enterprise",
@@ -217,7 +217,7 @@ export const originalCoursesData = [
       "Full 8-Hour Mock Lab Drills"
     ],
     duration: "180 Hours",
-    href: "https://www.imedita.com/courses/ccie-training/"
+    href: "/courses/ccie-training/"
   },
   {
     id: "cisco-sdwan-trending",
@@ -233,7 +233,7 @@ export const originalCoursesData = [
       "Exam 300-415 ENSDWI Prep"
     ],
     duration: "40 Hours",
-    href: "https://www.imedita.com/courses/sd-wan-training/"
+    href: "/courses/sd-wan-training/"
   },
   {
     id: "cisco-sda-training",
@@ -249,7 +249,7 @@ export const originalCoursesData = [
       "Zero-Trust Segmentation"
     ],
     duration: "40 Hours",
-    href: "https://www.imedita.com/courses/cisco-sda-training/"
+    href: "/courses/cisco-sda-training/"
   },
   {
     id: "aws-training-trending",
@@ -265,7 +265,7 @@ export const originalCoursesData = [
       "Official Exam Preparation"
     ],
     duration: "50 Hours",
-    href: "https://www.imedita.com/courses/aws-solution-architect-associate-training/"
+    href: "/courses/aws-solution-architect-associate-training/"
   },
   {
     id: "f5-training-trending",
@@ -281,6 +281,6 @@ export const originalCoursesData = [
       "iRules Scripting Fundamentals"
     ],
     duration: "40 Hours",
-    href: "https://www.imedita.com/courses/f5-training/"
+    href: "/courses/f5-training/"
   }
 ];

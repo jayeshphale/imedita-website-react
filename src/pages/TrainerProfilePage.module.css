@@ -1,0 +1,1016 @@
+.profilePage {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  overflow-x: clip;
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   HERO DOSSIER BANNER (DEEP TECH NAVY #061733)
+   ========================================================================== */
+.heroSection {
+  position: relative;
+  background: radial-gradient(ellipse 80% 70% at 50% 10%, rgba(11, 59, 130, 0.45) 0%, transparent 65%),
+    linear-gradient(155deg, #061733 0%, #091d3d 55%, #040d21 100%);
+  padding: 6.75rem 0 4rem;
+  color: #ffffff;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.heroGridBg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 45%, black 35%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, black 35%, transparent 90%);
+  pointer-events: none;
+}
+
+.heroGlowBlue {
+  position: absolute;
+  top: -12%;
+  right: -8%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(0, 102, 255, 0.24) 0%, transparent 70%);
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+.heroGlowCyan {
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+/* Breadcrumb & Quick Prev/Next Bar */
+.topUtilityBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.breadcrumbNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  flex-wrap: wrap;
+}
+
+.breadcrumbLink {
+  color: #94a3b8;
+  transition: color 180ms ease;
+}
+
+.breadcrumbLink:hover {
+  color: #38bdf8;
+}
+
+.breadcrumbSep {
+  color: rgba(148, 163, 184, 0.5);
+}
+
+.breadcrumbCurrent {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.quickNavGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quickNavBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: #e2e8f0;
+  font-size: 0.76rem;
+  font-weight: 650;
+  transition: all 200ms ease;
+}
+
+.quickNavBtn:hover {
+  background: rgba(0, 102, 255, 0.32);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+/* Hero Two-Column Dossier Grid */
+.heroDossierGrid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.heroPortraitCard {
+  background: rgba(10, 22, 46, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 1.4rem;
+  padding: 1rem;
+  box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+.portraitImageWrap {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.35;
+  background: radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.2) 0%, #0d1e3b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.portraitImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.verifiedOverlayPill {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.7rem;
+  right: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(6, 23, 51, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+  font-size: 0.72rem;
+  font-weight: 750;
+  backdrop-filter: blur(8px);
+}
+
+.portraitMetaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.portraitMetaItem {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.7rem;
+}
+
+.portraitMetaLabel {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.2rem;
+}
+
+.portraitMetaVal {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+/* Right Identity Column */
+.heroContentCol {
+  min-width: 0;
+}
+
+.heroBadgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.heroBadgeTriple,
+.heroBadgeStandard,
+.heroBadgeNeutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 750;
+}
+
+.heroBadgeTriple {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  color: #fbbf24;
+}
+
+.heroBadgeStandard {
+  background: rgba(0, 102, 255, 0.24);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+}
+
+.heroBadgeNeutral {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+.heroTitle {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 850;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin: 0 0 0.45rem;
+}
+
+.heroRole {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-weight: 600;
+  color: #38bdf8;
+  margin: 0 0 1.25rem;
+}
+
+.heroCredentialsBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(0, 102, 255, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  margin-bottom: 1.1rem;
+}
+
+.heroCredIcon {
+  color: #38bdf8;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.heroCredHeading {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #93c5fd;
+  margin-bottom: 0.15rem;
+}
+
+.heroCredText {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 750;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.heroBio {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0 0 1.1rem;
+  max-width: 68ch;
+}
+
+.heroSpecPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.primaryCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0066ff 0%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 750;
+  box-shadow: 0 10px 24px rgba(0, 102, 255, 0.38);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.primaryCtaBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 102, 255, 0.5);
+}
+
+/* ==========================================================================
+   MAIN ANALYTICAL CONTENT BAND
+   ========================================================================== */
+.bodySection {
+  padding: 3.5rem 0;
+}
+
+.contentLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.whiteCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.35rem;
+  padding: 1.75rem;
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.06);
+}
+
+.cardHeader {
+  margin-bottom: 1rem;
+}
+
+.cardEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0066ff;
+  margin-bottom: 0.35rem;
+}
+
+.cardTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.extendedBioText {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: #334155;
+  margin: 0;
+}
+
+/* Verified Certifications Grid */
+.certGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.certBadgeCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.certIconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #0066ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.certCode {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.15rem;
+}
+
+.certDetail {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #475569;
+  margin: 0;
+}
+
+/* Focus Domains */
+.domainsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.domainCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem;
+  border-radius: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.domainNumber {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0066ff;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.domainContent {
+  min-width: 0;
+}
+
+.domainTitle {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.25rem;
+}
+
+.domainSummary {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+/* Mentoring Approach List */
+.mentoringList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mentoringList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.checkIcon {
+  color: #0284c7;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Right Sticky Sidebar */
+.sidebarColumn {
+  position: sticky;
+  top: 5.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sidebarCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.35rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.06);
+}
+
+.sidebarTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 1rem;
+}
+
+.summaryList {
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.84rem;
+}
+
+.summaryRow dt {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.summaryRow dd {
+  margin: 0;
+  color: #0f172a;
+  font-weight: 750;
+  text-align: right;
+}
+
+.campusValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sidebarCtaBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1rem;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #0066ff 0%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 750;
+  box-shadow: 0 8px 20px rgba(0, 102, 255, 0.28);
+  transition: transform 180ms ease;
+}
+
+.sidebarCtaBtn:hover {
+  transform: translateY(-1px);
+}
+
+.programLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.programLinkCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  transition: all 180ms ease;
+}
+
+.programLinkCard:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #0066ff;
+}
+
+.programLinkCard strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+
+.programLinkCard span {
+  display: block;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   BOTTOM COMPLETE DIRECTORY STRIP
+   ========================================================================== */
+.allMentorsStrip {
+  background: #061733;
+  padding: 3.5rem 0 4.25rem;
+  color: #ffffff;
+  border-top: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.stripHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.stripEyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 0.35rem;
+}
+
+.stripHeading {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 850;
+  color: #ffffff;
+  margin: 0;
+}
+
+.viewAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 180ms ease;
+}
+
+.viewAllBtn:hover {
+  background: #0066ff;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.miniRosterGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.miniMentorCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  transition: all 200ms ease;
+}
+
+.miniMentorCard:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 102, 255, 0.18);
+  border-color: rgba(56, 189, 248, 0.48);
+}
+
+.miniMentorCardActive {
+  background: linear-gradient(145deg, rgba(0, 102, 255, 0.34), rgba(14, 165, 233, 0.16));
+  border-color: #38bdf8;
+  box-shadow: 0 10px 24px rgba(0, 102, 255, 0.28);
+}
+
+.miniAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.miniMeta {
+  min-width: 0;
+}
+
+.miniName {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.miniBadge {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #93c5fd;
+}
+
+/* ==========================================================================
+   /trainers DIRECTORY OVERVIEW CARDS
+   ========================================================================== */
+.directoryDirectorySection {
+  padding: 4rem 0 4.5rem;
+  background: #f8fafc;
+}
+
+.directoryHeader {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.5rem;
+}
+
+.sectionEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #0066ff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.85rem;
+}
+
+.directoryTitle {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 850;
+  color: #0f172a;
+  margin: 0 0 0.65rem;
+}
+
+.directorySub {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+.allProfilesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.directoryCard {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.08);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.directoryCard:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 18px 34px -14px rgba(0, 102, 255, 0.22);
+}
+
+.directoryCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.directoryAvatarBox {
+  width: 68px;
+  height: 68px;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.directoryAvatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.directoryCardMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.badgeTriplePill,
+.badgeStandardPill,
+.directoryExp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+.badgeTriplePill {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.badgeStandardPill {
+  background: #e0f2fe;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+}
+
+.directoryExp {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.directoryCardName {
+  font-size: 1.15rem;
+  font-weight: 850;
+  color: #0f172a;
+  margin: 0 0 0.25rem;
+}
+
+.directoryCardCreds {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: #0284c7;
+  margin: 0 0 0.55rem;
+}
+
+.directoryCardSpec {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0 0 1rem;
+  flex: 1;
+}
+
+.directoryCardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: #0066ff;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .heroDossierGrid {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .contentLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebarColumn {
+    position: static;
+  }
+
+  .miniRosterGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .allProfilesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 5.5rem 0 3rem;
+  }
+
+  .heroDossierGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .heroPortraitCard {
+    max-width: 300px;
+  }
+
+  .certGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .miniRosterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .heroSection {
+    padding: 5rem 0 2.75rem;
+  }
+
+  .quickNavGroup {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .quickNavLabel {
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .heroPortraitCard {
+    max-width: 100%;
+  }
+
+  .heroActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryCtaBtn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .whiteCard,
+  .sidebarCard {
+    padding: 1.25rem;
+    border-radius: 1.15rem;
+  }
+
+  .miniRosterGrid,
+  .allProfilesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

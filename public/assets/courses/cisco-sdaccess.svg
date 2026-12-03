@@ -13,7 +13,7 @@
     </filter>
   </defs>
 
-  <!-- Background Grid & Gradient -->
+  <!-- Background Grid &amp; Gradient -->
   <rect width="640" height="360" fill="url(#grid_sda)"/>
   <rect width="640" height="360" fill="url(#grad_sda)"/>
   
@@ -31,7 +31,7 @@
   <!-- Architecture Specific Content -->
   
   <rect x="80" y="80" width="480" height="200" rx="8" fill="#0B1C2D" stroke="#0284C7" stroke-width="1.5"/>
-  <text x="100" y="105" fill="#38BDF8" font-family="Arial, sans-serif" font-size="11" font-weight="bold">DNA CENTER & ISE CAMPUS FABRIC</text>
+  <text x="100" y="105" fill="#38BDF8" font-family="Arial, sans-serif" font-size="11" font-weight="bold">DNA CENTER &amp; ISE CAMPUS FABRIC</text>
   <g transform="translate(100, 130)">
     <rect width="130" height="120" rx="8" fill="#0F172A" stroke="#0284C7"/>
     <text x="65" y="35" fill="#38BDF8" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">DNA CENTER</text>
@@ -48,7 +48,7 @@
     <rect width="130" height="120" rx="8" fill="#0F172A" stroke="#8B5CF6"/>
     <text x="65" y="35" fill="#C084FC" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">VXLAN / LISP</text>
     <text x="65" y="55" fill="#FFFFFF" font-family="'Courier New', monospace" font-size="9" text-anchor="middle">DATA ENCAP</text>
-    <text x="65" y="75" fill="#94A3B8" font-family="'Courier New', monospace" font-size="8" text-anchor="middle">BORDER & EDGE</text>
+    <text x="65" y="75" fill="#94A3B8" font-family="'Courier New', monospace" font-size="8" text-anchor="middle">BORDER &amp; EDGE</text>
   </g>
 
 

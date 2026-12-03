@@ -345,8 +345,36 @@
 }
 
 @media (max-width: 640px) {
+  .closingSection {
+    padding: 3.5rem 0 4.5rem 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .navyEnclosure {
+    padding: 2rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .counselorCard {
+    padding: 1.5rem 1.25rem;
+  }
+
   .heading {
-    font-size: 2.15rem;
+    font-size: 1.95rem;
+  }
+
+  .actionRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryBtn,
+  .expertBtn {
+    width: 100%;
+    justify-content: center;
   }
   
   .trustStrip {

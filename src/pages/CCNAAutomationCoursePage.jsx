@@ -38,6 +38,7 @@ import {
   KeyRound,
   Fingerprint
 } from 'lucide-react';
+import { TrainersSection } from '../components/trainers/TrainersSection';
 import styles from './CCNAAutomationCoursePage.module.css';
 
 // ---------------------------------------------------------------------------
@@ -1609,6 +1610,11 @@ export function CCNAAutomationCoursePage() {
           </div>
         </div>
       </section>
+
+      {/* =========================================================================
+          ELITE CCIE FACULTY & MENTORS SPOTLIGHT
+          ========================================================================= */}
+      <TrainersSection />
 
       {/* =========================================================================
           SECTION 11: HEAD-TO-HEAD COMPARISON TABLE (.cmp)

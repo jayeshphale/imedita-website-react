@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Award, Download, CheckCircle2, Server, Cpu } from 'lucide-react';
-import instructorImg from '../../assets/instructors.webp';
+import { HeroTrainersStage } from './HeroTrainersStage';
 import careerRoadmapImg from '../../assets/career-roadmap.webp';
 import serverEngineerImg from '../../assets/server-datacenter-engineer.webp';
 import examTeamImg from '../../assets/exam-vouchers-team.webp';
-import certifiedBadgeImg from '../../assets/certified-badge.webp';
 
 const SLIDES_DATA = [
   {
@@ -25,12 +24,7 @@ const SLIDES_DATA = [
     primaryCta: 'Explore Our Courses',
     secondaryCta: 'Talk to an Expert',
     secondaryIcon: null,
-    trustType: 'wreath',
-    trustBadge: certifiedBadgeImg,
-    trustVal: '100%',
-    trustLbl: 'Certified',
-    image: instructorImg,
-    imageClass: 'hero-instructor-cutout',
+    imageType: 'interactive-trainers',
     altText: 'I-MEDITA Certified & World Class Cisco Instructors',
     statusBadge: {
       tag: 'ACTIVE BATCH',
@@ -122,10 +116,6 @@ const SLIDES_DATA = [
     primaryCta: 'Get Exam Vouchers',
     secondaryCta: 'Check Discounts',
     secondaryIcon: null,
-    trustType: 'wreath',
-    trustBadge: certifiedBadgeImg,
-    trustVal: '100%',
-    trustLbl: 'Certified',
     image: examTeamImg,
     imageClass: 'hero-exam-team-cutout',
     altText: 'Cisco & EC-Council Global Exam Certification Advisors',
@@ -141,21 +131,27 @@ const SLIDES_DATA = [
 export function HeroSlider({ onOpenDemo }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isTrainerInteracting, setIsTrainerInteracting] = useState(false);
   const touchStartX = useRef(null);
   const touchStartY = useRef(null);
   const touchEndX = useRef(null);
   const touchEndY = useRef(null);
 
-  // Auto-play interval (pauses when user hovers or touches)
+  // Reset active trainer interaction whenever slide changes
   useEffect(() => {
-    if (isPaused) return;
+    setIsTrainerInteracting(false);
+  }, [currentSlide]);
+
+  // Auto-play interval (pauses when hovering slider or interacting with a trainer)
+  useEffect(() => {
+    if (isPaused || isTrainerInteracting) return;
 
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % SLIDES_DATA.length);
     }, 8000);
 
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, isTrainerInteracting]);
 
   const goToPrev = () => {
     setCurrentSlide((prev) => (prev === 0 ? SLIDES_DATA.length - 1 : prev - 1));
@@ -325,58 +321,6 @@ export function HeroSlider({ onOpenDemo }) {
               )}
               <span>{slide.secondaryCta}</span>
             </button>
-
-            {/* Trust Marker (Laurel Wreath / Custom Crest with 100% Certified) - Shown on Wreath Slides */}
-            {slide.trustType === 'wreath' && (
-              <div className="hero-trust-marker" title="100% Industry Recognized & Certified">
-                {slide.trustBadge ? (
-                  <img
-                    src={slide.trustBadge}
-                    alt={`${slide.trustVal} ${slide.trustLbl}`}
-                    className="hero-certified-badge-img"
-                  />
-                ) : (
-                  <div className="hero-wreath-container">
-                    <svg
-                      className="hero-wreath-svg"
-                      viewBox="0 0 64 50"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      {/* Left Wreath Branch */}
-                      <path
-                        d="M13 42C10 36 9 28 11 20C12 16 14 12 18 9C19 8 21 8 21 9C22 10 21 11 20 12C17 15 15 18 14 22C12 28 13 35 15 42"
-                        stroke="#64748B"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                      <path d="M10 22C8 20 5 21 4 23C3 25 5 27 7 27C9 27 10 24 10 22Z" fill="#64748B" />
-                      <path d="M12 16C10 14 7 15 6 17C5 19 7 21 9 21C11 21 12 18 12 16Z" fill="#64748B" />
-                      <path d="M16 11C14 9 11 10 10 12C9 14 11 16 13 16C15 16 16 13 16 11Z" fill="#64748B" />
-                      <path d="M21 8C19 6 16 7 15 9C14 11 16 13 18 13C20 13 21 10 21 8Z" fill="#64748B" />
-
-                      {/* Right Wreath Branch */}
-                      <path
-                        d="M51 42C54 36 55 28 53 20C52 16 50 12 46 9C45 8 43 8 43 9C42 10 43 11 44 12C47 15 49 18 50 22C52 28 51 35 49 42"
-                        stroke="#64748B"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                      <path d="M54 22C56 20 59 21 60 23C61 25 59 27 57 27C55 27 54 24 54 22Z" fill="#64748B" />
-                      <path d="M52 16C54 14 57 15 58 17C59 19 57 21 55 21C53 21 52 18 52 16Z" fill="#64748B" />
-                      <path d="M48 11C50 9 53 10 54 12C55 14 53 16 51 16C49 16 48 13 48 11Z" fill="#64748B" />
-                      <path d="M43 8C45 6 48 7 49 9C50 11 48 13 46 13C44 13 43 10 43 8Z" fill="#64748B" />
-                    </svg>
-
-                    <div className="hero-wreath-content">
-                      <span className="hero-wreath-val">{slide.trustVal}</span>
-                      <span className="hero-wreath-lbl">{slide.trustLbl}</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
 
           {/* Micro Trust Checkpoints (Checkmarks for Placement/Labs) */}
@@ -393,9 +337,11 @@ export function HeroSlider({ onOpenDemo }) {
 
         </div>
 
-        {/* Right Column: Instructor Cutout, 3D Roadmap Graphic, or Server Hardware Card */}
+        {/* Right Column: Interactive Trainers Stage, Hardware Card, or Cutout */}
         <div className="hero-image-col">
-          {slide.imageType === 'hardware-card' ? (
+          {slide.imageType === 'interactive-trainers' ? (
+            <HeroTrainersStage key={slide.id} onInteractionChange={setIsTrainerInteracting} />
+          ) : slide.imageType === 'hardware-card' ? (
             <div className="hero-hardware-card-wrapper">
               <div className="hero-hardware-card-frame">
                 <img

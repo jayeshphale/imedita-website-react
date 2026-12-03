@@ -13,7 +13,7 @@
     linear-gradient(to bottom, #f0f7ff 0%, #f8fafc 100%);
   padding: 3.5rem 1.5rem 4rem;
   border-bottom: 1px solid #e2e8f0;
-  overflow: hidden;
+  overflow: clip;
   box-sizing: border-box;
 }
 
@@ -48,7 +48,7 @@
   top: -80px;
   left: 50%;
   transform: translateX(-50%);
-  width: 700px;
+  width: min(700px, 130vw);
   height: 380px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(12, 107, 245, 0.10) 0%, rgba(56, 189, 248, 0.04) 45%, transparent 70%);
@@ -440,7 +440,7 @@
 
 /* Headline */
 .mainHeadline {
-  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.03em;
@@ -499,7 +499,7 @@
 
 .statsCardsGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.85rem;
   width: 100%;
   max-width: 940px;
@@ -514,6 +514,7 @@
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  min-width: 0;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   transition: all 180ms ease;
   text-align: left;
@@ -559,6 +560,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -636,20 +638,38 @@
 
 @media (max-width: 960px) {
   .statsCardsGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 600px;
   }
 }
 
 @media (max-width: 640px) {
   .heroWrapper {
-    padding: 2.75rem 1rem 3.25rem;
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  .breadcrumbNav {
+    margin-bottom: 1rem;
+  }
+
+  .eyebrowBadge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 0.9rem;
+    max-width: 100%;
+  }
+
+  .subheadline {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin: 0 0 1.35rem;
   }
 
   .actionsRow {
     flex-direction: column;
     width: 100%;
     gap: 0.75rem;
+    margin-bottom: 1.5rem;
   }
 
   .actionsRow > * {
@@ -658,7 +678,25 @@
   }
 
   .statsCardsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
     max-width: 100%;
+  }
+
+  .statCard {
+    padding: 0.65rem 0.75rem;
+    gap: 0.55rem;
+  }
+
+  .statCardSubtext {
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 440px) {
+  .statsCardsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
   }
 }

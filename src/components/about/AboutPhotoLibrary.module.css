@@ -651,9 +651,17 @@
 }
 
 @media (max-width: 640px) {
+  .librarySection {
+    padding: 4.5rem 0 5.5rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
   .gridUniform,
   .gridBento {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cardFeatured {
@@ -671,6 +679,28 @@
     flex-wrap: nowrap;
   }
 
+  .filterBtn {
+    flex-shrink: 0;
+  }
+
+  .layoutSwitcher {
+    width: 100%;
+  }
+
+  .layoutBtn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .lightboxModal {
+    padding: 0.75rem;
+  }
+
+  .lightboxContent {
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
   .lightboxStage {
     padding: 0.5rem;
   }
@@ -681,5 +711,9 @@
 
   .nextBtn {
     right: 0.5rem;
+  }
+
+  .lightboxDetails {
+    padding: 1.15rem;
   }
 }

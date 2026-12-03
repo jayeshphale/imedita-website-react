@@ -13,7 +13,7 @@
     </filter>
   </defs>
 
-  <!-- Background Grid & Gradient -->
+  <!-- Background Grid &amp; Gradient -->
   <rect width="640" height="360" fill="url(#grid_ccie)"/>
   <rect width="640" height="360" fill="url(#grad_ccie)"/>
   
@@ -70,7 +70,7 @@
   <!-- Automation Bus -->
   <line x1="170" y1="240" x2="470" y2="240" stroke="#8B5CF6" stroke-width="2"/>
   <rect x="250" y="225" width="140" height="30" rx="6" fill="#0B0F19" stroke="#8B5CF6"/>
-  <text x="320" y="244" fill="#E9D5FF" font-family="'Courier New', monospace" font-size="9" font-weight="bold" text-anchor="middle">PYTHON & RESTCONF</text>
+  <text x="320" y="244" fill="#E9D5FF" font-family="'Courier New', monospace" font-size="9" font-weight="bold" text-anchor="middle">PYTHON &amp; RESTCONF</text>
 
 
   <!-- Watermark Monospace Footer -->

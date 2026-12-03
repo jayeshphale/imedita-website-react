@@ -13,7 +13,7 @@
     </filter>
   </defs>
 
-  <!-- Background Grid & Gradient -->
+  <!-- Background Grid &amp; Gradient -->
   <rect width="640" height="360" fill="url(#grid_paloalto)"/>
   <rect width="640" height="360" fill="url(#grad_paloalto)"/>
   
@@ -49,7 +49,7 @@
     <text x="50" y="86" fill="#F97316" font-family="'Courier New', monospace" font-size="8" text-anchor="middle">PAN-OS 11</text>
   </g>
 
-  <!-- Block 3: User-ID & Policy Rulebase -->
+  <!-- Block 3: User-ID &amp; Policy Rulebase -->
   <g transform="translate(325, 125)">
     <rect width="110" height="110" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
     <text x="55" y="35" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Content-ID™</text>

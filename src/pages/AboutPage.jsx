@@ -5,7 +5,7 @@ import { AboutOriginStory } from '../components/about/AboutOriginStory';
 import { AboutMissionVisionValues } from '../components/about/AboutMissionVisionValues';
 import { AboutTimeline } from '../components/about/AboutTimeline';
 import { AboutFacilityTour } from '../components/about/AboutFacilityTour';
-import { AboutTrainersEditorial } from '../components/about/AboutTrainersEditorial';
+import { TrainersSection } from '../components/trainers/TrainersSection';
 import { AboutEnterprisePartners } from '../components/about/AboutEnterprisePartners';
 import { AboutPhotoLibrary } from '../components/about/AboutPhotoLibrary';
 import { AboutClosingStory } from '../components/about/AboutClosingStory';
@@ -28,7 +28,7 @@ import styles from './AboutPage.module.css';
  */
 export function AboutPage() {
   const context = useOutletContext() || {};
-  const handleOpenDemo = context.openDemoModal || (() => {});
+  const handleOpenDemo = context.handleOpenDemo || context.openDemoModal || (() => {});
 
   // Set document title & SEO meta tags
   useEffect(() => {
@@ -95,7 +95,7 @@ export function AboutPage() {
       <AboutFacilityTour onOpenDemo={handleOpenDemo} />
 
       {/* 6. LEADERSHIP & CERTIFIED FACULTY: WORKING CCIE ARCHITECTS */}
-      <AboutTrainersEditorial />
+      <TrainersSection />
 
       {/* 7. INSTITUTIONAL TRUST & 59 CORPORATE PARTNERS */}
       <AboutEnterprisePartners />

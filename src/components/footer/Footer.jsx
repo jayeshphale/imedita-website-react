@@ -3,37 +3,37 @@ import { Link } from 'react-router-dom';
 import styles from './Footer.module.css';
 
 const jobGuaranteed = [
-  { label: "Multi-Track Job Guaranteed Training for Network Engineers", href: "https://www.imedita.com/courses/job-guaranteed-training-for-network-engineers/" },
-  { label: "Multi-Track Job Guaranteed Training with Cyber Security", href: "https://www.imedita.com/courses/job-guaranteed-training-for-cyber-security-engineers/" },
-  { label: "Multi-Vendor Job Guaranteed Training for Security Engineers", href: "https://www.imedita.com/courses/multi-vendor-training/" }
+  { label: "Multi-Track Job Guaranteed Training for Network Engineers", href: "/courses/job-guaranteed-training-for-network-engineers/" },
+  { label: "Multi-Track Job Guaranteed Training with Cyber Security", href: "/courses/job-guaranteed-training-for-cyber-security-engineers/" },
+  { label: "Multi-Vendor Job Guaranteed Training for Security Engineers", href: "/courses/multi-vendor-training/" }
 ];
 
 const networkSecurity = [
-  { label: "Multi Vendor Firewall Training", href: "https://www.imedita.com/courses/multi-vendor-training/" },
-  { label: "Palo Alto Firewall Training", href: "https://www.imedita.com/courses/palo-alto-firewall-training/" },
-  { label: "Checkpoint Firewall Training", href: "https://www.imedita.com/courses/checkpoint-firewall-training/" },
-  { label: "Fortinet Firewall Training", href: "https://www.imedita.com/courses/fortinet-firewall-training/" },
+  { label: "Multi Vendor Firewall Training", href: "/courses/multi-vendor-training/" },
+  { label: "Palo Alto Firewall Training", href: "/courses/palo-alto-firewall-training/" },
+  { label: "Checkpoint Firewall Training", href: "/courses/checkpoint-firewall-training/" },
+  { label: "Fortinet Firewall Training", href: "/courses/fortinet-firewall-training/" },
   { label: "Cisco ASA Firewall Training", href: "https://www.imedita.com/courses/cisco-asa-firewall-training/" },
   { label: "Cisco FTD Firewall Training", href: "https://www.imedita.com/courses/cisco-firepower-training/" },
-  { label: "Network Security Associate Training", href: "https://www.imedita.com/courses/multi-vendor-training/" },
-  { label: "CEH Certified Ethical Hacker Training", href: "https://www.imedita.com/courses/ethical-hacking-training/" }
+  { label: "Network Security Associate Training", href: "/courses/multi-vendor-training/" },
+  { label: "CEH Certified Ethical Hacker Training", href: "/courses/ethical-hacking-training/" }
 ];
 
 const trendingCourses = [
-  { label: "Cisco CCNA Certification Training", href: "/courses/ccna-training" },
-  { label: "Cisco CCNA Automation Training", href: "/courses/ccna-automation-training" },
-  { label: "Cisco SD-Access Training", href: "https://www.imedita.com/courses/cisco-sda-training/" },
-  { label: "Cisco CCNP Enterprise Certification Training", href: "https://www.imedita.com/courses/ccnp-training/" },
-  { label: "Cisco CCIE Enterprise Certification Training", href: "https://www.imedita.com/courses/ccie-training/" },
-  { label: "Cisco ENARSI Certification Training", href: "https://www.imedita.com/courses/ccnp-training/" },
-  { label: "Cisco CCNP Security Certification Training", href: "https://www.imedita.com/courses/cisco-ccnp-security-training/" },
-  { label: "Cisco CCIE Security Certification Training", href: "https://www.imedita.com/courses/ccie-security-training/" },
-  { label: "AWS Certification Training", href: "https://www.imedita.com/courses/aws-solution-architect-associate-training/" },
-  { label: "CEH Certification Training", href: "https://www.imedita.com/courses/ethical-hacking-training/" },
-  { label: "Cisco SD-WAN Certification Training", href: "https://www.imedita.com/courses/sd-wan-training/" },
-  { label: "Palo Alto PCNSE Certification Training", href: "https://www.imedita.com/courses/palo-alto-firewall-training/" },
-  { label: "Checkpoint CCSE Certification Training", href: "https://www.imedita.com/courses/checkpoint-firewall-training/" },
-  { label: "F5 Load Balancer Certification Training", href: "https://www.imedita.com/courses/f5-training/" }
+  { label: "Cisco CCNA Certification Training", href: "/courses/ccna-training/" },
+  { label: "Cisco CCNA Automation Training", href: "/courses/ccna-automation-training/" },
+  { label: "Cisco SD-Access Training", href: "/courses/cisco-sda-training/" },
+  { label: "Cisco CCNP Enterprise Certification Training", href: "/courses/ccnp-training/" },
+  { label: "Cisco CCIE Enterprise Certification Training", href: "/courses/ccie-training/" },
+  { label: "Cisco ENARSI Certification Training", href: "/courses/ccnp-training/" },
+  { label: "Cisco CCNP Security Certification Training", href: "/courses/ccnp-security-training/" },
+  { label: "Cisco CCIE Security Certification Training", href: "/courses/ccie-security-training/" },
+  { label: "AWS Certification Training", href: "/courses/aws-solution-architect-associate-training/" },
+  { label: "CEH Certification Training", href: "/courses/ethical-hacking-training/" },
+  { label: "Cisco SD-WAN Certification Training", href: "/courses/sd-wan-training/" },
+  { label: "Palo Alto PCNSE Certification Training", href: "/courses/palo-alto-firewall-training/" },
+  { label: "Checkpoint CCSE Certification Training", href: "/courses/checkpoint-firewall-training/" },
+  { label: "F5 Load Balancer Certification Training", href: "/courses/f5-training/" }
 ];
 
 const freeResources = [

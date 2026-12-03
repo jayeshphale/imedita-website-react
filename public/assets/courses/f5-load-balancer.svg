@@ -13,7 +13,7 @@
     </filter>
   </defs>
 
-  <!-- Background Grid & Gradient -->
+  <!-- Background Grid &amp; Gradient -->
   <rect width="640" height="360" fill="url(#grid_f5)"/>
   <rect width="640" height="360" fill="url(#grad_f5)"/>
   

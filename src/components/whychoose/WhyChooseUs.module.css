@@ -80,20 +80,20 @@
    ========================================================================== */
 .featuresGrid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
 @media (min-width: 640px) {
   .featuresGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .featuresGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
   }
 }
@@ -107,6 +107,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
@@ -238,7 +239,7 @@
   background: linear-gradient(145deg, #fafcfe 0%, #f0f7ff 100%);
   border: 1px solid #dbeafe;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 1.5rem;
   box-shadow: 0 12px 32px -10px rgba(0, 102, 255, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
   position: relative;
@@ -257,7 +258,7 @@
 
 @media (min-width: 1024px) {
   .statsStrip {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     padding: 3rem 2.5rem;
     gap: 1.5rem;
   }
@@ -328,10 +329,29 @@
 }
 
 
+@media (max-width: 640px) {
+  .whySection {
+    padding: 3.5rem 1rem 4rem;
+  }
+
+  .headerBlock {
+    margin-bottom: 2.25rem;
+  }
+
+  .featureCard {
+    padding: 1.35rem;
+  }
+
+  .statsStrip {
+    margin-top: 3rem;
+    padding: 2rem 1.25rem;
+  }
+}
+
 @media (max-width: 440px) {
   .statsStrip {
-    grid-template-columns: 1fr;
-    padding: 1.75rem 1.25rem;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem 1.25rem;
+    gap: 1.35rem;
   }
 }

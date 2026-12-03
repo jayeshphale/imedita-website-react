@@ -132,7 +132,7 @@ const comparisonData = [
   }
 ];
 
-export function ComparisonSection({ onOpenDemo }) {
+export function ComparisonSection({ onOpenDemo, instituteTitle = 'CCNA Institutes' }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   const filteredData = useMemo(() => {
@@ -167,7 +167,7 @@ export function ComparisonSection({ onOpenDemo }) {
 
           <h2 className={styles.sectionHeading}>
             What Sets Us Apart From Other <br className={styles.headingBreak} />
-            CCNA Institutes
+            {instituteTitle}
           </h2>
 
           <p className={styles.sectionSubtext}>

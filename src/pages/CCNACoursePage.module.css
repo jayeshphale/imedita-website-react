@@ -25,7 +25,7 @@
   padding: clamp(2.5rem, 4vw, 4.25rem) clamp(1rem, 3vw, 2rem) clamp(3.25rem, 5vw, 5.5rem);
   color: #cbd5e1;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  overflow: hidden;
+  overflow: clip;
   contain: paint;
 }
 
@@ -126,17 +126,30 @@
   color: #475569;
 }
 
-/* Hero 2-Column Split (Flawless Grid Minmax to prevent horizontal blowouts) */
+/* Hero 2-Column Split (Mobile < 768px = Vertical Stack | Tablet & Desktop >= 768px = Side-by-Side) */
 .heroSplit {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(2rem, 3.5vw, 3.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
 }
 
-@media (min-width: 1024px) {
+.heroSplit > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .heroSplit {
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    gap: clamp(1.25rem, 2.5vw, 3.25rem);
+    align-items: center;
+  }
+}
+
+@media (min-width: 1025px) {
   .heroSplit {
     grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.88fr);
+    gap: clamp(2rem, 3.5vw, 3.5rem);
   }
 }
 
@@ -146,6 +159,8 @@
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Rating Badge with Live Pulse */
@@ -300,53 +315,136 @@
   max-width: 520px;
 }
 
-@media (max-width: 380px) {
+@media (max-width: 540px) {
+  .courseHero {
+    padding: 1.75rem 1rem 2.5rem;
+  }
+
+  .ratingBadge {
+    border-radius: 14px;
+    padding: 0.45rem 0.75rem;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .heroHeading {
+    font-size: clamp(1.68rem, 6.2vw, 2.25rem);
+  }
+
+  .heroSubtext {
+    font-size: 0.9rem;
+    line-height: 1.58;
+    margin-bottom: 1.15rem;
+  }
+
+  .statCard {
+    min-width: 0;
+  }
+
+  .statCardValue,
+  .statCardLabel {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 349px) {
   .heroStatsCards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
   }
 }
 
 .statCard {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: clamp(0.55rem, 1.2vw, 0.85rem);
   padding: clamp(0.65rem, 1.2vw, 0.85rem) clamp(0.7rem, 1.5vw, 1rem);
   border-radius: clamp(10px, 1.5vw, 14px);
-  background: rgba(15, 30, 60, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, rgba(20, 44, 86, 0.76) 0%, rgba(11, 25, 54, 0.72) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease, background 0.25s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 6px 18px rgba(0, 0, 0, 0.24);
+  cursor: default;
 }
 
-.statCard:hover {
-  border-color: rgba(56, 189, 248, 0.4);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  background: rgba(15, 30, 60, 0.75);
+.statCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 55%, #fbbf24 100%);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.statCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 0%, rgba(125, 211, 252, 0.14) 45%, rgba(251, 191, 36, 0.08) 55%, transparent 100%);
+  transform: translateX(-115%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.statCard:hover,
+.statCard:focus-within {
+  border-color: rgba(56, 189, 248, 0.8);
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.35),
+    0 14px 30px -6px rgba(14, 165, 233, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, rgba(24, 66, 126, 0.9) 0%, rgba(12, 33, 72, 0.94) 100%);
+}
+
+.statCard:hover::before,
+.statCard:focus-within::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.statCard:hover::after,
+.statCard:focus-within::after {
+  transform: translateX(115%);
 }
 
 .statCardIcon {
+  position: relative;
+  z-index: 1;
   width: clamp(32px, 4vw, 38px);
   height: clamp(32px, 4vw, 38px);
   border-radius: 9px;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.25);
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.32);
   color: #fbbf24;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
-.statCard:hover .statCardIcon {
-  transform: scale(1.08);
+.statCard:hover .statCardIcon,
+.statCard:focus-within .statCardIcon {
+  transform: scale(1.1);
+  background: rgba(245, 158, 11, 0.26);
+  border-color: rgba(251, 191, 36, 0.78);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.38);
 }
 
 .statCardContent {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
@@ -354,19 +452,40 @@
 }
 
 .statCardValue {
-  font-size: clamp(0.85rem, 1.5vw, 0.98rem);
+  font-size: clamp(0.84rem, 1.4vw, 0.98rem);
   font-weight: 800;
   color: #ffffff;
-  line-height: 1.2;
+  line-height: 1.22;
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  overflow-wrap: break-word;
+  transition: color 0.22s ease;
+}
+
+.statCard:hover .statCardValue,
+.statCard:focus-within .statCardValue {
+  color: #7dd3fc;
 }
 
 .statCardLabel {
-  font-size: clamp(0.66rem, 1.2vw, 0.72rem);
-  color: #94a3b8;
+  font-size: clamp(0.66rem, 1.15vw, 0.72rem);
+  color: #cbd5e1;
   font-weight: 500;
-  white-space: nowrap;
+  overflow-wrap: break-word;
+  transition: color 0.22s ease;
+}
+
+.statCard:hover .statCardLabel,
+.statCard:focus-within .statCardLabel {
+  color: #f8fafc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statCard,
+  .statCard::before,
+  .statCard::after,
+  .statCardIcon {
+    transition: none;
+  }
 }
 
 /* Urgency Strip with Radar Pulse */
@@ -426,14 +545,15 @@
   font-weight: 700;
 }
 
-/* Right Column: Floating Lead Card */
+/* Right Column: Floating Lead Card (Right column >= 768px, Centered stack <= 767px) */
 .heroRight {
   display: flex;
   justify-content: flex-end;
   width: 100%;
+  min-width: 0;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   .heroRight {
     justify-content: center;
   }
@@ -442,19 +562,20 @@
 .leadCard {
   background: #ffffff;
   border-radius: clamp(16px, 2.5vw, 22px);
-  padding: clamp(1.4rem, 2.8vw, 2.1rem) clamp(1.15rem, 2.8vw, 2.25rem) clamp(1.35rem, 2.5vw, 2rem);
+  padding: clamp(1.35rem, 2.6vw, 2.1rem) clamp(1.1rem, 2.6vw, 2.25rem) clamp(1.3rem, 2.4vw, 2rem);
   box-shadow: 
     0 30px 65px -15px rgba(0, 0, 0, 0.45), 
     0 0 0 1px rgba(255, 255, 255, 0.1), 
     0 0 40px rgba(0, 102, 255, 0.12);
   width: 100%;
   max-width: 440px;
+  box-sizing: border-box;
   position: relative;
   z-index: 2;
   overflow: hidden;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   .leadCard {
     max-width: 480px;
     margin: 0 auto;
@@ -693,6 +814,61 @@
 .heroSubmitBtn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .courseHero {
+    padding: clamp(2rem, 3.5vw, 3rem) clamp(1rem, 2.5vw, 1.75rem) clamp(2.5rem, 4vw, 3.75rem);
+  }
+
+  .heroSplit {
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    gap: clamp(1.15rem, 2.2vw, 2rem);
+    align-items: center;
+  }
+
+  .heroHeading {
+    font-size: clamp(1.6rem, 3.05vw, 2.4rem);
+    line-height: 1.18;
+    margin-bottom: 0.9rem;
+  }
+
+  .heroSubtext {
+    font-size: 0.87rem;
+    line-height: 1.58;
+    margin-bottom: 1.1rem;
+  }
+
+  .heroStatsCards {
+    gap: 0.55rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .statCard {
+    padding: 0.55rem 0.65rem;
+    gap: 0.5rem;
+  }
+
+  .leadCard {
+    padding: 1.25rem 1.05rem 1.15rem;
+  }
+
+  .leadTitle {
+    font-size: 1.1rem;
+  }
+
+  .leadSubtitle {
+    font-size: 0.76rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .heroSubmitBtn {
+    padding: 0.72rem 0.85rem;
+    font-size: 0.86rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.28;
+  }
 }
 
 /* Trust Row under CTA */

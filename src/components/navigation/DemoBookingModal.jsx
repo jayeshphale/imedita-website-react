@@ -1,291 +1,443 @@
-import React, { useState } from 'react';
-import { X, CheckCircle2, Calendar, MapPin, ShieldCheck } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  Award,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  Laptop,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Server,
+  ShieldCheck,
+  Sparkles,
+  User,
+  X
+} from 'lucide-react';
+import styles from './DemoBookingModal.module.css';
 
-const coursesList = [
+const DEFAULT_COURSES = [
   'Cisco CCNA (200-301) & Enterprise Security',
-  'CCNP Security & Network Engineering',
-  'Job Guarantee Network Security Track',
-  'Palo Alto Networks Firewall (PCNSE)',
+  'CCNP Enterprise (ENCOR + ENARSI)',
+  'CCNP Security & Cisco Firepower',
+  'Multi-Track Job Guarantee Network Engineer',
+  'Cyber Security Job Guarantee Track',
+  'Palo Alto Networks Firewall (PCNSA / PCNSE)',
   'Fortinet FortiGate Firewall (NSE 4-7)',
-  'Check Point Quantum Security (CCSA)',
+  'Check Point Quantum Security (CCSA / CCSE)',
   'EC-Council CEH v13 (Certified Ethical Hacker)',
-  'AWS Advanced Cloud Networking'
+  'Cisco SD-WAN (ENSDWI) & SD-Access',
+  'Red Hat Ansible Network Automation',
+  'AWS Solutions Architect & Advanced Networking'
 ];
 
+const COUNTRY_CODES = ['+91', '+1', '+44', '+971', '+65', '+61', '+49', '+966'];
+
 export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) => {
-  const [course, setCourse] = useState(preselectedCourse || coursesList[0]);
+  const coursesOptions = useMemo(() => {
+    const trimmed = typeof preselectedCourse === 'string' ? preselectedCourse.trim() : '';
+    if (!trimmed) return DEFAULT_COURSES;
+    const exactMatch = DEFAULT_COURSES.find((c) => c.toLowerCase() === trimmed.toLowerCase());
+    if (exactMatch) return DEFAULT_COURSES;
+    return [trimmed, ...DEFAULT_COURSES];
+  }, [preselectedCourse]);
+
+  const [selectedCourseOverride, setSelectedCourseOverride] = useState(null);
   const [mode, setMode] = useState('classroom');
+  const [batchPref, setBatchPref] = useState('Weekday Batch');
   const [name, setName] = useState('');
+  const [countryCode, setCountryCode] = useState('+91');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [formError, setFormError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const course =
+    selectedCourseOverride ??
+    ((typeof preselectedCourse === 'string' && preselectedCourse.trim()) || DEFAULT_COURSES[0]);
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedCourseOverride(null);
+    setFormError('');
+    setSubmitted(false);
+    onClose();
+  }, [onClose]);
+
+  // Lock body scroll & close cleanly on Escape key while open
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        handleCloseModal();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, handleCloseModal]);
 
   if (!isOpen) return null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!name || !phone) return;
+    const cleanName = name.trim();
+    const cleanDigits = phone.replace(/\D/g, '');
+    if (cleanName.length < 2) {
+      setFormError('Please enter your full name.');
+      return;
+    }
+    if (cleanDigits.length < 7) {
+      setFormError('Please enter a valid mobile / WhatsApp number.');
+      return;
+    }
+    setFormError('');
     setSubmitted(true);
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setSelectedCourseOverride(null);
     setName('');
     setPhone('');
+    setEmail('');
+    setFormError('');
     onClose();
   };
 
+  const modeLabel = mode === 'classroom' ? 'Classroom (Baner, Pune)' : 'Live Online + 24×7 Lab';
+  const whatsappUrl = `https://wa.me/918750004411?text=${encodeURIComponent(
+    `Hi I-Medita Team! I booked a Free Demo Pass.\nName: ${name}\nCourse: ${course}\nMode: ${modeLabel}\nBatch: ${batchPref}\nPhone: ${countryCode} ${phone}`
+  )}`;
+
   return (
-    <div style={{
-      position: 'fixed',
-      inset: 0,
-      background: 'rgba(15, 23, 42, 0.65)',
-      backdropFilter: 'blur(4px)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      zIndex: 2000,
-      padding: '16px'
-    }}>
-      <div style={{
-        background: '#FFFFFF',
-        borderRadius: '16px',
-        border: '1px solid #E2E8F0',
-        boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.25)',
-        width: '100%',
-        maxWidth: '520px',
-        maxHeight: 'calc(100vh - 32px)',
-        overflowY: 'auto',
-        position: 'relative'
-      }}>
-        {/* Modal Header */}
-        <div style={{
-          padding: '20px 24px',
-          borderBottom: '1px solid #F1F5F9',
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          background: '#F8FAFC'
-        }}>
-          <div>
-            <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#0F172A', margin: 0 }}>
-              {submitted ? 'Demo Slot Reserved!' : 'Book Free 2-Hour Practical Demo'}
-            </h3>
-            <p style={{ fontSize: '13px', color: '#64748B', margin: '4px 0 0' }}>
-              {submitted ? 'Your instructor orientation details have been dispatched.' : 'Experience real Cisco rack hardware before paying any fees.'}
+    <div
+      className={styles.backdrop}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          if (submitted) handleReset();
+          else handleCloseModal();
+        }
+      }}
+    >
+      <div
+        className={styles.dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="demo-modal-title"
+      >
+        {/* Left Visual Blueprint & Live Interactive Demo Pass */}
+        <aside className={styles.leftPanel} aria-label="Demo Session Overview">
+          <div className={styles.blueprintGrid} aria-hidden="true" />
+          <div className={styles.orbSky} aria-hidden="true" />
+          <div className={styles.orbOrange} aria-hidden="true" />
+
+          <div className={styles.leftTop}>
+            <div className={styles.livePill}>
+              <span className={styles.liveDot} aria-hidden="true" />
+              <span>Free 2-Hour Practical Demo</span>
+            </div>
+            <h2 className={styles.leftTitle}>
+              Test Drive Real{' '}
+              <span className={styles.leftAccent}>Hardware Racks</span> Before You Enroll
+            </h2>
+            <p className={styles.leftSub}>
+              Experience live router, switch, and firewall labs with Senior CCIE mentors — zero fees
+              or commitment required.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={submitted ? handleReset : onClose}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#94A3B8',
-              cursor: 'pointer',
-              padding: '4px',
-              borderRadius: '6px',
-              display: 'flex'
-            }}
-          >
-            <X size={20} />
-          </button>
-        </div>
 
-        {/* Modal Body */}
-        <div style={{ padding: '24px' }}>
-          {submitted ? (
-            <div style={{ textAlign: 'center', padding: '12px 0' }}>
-              <div style={{
-                width: '60px',
-                height: '60px',
-                borderRadius: '50%',
-                background: '#ECFDF5',
-                border: '2px solid #10B981',
-                color: '#10B981',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 16px'
-              }}>
-                <CheckCircle2 size={32} />
+          {/* Live Dynamic Demo Pass Preview */}
+          <div className={styles.livePassCard}>
+            <div className={styles.passHeader}>
+              <span>I-Medita Demo Pass</span>
+              <span className={styles.passStatusTag}>
+                {submitted ? 'Confirmed' : 'Instant Preview'}
+              </span>
+            </div>
+            <div className={styles.passRows}>
+              <div className={styles.passRow}>
+                <span className={styles.passKey}>Track</span>
+                <span className={styles.passVal} title={course}>
+                  {course}
+                </span>
               </div>
-              <h4 style={{ color: '#0F172A', fontSize: '19px', fontWeight: 700, marginBottom: '6px' }}>
-                Congratulations, {name}!
-              </h4>
-              <p style={{ color: '#64748B', fontSize: '13.5px', marginBottom: '20px', lineHeight: 1.5 }}>
-                Our Senior CCIE Career Counselor has reserved your seat for the upcoming demo batch. You will receive an SMS and WhatsApp invitation with rack access credentials.
+              <div className={styles.passRow}>
+                <span className={styles.passKey}>Format</span>
+                <span className={styles.passVal}>{modeLabel}</span>
+              </div>
+              <div className={styles.passRow}>
+                <span className={styles.passKey}>Schedule</span>
+                <span className={styles.passVal}>{batchPref}</span>
+              </div>
+              <div className={styles.passRow}>
+                <span className={styles.passKey}>Attendee</span>
+                <span className={styles.passVal}>{name.trim() || 'Your Name'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.perksList}>
+            <div className={styles.perkItem}>
+              <span className={styles.perkIcon} aria-hidden="true">
+                <Server size={14} />
+              </span>
+              <span>24×7 Multi-Vendor Rack &amp; Firewall CLI Demo</span>
+            </div>
+            <div className={styles.perkItem}>
+              <span className={styles.perkIcon} aria-hidden="true">
+                <Award size={14} />
+              </span>
+              <span>1-on-1 Roadmap with CCIE Certified Mentors</span>
+            </div>
+            <div className={styles.perkItem}>
+              <span className={styles.perkIcon} aria-hidden="true">
+                <ShieldCheck size={14} />
+              </span>
+              <span>Includes Syllabus PDF &amp; Placement Guide</span>
+            </div>
+          </div>
+        </aside>
+
+        {/* Right Interactive Booking Form / Confirmation */}
+        <div className={styles.rightPanel}>
+          <div className={styles.headerRow}>
+            <div>
+              <h3 id="demo-modal-title" className={styles.modalTitle}>
+                {submitted ? 'Your Demo Pass Is Reserved!' : 'Book Your Free Practical Demo'}
+              </h3>
+              <p className={styles.modalSubtitle}>
+                {submitted
+                  ? 'Counselor & lab orientation details are ready below.'
+                  : 'Fill in your details below — takes less than 20 seconds.'}
               </p>
-              <div style={{
-                background: '#F8FAFC',
-                border: '1px solid #E2E8F0',
-                borderRadius: '10px',
-                padding: '14px',
-                marginBottom: '20px',
-                textAlign: 'left'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#0B63E5', fontSize: '13px', fontWeight: 600, marginBottom: '6px' }}>
-                  <Calendar size={15} /> Next Session: Tomorrow at 11:00 AM IST
+            </div>
+            <button
+              type="button"
+              onClick={submitted ? handleReset : handleCloseModal}
+              className={`${styles.closeBtn} ${styles.closeBtnFloatingMobile}`}
+              aria-label="Close booking dialog"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          {submitted ? (
+            <div className={styles.successWrap}>
+              <div className={styles.successBadge} aria-hidden="true">
+                <CheckCircle2 size={34} />
+              </div>
+              <h4 className={styles.successTitle}>Thank You, {name.trim()}!</h4>
+              <p className={styles.successSub}>
+                Our Senior Academic Advisor has reserved your practical demo slot for{' '}
+                <strong>{course}</strong>. Joining link &amp; lab access details will be sent via
+                WhatsApp to <strong>{countryCode} {phone}</strong>.
+              </p>
+
+              <div className={styles.ticketBox}>
+                <div className={styles.ticketLine}>
+                  <Calendar size={16} color="#0b63e5" aria-hidden="true" />
+                  <span>Preferred Slot: {batchPref} • Tomorrow 11:00 AM IST</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#475569', fontSize: '12.5px' }}>
-                  <MapPin size={15} /> {mode === 'classroom' ? '2nd Floor, Aditi Samruddhi, Baner Road, Pune' : 'Live Interactive Zoom + 24/7 VPN Lab'}
+                <div className={styles.ticketLine}>
+                  <MapPin size={16} color="#0b63e5" aria-hidden="true" />
+                  <span>
+                    {mode === 'classroom'
+                      ? '2nd Floor, Aditi Samruddhi, Baner Road, Pune'
+                      : 'Live Interactive Zoom + 24×7 Remote Rack Lab'}
+                  </span>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={handleReset}
-                style={{
-                  width: '100%',
-                  background: '#0B63E5',
-                  color: '#FFFFFF',
-                  fontWeight: 600,
-                  fontSize: '14px',
-                  padding: '10px 16px',
-                  borderRadius: '8px',
-                  border: 'none',
-                  cursor: 'pointer'
-                }}
-              >
-                Got It, Return to Website
-              </button>
+
+              <div className={styles.successActions}>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.whatsappBtn}
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  <span>Confirm on WhatsApp</span>
+                </a>
+                <button type="button" onClick={handleReset} className={styles.doneBtn}>
+                  Done, Back to Page
+                </button>
+              </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
-                  Select Course Track
+            <form onSubmit={handleSubmit} className={styles.form} noValidate>
+              <div className={styles.fieldGroup}>
+                <label htmlFor="demo-course-select" className={styles.fieldLabel}>
+                  Course or Program Interest
                 </label>
-                <select 
-                  value={course} 
-                  onChange={(e) => setCourse(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    borderRadius: '8px',
-                    border: '1px solid #CBD5E1',
-                    fontSize: '13.5px',
-                    color: '#0F172A',
-                    background: '#FFFFFF',
-                    outline: 'none'
-                  }}
-                >
-                  {coursesList.map((c, i) => (
-                    <option key={i} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
+                <div className={styles.inputShell}>
+                  <span className={styles.inputIcon} aria-hidden="true">
+                    <Sparkles size={15} />
+                  </span>
+                  <select
+                    id="demo-course-select"
+                    value={course}
+                    onChange={(e) => setSelectedCourseOverride(e.target.value)}
+                    className={styles.selectInput}
+                  >
+                    {coursesOptions.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
-              <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
-                  Training Delivery Preference
-                </label>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+              <div className={styles.fieldGroup}>
+                <span className={styles.fieldLabel}>Training Mode</span>
+                <div className={styles.modeGrid} role="group" aria-label="Select training mode">
                   <button
                     type="button"
                     onClick={() => setMode('classroom')}
-                    style={{
-                      padding: '10px',
-                      borderRadius: '8px',
-                      border: `1.5px solid ${mode === 'classroom' ? '#0B63E5' : '#E2E8F0'}`,
-                      background: mode === 'classroom' ? '#EFF6FF' : '#F8FAFC',
-                      color: mode === 'classroom' ? '#0B63E5' : '#64748B',
-                      fontSize: '13px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      transition: 'all 0.15s ease'
-                    }}
+                    aria-pressed={mode === 'classroom'}
+                    className={`${styles.modeCard} ${mode === 'classroom' ? styles.modeCardActive : ''}`}
                   >
-                    🏢 Classroom (Pune)
+                    <span className={styles.modeIconBox} aria-hidden="true">
+                      <Building2 size={16} />
+                    </span>
+                    <span>
+                      <span className={styles.modeTitle}>Classroom</span>
+                      <span className={styles.modeSub}>Baner, Pune Campus</span>
+                    </span>
                   </button>
+
                   <button
                     type="button"
                     onClick={() => setMode('online')}
-                    style={{
-                      padding: '10px',
-                      borderRadius: '8px',
-                      border: `1.5px solid ${mode === 'online' ? '#0B63E5' : '#E2E8F0'}`,
-                      background: mode === 'online' ? '#EFF6FF' : '#F8FAFC',
-                      color: mode === 'online' ? '#0B63E5' : '#64748B',
-                      fontSize: '13px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      transition: 'all 0.15s ease'
-                    }}
+                    aria-pressed={mode === 'online'}
+                    className={`${styles.modeCard} ${mode === 'online' ? styles.modeCardActive : ''}`}
                   >
-                    🌐 Online Live + Lab
+                    <span className={styles.modeIconBox} aria-hidden="true">
+                      <Laptop size={16} />
+                    </span>
+                    <span>
+                      <span className={styles.modeTitle}>Live Online</span>
+                      <span className={styles.modeSub}>Instructor + 24×7 Lab</span>
+                    </span>
                   </button>
                 </div>
               </div>
 
-              <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
+              <div className={styles.fieldGroup}>
+                <span className={styles.fieldLabel}>Preferred Batch Timing</span>
+                <div className={styles.batchPills} role="group" aria-label="Batch preference">
+                  {['Weekday Batch', 'Weekend Batch', '1-on-1 Fast Track'].map((slot) => (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => setBatchPref(slot)}
+                      aria-pressed={batchPref === slot}
+                      className={`${styles.batchPill} ${batchPref === slot ? styles.batchPillActive : ''}`}
+                    >
+                      {slot}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className={styles.fieldGroup}>
+                <label htmlFor="demo-name-input" className={styles.fieldLabel}>
                   Full Name
                 </label>
-                <input 
-                  type="text" 
-                  placeholder="e.g. Rahul Sharma" 
-                  value={name} 
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    borderRadius: '8px',
-                    border: '1px solid #CBD5E1',
-                    fontSize: '13.5px',
-                    color: '#0F172A',
-                    boxSizing: 'border-box',
-                    outline: 'none'
-                  }}
-                />
+                <div className={styles.inputShell}>
+                  <span className={styles.inputIcon} aria-hidden="true">
+                    <User size={15} />
+                  </span>
+                  <input
+                    id="demo-name-input"
+                    type="text"
+                    placeholder="e.g. Rahul Sharma"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    className={styles.textInput}
+                  />
+                </div>
               </div>
 
-              <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
+              <div className={styles.fieldGroup}>
+                <label htmlFor="demo-phone-input" className={styles.fieldLabel}>
                   Mobile Number / WhatsApp
                 </label>
-                <input 
-                  type="tel" 
-                  placeholder="e.g. +91 98765 43210" 
-                  value={phone} 
-                  onChange={(e) => setPhone(e.target.value)}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    borderRadius: '8px',
-                    border: '1px solid #CBD5E1',
-                    fontSize: '13.5px',
-                    color: '#0F172A',
-                    boxSizing: 'border-box',
-                    outline: 'none'
-                  }}
-                />
+                <div className={styles.phoneRow}>
+                  <select
+                    aria-label="Country dial code"
+                    value={countryCode}
+                    onChange={(e) => setCountryCode(e.target.value)}
+                    className={styles.countrySelect}
+                  >
+                    {COUNTRY_CODES.map((code) => (
+                      <option key={code} value={code}>
+                        {code}
+                      </option>
+                    ))}
+                  </select>
+                  <div className={styles.inputShell}>
+                    <span className={styles.inputIcon} aria-hidden="true">
+                      <Phone size={15} />
+                    </span>
+                    <input
+                      id="demo-phone-input"
+                      type="tel"
+                      placeholder="e.g. 98765 43210"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      required
+                      className={styles.textInput}
+                    />
+                  </div>
+                </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#10B981', fontSize: '12px', marginTop: '2px' }}>
-                <ShieldCheck size={16} /> 100% Free Demo Session • No credit card • Zero spam
+              <div className={styles.fieldGroup}>
+                <label htmlFor="demo-email-input" className={styles.fieldLabel}>
+                  <span>Email Address (for Syllabus PDF)</span>
+                  <span className={styles.optionalHint}>Optional</span>
+                </label>
+                <div className={styles.inputShell}>
+                  <span className={styles.inputIcon} aria-hidden="true">
+                    <Mail size={15} />
+                  </span>
+                  <input
+                    id="demo-email-input"
+                    type="email"
+                    placeholder="e.g. rahul@company.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={styles.textInput}
+                  />
+                </div>
               </div>
 
-              <button
-                type="submit"
-                style={{
-                  width: '100%',
-                  background: '#0B63E5',
-                  color: '#FFFFFF',
-                  fontWeight: 600,
-                  fontSize: '14px',
-                  padding: '12px 16px',
-                  borderRadius: '8px',
-                  border: 'none',
-                  cursor: 'pointer',
-                  marginTop: '6px',
-                  boxShadow: '0 4px 12px rgba(11, 99, 229, 0.25)'
-                }}
-              >
-                Confirm & Reserve My Free Demo Slot
+              {formError && (
+                <p className={styles.errorMsg} role="alert">
+                  {formError}
+                </p>
+              )}
+
+              <button type="submit" className={styles.submitBtn}>
+                <span>Reserve My Free Demo Pass</span>
+                <ArrowRight size={17} aria-hidden="true" />
               </button>
+
+              <div className={styles.trustFoot}>
+                <ShieldCheck size={15} aria-hidden="true" />
+                <span>100% Free Practical Session • Zero Spam Assurance</span>
+              </div>
             </form>
           )}
         </div>

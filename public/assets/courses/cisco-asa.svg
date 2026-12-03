@@ -13,7 +13,7 @@
     </filter>
   </defs>
 
-  <!-- Background Grid & Gradient -->
+  <!-- Background Grid &amp; Gradient -->
   <rect width="640" height="360" fill="url(#grid_ciscoasa)"/>
   <rect width="640" height="360" fill="url(#grad_ciscoasa)"/>
   
@@ -31,7 +31,7 @@
   <!-- Architecture Specific Content -->
   
   <rect x="80" y="80" width="480" height="200" rx="8" fill="#0F172A" stroke="#2563EB" stroke-width="1.5"/>
-  <text x="100" y="105" fill="#60A5FA" font-family="Arial, sans-serif" font-size="11" font-weight="bold">MODULAR POLICY FRAMEWORK & FAILOVER PAIR</text>
+  <text x="100" y="105" fill="#60A5FA" font-family="Arial, sans-serif" font-size="11" font-weight="bold">MODULAR POLICY FRAMEWORK &amp; FAILOVER PAIR</text>
   <g transform="translate(100, 130)">
     <rect width="160" height="120" rx="8" fill="#1E293B" stroke="#2563EB"/>
     <text x="80" y="35" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">PRIMARY ASA 5516-X</text>

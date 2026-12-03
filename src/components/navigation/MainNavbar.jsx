@@ -270,13 +270,12 @@ export const MainNavbar = ({ onOpenDemo }) => {
               setIsInternationalOpen(false);
             }}
           >
-            <a 
-              href="/#reviews" 
+            <Link 
+              to="/success-stories/" 
               className="main-nav-link"
-              onClick={(e) => handleNavAnchor(e, 'reviews')}
             >
               <span>Success Stories</span>
-            </a>
+            </Link>
           </div>
 
           {/* 5. Gallery */}
@@ -569,14 +568,14 @@ export const MainNavbar = ({ onOpenDemo }) => {
 
             {/* Single Nav Links */}
             <div className="mobile-direct-links-group">
-              <a 
-                href="/#reviews" 
-                onClick={(e) => handleMobileNavAnchor(e, 'reviews')}
+              <Link 
+                to="/success-stories/" 
+                onClick={() => setMobileMenuOpen(false)}
                 className="mobile-direct-link"
               >
                 <span>Success Stories</span>
                 <ChevronRight size={14} className="mobile-link-arrow" />
-              </a>
+              </Link>
 
               <a 
                 href="/#campus" 

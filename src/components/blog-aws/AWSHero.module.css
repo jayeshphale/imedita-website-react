@@ -12,7 +12,7 @@
     linear-gradient(155deg, #09234d 0%, #061836 50%, #030e21 100%);
   border-bottom: 1px solid rgba(56, 189, 248, 0.25);
   padding: 3.25rem 0 4rem;
-  overflow: hidden;
+  overflow: clip;
   color: #e2e8f0;
 }
 
@@ -90,7 +90,7 @@
 /* 2-Column Split Hero Layout */
 .heroGrid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: 3.25rem;
   align-items: center;
   margin-bottom: 1rem;
@@ -100,6 +100,7 @@
 .leftCol {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 /* Kicker Badge */
@@ -264,6 +265,12 @@
   font-size: 0.75rem;
   color: #94a3b8;
   flex-wrap: wrap;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .metaItem strong {
@@ -515,6 +522,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.35rem;
+  flex-wrap: wrap;
   margin-bottom: 0.5rem;
 }
 
@@ -614,10 +623,51 @@
 }
 
 /* RESPONSIVE BREAKPOINTS (ALL DEVICES) */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
+  .heroWrapper {
+    padding: 2.25rem 0 3rem;
+  }
+  .breadcrumbWrap {
+    margin-bottom: 1.15rem;
+  }
   .heroGrid {
-    grid-template-columns: 1fr;
-    gap: 2.75rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2rem;
+  }
+  .headline {
+    font-size: clamp(1.85rem, 3vw, 2.6rem);
+    margin: 0 0 0.95rem;
+  }
+  .kickerBadge {
+    font-size: 0.68rem;
+    gap: 0.4rem;
+    padding: 0.32rem 0.7rem;
+  }
+  .kickerPill,
+  .kickerRead {
+    white-space: nowrap;
+  }
+  .leadText {
+    font-size: 0.95rem;
+    line-height: 1.58;
+    margin: 0 0 1.25rem;
+  }
+  .authorCapsule {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.35rem;
+  }
+  .terminalCard {
+    padding: 1.25rem;
+  }
+  .tiersCardGrid {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
   }
   .leadText {
     max-width: 100%;
@@ -626,14 +676,19 @@
 
 @media (max-width: 768px) {
   .heroWrapper {
-    padding: 2.25rem 0 2.75rem;
+    padding: 2rem 0 2.5rem;
   }
   .heroContainer {
     padding: 0 1rem;
   }
   .kickerBadge {
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.4rem 0.55rem;
+    border-radius: 14px;
+    padding: 0.45rem 0.75rem;
+  }
+  .kickerDivider {
+    display: none;
   }
   .creatorsRow {
     flex-direction: column;
@@ -646,7 +701,7 @@
   .metaStrip {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.4rem;
+    gap: 0.45rem;
   }
   .metaDot {
     display: none;
@@ -654,6 +709,7 @@
   .ctaRow {
     flex-direction: column;
     width: 100%;
+    gap: 0.75rem;
   }
   .primaryCta,
   .secondaryCta {
@@ -661,12 +717,12 @@
     justify-content: center;
   }
   .terminalCard {
-    padding: 1.25rem;
+    padding: 1.2rem;
     border-radius: 16px;
   }
   .tiersCardGrid {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
   }
   .terminalFooter {
     flex-direction: column;
@@ -676,10 +732,13 @@
 }
 
 @media (max-width: 480px) {
+  .heroWrapper {
+    padding: 1.65rem 0 2.25rem;
+  }
   .headline {
-    font-size: 1.85rem;
+    font-size: 1.72rem;
   }
   .leadText {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 }

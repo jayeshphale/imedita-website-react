@@ -1,0 +1,729 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.65rem, 2.5vw, 1.5rem);
+  background: rgba(4, 11, 26, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: backdropIn 200ms ease-out forwards;
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dialog {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 1.45rem;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 32px 72px -12px rgba(2, 6, 23, 0.6),
+    0 0 0 1px rgba(56, 189, 248, 0.16);
+  animation: modalPopIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (min-width: 820px) {
+  .dialog {
+    grid-template-columns: 325px 1fr;
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   LEFT BRANDED BLUEPRINT & LIVE PREVIEW PASS PANEL
+   ========================================================================== */
+.leftPanel {
+  position: relative;
+  overflow: hidden;
+  padding: 1.65rem 1.5rem;
+  background: radial-gradient(circle at 15% 18%, #0e2e61 0%, #071936 52%, #040d1e 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+@media (min-width: 820px) {
+  .leftPanel {
+    padding: 2rem 1.75rem;
+  }
+}
+
+.blueprintGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+.orbSky {
+  position: absolute;
+  top: -70px;
+  left: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.orbOrange {
+  position: absolute;
+  bottom: -90px;
+  right: -70px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.leftTop {
+  position: relative;
+  z-index: 2;
+}
+
+.livePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.55;
+  }
+}
+
+.leftTitle {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 850;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.leftAccent {
+  background: linear-gradient(90deg, #38bdf8 0%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.leftSub {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+/* Live Interactive Demo Pass Preview */
+.livePassCard {
+  position: relative;
+  z-index: 2;
+  padding: 0.95rem 1rem;
+  border-radius: 0.95rem;
+  background: rgba(15, 32, 66, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.passHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.passStatusTag {
+  padding: 0.12rem 0.48rem;
+  border-radius: 9999px;
+  background: rgba(249, 115, 22, 0.2);
+  border: 1px solid rgba(251, 146, 60, 0.45);
+  color: #fdba74;
+  font-size: 0.62rem;
+}
+
+.passRows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.passRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+}
+
+.passKey {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.passVal {
+  color: #f8fafc;
+  font-weight: 700;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+
+/* Perks Stack */
+.perksList {
+  position: relative;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@media (min-width: 820px) {
+  .perksList {
+    display: flex;
+  }
+}
+
+.perkItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.perkIcon {
+  width: 26px;
+  height: 26px;
+  border-radius: 0.5rem;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RIGHT INTERACTIVE FORM PANEL
+   ========================================================================== */
+.rightPanel {
+  padding: 1.5rem 1.35rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 820px) {
+  .rightPanel {
+    position: relative;
+  }
+}
+
+@media (min-width: 640px) {
+  .rightPanel {
+    padding: 1.85rem 2rem;
+  }
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: clamp(1.18rem, 2vw, 1.35rem);
+  font-weight: 850;
+  color: #0b1f3a;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.modalSubtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.closeBtn {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+@media (max-width: 819px) {
+  .closeBtnFloatingMobile {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 10;
+    background: rgba(15, 23, 42, 0.72);
+    border-color: rgba(148, 163, 184, 0.45);
+    color: #ffffff;
+  }
+}
+
+.closeBtn:hover {
+  background: #0b1f3a;
+  border-color: #0b1f3a;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.closeBtn:focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.fieldLabel {
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.optionalHint {
+  font-weight: 500;
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.inputShell {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.82rem;
+  color: #64748b;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.textInput,
+.selectInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.66rem 0.85rem 0.66rem 2.4rem;
+  border-radius: 0.72rem;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.92rem;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.textInput:focus,
+.selectInput:focus {
+  border-color: #0b63e5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(11, 99, 229, 0.14);
+}
+
+.phoneRow {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 0.55rem;
+}
+
+.countrySelect {
+  padding: 0.66rem 0.5rem;
+  border-radius: 0.72rem;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 650;
+  outline: none;
+  cursor: pointer;
+}
+
+.countrySelect:focus {
+  border-color: #0b63e5;
+  background: #ffffff;
+}
+
+.modeGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+@media (min-width: 440px) {
+  .modeGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.modeCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.78rem;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  transition: all 180ms ease;
+}
+
+.modeCard:hover {
+  border-color: #93c5fd;
+  background: #f0f9ff;
+}
+
+.modeCardActive {
+  border-color: #0b63e5;
+  background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+  box-shadow: 0 4px 12px rgba(11, 99, 229, 0.14);
+}
+
+.modeIconBox {
+  width: 32px;
+  height: 32px;
+  border-radius: 0.55rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modeCardActive .modeIconBox {
+  background: #0b63e5;
+  border-color: #0b63e5;
+  color: #ffffff;
+}
+
+.modeTitle {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 750;
+  color: #0b1f3a;
+}
+
+.modeSub {
+  display: block;
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+.batchPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.batchPill {
+  flex: 1 1 auto;
+  padding: 0.44rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+  text-align: center;
+}
+
+.batchPill:hover {
+  border-color: #0b63e5;
+  color: #0b63e5;
+  background-color: #eff6ff;
+}
+
+.batchPillActive,
+.batchPillActive:hover {
+  background-color: #0b1f3a;
+  border-color: #0b1f3a;
+  color: #ffffff;
+}
+
+.errorMsg {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.55rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.submitBtn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.84rem 1.25rem;
+  border-radius: 0.82rem;
+  border: none;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -6px rgba(234, 88, 12, 0.48);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(234, 88, 12, 0.6);
+}
+
+.submitBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.25) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 0.65s ease;
+}
+
+.submitBtn:hover::after {
+  transform: translateX(110%);
+}
+
+.trustFoot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #059669;
+}
+
+/* ==========================================================================
+   CELEBRATION CONFIRMATION VIEW
+   ========================================================================== */
+.successWrap {
+  text-align: center;
+  padding: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.successBadge {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 2px solid #10b981;
+  color: #059669;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.12);
+}
+
+.successTitle {
+  margin: 0 0 0.4rem;
+  font-size: 1.28rem;
+  font-weight: 850;
+  color: #0b1f3a;
+}
+
+.successSub {
+  margin: 0 0 1.25rem;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.55;
+  max-width: 400px;
+}
+
+.ticketBox {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  border-radius: 0.95rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ticketLine {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+.successActions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+@media (min-width: 460px) {
+  .successActions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.whatsappBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1rem;
+  border-radius: 0.75rem;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.whatsappBtn:hover {
+  background: #15803d;
+}
+
+.doneBtn {
+  padding: 0.72rem 1rem;
+  border-radius: 0.75rem;
+  background: #0b1f3a;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 750;
+  border: none;
+  cursor: pointer;
+}
+
+.doneBtn:hover {
+  background: #0b63e5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .dialog,
+  .liveDot,
+  .closeBtn,
+  .submitBtn::after {
+    animation: none;
+    transition: none;
+  }
+}

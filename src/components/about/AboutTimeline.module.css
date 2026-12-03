@@ -386,13 +386,42 @@
 }
 
 @media (max-width: 640px) {
+  .timelineSection {
+    padding: 4.5rem 0 5rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .yearTabBtn {
+    padding: 0.5rem 0.9rem;
+    flex: 1 1 auto;
+    min-width: 110px;
+  }
+
   .milestoneDisplayCard {
-    padding: 1.5rem;
+    padding: 1.35rem;
+  }
+
+  .milestoneHeading {
+    font-size: 1.3rem;
   }
 
   .timelineNavControls {
     flex-direction: column;
     gap: 1.25rem;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+
+  .prevNextBtns {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .prevNextBtn {
+    flex: 1;
+    justify-content: center;
   }
 }
+

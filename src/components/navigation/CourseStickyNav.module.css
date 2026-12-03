@@ -17,9 +17,9 @@
   -webkit-backdrop-filter: blur(14px);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 480px) {
   .stickyNav {
-    top: 64px; /* Matches 64px main navbar height on tablet/mobile */
+    top: 64px; /* Matches 64px main navbar height on mobile <= 480px */
   }
 }
 

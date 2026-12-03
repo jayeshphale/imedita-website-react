@@ -53,6 +53,7 @@ import { CampusLife } from '../components/campus/CampusLife';
 import { PlacementPartners } from '../components/partners/PlacementPartners';
 import { GoogleReviews } from '../components/reviews/GoogleReviews';
 import { CCNAFaqSection, faqsData } from '../components/faq/CCNAFaqSection';
+import { CourseCurriculum } from '../components/courses/CourseCurriculum';
 import styles from './CCNACoursePage.module.css';
 
 // Why Choose I-Medita 6 Key Pillars
@@ -712,7 +713,6 @@ const organizationJsonLd = {
 export function CCNACoursePage() {
   const context = useOutletContext() || {};
   const handleOpenDemo = context.handleOpenDemo || (() => {});
-  const [openModule, setOpenModule] = useState('mod-1');
   const [activeRoadmapStage, setActiveRoadmapStage] = useState(0);
   const [activeSlice, setActiveSlice] = useState(0);
   const [activeLabFilter, setActiveLabFilter] = useState('all');
@@ -776,10 +776,6 @@ export function CCNACoursePage() {
       setHeroLoading(false);
       setHeroSubmitted(true);
     }, 600);
-  };
-
-  const toggleModule = (id) => {
-    setOpenModule(openModule === id ? null : id);
   };
 
   // Sync meta tags for search engines and answer bots
@@ -1564,76 +1560,18 @@ export function CCNACoursePage() {
           7. DETAILED SYLLABUS ACCORDION & HARDWARE LABS (STICKY TAB #syllabus)
           ========================================================================= */}
       <div id="syllabus">
-        <section
-          className={styles.syllabusSection}
-          aria-labelledby="syllabus-heading"
-        >
-          <div className={styles.container}>
-            <div className={styles.sectionHeaderCenter}>
-              <div className={styles.syllabusPill}>
-                <span>Full Course Syllabus</span>
-              </div>
-              <h2 className={styles.syllabusHeading} id="syllabus-heading">
-                Cisco CCNA 200-301 Course Syllabus
-              </h2>
-              <p className={styles.syllabusSubtext}>
-                Master the complete Cisco CCNA 200-301 exam blueprint through 6 comprehensive modules covering networking fundamentals, routing, switching, security, automation, and hands-on enterprise networking labs.
-              </p>
-            </div>
-
-            <div className={styles.syllabusContainer}>
-              <div className={styles.syllabusAccordion}>
-                {syllabusModules.map((mod) => {
-                  const isOpen = openModule === mod.id;
-                  return (
-                    <div
-                      key={mod.id}
-                      className={`${styles.accordionItem} ${isOpen ? styles.accordionItemOpen : ''}`}
-                    >
-                      <button
-                        type="button"
-                        className={styles.accordionTrigger}
-                        onClick={() => toggleModule(mod.id)}
-                        aria-expanded={isOpen}
-                        aria-controls={`syllabus-mod-body-${mod.id}`}
-                      >
-                        <span
-                          className={`${styles.moduleTitleText} ${isOpen ? styles.moduleTitleActive : ''}`}
-                        >
-                          {mod.tag}: {mod.title}
-                        </span>
-                        <ChevronDown
-                          size={18}
-                          className={`${styles.accordionChevron} ${isOpen ? styles.accordionChevronOpen : ''}`}
-                          aria-hidden="true"
-                        />
-                      </button>
-
-                      {isOpen && (
-                        <div
-                          className={styles.accordionBody}
-                          id={`syllabus-mod-body-${mod.id}`}
-                          role="region"
-                        >
-                          <div className={styles.topicsGrid}>
-                            {mod.topics.map((t, idx) => (
-                              <div key={idx} className={styles.topicItem}>
-                                <div className={styles.topicCheckWrap}>
-                                  <Check size={11} color="#ffffff" strokeWidth={3} />
-                                </div>
-                                <span className={styles.topicText}>{t}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
+        <CourseCurriculum
+          key="ccna-training"
+          courseKey="ccna-training"
+          heading="Cisco CCNA 200-301 Course Syllabus"
+          subtext="Master the complete Cisco CCNA 200-301 exam blueprint through 6 comprehensive modules covering networking fundamentals, routing, switching, security, automation, and hands-on enterprise networking labs."
+          modules={syllabusModules.map((m) => ({
+            id: m.id,
+            module: m.tag,
+            title: m.title,
+            topics: m.topics
+          }))}
+        />
 
         {/* =========================================================================
             CCNA COURSE OVERVIEW (INTERACTIVE EXPANDING SLICES SHOWCASE)
@@ -2200,9 +2138,7 @@ export function CCNACoursePage() {
       {/* =========================================================================
           7. MASTER CCIE FACULTY & MENTORS (STICKY TAB #trainers)
           ========================================================================= */}
-      <section id="trainers" aria-label="Triple CCIE Certified Faculty and Lab Mentors">
-        <TrainersSection />
-      </section>
+      <TrainersSection />
 
       {/* =========================================================================
           7b. WHAT SETS US APART: CCNA INSTITUTES COMPARISON TABLE

@@ -303,3 +303,4 @@ export function AboutHeroBrand({ onOpenDemo }) {
 }
 
 export default AboutHeroBrand;
+

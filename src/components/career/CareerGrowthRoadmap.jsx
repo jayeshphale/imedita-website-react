@@ -99,7 +99,7 @@ const careerSteps = [
   }
 ];
 
-export function CareerGrowthRoadmap({ onOpenDemo }) {
+export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowText = 'CISCO CAREER ROADMAP & SALARY TRAJECTORY' }) {
   const [activeStepId, setActiveStepId] = useState('step-1');
 
   const handleLinkClick = (e, targetRole) => {
@@ -131,11 +131,11 @@ export function CareerGrowthRoadmap({ onOpenDemo }) {
         <header className={styles.headerBlock}>
           <div className={styles.eyebrowBadge}>
             <Sparkles size={13} className={styles.sparkleIcon} />
-            <span>CISCO CAREER ROADMAP & SALARY TRAJECTORY</span>
+            <span>{eyebrowText}</span>
           </div>
 
           <h2 className={styles.sectionHeading}>
-            Where CCNA Takes You Over The <br className={styles.headingBreak} />
+            Where {subjectName} Takes You Over The <br className={styles.headingBreak} />
             Next 6 Years
           </h2>
 

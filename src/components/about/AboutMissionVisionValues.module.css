@@ -316,20 +316,37 @@
 /* Responsive */
 @media (max-width: 1024px) {
   .missionVisionGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .valuesGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
+  .mvvSection {
+    padding: 4.5rem 0 5rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
   .valuesGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .mvCard {
-    padding: 2rem 1.5rem;
+    padding: 1.75rem 1.35rem;
+  }
+
+  .mvTitle {
+    font-size: 1.25rem;
+  }
+
+  .missionVisionGrid {
+    margin-bottom: 3.5rem;
   }
 }
+

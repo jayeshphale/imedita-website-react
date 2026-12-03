@@ -13,7 +13,7 @@
     </filter>
   </defs>
 
-  <!-- Background Grid & Gradient -->
+  <!-- Background Grid &amp; Gradient -->
   <rect width="640" height="360" fill="url(#grid_jobcyber)"/>
   <rect width="640" height="360" fill="url(#grad_jobcyber)"/>
   
@@ -37,7 +37,7 @@
   <!-- SIEM Center -->
   <g transform="translate(230, 125)">
     <rect width="180" height="70" rx="8" fill="#0F172A" stroke="#EF4444" stroke-width="2"/>
-    <text x="90" y="30" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">SIEM & EDR PLATFORM</text>
+    <text x="90" y="30" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">SIEM &amp; EDR PLATFORM</text>
     <text x="90" y="48" fill="#F87171" font-family="'Courier New', monospace" font-size="9" text-anchor="middle">SPLUNK / SENTINEL</text>
     <text x="90" y="62" fill="#10B981" font-family="'Courier New', monospace" font-size="8" text-anchor="middle">CORRELATION RULES ACTIVE</text>
   </g>

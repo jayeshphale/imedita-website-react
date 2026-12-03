@@ -284,7 +284,19 @@
 }
 
 @media (max-width: 640px) {
+  .trainersSection {
+    padding: 4.5rem 1rem 5rem;
+  }
+
   .trainersGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .standardsNotice {
+    padding: 1.15rem;
+  }
+
+  .standardsLink {
+    white-space: normal;
   }
 }

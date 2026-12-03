@@ -13,7 +13,7 @@
 /* --- Top Tier --- */
 .topTier {
   display: grid;
-  grid-template-columns: 2fr 1.2fr 1.4fr 1.4fr 1.6fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1.6fr);
   gap: 2rem;
   align-items: start;
   margin-bottom: 3.5rem;
@@ -21,14 +21,15 @@
 
 @media (max-width: 1024px) {
   .topTier {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.5rem;
   }
 }
 
 @media (max-width: 640px) {
   .topTier {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
   }
 }
 
@@ -187,5 +188,14 @@
 @media (max-width: 640px) {
   .footerRoot {
     padding: 3rem 1rem 2rem;
+  }
+
+  .appButtonGroup {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .inlineLinksList {
+    line-height: 1.95;
   }
 }

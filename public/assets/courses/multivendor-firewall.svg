@@ -13,7 +13,7 @@
     </filter>
   </defs>
 
-  <!-- Background Grid & Gradient -->
+  <!-- Background Grid &amp; Gradient -->
   <rect width="640" height="360" fill="url(#grid_multifw)"/>
   <rect width="640" height="360" fill="url(#grad_multifw)"/>
   
@@ -31,7 +31,7 @@
   <!-- Architecture Specific Content -->
   
   <rect x="80" y="80" width="480" height="200" rx="8" fill="#1E1B4B" stroke="#8B5CF6" stroke-width="1.5"/>
-  <text x="100" y="105" fill="#C4B5FD" font-family="Arial, sans-serif" font-size="11" font-weight="bold">UNIVERSAL PACKET INSPECTION & NAT ENGINE</text>
+  <text x="100" y="105" fill="#C4B5FD" font-family="Arial, sans-serif" font-size="11" font-weight="bold">UNIVERSAL PACKET INSPECTION &amp; NAT ENGINE</text>
   
   <g transform="translate(100, 130)">
     <rect width="80" height="120" rx="6" fill="#0F172A" stroke="#8B5CF6"/>
@@ -46,7 +46,7 @@
   </g>
   <g transform="translate(320, 130)">
     <rect width="100" height="120" rx="6" fill="#0F172A" stroke="#10B981"/>
-    <text x="50" y="35" fill="#10B981" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle">NAT & VPN</text>
+    <text x="50" y="35" fill="#10B981" font-family="Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="middle">NAT &amp; VPN</text>
     <text x="50" y="55" fill="#FFFFFF" font-family="'Courier New', monospace" font-size="8" text-anchor="middle">STATIC/PAT</text>
     <text x="50" y="75" fill="#94A3B8" font-family="'Courier New', monospace" font-size="8" text-anchor="middle">IPSEC IKEv2</text>
   </g>
