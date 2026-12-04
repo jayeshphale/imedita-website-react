@@ -14,6 +14,7 @@ import { SuccessStoriesCTA } from '../components/success-stories/SuccessStoriesC
 import { VideoTestimonials } from '../components/success-stories/VideoTestimonials';
 import { StudentStoryGrid } from '../components/success-stories/StudentStoryGrid';
 import { ReviewsRecognition } from '../components/success-stories/ReviewsRecognition';
+import { GoogleReviews } from '../components/reviews/GoogleReviews';
 import { FinalSuccessCTA } from '../components/success-stories/FinalSuccessCTA';
 import { VideoModal, type ActiveVideoModalData } from '../components/success-stories/VideoModal';
 import styles from '../components/success-stories/SuccessStories.module.css';
@@ -40,8 +41,13 @@ export function SuccessStoriesPage() {
       tag.setAttribute('content', content);
     };
 
+    const uniqueVideoTotal = new Set([
+      ...VIDEO_TESTIMONIALS.map((v) => v.youtubeId),
+      ...PLAYLIST_VIDEO_TESTIMONIALS.map((v) => v.youtubeId),
+    ]).size;
+
     const pageDescription =
-      'Explore verified I-Medita student success stories, video journeys, CCIE & multi-vendor certification milestones, 4.8 rating across 1,689 reviews, and alumni placements.';
+      `Explore 685+ verified I-Medita alumni success stories, ${uniqueVideoTotal}+ YouTube video journeys, CCIE & multi-vendor certification milestones, and 4.8 rating across 2,000+ Google reviews.`;
 
     setMetaTag('name', 'description', pageDescription);
     setMetaTag('property', 'og:title', 'Success Stories | I-Medita');
@@ -58,6 +64,11 @@ export function SuccessStoriesPage() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
+  const totalUniqueVideos = new Set([
+    ...VIDEO_TESTIMONIALS.map((v) => v.youtubeId),
+    ...PLAYLIST_VIDEO_TESTIMONIALS.map((v) => v.youtubeId),
+  ]).size;
+
   const heroSpotlightStudents = [
     STUDENT_STORIES.find((s) => s.name === 'Mihir Modi'),
     STUDENT_STORIES.find((s) => s.name === 'Shreya Harinkhede'),
@@ -70,9 +81,15 @@ export function SuccessStoriesPage() {
     <div className={styles.pageRoot}>
       <SuccessStoriesHero
         heroStories={heroSpotlightStudents}
-        totalStoriesCount={STUDENT_STORIES.length}
+        heroVideos={VIDEO_TESTIMONIALS}
+        totalVideoCount={totalUniqueVideos}
         reviewRating={REVIEWS_SUMMARY.rating}
         reviewCount={REVIEWS_SUMMARY.reviewCount}
+        googleReviewsUrl={
+          REVIEWS_SUMMARY.googleReviewsUrl ||
+          'https://www.google.com/search?q=imedita+reviews#lrd=0x3bc2bed1242c4465:0xcb8581575b0e15db,1,,,,'
+        }
+        onPlayVideo={setActiveVideo}
         onTalkToExpert={() => handleOpenDemo('Career Counselling — Success Stories')}
       />
 
@@ -95,12 +112,12 @@ export function SuccessStoriesPage() {
         onPlayVideo={setActiveVideo}
       />
 
+      <GoogleReviews />
+
       <ReviewsRecognition
         reviews={REVIEWS_SUMMARY}
         partners={AUTHORIZED_PARTNER_LOGOS}
-        totalStoriesCount={STUDENT_STORIES.length}
-        featuredCount={FEATURED_STUDENTS.length}
-        videoCount={VIDEO_TESTIMONIALS.length + PLAYLIST_VIDEO_TESTIMONIALS.length}
+        videoCount={totalUniqueVideos}
       />
 
       <FinalSuccessCTA

@@ -32,14 +32,46 @@ export interface CategoryResourceItem {
   tag: string;
 }
 
+export interface CategoryBenefitItem {
+  title: string;
+  description: string;
+  metric: string;
+  iconKey: 'architecture' | 'networking' | 'labs' | 'mentorship';
+}
+
+export interface CategoryIntroSectionData {
+  eyebrow: string;
+  heading: string;
+  description: string;
+  highlights: { label: string; value: string }[];
+}
+
+export interface CategoryCtaOverride {
+  eyebrow?: string;
+  heading: string;
+  description: string;
+  primaryLabel?: string;
+  secondaryLabel?: string;
+}
+
 export interface CourseCategoryData {
   slug: string;
   originalCategoryTitle: string;
   displayHeading: string;
   heroEyebrow: string;
+  heroPrimaryCtaLabel?: string;
+  heroSecondaryCtaLabel?: string;
   breadcrumbLabel: string;
   heroDescription: string;
   introNote?: string;
+  introSection?: CategoryIntroSectionData;
+  keyBenefitsSection?: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    items: CategoryBenefitItem[];
+  };
+  ctaOverride?: CategoryCtaOverride;
   heroImage: string;
   heroImageAlt: string;
   sourceUrl: string;

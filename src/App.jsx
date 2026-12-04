@@ -39,6 +39,9 @@ const SuccessStoriesPage = lazy(() =>
 const TrainerProfilePage = lazy(() =>
   import('./pages/TrainerProfilePage').then((m) => ({ default: m.TrainerProfilePage || m.default }))
 );
+const GeoLandingPage = lazy(() =>
+  import('./pages/GeoLandingPage').then((m) => ({ default: m.GeoLandingPage || m.default }))
+);
 
 const PageFallback = () => (
   <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -286,6 +289,46 @@ export default function App() {
           {/* SEO & Alternative URL Alias Redirects for AWS Blog */}
           <Route path="aws-certification-cost" element={<Navigate to="/blog/aws-certification-cost" replace />} />
           <Route path="aws-certification-cost/" element={<Navigate to="/blog/aws-certification-cost" replace />} />
+
+          {/* Independent Geo-Targeted & Bootcamp SEO Landing Pages (All 19 Routes) */}
+          <Route path="aws-training-course-pune" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="awsPune" /></Suspense>} />
+          <Route path="aws-training-course-pune/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="awsPune" /></Suspense>} />
+          <Route path="ccie-training-delhi" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccieDelhi" /></Suspense>} />
+          <Route path="ccie-training-delhi/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccieDelhi" /></Suspense>} />
+          <Route path="ccie-training-bangalore" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccieBangalore" /></Suspense>} />
+          <Route path="ccie-training-bangalore/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccieBangalore" /></Suspense>} />
+          <Route path="ccie-training-pune" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cciePune" /></Suspense>} />
+          <Route path="ccie-training-pune/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cciePune" /></Suspense>} />
+          <Route path="ccna-course-chennai" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaChennai" /></Suspense>} />
+          <Route path="ccna-course-chennai/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaChennai" /></Suspense>} />
+          <Route path="ccna-training-bangalore" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaBangalore" /></Suspense>} />
+          <Route path="ccna-training-bangalore/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaBangalore" /></Suspense>} />
+          <Route path="ccna-training-delhi" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaDelhi" /></Suspense>} />
+          <Route path="ccna-training-delhi/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaDelhi" /></Suspense>} />
+          <Route path="ccna-training-hyderabad" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaHyderabad" /></Suspense>} />
+          <Route path="ccna-training-hyderabad/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaHyderabad" /></Suspense>} />
+          <Route path="ccna-training-course-pune" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaPune" /></Suspense>} />
+          <Route path="ccna-training-course-pune/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaPune" /></Suspense>} />
+          <Route path="ccna-bootcamp" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaBootcamp" /></Suspense>} />
+          <Route path="ccna-bootcamp/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnaBootcamp" /></Suspense>} />
+          <Route path="ccnp-training-bangalore" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnpBangalore" /></Suspense>} />
+          <Route path="ccnp-training-bangalore/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnpBangalore" /></Suspense>} />
+          <Route path="ccnp-training-delhi" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnpDelhi" /></Suspense>} />
+          <Route path="ccnp-training-delhi/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnpDelhi" /></Suspense>} />
+          <Route path="ccnp-training-pune" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnpPune" /></Suspense>} />
+          <Route path="ccnp-training-pune/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnpPune" /></Suspense>} />
+          <Route path="ccnp-bootcamp" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnpBootcamp" /></Suspense>} />
+          <Route path="ccnp-bootcamp/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccnpBootcamp" /></Suspense>} />
+          <Route path="cloud-computing-courses-pune" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cloudPune" /></Suspense>} />
+          <Route path="cloud-computing-courses-pune/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cloudPune" /></Suspense>} />
+          <Route path="cyber-security-bootcamp" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cyberSecurityBootcamp" /></Suspense>} />
+          <Route path="cyber-security-bootcamp/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cyberSecurityBootcamp" /></Suspense>} />
+          <Route path="cyber-security-course-pune" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cyberSecurityPune" /></Suspense>} />
+          <Route path="cyber-security-course-pune/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cyberSecurityPune" /></Suspense>} />
+          <Route path="ceh-ethical-hacking-training-pune" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cehPune" /></Suspense>} />
+          <Route path="ceh-ethical-hacking-training-pune/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="cehPune" /></Suspense>} />
+          <Route path="ccie-bootcamp" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccieBootcamp" /></Suspense>} />
+          <Route path="ccie-bootcamp/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccieBootcamp" /></Suspense>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

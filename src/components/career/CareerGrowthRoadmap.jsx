@@ -99,8 +99,42 @@ const careerSteps = [
   }
 ];
 
-export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowText = 'CISCO CAREER ROADMAP & SALARY TRAJECTORY' }) {
-  const [activeStepId, setActiveStepId] = useState('step-1');
+const CAREER_STEP_ICONS = {
+  clock: Clock,
+  activity: Activity,
+  star: Star,
+  award: Award,
+  shield: ShieldCheck,
+  server: Server,
+  cpu: Cpu,
+  layers: Layers
+};
+
+export function CareerGrowthRoadmap({
+  onOpenDemo,
+  subjectName = 'CCNA',
+  eyebrowText = 'CISCO CAREER ROADMAP & SALARY TRAJECTORY',
+  customSteps,
+  hideSalaryMetrics = false,
+  customSubtext,
+  catalystHeading,
+  catalystSubtext
+}) {
+  const activeSteps = React.useMemo(() => {
+    if (!customSteps || customSteps.length === 0) return careerSteps;
+    return customSteps.map((s) => ({
+      ...s,
+      nodeIcon: typeof s.nodeIcon === 'string' ? CAREER_STEP_ICONS[s.nodeIcon] || Activity : s.nodeIcon || Activity
+    }));
+  }, [customSteps]);
+
+  const [activeStepId, setActiveStepId] = useState(activeSteps[0]?.id || 'step-1');
+
+  React.useEffect(() => {
+    if (activeSteps.length > 0 && !activeSteps.some((s) => s.id === activeStepId)) {
+      setActiveStepId(activeSteps[0].id);
+    }
+  }, [activeSteps, activeStepId]);
 
   const handleLinkClick = (e, targetRole) => {
     e.preventDefault();
@@ -140,12 +174,16 @@ export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowT
           </h2>
 
           <p className={styles.sectionSubtext}>
-            From your very first entry-level NOC role to becoming an elite Enterprise Network Architect earning <strong>₹15–25+ LPA</strong>. Here is your proven, milestone-by-milestone growth blueprint.
+            {customSubtext || (
+              <>
+                From your very first entry-level NOC role to becoming an elite Enterprise Network Architect earning <strong>₹15–25+ LPA</strong>. Here is your proven, milestone-by-milestone growth blueprint.
+              </>
+            )}
           </p>
 
           {/* Quick Stage Stepper Navigation Pills */}
           <div className={styles.quickStepNav} role="tablist" aria-label="Career Milestones">
-            {careerSteps.map((step) => {
+            {activeSteps.map((step) => {
               const isActive = activeStepId === step.id;
               return (
                 <button
@@ -159,7 +197,9 @@ export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowT
                   onClick={() => scrollToStep(step.id)}
                 >
                   <span className={styles.pillIndex}>{step.nodeLabel}</span>
-                  <span className={styles.pillSalary}>{step.salary} LPA</span>
+                  <span className={styles.pillSalary}>
+                    {hideSalaryMetrics ? (step.focusShort || step.yearsTag) : `${step.salary} LPA`}
+                  </span>
                 </button>
               );
             })}
@@ -175,7 +215,7 @@ export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowT
 
           {/* Steps List */}
           <div className={styles.stepsList}>
-            {careerSteps.map((step) => {
+            {activeSteps.map((step) => {
               const NodeIcon = step.nodeIcon;
               const isRoleLeft = step.rolePosition === 'left';
               const isFinal = step.isFinal;
@@ -238,23 +278,31 @@ export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowT
                       /* SALARY CARD (LEFT) */
                       <div className={`${styles.card} ${styles.salaryCard} ${styles.salaryCardLeft}`}>
                         <div className={styles.salaryHeaderRow}>
-                          <span className={styles.salaryTopLabel}>AVERAGE SALARY IN INDIA</span>
+                          <span className={styles.salaryTopLabel}>
+                            {hideSalaryMetrics ? 'CAREER PROGRESSION STAGE' : 'AVERAGE SALARY IN INDIA'}
+                          </span>
                           <span className={`${styles.growthBadge} ${styles[step.growthBadgeClass]}`}>
                             <Zap size={11} />
                             <span>{step.growthText}</span>
                           </span>
                         </div>
 
-                        <div className={styles.salaryNumberBox}>
-                          <span className={styles.salaryCurrencySymbol}></span>
-                          <span className={styles.salaryAmountText}>{step.salary}</span>
-                          <span className={styles.salaryUnitText}>{step.salaryUnit}</span>
-                        </div>
+                        {hideSalaryMetrics ? (
+                          <div style={{ margin: '0.45rem 0 0.85rem', fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.3 }}>
+                            {step.outcomeTitle || step.roleTitle}
+                          </div>
+                        ) : (
+                          <div className={styles.salaryNumberBox}>
+                            <span className={styles.salaryCurrencySymbol}></span>
+                            <span className={styles.salaryAmountText}>{step.salary}</span>
+                            <span className={styles.salaryUnitText}>{step.salaryUnit}</span>
+                          </div>
+                        )}
 
                         {/* Progression Bar Track */}
                         <div className={styles.progressionContainer}>
                           <div className={styles.progressionLabelRow}>
-                            <span>Salary Potential Milestone</span>
+                            <span>{hideSalaryMetrics ? 'Technical Responsibility Depth' : 'Salary Potential Milestone'}</span>
                             <span className={styles.percentText}>{step.progressPercent}%</span>
                           </div>
                           <div className={styles.progressBarTrack}>
@@ -268,7 +316,7 @@ export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowT
                         </div>
 
                         <div className={styles.salarySubnote}>
-                          Based on verified compensation data across 100+ hiring partners in India
+                          {step.subnote || 'Based on verified compensation data across 100+ hiring partners in India'}
                         </div>
                       </div>
                     )}
@@ -295,23 +343,31 @@ export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowT
                       /* SALARY CARD (RIGHT) */
                       <div className={`${styles.card} ${styles.salaryCard} ${styles.salaryCardRight}`}>
                         <div className={styles.salaryHeaderRow}>
-                          <span className={styles.salaryTopLabel}>AVERAGE SALARY IN INDIA</span>
+                          <span className={styles.salaryTopLabel}>
+                            {hideSalaryMetrics ? 'CAREER PROGRESSION STAGE' : 'AVERAGE SALARY IN INDIA'}
+                          </span>
                           <span className={`${styles.growthBadge} ${styles[step.growthBadgeClass]}`}>
                             <Zap size={11} />
                             <span>{step.growthText}</span>
                           </span>
                         </div>
 
-                        <div className={styles.salaryNumberBox}>
-                          <span className={styles.salaryCurrencySymbol}></span>
-                          <span className={styles.salaryAmountText}>{step.salary}</span>
-                          <span className={styles.salaryUnitText}>{step.salaryUnit}</span>
-                        </div>
+                        {hideSalaryMetrics ? (
+                          <div style={{ margin: '0.45rem 0 0.85rem', fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.3 }}>
+                            {step.outcomeTitle || step.roleTitle}
+                          </div>
+                        ) : (
+                          <div className={styles.salaryNumberBox}>
+                            <span className={styles.salaryCurrencySymbol}></span>
+                            <span className={styles.salaryAmountText}>{step.salary}</span>
+                            <span className={styles.salaryUnitText}>{step.salaryUnit}</span>
+                          </div>
+                        )}
 
                         {/* Progression Bar Track */}
                         <div className={styles.progressionContainer}>
                           <div className={styles.progressionLabelRow}>
-                            <span>Salary Potential Milestone</span>
+                            <span>{hideSalaryMetrics ? 'Technical Responsibility Depth' : 'Salary Potential Milestone'}</span>
                             <span className={styles.percentText}>{step.progressPercent}%</span>
                           </div>
                           <div className={styles.progressBarTrack}>
@@ -325,7 +381,7 @@ export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowT
                         </div>
 
                         <div className={styles.salarySubnote}>
-                          Based on verified compensation data across 100+ hiring partners in India
+                          {step.subnote || 'Based on verified compensation data across 100+ hiring partners in India'}
                         </div>
                       </div>
                     ) : (
@@ -420,17 +476,25 @@ export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowT
                     {/* Mobile Salary Box */}
                     <div className={styles.mobileSalaryBox}>
                       <div className={styles.mobileSalaryHeaderRow}>
-                        <span className={styles.salaryTopLabel}>AVERAGE SALARY IN INDIA</span>
+                        <span className={styles.salaryTopLabel}>
+                          {hideSalaryMetrics ? 'CAREER PROGRESSION STAGE' : 'AVERAGE SALARY IN INDIA'}
+                        </span>
                         <span className={`${styles.growthBadge} ${styles[step.growthBadgeClass]}`}>
                           <Zap size={11} />
                           <span>{step.growthText}</span>
                         </span>
                       </div>
 
-                      <div className={styles.salaryNumberBox}>
-                        <span className={styles.salaryAmountText}>{step.salary}</span>
-                        <span className={styles.salaryUnitText}>{step.salaryUnit}</span>
-                      </div>
+                      {hideSalaryMetrics ? (
+                        <div style={{ margin: '0.35rem 0 0.65rem', fontSize: '1rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.3 }}>
+                          {step.outcomeTitle || step.roleTitle}
+                        </div>
+                      ) : (
+                        <div className={styles.salaryNumberBox}>
+                          <span className={styles.salaryAmountText}>{step.salary}</span>
+                          <span className={styles.salaryUnitText}>{step.salaryUnit}</span>
+                        </div>
+                      )}
 
                       <div className={styles.progressBarTrack}>
                         <div
@@ -466,10 +530,11 @@ export function CareerGrowthRoadmap({ onOpenDemo, subjectName = 'CCNA', eyebrowT
             </div>
             <div>
               <h3 className={styles.catalystHeading}>
-                Where Do You Want Your Career to Be in 3 Years?
+                {catalystHeading || 'Where Do You Want Your Career to Be in 3 Years?'}
               </h3>
               <p className={styles.catalystSubtext}>
-                Get a personalized 1-on-1 Cisco roadmap with a CCIE Senior Mentor. We map out your target roles, companies, and expected package.
+                {catalystSubtext ||
+                  'Get a personalized 1-on-1 Cisco roadmap with a CCIE Senior Mentor. We map out your target roles, companies, and expected package.'}
               </p>
             </div>
           </div>

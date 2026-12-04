@@ -1,6 +1,7 @@
 import React from 'react';
 import { CategoryListingEntry, CategoryRecommendationGroup } from '../../types/category';
 import { getCourseBySlug } from '../../data/courses';
+import { useRevealOnScroll } from '../../hooks/useRevealOnScroll';
 import { CategoryCourseCard } from './CategoryCourseCard';
 import styles from './CategoryPage.module.css';
 
@@ -9,6 +10,57 @@ interface RelatedCoursesSectionProps {
   excludeSlugs?: string[];
   onOpenDemo: (courseTitle?: string) => void;
 }
+
+interface RecommendationBandProps {
+  group: CategoryRecommendationGroup & { items: CategoryListingEntry[] };
+  bandIndex: number;
+  onOpenDemo: (courseTitle?: string) => void;
+}
+
+const BAND_BG_CLASSES = [styles.recBandSoftBlue, styles.recBandWhite, styles.recBandLightBlue];
+
+const RecommendationBand: React.FC<RecommendationBandProps> = ({
+  group,
+  bandIndex,
+  onOpenDemo
+}) => {
+  const { ref, isVisible } = useRevealOnScroll<HTMLElement>(0.1);
+  const bgClass = BAND_BG_CLASSES[bandIndex % BAND_BG_CLASSES.length];
+
+  return (
+    <section
+      ref={ref}
+      className={`${styles.recGroupSection} ${bgClass} ${styles.revealSection} ${
+        isVisible ? styles.revealSectionVisible : ''
+      }`}
+      aria-labelledby={`rec-heading-${group.id}`}
+    >
+      <div className={styles.container}>
+        <div className={styles.catalogHeaderRow} style={{ marginBottom: '1.65rem' }}>
+          <div>
+            <span className={styles.sectionEyebrow}>Recommended Programs</span>
+            <h2 id={`rec-heading-${group.id}`} className={styles.sectionHeading}>
+              {group.title}
+            </h2>
+            <p className={styles.sectionSubtext}>{group.subtitle}</p>
+          </div>
+        </div>
+
+        <div className={styles.coursesGrid}>
+          {group.items.map((listing, idx) => (
+            <CategoryCourseCard
+              key={`${group.id}-${listing.courseSlug}`}
+              listing={listing}
+              onOpenDemo={onOpenDemo}
+              staggerIndex={idx}
+              revealed={isVisible}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export const RelatedCoursesSection: React.FC<RelatedCoursesSectionProps> = ({
   groups,
@@ -39,30 +91,15 @@ export const RelatedCoursesSection: React.FC<RelatedCoursesSectionProps> = ({
   if (visibleGroups.length === 0) return null;
 
   return (
-    <section className={styles.recsSection} aria-label="Recommended career and certification tracks">
-      <div className={styles.container}>
-        {visibleGroups.map((group) => (
-          <div key={group.id} className={styles.recGroupBlock}>
-            <div className={styles.catalogHeaderRow} style={{ marginBottom: '1.5rem' }}>
-              <div>
-                <span className={styles.sectionEyebrow}>Recommended Programs</span>
-                <h2 className={styles.sectionHeading}>{group.title}</h2>
-                <p className={styles.sectionSubtext}>{group.subtitle}</p>
-              </div>
-            </div>
-
-            <div className={styles.coursesGrid}>
-              {group.items.map((listing) => (
-                <CategoryCourseCard
-                  key={`${group.id}-${listing.courseSlug}`}
-                  listing={listing}
-                  onOpenDemo={onOpenDemo}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+    <div aria-label="Recommended career and certification tracks">
+      {visibleGroups.map((group, bandIndex) => (
+        <RecommendationBand
+          key={group.id}
+          group={group}
+          bandIndex={bandIndex}
+          onOpenDemo={onOpenDemo}
+        />
+      ))}
+    </div>
   );
 };

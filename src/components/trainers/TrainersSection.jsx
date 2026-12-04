@@ -38,13 +38,46 @@ const matchesFilter = (trainer, filterId) => {
   return true;
 };
 
-export function TrainersSection() {
+export function TrainersSection({
+  preferredTrainerIds,
+  customHeading,
+  customSubtext,
+  customEyebrow,
+} = {}) {
   const [activeFilter, setActiveFilter] = useState('all');
-  const [selectedId, setSelectedId] = useState(trainersData[0].id);
+  const [selectedId, setSelectedId] = useState(
+    preferredTrainerIds?.find((id) => trainersData.some((t) => t.id === id)) ||
+      trainersData[0].id
+  );
   const [hoveredId, setHoveredId] = useState(null);
   const rosterRef = useRef(null);
 
-  const filteredTrainers = trainersData.filter((t) => matchesFilter(t, activeFilter));
+  React.useEffect(() => {
+    const firstPreferred = preferredTrainerIds?.find((id) =>
+      trainersData.some((t) => t.id === id)
+    );
+    if (firstPreferred) {
+      setActiveFilter('all');
+      setSelectedId(firstPreferred);
+      setHoveredId(null);
+    }
+  }, [preferredTrainerIds]);
+
+  const orderedTrainers = React.useMemo(() => {
+    if (!preferredTrainerIds || preferredTrainerIds.length === 0) {
+      return trainersData;
+    }
+    const preferredSet = new Set(preferredTrainerIds);
+    const preferred = preferredTrainerIds
+      .map((id) => trainersData.find((t) => t.id === id))
+      .filter(Boolean);
+    const rest = trainersData.filter((t) => !preferredSet.has(t.id));
+    return [...preferred, ...rest];
+  }, [preferredTrainerIds]);
+
+  const filteredTrainers = orderedTrainers.filter((t) =>
+    matchesFilter(t, activeFilter)
+  );
   const activeId = hoveredId || selectedId;
   const activeTrainer =
     trainersData.find((t) => t.id === activeId) ||
@@ -108,15 +141,21 @@ export function TrainersSection() {
         <div className={styles.headerBlock}>
           <div className={styles.eyebrowBadge}>
             <Award size={14} className={styles.badgeIcon} />
-            <span>Elite Faculty</span>
+            <span>{customEyebrow || 'Elite Faculty'}</span>
           </div>
           <h2 className={styles.sectionHeading}>
-            Learn Directly From{' '}
-            <span className={styles.gradientHighlight}>CCIE Network Architects</span>
+            {customHeading ? (
+              customHeading
+            ) : (
+              <>
+                Learn Directly From{' '}
+                <span className={styles.gradientHighlight}>CCIE Network Architects</span>
+              </>
+            )}
           </h2>
           <p className={styles.sectionSubtext}>
-            Hover or tap any instructor to inspect their verified Cisco CCIE credentials,
-            datacenter specializations, and mentoring experience.
+            {customSubtext ||
+              'Hover or tap any instructor to inspect their verified Cisco CCIE credentials, datacenter specializations, and mentoring experience.'}
           </p>
         </div>
 

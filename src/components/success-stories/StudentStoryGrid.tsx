@@ -87,8 +87,8 @@ export function StudentStoryGrid({ stories, categories, onPlayVideo }: StudentSt
             </h2>
           </div>
           <p className={styles.sectionLead}>
-            Browse {stories.length} authentic testimonials across CCIE, multi-vendor firewalls, cloud
-            architecture, and enterprise network engineering.
+            Browse curated alumni stories from 685+ verified transformations across CCIE,
+            multi-vendor firewalls, cloud architecture, and enterprise network engineering.
           </p>
         </header>
 

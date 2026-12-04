@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { TopNavbar } from '../navigation/TopNavbar';
 import { MainNavbar } from '../navigation/MainNavbar';
 import Footer from '../footer/Footer';
@@ -7,12 +7,12 @@ import { DemoBookingModal } from '../navigation/DemoBookingModal';
 import ScrollToTop from '../common/ScrollToTop';
 import SmoothScroll from '../common/SmoothScroll';
 import ScrollRevealManager from '../common/ScrollRevealManager';
+import BackToTopButton from '../common/BackToTopButton';
 
 export function MainLayout() {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState('Cisco CCNA & Cyber Security');
   const location = useLocation();
-  const navigate = useNavigate();
 
   const handleOpenDemo = (courseName) => {
     if (typeof courseName === 'string' && courseName.trim()) {
@@ -60,6 +60,11 @@ export function MainLayout() {
             GLOBAL COMPONENT 3: FOOTER (Enterprise Multi-Tier Site Footer)
             ========================================================================= */}
         <Footer />
+
+        {/* =========================================================================
+            GLOBAL BACK TO TOP BUTTON
+            ========================================================================= */}
+        <BackToTopButton />
 
         {/* =========================================================================
             GLOBAL DEMO BOOKING MODAL

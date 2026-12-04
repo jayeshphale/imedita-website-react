@@ -24,7 +24,7 @@ const VISUAL_MAP: Record<string, string> = {
   'f5-training': '/assets/courses/f5-load-balancer.svg',
   'ethical-hacking-training': '/assets/courses/ceh-ethical-hacking.svg',
   'aws-solution-architect-associate-training': '/assets/courses/aws-solutions-architect.svg',
-  'aws-advanced-networking-specialty': '/assets/courses/aws-solutions-architect.svg',
+  'aws-advanced-networking-specialty': '/assets/courses/aws-advanced-networking.svg',
   'ansible-for-network-engineers': '/assets/courses/cisco-sdwan.svg',
   'ansible-network-automation-training': '/assets/courses/ccnp-enterprise.svg',
   'job-guaranteed-training-for-network-engineers': '/assets/courses/job-guaranteed-network.svg',
@@ -47,9 +47,16 @@ function protectNumbers(text: string): string {
 interface CategoryCourseCardProps {
   listing: CategoryListingEntry;
   onOpenDemo: (courseTitle?: string) => void;
+  staggerIndex?: number;
+  revealed?: boolean;
 }
 
-export const CategoryCourseCard: React.FC<CategoryCourseCardProps> = ({ listing, onOpenDemo }) => {
+export const CategoryCourseCard: React.FC<CategoryCourseCardProps> = ({
+  listing,
+  onOpenDemo,
+  staggerIndex = 0,
+  revealed = true
+}) => {
   const course = listing.courseSlug ? getCourseBySlug(listing.courseSlug) : undefined;
 
   const visualSrc =
@@ -70,7 +77,12 @@ export const CategoryCourseCard: React.FC<CategoryCourseCardProps> = ({ listing,
   const modCount = course?.curriculum.length || 0;
 
   return (
-    <article className={styles.courseCard}>
+    <article
+      className={`${styles.courseCard} ${styles.staggerCard} ${
+        revealed ? styles.staggerCardVisible : ''
+      }`}
+      style={{ transitionDelay: `${Math.min(staggerIndex * 95, 380)}ms` }}
+    >
       <div className={styles.cardMedia}>
         <div className={styles.cardMediaGrid} aria-hidden="true" />
         <div className={styles.cardTopBadges}>
@@ -80,6 +92,8 @@ export const CategoryCourseCard: React.FC<CategoryCourseCardProps> = ({ listing,
         <img
           src={visualSrc}
           alt={course?.heroImageAlt || `${listing.originalTitle} architecture diagram`}
+          loading="lazy"
+          decoding="async"
           className={styles.cardImg}
         />
       </div>
@@ -107,12 +121,12 @@ export const CategoryCourseCard: React.FC<CategoryCourseCardProps> = ({ listing,
           {course ? (
             <Link to={`/courses/${course.slug}/`} className={styles.viewCourseBtn}>
               <span>View Course</span>
-              <ArrowRight size={14} aria-hidden="true" />
+              <ArrowRight size={14} className={styles.viewCourseArrow} aria-hidden="true" />
             </Link>
           ) : listing.companionSlug ? (
             <Link to={`/courses/${listing.companionSlug}/`} className={styles.viewCourseBtn}>
-              <span>{listing.companionLabel || 'View Related Track'}</span>
-              <ArrowRight size={14} aria-hidden="true" />
+              <span>{listing.companionLabel || 'View Course'}</span>
+              <ArrowRight size={14} className={styles.viewCourseArrow} aria-hidden="true" />
             </Link>
           ) : null}
 

@@ -16,7 +16,7 @@ export function SuccessStoriesCTA({ onTalkToExpert }: SuccessStoriesCTAProps) {
             <h2 className={styles.manifestoTitle}>
               Take a Leap into Your Dream Career with Our Industry-Aligned Courses.
             </h2>
-            <p className={styles.sectionLead} style={{ marginBottom: 16 }}>
+            <p className={styles.manifestoSublead}>
               Start your journey towards a rewarding career today across structured specialization
               tracks:
             </p>
@@ -37,7 +37,7 @@ export function SuccessStoriesCTA({ onTalkToExpert }: SuccessStoriesCTAProps) {
           </div>
 
           <div className={styles.manifestoActions}>
-            <Link to="/course-category/cisco-certifications/" className={styles.outlineDarkBtn}>
+            <Link to="/course-category/cisco-certifications/" className={styles.secondaryLightBtn}>
               <span>Explore Our Courses</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>

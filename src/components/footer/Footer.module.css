@@ -39,6 +39,12 @@
   display: block;
 }
 
+.topTier > *,
+.linkCol,
+.categoryBlock {
+  min-width: 0;
+}
+
 .linkCol {
   display: flex;
   flex-direction: column;
@@ -51,6 +57,8 @@
   text-decoration: none;
   transition: color 150ms ease;
   width: fit-content;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .topLink:hover {
@@ -197,5 +205,10 @@
 
   .inlineLinksList {
     line-height: 1.95;
+    overflow-wrap: anywhere;
+  }
+
+  .separator {
+    margin: 0 0.35rem;
   }
 }

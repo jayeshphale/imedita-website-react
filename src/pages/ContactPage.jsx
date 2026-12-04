@@ -12,6 +12,7 @@ import { ContactFormSection } from '../components/contact/ContactFormSection';
 import { ContactCampusShowcase } from '../components/contact/ContactCampusShowcase';
 import { ContactFaqSection } from '../components/contact/ContactFaqSection';
 import { ContactFinalCTA } from '../components/contact/ContactFinalCTA';
+import { RegionalLandingLinks } from '../components/landing-pages/RegionalLandingLinks';
 import styles from './ContactPage.module.css';
 
 export function ContactPage() {
@@ -122,6 +123,9 @@ export function ContactPage() {
 
       {/* SECTION 4: Visit Our Training Centre (Pune Office Dossier & Interactive Verified Google Map) */}
       <ContactCampusShowcase />
+
+      {/* CONTEXTUAL ACCESS DIRECTORY: Regional Online Guides, Pune Programs & Bootcamps */}
+      <RegionalLandingLinks />
 
       {/* SECTION 5: Frequently Asked Questions Accordion */}
       <ContactFaqSection />

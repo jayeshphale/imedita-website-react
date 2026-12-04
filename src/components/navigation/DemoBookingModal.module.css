@@ -425,8 +425,24 @@
 
 .phoneRow {
   display: grid;
-  grid-template-columns: 98px 1fr;
+  grid-template-columns: 98px minmax(0, 1fr);
   gap: 0.55rem;
+}
+
+@media (max-width: 380px) {
+  .leftPanel {
+    padding: 1.2rem 1rem;
+  }
+
+  .phoneRow {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .submitBtn {
+    white-space: normal;
+    padding: 0.78rem 1rem;
+  }
 }
 
 .countrySelect {

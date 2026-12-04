@@ -8,8 +8,6 @@ export const ciscoCategory: CourseCategoryData = {
   breadcrumbLabel: 'Cisco Certifications',
   heroDescription:
     'Master Cisco enterprise routing, switching, SD-WAN, SD-Access, network security, VPNs, ISE, and DevNet automation with hands-on real hardware rack training.',
-  introNote:
-    'Note: Two legacy Cisco category archive items (Cisco ASA Firewall Training and Cisco CCNP Routing 300-410 ENARSI Training) return 404 on the original portal and do not expose standalone pages; ENARSI routing is included in CCNP Enterprise Training, and direct enquiry support is provided on both listings below.',
   heroImage: '/assets/courses/ccna-200-301.svg',
   heroImageAlt: 'Cisco Certification Training Architecture Blueprint',
   sourceUrl: 'https://www.imedita.com/course-category/cisco-certifications/',
@@ -89,7 +87,7 @@ export const ciscoCategory: CourseCategoryData = {
       filterTag: 'Enterprise Routing',
       sourceUnavailable404: true,
       companionSlug: 'ccnp-training',
-      companionLabel: 'View CCNP Enterprise',
+      companionLabel: 'View Course',
       originalSourceUrl: 'https://www.imedita.com/courses/ccnp-routing-enarsi-training',
       fallbackBadge: 'Cisco Networking',
       fallbackImage: '/assets/courses/ccnp-enterprise.svg',

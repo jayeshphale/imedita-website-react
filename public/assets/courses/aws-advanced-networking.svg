@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" style="background:#071224">
+  <defs>
+    <pattern id="grid_ans" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(56, 189, 248, 0.06)" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="bg_ans" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#071224" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="dx_line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FF9900"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#grid_ans)"/>
+  <rect width="640" height="360" fill="url(#bg_ans)"/>
+
+  <!-- Top Right Spec Capsule -->
+  <g transform="translate(398, 18)">
+    <rect width="222" height="24" rx="12" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(56, 189, 248, 0.35)"/>
+    <circle cx="16" cy="12" r="4" fill="#38BDF8"/>
+    <text x="28" y="16" fill="#BAE6FD" font-family="'Courier New', monospace" font-size="10" font-weight="700" letter-spacing="0.8">AWS NETWORKING ANS-C01</text>
+  </g>
+
+  <!-- On-Premises Enterprise DC (Left) -->
+  <g transform="translate(32, 92)">
+    <rect width="142" height="176" rx="10" fill="#0F1E38" stroke="#64748B" stroke-width="1.5"/>
+    <text x="14" y="24" fill="#94A3B8" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">ON-PREM DATACENTER</text>
+    <rect x="14" y="38" width="114" height="36" rx="6" fill="#091426" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="22" y="55" fill="#E2E8F0" font-family="'Courier New', monospace" font-size="9" font-weight="700">CORE BGP ROUTER</text>
+    <text x="22" y="67" fill="#38BDF8" font-family="'Courier New', monospace" font-size="8">AS 65100 • DUAL LAG</text>
+
+    <rect x="14" y="86" width="114" height="36" rx="6" fill="#091426" stroke="#FF9900" stroke-width="1.2"/>
+    <text x="22" y="103" fill="#E2E8F0" font-family="'Courier New', monospace" font-size="9" font-weight="700">DIRECT CONNECT DX</text>
+    <text x="22" y="115" fill="#FDBA74" font-family="'Courier New', monospace" font-size="8">10 Gbps • PRIVATE VIF</text>
+
+    <rect x="14" y="132" width="114" height="30" rx="6" fill="#091426" stroke="#475569"/>
+    <text x="22" y="151" fill="#94A3B8" font-family="'Courier New', monospace" font-size="8.5">IPsec VPN FAILOVER</text>
+  </g>
+
+  <!-- Hybrid Connectivity Links -->
+  <path d="M 174 148 L 246 168" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5,3" fill="none"/>
+  <path d="M 174 196 L 246 184" stroke="url(#dx_line)" stroke-width="2.5" fill="none"/>
+  <path d="M 174 238 L 246 202" stroke="#F97316" stroke-width="1.6" stroke-dasharray="4,4" fill="none"/>
+  <circle cx="210" cy="190" r="14" fill="#071224" stroke="#FF9900" stroke-width="1.4"/>
+  <text x="200" y="193" fill="#FFB74D" font-family="'Courier New', monospace" font-size="8.5" font-weight="bold">BGP</text>
+
+  <!-- Central AWS Transit Gateway Hub -->
+  <g transform="translate(246, 118)">
+    <rect width="144" height="126" rx="12" fill="#0D2242" stroke="#FF9900" stroke-width="2"/>
+    <text x="14" y="24" fill="#FFB74D" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">AWS TRANSIT GATEWAY</text>
+    <rect x="14" y="36" width="116" height="34" rx="6" fill="#071224" stroke="#38BDF8"/>
+    <text x="22" y="51" fill="#E2E8F0" font-family="'Courier New', monospace" font-size="8.5" font-weight="700">ROUTE DOMAINS</text>
+    <text x="22" y="63" fill="#7DD3FC" font-family="'Courier New', monospace" font-size="8">DX GATEWAY + TGW</text>
+    <rect x="14" y="78" width="116" height="34" rx="6" fill="#071224" stroke="#10B981"/>
+    <text x="22" y="93" fill="#6EE7B7" font-family="'Courier New', monospace" font-size="8.5" font-weight="700">GWLB INSPECTION</text>
+    <text x="22" y="105" fill="#94A3B8" font-family="'Courier New', monospace" font-size="8">WAF + NETWORK FW</text>
+  </g>
+
+  <!-- Spoke VPC Links -->
+  <path d="M 390 150 L 444 106" stroke="#38BDF8" stroke-width="2" fill="none"/>
+  <path d="M 390 180 L 444 180" stroke="#10B981" stroke-width="2" fill="none"/>
+  <path d="M 390 212 L 444 256" stroke="#A78BFA" stroke-width="2" fill="none"/>
+
+  <!-- Right Spoke VPCs -->
+  <g transform="translate(444, 72)">
+    <rect width="166" height="64" rx="8" fill="#0F1E38" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="12" y="22" fill="#38BDF8" font-family="Arial, sans-serif" font-size="9" font-weight="bold">PRODUCTION VPC</text>
+    <text x="12" y="38" fill="#E2E8F0" font-family="'Courier New', monospace" font-size="8.5">10.20.0.0/16 • ENI + MTU</text>
+    <text x="12" y="52" fill="#94A3B8" font-family="'Courier New', monospace" font-size="8">VPC PEERING &amp; PRIVATELINK</text>
+  </g>
+
+  <g transform="translate(444, 148)">
+    <rect width="166" height="64" rx="8" fill="#0F1E38" stroke="#10B981" stroke-width="1.4"/>
+    <text x="12" y="22" fill="#10B981" font-family="Arial, sans-serif" font-size="9" font-weight="bold">SECURITY &amp; EGRESS VPC</text>
+    <text x="12" y="38" fill="#E2E8F0" font-family="'Courier New', monospace" font-size="8.5">NETWORK FIREWALL + NAT</text>
+    <text x="12" y="52" fill="#94A3B8" font-family="'Courier New', monospace" font-size="8">FLOW LOGS + ANALYZER</text>
+  </g>
+
+  <g transform="translate(444, 224)">
+    <rect width="166" height="64" rx="8" fill="#0F1E38" stroke="#A78BFA" stroke-width="1.4"/>
+    <text x="12" y="22" fill="#C4B5FD" font-family="Arial, sans-serif" font-size="9" font-weight="bold">GLOBAL EDGE &amp; DNS</text>
+    <text x="12" y="38" fill="#E2E8F0" font-family="'Courier New', monospace" font-size="8.5">ROUTE 53 + CLOUDFRONT</text>
+    <text x="12" y="52" fill="#94A3B8" font-family="'Courier New', monospace" font-size="8">GLOBAL ACCELERATOR</text>
+  </g>
+
+  <text x="24" y="340" fill="#475569" font-family="'Courier New', monospace" font-size="10" letter-spacing="0.5">I-MEDITA CLOUD LABS // HYBRID AWS NETWORKING TOPOLOGY</text>
+</svg>

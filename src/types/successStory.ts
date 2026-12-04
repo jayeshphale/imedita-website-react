@@ -57,4 +57,5 @@ export interface ReviewsSummaryData {
   googleLogoUrl: string;
   ratingGraphicUrl: string;
   sourcePageUrl: string;
+  googleReviewsUrl?: string;
 }

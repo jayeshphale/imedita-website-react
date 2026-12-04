@@ -41,7 +41,7 @@ const galleryItems = [
   }
 ];
 
-export function CampusLife() {
+export function CampusLife({ customHeading, customSubtext } = {}) {
   const outerWrapperRef = useRef(null);
   const trackRef = useRef(null);
   const [translateX, setTranslateX] = useState(0);
@@ -108,10 +108,11 @@ export function CampusLife() {
               <span>Campus & Lab Facilities</span>
             </div>
             <h2 className={styles.sectionHeading}>
-              Experience Our Datacenter & Lab Life
+              {customHeading || 'Experience Our Datacenter & Lab Life'}
             </h2>
             <p className={styles.sectionSubtext}>
-              A firsthand look at our enterprise hardware racks, immersive smart classrooms, and collaborative engineering culture in Pune.
+              {customSubtext ||
+                'A firsthand look at our enterprise hardware racks, immersive smart classrooms, and collaborative engineering culture in Pune.'}
             </p>
 
             {/* Desktop Visual Progress Indicator */}

@@ -391,7 +391,15 @@ export const faqsData = [
   }
 ];
 
-export function CCNAFaqSection({ customFaqs, courseTag = 'CCNA 200-301', onOpenDemo }) {
+export function CCNAFaqSection({
+  customFaqs,
+  courseTag = 'CCNA 200-301',
+  onOpenDemo,
+  customHeading,
+  customSubheading,
+  advisorSubheading,
+  verifiedLabel = 'Verified by CCIE Faculty'
+}) {
   const sourceFaqs = useMemo(() => {
     if (!customFaqs || customFaqs.length === 0) return faqsData;
     return customFaqs.map((item, idx) => {
@@ -618,11 +626,12 @@ export function CCNAFaqSection({ customFaqs, courseTag = 'CCNA 200-301', onOpenD
           </div>
 
           <h2 className={styles.sectionHeading}>
-            Everything You Need to Know.
+            {customHeading || 'Everything You Need to Know.'}
           </h2>
 
           <p className={styles.sectionSubtext}>
-            Explore our comprehensive knowledge directory below. Click any question on the left to inspect lab gear, batch options, career placement frameworks, and fees.
+            {customSubheading ||
+              'Explore our comprehensive knowledge directory below. Click any question on the left to inspect lab gear, batch options, career placement frameworks, and fees.'}
           </p>
 
           {/* Quick Command Search */}
@@ -804,7 +813,7 @@ export function CCNAFaqSection({ customFaqs, courseTag = 'CCNA 200-301', onOpenD
 
                 <div className={styles.stageVerifiedSeal}>
                   <BadgeCheck size={14} className={styles.verifiedIcon} />
-                  <span>Verified by CCIE Faculty</span>
+                  <span>{verifiedLabel}</span>
                 </div>
               </div>
 
@@ -959,7 +968,8 @@ export function CCNAFaqSection({ customFaqs, courseTag = 'CCNA 200-301', onOpenD
                 Have a specific topology or curriculum question?
               </p>
               <p className={styles.advisorSubheading}>
-                Talk directly with our CCIE Senior Faculty advisors (Mon–Sat, 9 AM – 8 PM)
+                {advisorSubheading ||
+                  'Talk directly with our CCIE Senior Faculty advisors (Mon–Sat, 9 AM – 8 PM)'}
               </p>
             </div>
           </div>

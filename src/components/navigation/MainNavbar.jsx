@@ -348,7 +348,25 @@ export const MainNavbar = ({ onOpenDemo }) => {
       )}
 
       {/* Clean Light-Theme Mobile Menu Drawer */}
-      <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'is-open' : ''}`}>
+      <div
+        className={`mobile-nav-drawer ${mobileMenuOpen ? 'is-open' : ''}`}
+        role="dialog"
+        aria-modal={mobileMenuOpen ? 'true' : undefined}
+        aria-label="Mobile navigation menu"
+      >
+        <div className="mobile-drawer-header">
+          <Link to="/" onClick={() => setMobileMenuOpen(false)} className="main-nav-brand">
+            <ImeditaLogo className="navbar-logo-svg" />
+          </Link>
+          <button
+            type="button"
+            className="mobile-drawer-close-btn"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Close mobile navigation menu"
+          >
+            <X size={22} />
+          </button>
+        </div>
         <div className="mobile-nav-scroll-area">
           <div className="mobile-nav-links">
             {/* 1. Live Training Mobile Accordion */}

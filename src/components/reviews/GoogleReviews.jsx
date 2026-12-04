@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, CheckCircle2 } from 'lucide-react';
+import { Star, CheckCircle2, ExternalLink } from 'lucide-react';
 import styles from './GoogleReviews.module.css';
 
 // Google 4-Color SVG Icon
@@ -152,7 +152,7 @@ function ReviewCardItem({ rev }) {
   );
 }
 
-export function GoogleReviews() {
+export function GoogleReviews({ customHeading, customSubheading } = {}) {
   return (
     <section className={styles.reviewsSection} id="reviews" aria-label="Student Google Reviews">
       <span id="success-stories" style={{ display: 'block', position: 'relative', top: '-80px', visibility: 'hidden' }} />
@@ -160,7 +160,13 @@ export function GoogleReviews() {
         
         {/* Header Block */}
         <div className={`${styles.headerBlock} scroll-header`}>
-          <div className={styles.googlePill}>
+          <a
+            href="https://www.google.com/search?q=imedita+reviews#lrd=0x3bc2bed1242c4465:0xcb8581575b0e15db,1,,,,"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.googlePill}
+            style={{ textDecoration: 'none' }}
+          >
             <GoogleSvgLogo />
             <span className={styles.ratingValue}>4.8 / 5.0</span>
             <div className={styles.starsRow}>
@@ -168,14 +174,16 @@ export function GoogleReviews() {
                 <Star key={i} size={13} fill="#F59E0B" color="#F59E0B" />
               ))}
             </div>
-            <span className={styles.ratingCount}>1,200+ Verified Reviews</span>
-          </div>
+            <span className={styles.ratingCount}>2,000+ Verified Google Reviews</span>
+            <ExternalLink size={13} style={{ color: '#93c5fd', flexShrink: 0 }} aria-hidden="true" />
+          </a>
 
           <h2 className={styles.sectionHeading}>
-            Validated by Thousands of Working Engineers
+            {customHeading || 'Validated by Thousands of Working Engineers'}
           </h2>
           <p className={styles.sectionSubtext}>
-            Real feedback from certified network architects, cybersecurity specialists, and IT leaders trained at our Pune datacenter campus.
+            {customSubheading ||
+              'Real feedback from certified network architects, cybersecurity specialists, and IT leaders trained at our Pune datacenter campus.'}
           </p>
         </div>
 

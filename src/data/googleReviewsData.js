@@ -7,9 +7,9 @@
 export const googleRatingSummary = {
   score: "4.8",
   maxScore: "5.0",
-  totalReviews: "1,200+",
+  totalReviews: "2,000+",
   label: "verified Google Reviews",
-  googleReviewUrl: "https://www.google.com/search?q=imedita+pune+reviews"
+  googleReviewUrl: "https://www.google.com/search?q=imedita+reviews#lrd=0x3bc2bed1242c4465:0xcb8581575b0e15db,1,,,,"
 };
 
 export const googleReviewsList = [

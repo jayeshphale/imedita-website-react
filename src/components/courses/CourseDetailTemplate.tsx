@@ -106,7 +106,7 @@ function getRelatedCourseVisual(rc: Course): string {
     'f5-training': '/assets/courses/f5-load-balancer.svg',
     'ethical-hacking-training': '/assets/courses/ceh-ethical-hacking.svg',
     'aws-solution-architect-associate-training': '/assets/courses/aws-solutions-architect.svg',
-    'aws-advanced-networking-specialty': '/assets/courses/aws-solutions-architect.svg',
+    'aws-advanced-networking-specialty': '/assets/courses/aws-advanced-networking.svg',
     'ansible-for-network-engineers': '/assets/courses/cisco-sdwan.svg',
     'ansible-network-automation-training': '/assets/courses/ccnp-enterprise.svg',
     'job-guaranteed-training-for-network-engineers': '/assets/courses/job-guaranteed-network.svg',

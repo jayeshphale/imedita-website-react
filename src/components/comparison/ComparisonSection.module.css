@@ -204,23 +204,6 @@
   -webkit-overflow-scrolling: touch;
 }
 
-.scrollWrapper::-webkit-scrollbar {
-  height: 6px;
-}
-
-.scrollWrapper::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-.scrollWrapper::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
-}
-
-.scrollWrapper::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
 .comparisonTable {
   width: 100%;
   border-collapse: collapse;

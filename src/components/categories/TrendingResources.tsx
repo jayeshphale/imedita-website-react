@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookMarked } from 'lucide-react';
 import { CategoryResourceItem } from '../../types/category';
+import { useRevealOnScroll } from '../../hooks/useRevealOnScroll';
 import styles from './CategoryPage.module.css';
 
 interface TrendingResourcesProps {
@@ -13,10 +14,18 @@ export const TrendingResources: React.FC<TrendingResourcesProps> = ({
   resources,
   categoryName
 }) => {
+  const { ref, isVisible } = useRevealOnScroll<HTMLElement>(0.12);
+
   if (!resources || resources.length === 0) return null;
 
   return (
-    <section className={styles.resourcesSection} aria-label={`Trending resources for ${categoryName}`}>
+    <section
+      ref={ref}
+      className={`${styles.resourcesSection} ${styles.revealSection} ${
+        isVisible ? styles.revealSectionVisible : ''
+      }`}
+      aria-label={`Trending resources for ${categoryName}`}
+    >
       <div className={styles.container}>
         <div>
           <span className={styles.sectionEyebrow}>
@@ -31,7 +40,7 @@ export const TrendingResources: React.FC<TrendingResourcesProps> = ({
         </div>
 
         <div className={styles.resourcesGrid}>
-          {resources.map((item) => {
+          {resources.map((item, idx) => {
             const isInternal = item.href.startsWith('/');
             const content = (
               <>
@@ -40,27 +49,23 @@ export const TrendingResources: React.FC<TrendingResourcesProps> = ({
                   <h3 className={styles.resourceTitle}>{item.title}</h3>
                   <p className={styles.resourceDesc}>{item.description}</p>
                 </div>
-                <span
-                  style={{
-                    flexShrink: 0,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '9999px',
-                    background: '#eff6ff',
-                    color: '#0066cc'
-                  }}
-                  aria-hidden="true"
-                >
+                <span className={styles.resourceIconCircle} aria-hidden="true">
                   {isInternal ? <ArrowRight size={17} /> : <ArrowUpRight size={17} />}
                 </span>
               </>
             );
 
+            const staggerClass = `${styles.resourceCard} ${styles.staggerCard} ${
+              isVisible ? styles.staggerCardVisible : ''
+            }`;
+
             return isInternal ? (
-              <Link key={item.title} to={item.href} className={styles.resourceCard}>
+              <Link
+                key={item.title}
+                to={item.href}
+                className={staggerClass}
+                style={{ transitionDelay: `${Math.min(idx * 90, 270)}ms` }}
+              >
                 {content}
               </Link>
             ) : (
@@ -69,7 +74,8 @@ export const TrendingResources: React.FC<TrendingResourcesProps> = ({
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.resourceCard}
+                className={staggerClass}
+                style={{ transitionDelay: `${Math.min(idx * 90, 270)}ms` }}
               >
                 {content}
               </a>

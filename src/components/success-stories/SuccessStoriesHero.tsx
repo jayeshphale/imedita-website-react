@@ -1,158 +1,197 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, MessageSquare } from 'lucide-react';
-import type { StudentStory } from '../../types/successStory';
+import {
+  ArrowDown,
+  ExternalLink,
+  MessageSquare,
+  Play,
+  Star,
+} from 'lucide-react';
+import type { StudentStory, VideoTestimonial } from '../../types/successStory';
+import type { ActiveVideoModalData } from './VideoModal';
 import styles from './SuccessStories.module.css';
 
 interface SuccessStoriesHeroProps {
   heroStories: StudentStory[];
-  totalStoriesCount: number;
+  heroVideos: VideoTestimonial[];
+  totalVideoCount: number;
   reviewRating: string;
   reviewCount: string;
+  googleReviewsUrl: string;
+  onPlayVideo: (video: ActiveVideoModalData) => void;
   onTalkToExpert: () => void;
 }
 
 export function SuccessStoriesHero({
   heroStories,
-  totalStoriesCount,
+  heroVideos,
+  totalVideoCount,
   reviewRating,
   reviewCount,
+  googleReviewsUrl,
+  onPlayVideo,
   onTalkToExpert,
 }: SuccessStoriesHeroProps) {
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
-
-  const leadStory = heroStories[0]; // Mihir Modi — Tata Communications
-  const secondaryStory = heroStories[1]; // Shreya Harinkhede — CompuCom
-  const thirdStory = heroStories[2]; // Ashwin Yewale — Tata Communications
-  const avatarStack = heroStories.slice(2, 5);
-
-  const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const relX = (event.clientX - rect.left) / rect.width - 0.5;
-    const relY = (event.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: Number(relX.toFixed(3)), y: Number(relY.toFixed(3)) });
-  };
+  const [activeIdx, setActiveIdx] = useState(0);
+  const spotlightVideos = heroVideos.slice(0, 4);
+  const activeVideo = spotlightVideos[activeIdx] || spotlightVideos[0];
+  const avatarStack = heroStories.slice(0, 5);
 
   return (
-    <section
-      className={styles.heroSection}
-      aria-labelledby="success-hero-heading"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setParallax({ x: 0, y: 0 })}
-    >
+    <section className={styles.heroSection} aria-labelledby="success-hero-heading">
       <div className={styles.heroGridBackdrop} aria-hidden="true" />
+      <div className={styles.heroAmbientGlow} aria-hidden="true" />
+
       <div className={styles.container}>
         <div className={styles.heroInner}>
-          {/* Editorial Lead Copy */}
+          {/* Left Column — Editorial Statement, CTAs & Impact Metrics */}
           <div className={styles.heroCopy}>
             <span className={styles.editorialEyebrow}>
-              <span className={styles.eyebrowLine} aria-hidden="true" />
-              REAL PEOPLE. EXTRAORDINARY JOURNEYS.
+              <span className={styles.eyebrowPulseDot} aria-hidden="true" />
+              685+ VERIFIED ALUMNI STORIES · PUNE TO GLOBAL TEAMS
             </span>
 
             <h1 id="success-hero-heading" className={styles.heroTitle}>
-              Celebrating Success Stories
-              <em className={styles.heroSerifEmphasis}>That Inspire.</em>
+              Real Engineers.
+              <em className={styles.heroSerifEmphasis}>Unstoppable Careers.</em>
             </h1>
 
             <p className={styles.heroLead}>
-              Step inside the authentic career journeys of I-Medita alumni—from first-attempt CCIE
-              and cybersecurity certifications to enterprise network engineering roles across global
-              teams.
+              Inside I-Medita’s alumni wall of fame—explore 685+ verified student placements,
+              first-attempt CCIE breakthroughs, and {totalVideoCount}+ unscripted video reviews from
+              engineers working across Cisco, Tata Communications, Wipro, and HCL.
             </p>
 
             <div className={styles.heroActions}>
-              <Link to="/course-category/job-guarantee-courses/" className={styles.primaryBtn}>
-                <span>Explore Our Courses</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <button type="button" onClick={onTalkToExpert} className={styles.secondaryLightBtn}>
-                <MessageSquare size={16} aria-hidden="true" />
+              <a href="#complete-video-library" className={styles.primaryBtn}>
+                <Play size={15} fill="currentColor" aria-hidden="true" />
+                <span>Watch {totalVideoCount}+ Video Reviews</span>
+              </a>
+              <button
+                type="button"
+                onClick={onTalkToExpert}
+                className={styles.secondaryLightBtn}
+              >
+                <MessageSquare size={15} aria-hidden="true" />
                 <span>Talk to a Training Expert</span>
               </button>
             </div>
 
-            <div className={styles.heroMetricStrip} aria-label="Verified program highlights">
-              <div className={styles.heroMetricItem}>
-                <span className={styles.heroMetricNum}>{reviewRating} / 5</span>
-                <span className={styles.heroMetricLabel}>{reviewCount}</span>
-              </div>
-              <div className={styles.heroMetricItem}>
-                <span className={styles.heroMetricNum}>{totalStoriesCount}</span>
+            <div className={styles.heroMetricStrip} aria-label="Verified career outcomes summary">
+              <div className={styles.heroMetricCard}>
+                <span className={styles.heroMetricNum}>685+</span>
                 <span className={styles.heroMetricLabel}>Verified Alumni Stories</span>
               </div>
-              <div className={styles.heroMetricItem}>
-                <span className={styles.heroMetricNum}>8 Partners</span>
-                <span className={styles.heroMetricLabel}>Authorized Vendor Tracks</span>
-              </div>
+
+              <a href="#reviews" className={styles.heroMetricCard}>
+                <span className={styles.heroMetricNum}>{reviewRating} / 5</span>
+                <span className={styles.heroMetricLabel}>{reviewCount}</span>
+              </a>
+
+              <a href="#video-stories" className={styles.heroMetricCard}>
+                <span className={styles.heroMetricNum}>{totalVideoCount}+</span>
+                <span className={styles.heroMetricLabel}>YouTube Video Reviews</span>
+              </a>
             </div>
           </div>
 
-          {/* Clean Asymmetric Editorial Portrait Composition */}
-          <div
-            className={styles.heroEditorialGrid}
-            style={
-              {
-                '--px': parallax.x,
-                '--py': parallax.y,
-              } as React.CSSProperties
-            }
-            aria-label="Featured alumni editorial portraits"
-          >
-            {leadStory && (
-              <article className={styles.editorialPortraitLead}>
-                <div className={styles.editorialPortraitHalo}>
+          {/* Right Column — Interactive Video Spotlight & Verified Outcome Bento */}
+          <div className={styles.heroBentoStage} aria-label="Interactive alumni video spotlight">
+            {activeVideo && (
+              <div className={styles.heroVideoCard}>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onPlayVideo({
+                      youtubeId: activeVideo.youtubeId,
+                      title: activeVideo.title,
+                      studentName: activeVideo.studentName,
+                    })
+                  }
+                  className={styles.heroVideoMedia}
+                  aria-label={`Play success story video featuring ${activeVideo.studentName}`}
+                >
                   <img
-                    src={leadStory.avatarUrl}
-                    alt={leadStory.name}
+                    key={activeVideo.id}
+                    src={activeVideo.thumbnailUrl}
+                    alt={activeVideo.title}
                     loading="eager"
                     decoding="async"
-                    className={styles.editorialPortraitImg}
+                    className={styles.heroVideoImg}
                   />
+                  <div className={styles.heroVideoOverlay}>
+                    <div className={styles.heroVideoTopBadges}>
+                      <span className={styles.heroLiveTag}>ALUMNI SPOTLIGHT</span>
+                      {activeVideo.outcomeLabel && (
+                        <span className={styles.heroOutcomeBadge}>{activeVideo.outcomeLabel}</span>
+                      )}
+                    </div>
+
+                    <div className={styles.heroVideoCenterPlay}>
+                      <span className={styles.heroVideoPlayBtn} aria-hidden="true">
+                        <Play size={22} fill="currentColor" />
+                      </span>
+                      <span className={styles.heroVideoPlayHint}>Watch Alumni Story</span>
+                    </div>
+
+                    <div className={styles.heroVideoCaptionBar}>
+                      <strong className={styles.heroVideoStudent}>{activeVideo.studentName}</strong>
+                      <span className={styles.heroVideoTrack}>{activeVideo.trackLabel}</span>
+                    </div>
+                  </div>
+                </button>
+
+                {/* Switchable Alumni Tabs */}
+                <div
+                  className={styles.heroSpotlightTabs}
+                  role="tablist"
+                  aria-label="Switch featured student spotlight"
+                >
+                  {spotlightVideos.map((vid, idx) => {
+                    const isActive = idx === activeIdx;
+                    return (
+                      <button
+                        key={vid.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveIdx(idx)}
+                        className={`${styles.heroSpotlightTab} ${
+                          isActive ? styles.heroSpotlightTabActive : ''
+                        }`}
+                      >
+                        <span className={styles.heroTabName}>{vid.studentName.split(' ')[0]}</span>
+                        <span className={styles.heroTabSub}>
+                          {vid.outcomeLabel ? vid.outcomeLabel.replace('Placed at ', '') : vid.trackLabel}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
-                <span className={styles.collageCaptionTag}>Featured Alumni Story</span>
-                <h2 className={styles.editorialCardName}>{leadStory.name}</h2>
-                <span className={styles.editorialEmployerChip}>{leadStory.badgeLabel}</span>
-                <blockquote className={styles.editorialMicroQuote}>“{leadStory.quote}”</blockquote>
-              </article>
+              </div>
             )}
 
-            <div className={styles.editorialSideStack}>
-              {secondaryStory && (
-                <article className={styles.editorialSideCard}>
-                  <img
-                    src={secondaryStory.avatarUrl}
-                    alt={secondaryStory.name}
-                    loading="eager"
-                    decoding="async"
-                    className={styles.editorialSideAvatar}
-                  />
-                  <div>
-                    <h3 className={styles.editorialSideName}>{secondaryStory.name}</h3>
-                    <p className={styles.editorialSideMeta}>{secondaryStory.badgeLabel}</p>
-                    <p className={styles.editorialSideExcerpt}>{secondaryStory.quote}</p>
+            {/* Micro-Bento Footer Cards */}
+            <div className={styles.heroBentoRow}>
+              <a
+                href={googleReviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.heroBentoTile}
+              >
+                <div className={styles.heroBentoStarsRow}>
+                  <span className={styles.heroGoogleBadgeText}>Google</span>
+                  <div className={styles.heroStarsList} aria-label="4.8 out of 5 stars">
+                    {[0, 1, 2, 3, 4].map((idx) => (
+                      <Star key={idx} size={13} fill="#f59e0b" color="#f59e0b" aria-hidden="true" />
+                    ))}
                   </div>
-                </article>
-              )}
+                  <ExternalLink size={13} color="#93c5fd" aria-hidden="true" />
+                </div>
+                <div className={styles.heroBentoTitle}>2,000+ Verified Google Reviews</div>
+                <div className={styles.heroBentoSub}>Rated {reviewRating}/5.0 by students</div>
+              </a>
 
-              {thirdStory && (
-                <article className={styles.editorialSideCardSecondary}>
-                  <img
-                    src={thirdStory.avatarUrl}
-                    alt={thirdStory.name}
-                    loading="eager"
-                    decoding="async"
-                    className={styles.editorialSideAvatar}
-                  />
-                  <div>
-                    <h3 className={styles.editorialSideName}>{thirdStory.name}</h3>
-                    <p className={styles.editorialSideMeta}>{thirdStory.badgeLabel}</p>
-                    <p className={styles.editorialSideExcerpt}>{thirdStory.quote}</p>
-                  </div>
-                </article>
-              )}
-
-              <div className={styles.collagePortraitPill}>
+              <a href="#featured-spotlights" className={styles.heroBentoTile}>
                 <div className={styles.collageAvatarStack}>
                   {avatarStack.map((student) => (
                     <img
@@ -163,16 +202,11 @@ export function SuccessStoriesHero({
                     />
                   ))}
                 </div>
-                <a href="#featured-spotlights" className={styles.collageJumpLink}>
-                  <span className={styles.collageJumpTitle}>
-                    Explore 9 Featured Placements{' '}
-                    <ArrowDown size={13} style={{ verticalAlign: 'middle' }} />
-                  </span>
-                  <span className={styles.collageJumpSub}>
-                    Interactive spotlight below
-                  </span>
-                </a>
-              </div>
+                <div className={styles.heroBentoTitle} style={{ marginTop: 8 }}>
+                  685+ Verified Placements <ArrowDown size={13} style={{ verticalAlign: 'middle' }} />
+                </div>
+                <div className={styles.heroBentoSub}>Explore featured alumni spotlights</div>
+              </a>
             </div>
           </div>
         </div>

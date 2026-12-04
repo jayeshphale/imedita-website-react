@@ -59,10 +59,12 @@ export const REVIEWS_SUMMARY: ReviewsSummaryData = {
   heading: 'Student reviews and industry recognitions',
   subheading: 'Don’t just take our word for it. Check out our reviews and recognitions.',
   rating: '4.8',
-  reviewCount: '1,689 Reviews',
+  reviewCount: '2,000+ Google Reviews',
   googleLogoUrl:
     'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/12/04112900/Google_2015_logo.svg.webp',
   ratingGraphicUrl:
     'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/07/25093501/4_7_Rating_d5c622e406.svg',
   sourcePageUrl: 'https://www.imedita.com/success-stories/',
+  googleReviewsUrl:
+    'https://www.google.com/search?q=imedita+reviews#lrd=0x3bc2bed1242c4465:0xcb8581575b0e15db,1,,,,',
 };

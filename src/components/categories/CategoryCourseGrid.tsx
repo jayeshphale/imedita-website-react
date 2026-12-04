@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, RotateCcw } from 'lucide-react';
 import { CourseCategoryData } from '../../types/category';
 import { getCourseBySlug } from '../../data/courses';
+import { useRevealOnScroll } from '../../hooks/useRevealOnScroll';
 import { CategoryCourseCard } from './CategoryCourseCard';
 import styles from './CategoryPage.module.css';
 
@@ -16,6 +17,7 @@ export const CategoryCourseGrid: React.FC<CategoryCourseGridProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTag, setActiveTag] = useState('All');
+  const { ref, isVisible } = useRevealOnScroll<HTMLElement>(0.1);
 
   const showDiscoveryControls = Boolean(
     category.enableDiscoveryControls && category.listings.length >= 3
@@ -58,10 +60,15 @@ export const CategoryCourseGrid: React.FC<CategoryCourseGridProps> = ({
     });
   }, [category.listings, showDiscoveryControls, searchQuery, activeTag]);
 
+  const isTwoUp = filteredListings.length === 2;
+
   return (
     <section
-      id="category-courses"
-      className={styles.catalogSection}
+      id="category-catalog"
+      ref={ref}
+      className={`${styles.catalogSection} ${styles.revealSection} ${
+        isVisible ? styles.revealSectionVisible : ''
+      }`}
       aria-labelledby="category-courses-heading"
     >
       <div className={styles.container}>
@@ -75,8 +82,8 @@ export const CategoryCourseGrid: React.FC<CategoryCourseGridProps> = ({
               Courses Under {category.originalCategoryTitle}
             </h2>
             <p className={styles.sectionSubtext}>
-              Explore verified instructor-led programs with 24x7 practical rack access, recorded
-              sessions, and exam/career guidance.
+              Explore verified instructor-led programs with 24×7 practical lab access, recorded
+              sessions, and certification &amp; career guidance.
             </p>
           </div>
         </div>
@@ -131,12 +138,14 @@ export const CategoryCourseGrid: React.FC<CategoryCourseGridProps> = ({
         )}
 
         {filteredListings.length > 0 ? (
-          <div className={styles.coursesGrid}>
-            {filteredListings.map((listing) => (
+          <div className={`${styles.coursesGrid} ${isTwoUp ? styles.coursesGridTwoCol : ''}`}>
+            {filteredListings.map((listing, idx) => (
               <CategoryCourseCard
                 key={`${category.slug}-${listing.originalTitle}`}
                 listing={listing}
                 onOpenDemo={onOpenDemo}
+                staggerIndex={idx}
+                revealed={isVisible}
               />
             ))}
           </div>

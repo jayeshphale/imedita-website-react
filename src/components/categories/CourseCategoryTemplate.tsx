@@ -4,6 +4,7 @@ import { CourseCategoryData } from '../../types/category';
 import { getCourseBySlug } from '../../data/courses';
 import { CategoryHero } from './CategoryHero';
 import { CategoryIntro } from './CategoryIntro';
+import { CategoryBenefitsBand } from './CategoryBenefitsBand';
 import { CategoryCourseGrid } from './CategoryCourseGrid';
 import { RelatedCoursesSection } from './RelatedCoursesSection';
 import { TrendingResources } from './TrendingResources';
@@ -118,7 +119,13 @@ export const CourseCategoryTemplate: React.FC<CourseCategoryTemplateProps> = ({
     }
     scriptTag.textContent = JSON.stringify(schemaData);
 
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (window.location.hash === '#category-catalog') {
+      requestAnimationFrame(() => {
+        document.getElementById('category-catalog')?.scrollIntoView({ behavior: 'auto' });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
 
     return () => {
       document.title = prevTitle;
@@ -166,9 +173,11 @@ export const CourseCategoryTemplate: React.FC<CourseCategoryTemplateProps> = ({
         </div>
       </nav>
 
-      <CategoryIntro note={category.introNote} />
+      <CategoryIntro note={category.introNote} introSection={category.introSection} />
 
       <CategoryCourseGrid key={category.slug} category={category} onOpenDemo={onOpenDemo} />
+
+      <CategoryBenefitsBand section={category.keyBenefitsSection} />
 
       <RelatedCoursesSection
         groups={category.recommendationGroups}
@@ -178,7 +187,11 @@ export const CourseCategoryTemplate: React.FC<CourseCategoryTemplateProps> = ({
 
       <TrendingResources resources={category.resources} categoryName={category.originalCategoryTitle} />
 
-      <CategoryCTA categoryTitle={category.originalCategoryTitle} onOpenDemo={onOpenDemo} />
+      <CategoryCTA
+        categoryTitle={category.originalCategoryTitle}
+        ctaOverride={category.ctaOverride}
+        onOpenDemo={onOpenDemo}
+      />
     </div>
   );
 };

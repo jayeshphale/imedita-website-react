@@ -1,0 +1,36 @@
+# I-Medita — 19 Independent Geo-Targeted & Bootcamp Landing Pages Inventory
+
+**Status:** Phase 1 Verified Inventory (`31` live source/testing URLs inspected on `https://www.imedita.com/`)  
+**Architectural Rule:** Standalone landing pages (`/aws-training-course-pune/`, etc.) excluded from global Courses dropdown, mega-menus, 9 category listings, and homepage catalog grids.
+
+---
+
+## Complete Landing Page Registry
+
+| # | Slug / Final Production URL | Landing Page Title (Approved Spec) | Dataset Key (`src/data/landing-pages/`) | Source URL | Testing URL (`noindex`) | Target Geography / Search Intent | Verified Physical Classroom vs. Online Mode | Related Global Course Page |
+|---:|---|---|---|---|---|---|---|---|
+| 01 | `/aws-training-course-pune/` | AWS Training in Pune - AWS Classes in Pune | `awsPune.ts` | `https://www.imedita.com/aws-training-course-pune/` | *(identical)* | Pune, Maharashtra, India | **Pune Classroom (Baner)** + Live Online | `/courses/aws-solution-architect-associate-training/` |
+| 02 | `/ccie-training-delhi/` | Best CCIE Classes in Delhi - CCIE in Delhi | `ccieDelhi.ts` | `https://www.imedita.com/ccie-training-delhi/` | `https://www.imedita.com/new-ccie-training-delhi/` | Delhi / NCR, India | **Live Online for Delhi NCR** + 24×7 Remote Racks *(Optional Pune Classroom)* | `/courses/ccie-training/` |
+| 03 | `/ccie-training-bangalore/` | Best CCIE Training in Bangalore - CCIE in Bangalore | `ccieBangalore.ts` | `https://www.imedita.com/ccie-training-bangalore/` | `https://www.imedita.com/new-ccie-training-bangalore/` | Bengaluru, Karnataka, India | **Live Online for Bengaluru** + 24×7 Remote Racks *(Optional Pune Classroom)* | `/courses/ccie-training/` |
+| 04 | `/ccie-training-pune/` | Best CCIE Training in Pune - CCIE Training in India | `cciePune.ts` | `https://www.imedita.com/ccie-training-pune/` | *(identical)* | Pune, Maharashtra, India | **Pune Classroom (Baner)** + Live Online | `/courses/ccie-training/` |
+| 05 | `/ccna-course-chennai/` | Best CCNA Course in Chennai - CCNA Classes in Chennai | `ccnaChennai.ts` | `https://www.imedita.com/ccna-course-chennai/` | `https://www.imedita.com/new-ccna-course-chennai/` | Chennai, Tamil Nadu, India | **Live Online for Chennai** + 24×7 Remote Labs *(Optional Pune Classroom)* | `/courses/ccna-training/` |
+| 06 | `/ccna-training-bangalore/` | Best CCNA Training in Bangalore - CCNA Institute in Bangalore | `ccnaBangalore.ts` | `https://www.imedita.com/ccna-training-bangalore/` | `https://www.imedita.com/new-ccna-training-bangalore/` | Bengaluru, Karnataka, India | **Live Online for Bengaluru** + 24×7 Remote Labs *(Optional Pune Classroom)* | `/courses/ccna-training/` |
+| 07 | `/ccna-training-delhi/` | Best CCNA Training in Delhi - CCNA Course in Gurgaon | `ccnaDelhi.ts` | `https://www.imedita.com/ccna-training-delhi/` | `https://www.imedita.com/new-ccna-training-delhi/` | Delhi / NCR / Gurgaon, India | **Live Online for Delhi NCR & Gurgaon** + 24×7 Remote Labs *(Optional Pune Classroom)* | `/courses/ccna-training/` |
+| 08 | `/ccna-training-hyderabad/` | Best CCNA Training in Hyderabad - CCNA Course in Hyderabad | `ccnaHyderabad.ts` | `https://www.imedita.com/ccna-training-hyderabad/` | `https://www.imedita.com/new-ccna-training-hyderabad/` | Hyderabad, Telangana, India | **Live Online for Hyderabad** + 24×7 Remote Labs *(Optional Pune Classroom)* | `/courses/ccna-training/` |
+| 09 | `/ccna-training-course-pune/` | Best CCNA Training in Pune - CCNA Institute in Pune | `ccnaPune.ts` | `https://www.imedita.com/ccna-training-course-pune/` | *(identical)* | Pune, Maharashtra, India | **Pune Classroom (Baner)** + Live Online | `/courses/ccna-training/` |
+| 10 | `/ccna-bootcamp/` | Cisco CCNA Bootcamp - CCNA 200-301 Bootcamp | `ccnaBootcamp.ts` | `https://www.imedita.com/ccna-bootcamp/` | `https://www.imedita.com/new-ccna-bootcamp/` | Pan-India Intensive Bootcamp | **Intensive Fast-Track** (Pune Classroom + Live Online) | `/courses/ccna-training/` |
+| 11 | `/ccnp-training-bangalore/` | Best CCNP Training in Bangalore - CCNP Course in Bangalore | `ccnpBangalore.ts` | `https://www.imedita.com/ccnp-training-bangalore/` | `https://www.imedita.com/new-ccnp-training-bangalore/` | Bengaluru, Karnataka, India | **Live Online for Bengaluru** + 24×7 Remote Racks *(Optional Pune Classroom)* | `/courses/ccnp-training/` |
+| 12 | `/ccnp-training-delhi/` | Best CCNP Training in Delhi-Gurgaon \| CCNP Course in Delhi | `ccnpDelhi.ts` | `https://www.imedita.com/ccnp-training-delhi/` | `https://www.imedita.com/new-ccnp-training-delhi/` | Delhi / NCR / Gurgaon, India | **Live Online for Delhi-Gurgaon** + 24×7 Remote Racks *(Optional Pune Classroom)* | `/courses/ccnp-training/` |
+| 13 | `/ccnp-training-pune/` | Best CCNP Training in Pune - CCNP Course in Pune | `ccnpPune.ts` | `https://www.imedita.com/ccnp-training-pune/` | *(identical)* | Pune, Maharashtra, India | **Pune Classroom (Baner)** + Live Online | `/courses/ccnp-training/` |
+| 14 | `/ccnp-bootcamp/` | Cisco CCNP Bootcamp - Cisco Certified Network Professional | `ccnpBootcamp.ts` | `https://www.imedita.com/ccnp-bootcamp/` | `https://www.imedita.com/new-ccnp-bootcamp/` | Pan-India Intensive Bootcamp | **Intensive Fast-Track** (Pune Classroom + Live Online) | `/courses/ccnp-training/` |
+| 15 | `/cloud-computing-courses-pune/` | Best Cloud Course in Pune - Cloud Computing Classes in Pune | `cloudPune.ts` | `https://www.imedita.com/cloud-computing-courses-pune/` | *(identical)* | Pune, Maharashtra, India | **Pune Classroom (Baner)** + Live Online | `/courses/aws-solution-architect-associate-training/` |
+| 16 | `/cyber-security-bootcamp/` | Best Cyber Security Bootcamp - Learn Cyber Security | `cyberSecurityBootcamp.ts` | `https://www.imedita.com/cyber-security-bootcamp/` | `https://www.imedita.com/new-cyber-security-bootcamp/` | Pan-India Intensive Bootcamp | **Intensive Fast-Track** (Pune Classroom + Live Online) | `/courses/ethical-hacking-training/` |
+| 17 | `/cyber-security-course-pune/` | Best Cyber Security Course in Pune - Cyber Security Classes | `cyberSecurityPune.ts` | `https://www.imedita.com/cyber-security-course-pune/` | *(identical)* | Pune, Maharashtra, India | **Pune Classroom (Baner)** + Live Online | `/courses/job-guaranteed-training-for-cyber-security-engineers/` |
+| 18 | `/ceh-ethical-hacking-training-pune/` | CEH Training in Pune \| Ethical Hacking Course \| Hacking Classes | `cehPune.ts` | `https://www.imedita.com/ceh-ethical-hacking-training-pune/` | *(identical)* | Pune, Maharashtra, India | **Pune Classroom (Baner)** + Live Online | `/courses/ethical-hacking-training/` |
+| 19 | `/ccie-bootcamp/` | Cisco CCIE Enterprise Bootcamp - CCIE Bootcamp | `ccieBootcamp.ts` | `https://www.imedita.com/ccie-bootcamp/` | `https://www.imedita.com/new-ccie-bootcamp/` | Pan-India Intensive Bootcamp | **Intensive Lab Bootcamp** (Pune Lab + Live Online) | `/courses/ccie-training/` |
+
+---
+
+## Pilot vs. Rollout Grouping
+- **Phase 3 Pilot Pages (4):** `#01` (`awsPune`), `#09` (`ccnaPune`), `#02` (`ccieDelhi`), `#17` (`cyberSecurityPune`) — covers Cloud Pune, Cisco Pune, Remote Metro CCIE, and Cybersecurity Pune.
+- **Phase 4 Rollout Pages (15):** `#03`, `#04`, `#05`, `#06`, `#07`, `#08`, `#10`, `#11`, `#12`, `#13`, `#14`, `#15`, `#16`, `#18`, `#19`.

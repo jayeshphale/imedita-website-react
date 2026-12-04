@@ -7,21 +7,17 @@ import styles from './SuccessStories.module.css';
 interface ReviewsRecognitionProps {
   reviews: ReviewsSummaryData;
   partners: PartnerLogoItem[];
-  totalStoriesCount: number;
-  featuredCount: number;
   videoCount: number;
 }
 
 export function ReviewsRecognition({
   reviews,
   partners,
-  totalStoriesCount,
-  featuredCount,
   videoCount,
 }: ReviewsRecognitionProps) {
   return (
     <section
-      className={styles.editorialSectionTinted}
+      className={styles.editorialSectionSoftBlue}
       aria-labelledby="reviews-recognition-heading"
     >
       <div className={styles.container}>
@@ -79,6 +75,17 @@ export function ReviewsRecognition({
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              {reviews.googleReviewsUrl && (
+                <a
+                  href={reviews.googleReviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.primaryBtn}
+                >
+                  <span>Read 2,000+ Reviews on Google</span>
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+              )}
               <a
                 href={reviews.sourcePageUrl}
                 target="_blank"
@@ -105,16 +112,16 @@ export function ReviewsRecognition({
 
             <div className={styles.milestoneFactsGrid}>
               <div className={styles.milestoneFactBox}>
-                <div className={styles.milestoneFactNum}>{totalStoriesCount}</div>
-                <div className={styles.milestoneFactLabel}>Individual Alumni Testimonials</div>
+                <div className={styles.milestoneFactNum}>685+</div>
+                <div className={styles.milestoneFactLabel}>Verified Alumni Stories</div>
               </div>
               <div className={styles.milestoneFactBox}>
-                <div className={styles.milestoneFactNum}>{featuredCount}</div>
-                <div className={styles.milestoneFactLabel}>Featured Enterprise Placements</div>
+                <div className={styles.milestoneFactNum}>2,000+</div>
+                <div className={styles.milestoneFactLabel}>Verified Google Reviews</div>
               </div>
               <div className={styles.milestoneFactBox}>
-                <div className={styles.milestoneFactNum}>{videoCount}</div>
-                <div className={styles.milestoneFactLabel}>Graduate Video Documentaries</div>
+                <div className={styles.milestoneFactNum}>{videoCount}+</div>
+                <div className={styles.milestoneFactLabel}>YouTube Video Testimonials</div>
               </div>
               <div className={styles.milestoneFactBox}>
                 <div className={styles.milestoneFactNum}>{partners.length}</div>

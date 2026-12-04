@@ -132,13 +132,43 @@ const comparisonData = [
   }
 ];
 
-export function ComparisonSection({ onOpenDemo, instituteTitle = 'CCNA Institutes' }) {
+const COMPARISON_ICONS = {
+  faculty: GraduationCap,
+  users: Users,
+  labs: Server,
+  curriculum: BookOpen,
+  terminal: Terminal,
+  material: FileText,
+  placement: Briefcase,
+  projects: Code2,
+  support: MessageSquare,
+  demo: PlayCircle
+};
+
+export function ComparisonSection({
+  onOpenDemo,
+  instituteTitle = 'CCNA Institutes',
+  customRows,
+  authorizedBadgeText = 'Cisco Authorized Labs',
+  topRatedText = '#1 Rated Cisco Institute in India (4.9/5)',
+  scoreVerdictText = '100% Verified Hardware & CCIE Standards',
+  footerNoteText,
+  sectionAriaLabel
+}) {
   const [selectedCategory, setSelectedCategory] = useState('all');
 
+  const activeRows = useMemo(() => {
+    if (!customRows || customRows.length === 0) return comparisonData;
+    return customRows.map((row) => ({
+      ...row,
+      icon: typeof row.icon === 'string' ? COMPARISON_ICONS[row.icon] || Server : row.icon || Server
+    }));
+  }, [customRows]);
+
   const filteredData = useMemo(() => {
-    if (selectedCategory === 'all') return comparisonData;
-    return comparisonData.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === 'all') return activeRows;
+    return activeRows.filter((item) => item.category === selectedCategory);
+  }, [selectedCategory, activeRows]);
 
   const handleEnrollClick = (source = 'Comparison Table') => {
     if (onOpenDemo) {
@@ -152,7 +182,7 @@ export function ComparisonSection({ onOpenDemo, instituteTitle = 'CCNA Institute
   };
 
   return (
-    <section className={styles.comparisonSection} id="comparison" aria-label="CCNA Institutes Comparison">
+    <section className={styles.comparisonSection} id="comparison" aria-label={sectionAriaLabel || 'CCNA Institutes Comparison'}>
       {/* Atmospheric Lighting Accents */}
       <div className={styles.ambientAuraTop} aria-hidden="true" />
       <div className={styles.ambientAuraBottom} aria-hidden="true" />
@@ -180,8 +210,8 @@ export function ComparisonSection({ onOpenDemo, instituteTitle = 'CCNA Institute
               const isActive = selectedCategory === cat.id;
               const count =
                 cat.id === 'all'
-                  ? comparisonData.length
-                  : comparisonData.filter((i) => i.category === cat.id).length;
+                  ? activeRows.length
+                  : activeRows.filter((i) => i.category === cat.id).length;
 
               return (
                 <button
@@ -220,11 +250,11 @@ export function ComparisonSection({ onOpenDemo, instituteTitle = 'CCNA Institute
                       <div className={styles.brandInfo}>
                         <div className={styles.brandNameRow}>
                           <span className={styles.brandTitle}>I-Medita</span>
-                          <span className={styles.authorizedBadge}>Cisco Authorized Labs</span>
+                          <span className={styles.authorizedBadge}>{authorizedBadgeText}</span>
                         </div>
                         <div className={styles.topRatedPill}>
                           <Star size={11} className={styles.starIcon} fill="currentColor" />
-                          <span>#1 Rated Cisco Institute in India (4.9/5)</span>
+                          <span>{topRatedText}</span>
                         </div>
                       </div>
                     </div>
@@ -316,7 +346,7 @@ export function ComparisonSection({ onOpenDemo, instituteTitle = 'CCNA Institute
                       <div className={styles.progressBarTrack}>
                         <div className={styles.progressBarFillImedita} style={{ width: '100%' }} />
                       </div>
-                      <span className={styles.scoreVerdict}>100% Verified Hardware & CCIE Standards</span>
+                      <span className={styles.scoreVerdict}>{scoreVerdictText}</span>
                     </div>
                   </td>
 
@@ -346,7 +376,8 @@ export function ComparisonSection({ onOpenDemo, instituteTitle = 'CCNA Institute
             <div className={styles.footerNoteWrapper}>
               <ShieldCheck size={18} className={styles.shieldIcon} />
               <p className={styles.footerNoteText}>
-                Train with Triple CCIE-certified experts, gain hands-on experience on real Cisco rack hardware, and walk into certification exams & interviews 100% prepared.
+                {footerNoteText ||
+                  'Train with Triple CCIE-certified experts, gain hands-on experience on real Cisco rack hardware, and walk into certification exams & interviews 100% prepared.'}
               </p>
             </div>
             <button

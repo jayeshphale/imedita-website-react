@@ -175,3 +175,16 @@
     padding: 0.18rem 0.5rem;
   }
 }
+
+@media (max-width: 420px) {
+  .triggerRight {
+    gap: 0.35rem;
+    margin-left: 0.4rem;
+  }
+
+  .moduleNumBadge {
+    min-width: 28px;
+    font-size: 0.68rem;
+    padding: 0 0.38rem;
+  }
+}
