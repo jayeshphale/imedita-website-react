@@ -25,6 +25,12 @@ const CCNAAutomationCoursePage = lazy(() =>
 const AWSCertificationCostBlog = lazy(() =>
   import('./pages/AWSCertificationCostBlog').then((m) => ({ default: m.AWSCertificationCostBlog || m.default }))
 );
+const BlogIndexPage = lazy(() =>
+  import('./pages/BlogIndexPage').then((m) => ({ default: m.BlogIndexPage || m.default }))
+);
+const BlogPostPage = lazy(() =>
+  import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage || m.default }))
+);
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage || m.default }))
 );
@@ -138,6 +144,22 @@ export default function App() {
             element={<Navigate to="/courses/ccnp-security-training/" replace />}
           />
           <Route
+            path="blog"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <BlogIndexPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="blog/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <BlogIndexPage />
+              </Suspense>
+            }
+          />
+          <Route
             path="blog/aws-certification-cost"
             element={
               <Suspense fallback={<PageFallback />}>
@@ -150,6 +172,22 @@ export default function App() {
             element={
               <Suspense fallback={<PageFallback />}>
                 <AWSCertificationCostBlog />
+              </Suspense>
+            }
+          />
+          <Route
+            path="blog/:blogSlug"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <BlogPostPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="blog/:blogSlug/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <BlogPostPage />
               </Suspense>
             }
           />

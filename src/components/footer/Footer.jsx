@@ -1,58 +1,32 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import {
+  footerCompanyLinks,
+  footerResourceHubLinks,
+  footerEnterpriseLinks,
+  jobGuaranteedLinks,
+  networkSecurityLinks,
+  trendingCourseLinks,
+  freeResourceLinks
+} from '../../data/footerData';
 import styles from './Footer.module.css';
 
-const jobGuaranteed = [
-  { label: "Multi-Track Job Guaranteed Training for Network Engineers", href: "/courses/job-guaranteed-training-for-network-engineers/" },
-  { label: "Multi-Track Job Guaranteed Training with Cyber Security", href: "/courses/job-guaranteed-training-for-cyber-security-engineers/" },
-  { label: "Multi-Vendor Job Guaranteed Training for Security Engineers", href: "/courses/multi-vendor-training/" }
-];
-
-const networkSecurity = [
-  { label: "Multi Vendor Firewall Training", href: "/courses/multi-vendor-training/" },
-  { label: "Palo Alto Firewall Training", href: "/courses/palo-alto-firewall-training/" },
-  { label: "Checkpoint Firewall Training", href: "/courses/checkpoint-firewall-training/" },
-  { label: "Fortinet Firewall Training", href: "/courses/fortinet-firewall-training/" },
-  { label: "Cisco ASA Firewall Training", href: "https://www.imedita.com/courses/cisco-asa-firewall-training/" },
-  { label: "Cisco FTD Firewall Training", href: "https://www.imedita.com/courses/cisco-firepower-training/" },
-  { label: "Network Security Associate Training", href: "/courses/multi-vendor-training/" },
-  { label: "CEH Certified Ethical Hacker Training", href: "/courses/ethical-hacking-training/" }
-];
-
-const trendingCourses = [
-  { label: "Cisco CCNA Certification Training", href: "/courses/ccna-training/" },
-  { label: "Cisco CCNA Automation Training", href: "/courses/ccna-automation-training/" },
-  { label: "Cisco SD-Access Training", href: "/courses/cisco-sda-training/" },
-  { label: "Cisco CCNP Enterprise Certification Training", href: "/courses/ccnp-training/" },
-  { label: "Cisco CCIE Enterprise Certification Training", href: "/courses/ccie-training/" },
-  { label: "Cisco ENARSI Certification Training", href: "/courses/ccnp-training/" },
-  { label: "Cisco CCNP Security Certification Training", href: "/courses/ccnp-security-training/" },
-  { label: "Cisco CCIE Security Certification Training", href: "/courses/ccie-security-training/" },
-  { label: "AWS Certification Training", href: "/courses/aws-solution-architect-associate-training/" },
-  { label: "CEH Certification Training", href: "/courses/ethical-hacking-training/" },
-  { label: "Cisco SD-WAN Certification Training", href: "/courses/sd-wan-training/" },
-  { label: "Palo Alto PCNSE Certification Training", href: "/courses/palo-alto-firewall-training/" },
-  { label: "Checkpoint CCSE Certification Training", href: "/courses/checkpoint-firewall-training/" },
-  { label: "F5 Load Balancer Certification Training", href: "/courses/f5-training/" }
-];
-
-const freeResources = [
-  { label: "Top CCNA Interview Questions and Answers", href: "https://www.imedita.com/blog/" },
-  { label: "Top CCNP Interview Questions and Answers", href: "https://www.imedita.com/blog/" },
-  { label: "Top CCNA Resume Templates", href: "https://www.imedita.com/free-resources/" },
-  { label: "Top Cisco SD-WAN Interview Questions", href: "https://www.imedita.com/blog/" },
-  { label: "Top Palo Alto Firewall Interview Questions", href: "https://www.imedita.com/blog/" }
-];
+const FooterAnchor = ({ item, className }) =>
+  item.href.startsWith('/') ? (
+    <Link to={item.href} className={className}>
+      {item.label}
+    </Link>
+  ) : (
+    <a href={item.href} className={className}>
+      {item.label}
+    </a>
+  );
 
 const InlineGroup = ({ links }) => (
   <div className={styles.inlineLinksList}>
     {links.map((item, idx) => (
-      <React.Fragment key={idx}>
-        {item.href.startsWith('/') ? (
-          <Link to={item.href} className={styles.inlineLink}>{item.label}</Link>
-        ) : (
-          <a href={item.href} className={styles.inlineLink}>{item.label}</a>
-        )}
+      <React.Fragment key={item.label}>
+        <FooterAnchor item={item} className={styles.inlineLink} />
         {idx < links.length - 1 && <span className={styles.separator}>|</span>}
       </React.Fragment>
     ))}
@@ -81,26 +55,21 @@ export function Footer() {
           </div>
 
           <div className={styles.linkCol}>
-            <Link to="/about-us" className={styles.topLink}>About us</Link>
-            <a href="https://www.imedita.com/privacy-policy/" className={styles.topLink}>Privacy Policy</a>
-            <a href="https://www.imedita.com/terms-of-use/" className={styles.topLink}>Terms of Use</a>
-            <a href="https://www.imedita.com/payment/" className={styles.topLink}>Online Payment Gateway</a>
-            <a href="https://www.imedita.com/refund-policy/" className={styles.topLink}>Refund Policy</a>
-            <a href="https://www.imedita.com/support/" className={styles.topLink}>Support - Submit a Ticket</a>
-            <Link to="/contact" className={styles.topLink}>Contact Us</Link>
+            {footerCompanyLinks.map((item) => (
+              <FooterAnchor key={item.label} item={item} className={styles.topLink} />
+            ))}
           </div>
 
           <div className={styles.linkCol}>
-            <a href="https://www.imedita.com/free-resources/" className={styles.topLink}>Free Interview Guides</a>
-            <a href="https://www.imedita.com/free-resources/" className={styles.topLink}>Free Resume Templates</a>
-            <a href="https://www.imedita.com/free-resources/" className={styles.topLink}>Free Exam Practice Questions</a>
-            <a href="https://www.imedita.com/courses/" className={styles.topLink}>Free Courses</a>
+            {footerResourceHubLinks.map((item) => (
+              <FooterAnchor key={item.label} item={item} className={styles.topLink} />
+            ))}
           </div>
 
           <div className={styles.linkCol}>
-            <a href="https://www.imedita.com/corporate-training/" className={styles.topLink}>Corporate Training</a>
-            <a href="https://www.imedita.com/hire-from-us/" className={styles.topLink}>Hire from us</a>
-            <a href="https://www.imedita.com/industrial-visit-pune/" className={styles.topLink}>Industrial Visit For Colleges</a>
+            {footerEnterpriseLinks.map((item) => (
+              <FooterAnchor key={item.label} item={item} className={styles.topLink} />
+            ))}
           </div>
 
           <div className={styles.appCol}>
@@ -128,22 +97,22 @@ export function Footer() {
         <div className={`${styles.bottomTier} scroll-reveal`}>
           <div className={styles.categoryBlock}>
             <h4 className={styles.categoryTitle}>Popular 100% Job Guaranteed Programs</h4>
-            <InlineGroup links={jobGuaranteed} />
+            <InlineGroup links={jobGuaranteedLinks} />
           </div>
 
           <div className={styles.categoryBlock}>
             <h4 className={styles.categoryTitle}>Popular Network Security Programs</h4>
-            <InlineGroup links={networkSecurity} />
+            <InlineGroup links={networkSecurityLinks} />
           </div>
 
           <div className={styles.categoryBlock}>
             <h4 className={styles.categoryTitle}>Popular Trending Courses</h4>
-            <InlineGroup links={trendingCourses} />
+            <InlineGroup links={trendingCourseLinks} />
           </div>
 
           <div className={styles.categoryBlock}>
             <h4 className={styles.categoryTitle}>Trending Free Resources</h4>
-            <InlineGroup links={freeResources} />
+            <InlineGroup links={freeResourceLinks} />
           </div>
         </div>
 

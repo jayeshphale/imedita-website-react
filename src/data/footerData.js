@@ -1,65 +1,103 @@
-/**
- * Site Footer Navigation & SEO Directory Dataset
- * Clean Categorization & Sitemaps
- * Strictly Zero Emojis | 100% SVG Vector Icons
- */
-
-export const companyLinks = [
-  { name: "About us", href: "/about-us" },
-  { name: "Privacy Policy", href: "https://imedita.com/privacy-policy/" },
-  { name: "Terms of Use", href: "https://imedita.com/terms-and-policies/" },
-  { name: "Online Payment Gateway", href: "https://imedita.com/payment-modes/" },
-  { name: "Refund Policy", href: "https://imedita.com/refund-policy/" },
-  { name: "Support - Submit Ticket", href: "https://imedita.com/submit-support-ticket/" },
-  { name: "Contact Us", href: "/contact" }
+export const footerCompanyLinks = [
+  { label: 'About us', href: '/about-us/' },
+  { label: 'Privacy Policy', href: 'https://www.imedita.com/privacy-policy/' },
+  { label: 'Terms of Use', href: 'https://www.imedita.com/terms-and-policies/' },
+  { label: 'Online Payment Gateway', href: 'https://www.imedita.com/payment-modes/' },
+  { label: 'Refund Policy', href: 'https://www.imedita.com/refund-policy/' },
+  { label: 'Support - Submit a Ticket', href: 'https://www.imedita.com/submit-support-ticket/' },
+  { label: 'Contact Us', href: '/contact/' }
 ];
 
-export const freeResources = [
-  { name: "Free Interview Guides", href: "https://imedita.com/interview-guides/" },
-  { name: "Free Resume Templates", href: "https://imedita.com/resume-samples/" },
-  { name: "Free Exam Practice Questions", href: "https://www.imedita.com/blog/" },
-  { name: "Free Online Courses", href: "https://www.imedita.com/free-courses" }
+export const footerResourceHubLinks = [
+  { label: 'Free Interview Guides', href: 'https://www.imedita.com/interview-guides/' },
+  { label: 'Free Resume Templates', href: 'https://www.imedita.com/resume-samples/' },
+  { label: 'Exam Discount Vouchers', href: 'https://www.imedita.com/vouchers/' },
+  { label: 'Free Courses', href: 'https://www.imedita.com/free-courses/' }
 ];
 
-export const enterpriseLinks = [
-  { name: "Corporate Training", href: "https://imedita.com/corporate-training/" },
-  { name: "Hire From Us", href: "https://imedita.com/hire-from-us/" },
-  { name: "Industrial Visits For Colleges", href: "https://imedita.com/industrial-visit/" }
+export const footerEnterpriseLinks = [
+  { label: 'Corporate Training', href: 'https://www.imedita.com/corporate-training/' },
+  { label: 'Hire from us', href: 'https://www.imedita.com/hire-from-us/' },
+  { label: 'Industrial Visit For Colleges', href: 'https://www.imedita.com/industrial-visit/' },
+  { label: 'Success Stories', href: '/success-stories/' },
+  { label: 'Elite Faculty', href: '/trainers/' }
 ];
 
-export const jobGuaranteeLinks = [
-  { name: "Multi-Track Job Guaranteed Network Training", href: "https://imedita.com/courses/job-guaranteed-training-for-network-engineers/" },
-  { name: "Cyber Security Engineer Job Guarantee", href: "https://imedita.com/courses/job-guaranteed-training-for-cyber-security-engineers/" },
-  { name: "Multi-Vendor Security Engineer Track", href: "https://imedita.com/courses/multi-vendor-training/" }
+export const jobGuaranteedLinks = [
+  {
+    label: 'Multi-Track Job Guaranteed Training for Network Engineers',
+    href: '/courses/job-guaranteed-training-for-network-engineers/'
+  },
+  {
+    label: 'Multi-Track Job Guaranteed Training with Cyber Security',
+    href: '/courses/job-guaranteed-training-for-cyber-security-engineers/'
+  },
+  {
+    label: 'Multi-Vendor Job Guaranteed Training for Security Engineers',
+    href: '/courses/multi-vendor-training/'
+  }
 ];
 
-export const securityLinks = [
-  { name: "Multi Vendor Firewall Training", href: "https://imedita.com/courses/multi-vendor-training/" },
-  { name: "Palo Alto Firewall", href: "https://imedita.com/courses/palo-alto-firewall-training/" },
-  { name: "Checkpoint Firewall", href: "https://imedita.com/courses/checkpoint-firewall-training/" },
-  { name: "Fortinet Firewall", href: "https://imedita.com/courses/fortinet-firewall-training/" },
-  { name: "Cisco ASA Firewall", href: "https://www.imedita.com/courses/cisco-asa-firewall-training/" },
-  { name: "Cisco FTD Firewall", href: "https://www.imedita.com/courses/cisco-firepower-training" },
-  { name: "CEH Certified Ethical Hacker", href: "https://imedita.com/courses/ethical-hacking-training/" }
+export const networkSecurityLinks = [
+  { label: 'Multi Vendor Firewall Training', href: '/courses/multi-vendor-training/' },
+  { label: 'Palo Alto Firewall Training', href: '/courses/palo-alto-firewall-training/' },
+  { label: 'Checkpoint Firewall Training', href: '/courses/checkpoint-firewall-training/' },
+  { label: 'Fortinet Firewall Training', href: '/courses/fortinet-firewall-training/' },
+  { label: 'Cisco CCNP Security (SAAS / Firepower)', href: '/courses/ccnp-security-training/' },
+  { label: 'Cisco ISE Training', href: '/courses/cisco-ise-training/' },
+  { label: 'Cisco VPN Security Training', href: '/courses/vpn-training/' },
+  { label: 'CEH Certified Ethical Hacker Training', href: '/courses/ethical-hacking-training/' }
 ];
 
-export const trendingCourses = [
-  { name: "Cisco CCNA (200-301)", href: "https://imedita.com/courses/ccna-training/" },
-  { name: "Cisco SD-WAN", href: "https://imedita.com/courses/sd-wan-training/" },
-  { name: "Cisco SD-Access", href: "https://imedita.com/courses/cisco-sda-training/" },
-  { name: "CCNP Enterprise", href: "https://imedita.com/courses/ccnp-training/" },
-  { name: "CCIE Enterprise Infrastructure", href: "https://imedita.com/courses/ccie-training/" },
-  { name: "CCNP Security", href: "https://imedita.com/courses/ccnp-security-training/" },
-  { name: "CCIE Security", href: "https://imedita.com/courses/ccie-security-training/" },
-  { name: "AWS Solutions Architect", href: "https://imedita.com/courses/aws-solution-architect-associate-training/" },
-  { name: "F5 BIG-IP LTM+DNS", href: "https://imedita.com/courses/f5-training/" }
+export const trendingCourseLinks = [
+  { label: 'Cisco CCNA Certification Training', href: '/courses/ccna-training/' },
+  { label: 'Cisco CCNA Automation Training', href: '/courses/ccna-automation-training/' },
+  { label: 'Cisco SD-Access Training', href: '/courses/cisco-sda-training/' },
+  { label: 'Cisco CCNP Enterprise Certification Training', href: '/courses/ccnp-training/' },
+  { label: 'Cisco CCIE Enterprise Certification Training', href: '/courses/ccie-training/' },
+  { label: 'Cisco DevNet Certification Training', href: '/courses/cisco-devnet-associate-training/' },
+  { label: 'Cisco CCNP Security Certification Training', href: '/courses/ccnp-security-training/' },
+  { label: 'Cisco CCIE Security Certification Training', href: '/courses/ccie-security-training/' },
+  { label: 'AWS Certification Training', href: '/courses/aws-solution-architect-associate-training/' },
+  { label: 'CEH Certification Training', href: '/courses/ethical-hacking-training/' },
+  { label: 'Cisco SD-WAN Certification Training', href: '/courses/sd-wan-training/' },
+  { label: 'Palo Alto PCNSE Certification Training', href: '/courses/palo-alto-firewall-training/' },
+  { label: 'Checkpoint CCSE Certification Training', href: '/courses/checkpoint-firewall-training/' },
+  { label: 'F5 Load Balancer Certification Training', href: '/courses/f5-training/' }
 ];
 
-export const interviewGuides = [
-  { name: "Top CCNA Interview Q&A", href: "https://imedita.com/blog/top-ccna-interview-questions/" },
-  { name: "Top CCNP Interview Q&A", href: "https://imedita.com/blog/top-ccnp-interview-questions-guide/" },
-  { name: "CCNA Resume Templates", href: "https://imedita.com/blog/ccna-resume-samples-for-network-engineers/" },
-  { name: "Cisco SD-WAN Interview Q&A", href: "https://imedita.com/blog/cisco-sd-wan-interview-questions/" },
-  { name: "Palo Alto Firewall Interview Q&A", href: "https://imedita.com/blog/palo-alto-interview-questions/" }
+export const freeResourceLinks = [
+  { label: 'All Engineering Blogs & Guides', href: '/blog/' },
+  {
+    label: 'Top CCNA Interview Questions and Answers',
+    href: '/blog/top-ccna-interview-questions/'
+  },
+  {
+    label: 'Top CCNP Interview Questions and Answers',
+    href: '/blog/top-ccnp-interview-questions-guide/'
+  },
+  {
+    label: 'Top CCNA Resume Templates',
+    href: '/blog/ccna-resume-samples-for-network-engineers/'
+  },
+  {
+    label: 'Top Cisco SD-WAN Interview Questions',
+    href: '/blog/cisco-sd-wan-interview-questions/'
+  },
+  {
+    label: 'Top Palo Alto Firewall Interview Questions',
+    href: '/blog/palo-alto-interview-questions/'
+  },
+  { label: 'AWS Certification Cost Guide (2026)', href: '/blog/aws-certification-cost/' }
 ];
 
+// Legacy object aliases preserved for compatibility
+export const footerData = {
+  company: footerCompanyLinks,
+  resourcesHub: footerResourceHubLinks,
+  enterprise: footerEnterpriseLinks,
+  jobGuaranteed: jobGuaranteedLinks,
+  networkSecurity: networkSecurityLinks,
+  trendingCourses: trendingCourseLinks,
+  freeResources: freeResourceLinks
+};

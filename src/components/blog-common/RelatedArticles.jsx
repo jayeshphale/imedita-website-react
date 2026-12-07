@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Clock, BookOpen, ExternalLink } from 'lucide-react';
 import styles from './RelatedArticles.module.css';
 
-const relatedResources = [
+const defaultRelatedResources = [
   {
     id: 'ccna-training',
     isInternal: true,
-    url: '/courses/ccna-training',
+    url: '/courses/ccna-training/',
     category: 'Foundational Networking',
     title: 'Cisco CCNA (200-301) Certification Training Course',
     desc: 'Master enterprise routing, switching, IP services, and network security on 24/7 physical Cisco hardware racks in Pune.',
@@ -17,7 +17,7 @@ const relatedResources = [
   {
     id: 'ccna-automation',
     isInternal: true,
-    url: '/courses/ccna-automation-training',
+    url: '/courses/ccna-automation-training/',
     category: 'Cloud & Programmability',
     title: 'Cisco CCNA Automation & Python Programmability Training',
     desc: 'Hands-on REST APIs, JSON data parsing, Ansible playbooks, and Cisco DNA Center automation for modern cloud engineers.',
@@ -25,42 +25,45 @@ const relatedResources = [
     badge: 'Advanced Track'
   },
   {
-    id: 'ccna-syllabus',
-    isInternal: false,
-    url: 'https://www.imedita.com/blog/cisco-ccna-200-301-syllabus-changes/',
-    category: 'Exam Blueprint',
-    title: 'New CCNA 200-301 v1.1 Blueprint: AI & Cloud Management Deep-Dive',
-    desc: 'A complete technical breakdown of the latest official Cisco blueprint updates, covering REST APIs and cloud automation.',
-    readTime: '9 min read',
-    badge: 'Guide'
+    id: 'ccna-interview-guide',
+    isInternal: true,
+    url: '/blog/top-ccna-interview-questions/',
+    category: 'Interview Prep',
+    title: 'Top CCNA Interview Questions and Answers for Network Engineers',
+    desc: 'Comprehensive Q&A covering OSI/TCP-IP models, VLAN trunking, STP elections, OSPF states, and subnetting scenarios.',
+    readTime: '12 min read',
+    badge: 'Interview Guide'
   },
   {
-    id: 'salary-guide',
-    isInternal: false,
-    url: 'https://www.imedita.com/blog/network-engineer-salary-in-india/',
+    id: 'networking-companies',
+    isInternal: true,
+    url: '/blog/top-networking-companies-in-india/',
     category: 'Career Growth',
-    title: 'How to Land a ₹6–10 LPA Network & Cloud Role as a Fresher in India',
-    desc: 'A milestone-by-milestone playbook on clearing cloud certifications, building physical lab portfolios, and cracking interviews.',
-    readTime: '7 min read',
-    badge: 'Salary Guide'
+    title: 'Top Networking Companies in India Hiring Certified Engineers',
+    desc: 'Explore leading telecom, enterprise IT, MSSP, and cloud infrastructure employers hiring CCNA, CCNP, and AWS certified talent.',
+    readTime: '8 min read',
+    badge: 'Career Guide'
   }
 ];
 
-export function RelatedArticles() {
+export function RelatedArticles({
+  items = defaultRelatedResources,
+  eyebrow = 'FURTHER READING',
+  heading = 'Recommended Cloud & Networking Resources',
+  subtext = 'Handpicked enterprise architecture guides and certification courses to accelerate your cloud career.'
+}) {
   return (
     <div className={styles.relatedSection} id="related-resources">
       <div className={styles.sectionHeader}>
         <div className={styles.headerLeft}>
-          <span className={styles.eyebrow}>FURTHER READING</span>
-          <h3 className={styles.heading}>Recommended Cloud & Networking Resources</h3>
+          <span className={styles.eyebrow}>{eyebrow}</span>
+          <h3 className={styles.heading}>{heading}</h3>
         </div>
-        <p className={styles.subtext}>
-          Handpicked enterprise architecture guides and certification courses to accelerate your cloud career.
-        </p>
+        <p className={styles.subtext}>{subtext}</p>
       </div>
 
       <div className={styles.grid}>
-        {relatedResources.map((item) => {
+        {items.map((item) => {
           const Content = (
             <>
               <div className={styles.cardTop}>

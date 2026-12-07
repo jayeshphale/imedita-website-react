@@ -16,6 +16,7 @@ import {
   User,
   X
 } from 'lucide-react';
+import { submitEnquiry } from '../../utils/enquiryClient';
 import styles from './DemoBookingModal.module.css';
 
 const DEFAULT_COURSES = [
@@ -53,6 +54,8 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
   const [email, setEmail] = useState('');
   const [formError, setFormError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState(null);
 
   const course =
     selectedCourseOverride ??
@@ -87,7 +90,7 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const cleanName = name.trim();
     const cleanDigits = phone.replace(/\D/g, '');
@@ -100,11 +103,24 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
       return;
     }
     setFormError('');
+    setSubmitting(true);
+    const result = await submitEnquiry({
+      formType: 'demo_modal',
+      name: cleanName,
+      email: email.trim(),
+      phone: `${countryCode} ${phone.trim()}`,
+      course,
+      mode: mode === 'classroom' ? `Classroom (${batchPref})` : `Live Online (${batchPref})`,
+      sourceUrl: typeof window !== 'undefined' ? window.location.href : 'https://www.imedita.com/'
+    });
+    setSubmitResult(result);
+    setSubmitting(false);
     setSubmitted(true);
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setSubmitResult(null);
     setSelectedCourseOverride(null);
     setName('');
     setPhone('');
@@ -160,7 +176,7 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
             <div className={styles.passHeader}>
               <span>I-Medita Demo Pass</span>
               <span className={styles.passStatusTag}>
-                {submitted ? 'Confirmed' : 'Instant Preview'}
+                {submitted ? (submitResult?.persisted ? 'Received' : 'Ready to Send') : 'Instant Preview'}
               </span>
             </div>
             <div className={styles.passRows}>
@@ -235,17 +251,28 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
               <div className={styles.successBadge} aria-hidden="true">
                 <CheckCircle2 size={34} />
               </div>
-              <h4 className={styles.successTitle}>Thank You, {name.trim()}!</h4>
+              <h4 className={styles.successTitle}>
+                {submitResult?.persisted ? `Demo Request Received, ${name.trim()}!` : `CRM Not Connected — Send Manually`}
+              </h4>
               <p className={styles.successSub}>
-                Our Senior Academic Advisor has reserved your practical demo slot for{' '}
-                <strong>{course}</strong>. Joining link &amp; lab access details will be sent via
-                WhatsApp to <strong>{countryCode} {phone}</strong>.
+                {submitResult?.persisted ? (
+                  <>
+                    Your demo request for <strong>{course}</strong> has been saved
+                    {submitResult.referenceId ? ` (Ref: ${submitResult.referenceId})` : ''}. Lab and batch details will be shared via WhatsApp/Call at{' '}
+                    <strong>{countryCode} {phone}</strong>.
+                  </>
+                ) : (
+                  <>
+                    Hi <strong>{name.trim()}</strong>, automatic CRM submission is not connected in this preview so your details for{' '}
+                    <strong>{course}</strong> were not stored remotely. Click WhatsApp or Email below to send directly to Admissions (+91 87500 04411):
+                  </>
+                )}
               </p>
 
               <div className={styles.ticketBox}>
                 <div className={styles.ticketLine}>
                   <Calendar size={16} color="#0b63e5" aria-hidden="true" />
-                  <span>Preferred Slot: {batchPref} • Tomorrow 11:00 AM IST</span>
+                  <span>Preferred Schedule: {batchPref}</span>
                 </div>
                 <div className={styles.ticketLine}>
                   <MapPin size={16} color="#0b63e5" aria-hidden="true" />
@@ -259,14 +286,19 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
 
               <div className={styles.successActions}>
                 <a
-                  href={whatsappUrl}
+                  href={submitResult?.whatsappUrl || whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.whatsappBtn}
                 >
                   <MessageCircle size={16} aria-hidden="true" />
-                  <span>Confirm on WhatsApp</span>
+                  <span>Send via WhatsApp</span>
                 </a>
+                {submitResult?.mailtoUrl && (
+                  <a href={submitResult.mailtoUrl} className={styles.doneBtn} style={{ textDecoration: 'none', textAlign: 'center' }}>
+                    Send via Email
+                  </a>
+                )}
                 <button type="button" onClick={handleReset} className={styles.doneBtn}>
                   Done, Back to Page
                 </button>
@@ -429,8 +461,8 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
                 </p>
               )}
 
-              <button type="submit" className={styles.submitBtn}>
-                <span>Reserve My Free Demo Pass</span>
+              <button type="submit" className={styles.submitBtn} disabled={submitting}>
+                <span>{submitting ? 'Preparing Request...' : 'Request Free Demo Pass'}</span>
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
 

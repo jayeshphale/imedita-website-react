@@ -4,11 +4,11 @@ export const voucherCategories = [
     name: 'Cisco Vouchers',
     desc: 'Official Pearson VUE exam discount vouchers',
     icon: 'Network',
-    link: '#cisco-vouchers',
+    link: 'https://www.imedita.com/voucher/cisco/',
     promo: {
       eyebrow: 'Official Partner',
       title: 'Cisco Exam Vouchers',
-      desc: 'Save up to 35% on official Cisco CCNA & CCNP Pearson VUE certification exam vouchers with instant code delivery.',
+      desc: 'Save on official Cisco CCNA & CCNP Pearson VUE certification exam vouchers with verified institutional code delivery.',
       ctaText: 'Get Cisco Voucher Quote'
     },
     vouchers: [
@@ -16,13 +16,13 @@ export const voucherCategories = [
         name: 'Cisco CCNA 200-301 Voucher',
         desc: 'Official Pearson VUE 200-301 Exam Code',
         icon: 'Ticket',
-        link: '#ccna-voucher'
+        link: 'https://www.imedita.com/voucher/ccna-exam-voucher-discount/'
       },
       {
         name: 'Cisco CCNP Core & Concentration',
         desc: 'Enterprise, Security & DevNet Exam Code',
         icon: 'Award',
-        link: '#ccnp-voucher'
+        link: 'https://www.imedita.com/voucher/ccnp-exam-voucher-discount/'
       }
     ]
   },
@@ -31,7 +31,7 @@ export const voucherCategories = [
     name: 'EC-Council Vouchers',
     desc: 'Authorized CEH v13, CPENT & CyberQ',
     icon: 'Terminal',
-    link: '#ec-council-vouchers',
+    link: 'https://www.imedita.com/vouchers/ec-council/',
     promo: {
       eyebrow: 'Authorized Partner',
       title: 'EC-Council Exam Codes',
@@ -39,43 +39,43 @@ export const voucherCategories = [
       ctaText: 'Get EC-Council Discount'
     },
     vouchers: [
-      { name: 'CEH v13 Exam Voucher', desc: 'Certified Ethical Hacker (AI Edition)', icon: 'Terminal', link: '#ceh-voucher' },
-      { name: 'CPENT Exam Voucher', desc: 'Penetration Testing Professional', icon: 'Bug', link: '#cpent-voucher' },
-      { name: 'CHFI Exam Voucher', desc: 'Computer Hacking Forensic Investigator', icon: 'FileSearch', link: '#chfi-voucher' },
-      { name: 'CND Exam Voucher', desc: 'Certified Network Defender', icon: 'Shield', link: '#cnd-voucher' },
-      { name: 'EDRP Exam Voucher', desc: 'Disaster Recovery Professional', icon: 'RefreshCw', link: '#edrp-voucher' },
-      { name: 'ECIH Exam Voucher', desc: 'Certified Incident Handler', icon: 'AlertTriangle', link: '#ecih-voucher' },
-      { name: 'CTIA Exam Voucher', desc: 'Threat Intelligence Analyst', icon: 'Crosshair', link: '#ctia-voucher' },
-      { name: 'CSA Exam Voucher', desc: 'Certified SOC Analyst', icon: 'Activity', link: '#csa-voucher' },
-      { name: 'ECES Exam Voucher', desc: 'Certified Encryption Specialist', icon: 'Key', link: '#eces-voucher' },
-      { name: 'CCSE Exam Voucher', desc: 'Certified Cloud Security Engineer', icon: 'Cloud', link: '#ccse-voucher' },
-      { name: 'CCT Exam Voucher', desc: 'Cybersecurity Technician', icon: 'CheckSquare', link: '#cct-voucher' },
-      { name: 'ECDE Exam Voucher', desc: 'Certified DevSecOps Engineer', icon: 'Code', link: '#ecde-voucher' },
-      { name: 'CEH iLab Voucher', desc: 'CyberQ 6-Month Cloud Practice Lab', icon: 'Database', link: '#ceh-ilab-voucher' },
-      { name: 'ECSS Exam Voucher', desc: 'Certified Security Specialist', icon: 'ShieldCheck', link: '#ecss-voucher' }
+      { name: 'CEH v13 Exam Voucher', desc: 'Certified Ethical Hacker (AI Edition)', icon: 'Terminal', link: 'https://www.imedita.com/voucher/ceh-exam-voucher-discount/' },
+      { name: 'CPENT Exam Voucher', desc: 'Penetration Testing Professional', icon: 'Bug', link: 'https://www.imedita.com/voucher/cpent-exam-discount/' },
+      { name: 'CHFI Exam Voucher', desc: 'Computer Hacking Forensic Investigator', icon: 'FileSearch', link: 'https://www.imedita.com/voucher/chfi-computer-hacking-forensic-investigator/' },
+      { name: 'CND Exam Voucher', desc: 'Certified Network Defender', icon: 'Shield', link: 'https://www.imedita.com/voucher/cnd-certified-network-defender/' },
+      { name: 'EDRP Exam Voucher', desc: 'Disaster Recovery Professional', icon: 'RefreshCw', link: 'https://www.imedita.com/voucher/edrp-disaster-recovery-professional/' },
+      { name: 'ECIH Exam Voucher', desc: 'Certified Incident Handler', icon: 'AlertTriangle', link: 'https://www.imedita.com/voucher/ecih-incident-handling/' },
+      { name: 'CTIA Exam Voucher', desc: 'Threat Intelligence Analyst', icon: 'Crosshair', link: 'https://www.imedita.com/voucher/ctia-certified-threat-intelligence-analyst/' },
+      { name: 'CSA Exam Voucher', desc: 'Certified SOC Analyst', icon: 'Activity', link: 'https://www.imedita.com/voucher/csa-certified-soc-analyst-ec-council/' },
+      { name: 'ECES Exam Voucher', desc: 'Certified Encryption Specialist', icon: 'Key', link: 'https://www.imedita.com/voucher/eces-encryption-specialist/' },
+      { name: 'CCSE Exam Voucher', desc: 'Certified Cloud Security Engineer', icon: 'Cloud', link: 'https://www.imedita.com/voucher/ccse-cloud-security-engineer/' },
+      { name: 'CCT Exam Voucher', desc: 'Cybersecurity Technician', icon: 'CheckSquare', link: 'https://www.imedita.com/voucher/cct-cybersecurity-technician-ec-council/' },
+      { name: 'ECDE Exam Voucher', desc: 'Certified DevSecOps Engineer', icon: 'Code', link: 'https://www.imedita.com/voucher/ec-council-ecde-exam-voucher/' },
+      { name: 'CEH iLab Voucher', desc: 'CyberQ 6-Month Cloud Practice Lab', icon: 'Database', link: 'https://www.imedita.com/voucher/ceh-ilab-voucher-ceh-lab-cyberq/' },
+      { name: 'ECSS Exam Voucher', desc: 'Certified Security Specialist', icon: 'ShieldCheck', link: 'https://www.imedita.com/voucher/ecss-security-specialist/' }
     ]
   },
   {
     id: 'comptia-vouchers',
     name: 'CompTIA Vouchers',
-    desc: 'Discount vouchers for 2025 CompTIA global exams',
+    desc: 'Discount vouchers for 2026 CompTIA global exams',
     icon: 'Laptop',
-    link: '#comptia-vouchers',
+    link: 'https://www.imedita.com/voucher/comptia/',
     promo: {
       eyebrow: 'CompTIA Authorized',
-      title: 'CompTIA 2025 Exam Codes',
-      desc: 'Exclusive institutional discount on CompTIA Security+, Network+, CySA+, and Cloud+ Pearson VUE exam vouchers.',
+      title: 'CompTIA 2026 Exam Codes',
+      desc: 'Institutional discount on CompTIA Security+, Network+, CySA+, and Cloud+ Pearson VUE exam vouchers.',
       ctaText: 'Claim CompTIA Voucher'
     },
     vouchers: [
-      { name: 'CompTIA Security+ Voucher', desc: 'Flagship SY0-701 Cybersecurity Exam', icon: 'Shield', link: '#security-voucher' },
-      { name: 'CompTIA Network+ Voucher', desc: 'N10-009 Core Infrastructure Exam', icon: 'Network', link: '#network-voucher' },
-      { name: 'CompTIA A+ Voucher', desc: 'Core 1 & Core 2 IT Support Certification', icon: 'Laptop', link: '#aplus-voucher' },
-      { name: 'CompTIA CySA+ Voucher', desc: 'CS0-003 Cybersecurity Analyst Exam', icon: 'Activity', link: '#cysa-voucher' },
-      { name: 'CompTIA PenTest+ Voucher', desc: 'PT0-003 Vulnerability Assessment', icon: 'Bug', link: '#pentest-voucher' },
-      { name: 'CompTIA Linux+ Voucher', desc: 'XK0-006 Enterprise Linux Systems', icon: 'Terminal', link: '#linux-voucher' },
-      { name: 'CompTIA Cloud+ Voucher', desc: 'CV0-004 Multi-Cloud Architecture', icon: 'Cloud', link: '#cloud-voucher' },
-      { name: 'CompTIA Server+ Voucher', desc: 'SK0-005 Server Hardware & Storage', icon: 'Server', link: '#server-voucher' }
+      { name: 'CompTIA Security+ Voucher', desc: 'Flagship SY0-701 Cybersecurity Exam', icon: 'Shield', link: 'https://www.imedita.com/voucher/comptia-security-plus-exam-voucher/' },
+      { name: 'CompTIA Network+ Voucher', desc: 'N10-009 Core Infrastructure Exam', icon: 'Network', link: 'https://www.imedita.com/voucher/comptia-network-plus-exam-voucher/' },
+      { name: 'CompTIA A+ Voucher', desc: 'Core 1 & Core 2 IT Support Certification', icon: 'Laptop', link: 'https://www.imedita.com/voucher/comptia-a-plus-exam-voucher/' },
+      { name: 'CompTIA CySA+ Voucher', desc: 'CS0-003 Cybersecurity Analyst Exam', icon: 'Activity', link: 'https://www.imedita.com/voucher/comptia-cysa-plus-exam-voucher/' },
+      { name: 'CompTIA PenTest+ Voucher', desc: 'PT0-003 Vulnerability Assessment', icon: 'Bug', link: 'https://www.imedita.com/voucher/comptia-pentest-plus-exam-voucher/' },
+      { name: 'CompTIA Linux+ Voucher', desc: 'XK0-006 Enterprise Linux Systems', icon: 'Terminal', link: 'https://www.imedita.com/voucher/comptia-linux-plus-exam-voucher/' },
+      { name: 'CompTIA Cloud+ Voucher', desc: 'CV0-004 Multi-Cloud Architecture', icon: 'Cloud', link: 'https://www.imedita.com/voucher/comptia-cloud-plus-exam-voucher/' },
+      { name: 'CompTIA Server+ Voucher', desc: 'SK0-005 Server Hardware & Storage', icon: 'Server', link: 'https://www.imedita.com/voucher/comptia-server-plus-exam-voucher/' }
     ]
   },
   {
@@ -83,7 +83,7 @@ export const voucherCategories = [
     name: 'AWS Vouchers',
     desc: 'Official AWS cloud certification discount vouchers',
     icon: 'Cloud',
-    link: '#aws-vouchers',
+    link: 'https://www.imedita.com/voucher/aws/',
     promo: {
       eyebrow: 'AWS Certification',
       title: 'AWS Cloud Exam Vouchers',
@@ -95,7 +95,7 @@ export const voucherCategories = [
         name: 'AWS Solutions Architect Associate',
         desc: 'Official SAA-C03 Pearson VUE Exam Voucher',
         icon: 'Cloud',
-        link: '#aws-saa-voucher'
+        link: 'https://www.imedita.com/voucher/aws-solutions-architect-associate-voucher/'
       }
     ]
   }

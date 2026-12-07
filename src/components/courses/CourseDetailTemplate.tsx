@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { submitEnquiry, EnquirySubmissionResult } from '../../utils/enquiryClient';
 import {
   ArrowDown,
   ArrowRight,
@@ -52,6 +53,11 @@ import { PlacementPartners } from '../partners/PlacementPartners';
 import { GoogleReviews } from '../reviews/GoogleReviews';
 import { CCNAFaqSection } from '../faq/CCNAFaqSection';
 import { CourseCurriculum } from './CourseCurriculum';
+import {
+  buildDomainCareerSteps,
+  buildDomainComparisonConfig
+} from '../../utils/domainContentHelpers';
+import { buildBreadcrumbListSchema, safeJsonLd } from '../../utils/seoHelpers';
 import styles from '../../pages/CCNACoursePage.module.css';
 import relStyles from './RelatedPrograms.module.css';
 
@@ -358,11 +364,12 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
   const [activeSlice, setActiveSlice] = useState(0);
   const [activeLabCatIdx, setActiveLabCatIdx] = useState(0);
 
-  // Hero Lead Form State (Matches CCNACoursePage visually + functional WhatsApp dispatch)
+  // Hero Lead Form State (Calls /api/enquiry; falls back honestly to WhatsApp/Email when CRM unconfigured)
   const [heroForm, setHeroForm] = useState({ name: '', email: '', phone: '' });
   const [heroError, setHeroError] = useState<string | null>(null);
   const [heroSubmitted, setHeroSubmitted] = useState(false);
   const [heroLoading, setHeroLoading] = useState(false);
+  const [heroResult, setHeroResult] = useState<EnquirySubmissionResult | null>(null);
 
   const slicesDeckRef = useRef<HTMLDivElement | null>(null);
 
@@ -413,7 +420,7 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
     onOpenDemo(source || course.shortTitle);
   };
 
-  const handleHeroSubmit = (e: React.FormEvent) => {
+  const handleHeroSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!heroForm.name.trim() || heroForm.name.trim().length < 2) {
       setHeroError('Please enter your full name.');
@@ -429,10 +436,17 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
     }
     setHeroError(null);
     setHeroLoading(true);
-    setTimeout(() => {
-      setHeroLoading(false);
-      setHeroSubmitted(true);
-    }, 400);
+    const result = await submitEnquiry({
+      formType: 'course_hero',
+      name: heroForm.name.trim(),
+      email: heroForm.email.trim(),
+      phone: `+91 ${heroForm.phone.trim()}`,
+      course: course.shortTitle,
+      sourceUrl: course.canonicalUrl
+    });
+    setHeroResult(result);
+    setHeroLoading(false);
+    setHeroSubmitted(true);
   };
 
   const headlineParts = useMemo(() => splitHeroHeadline(course.heroHeading), [course.heroHeading]);
@@ -647,6 +661,60 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
     []
   );
 
+  const comparisonConfig = useMemo(() => {
+    const durationVal = course.duration || course.programFacts?.[0]?.value || 'Structured Cohort';
+    const deliveryVal = course.trainingModes.join(' & ');
+    return buildDomainComparisonConfig({
+      key: course.key,
+      slug: course.slug,
+      category: course.category,
+      courseShortName: course.shortTitle,
+      examAlignment: course.examCode || course.certification || course.shortTitle,
+      durationLabel: durationVal,
+      deliveryShort: deliveryVal,
+      batchScheduleSummary: `${deliveryVal} batches • Weekday & Weekend options`,
+      scopeLabel: 'India & Live Online',
+      hasLocalClassroom: course.trainingModes.some((m) => m.toLowerCase().includes('class')),
+      careerRoles: course.careerRoles || []
+    });
+  }, [course]);
+
+  const careerSteps = useMemo(() => {
+    const durationVal = course.duration || course.programFacts?.[0]?.value || 'Structured Cohort';
+    const deliveryVal = course.trainingModes.join(' & ');
+    return buildDomainCareerSteps({
+      key: course.key,
+      slug: course.slug,
+      category: course.category,
+      courseShortName: course.shortTitle,
+      examAlignment: course.examCode || course.certification || course.shortTitle,
+      durationLabel: durationVal,
+      deliveryShort: deliveryVal,
+      batchScheduleSummary: `${deliveryVal} batches • Weekday & Weekend options`,
+      scopeLabel: 'India & Live Online',
+      hasLocalClassroom: course.trainingModes.some((m) => m.toLowerCase().includes('class')),
+      careerRoles: course.careerRoles || []
+    });
+  }, [course]);
+
+  const categoryPath = useMemo(() => {
+    const slug = course.slug.toLowerCase();
+    const cat = course.category.toLowerCase();
+    if (cat.includes('job guarantee')) return '/course-category/job-guarantee-courses/';
+    if (cat.includes('cloud') || slug.includes('aws')) return '/course-category/aws-certifications/';
+    if (cat.includes('automation') || slug.includes('ansible') || slug.includes('devnet')) {
+      return '/course-category/network-automation-certifications/';
+    }
+    if (slug.includes('palo-alto')) return '/course-category/palo-alto-certifications/';
+    if (slug.includes('checkpoint')) return '/course-category/checkpoint-certifications/';
+    if (slug.includes('ethical-hacking')) return '/course-category/ec-council-certifications/';
+    if (slug.includes('f5-training')) return '/course-category/f5-networks-certifications/';
+    if (cat.includes('cyber') || cat.includes('firewall') || slug.includes('fortinet') || slug.includes('multi-vendor')) {
+      return '/course-category/cyber-security/';
+    }
+    return '/course-category/cisco-certifications/';
+  }, [course.category, course.slug]);
+
   // Schemas (strictly Course + FAQPage + BreadcrumbList matching actual page content)
   const courseJsonLd = {
     '@context': 'https://schema.org',
@@ -658,9 +726,15 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
     provider: {
       '@type': 'EducationalOrganization',
       name: 'I-Medita Learning Solutions',
-      url: 'https://www.imedita.com'
+      url: 'https://www.imedita.com/'
     }
   };
+
+  const breadcrumbJsonLd = buildBreadcrumbListSchema([
+    { name: 'Home', url: 'https://www.imedita.com/' },
+    { name: course.category, url: `https://www.imedita.com${categoryPath}` },
+    { name: course.shortTitle, url: course.canonicalUrl }
+  ]);
 
   const faqJsonLd =
     course.faqs.length > 0
@@ -690,9 +764,10 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
 
   return (
     <main className={styles.coursePageRoot} id="main-content" itemScope itemType="https://schema.org/Course">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(courseJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }} />
       {faqJsonLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }} />
       )}
 
       {/* =========================================================================
@@ -716,7 +791,7 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
               </li>
               <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
               <li style={{ display: 'inline' }}>
-                <span className={styles.breadcrumbLink}>{course.category}</span>
+                <Link to={categoryPath} className={styles.breadcrumbLink}>{course.category}</Link>
               </li>
               <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
               <li style={{ display: 'inline' }}>
@@ -827,29 +902,42 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
                 <div className={styles.leadCardTopGlow} />
 
                 {heroSubmitted ? (
-                  <div className={styles.formSuccessState}>
+                  <div className={styles.formSuccessState} role="status" aria-live="polite">
                     <div className={styles.successIconCircle}>
                       <Check size={28} />
                     </div>
-                    <h3 className={styles.successTitle}>Enquiry Ready to Send!</h3>
+                    <h3 className={styles.successTitle}>
+                      {heroResult?.persisted ? 'Demo Request Received!' : 'CRM Not Connected — Send Manually'}
+                    </h3>
                     <p className={styles.successMsg}>
-                      Thank you, <strong>{heroForm.name}</strong>. Because this portal runs without a backend API, send your validated enquiry for <strong>{course.shortTitle}</strong> directly to I-Medita Admissions below:
+                      {heroResult?.persisted ? (
+                        <>
+                          Thank you, <strong>{heroForm.name}</strong>. Your request for <strong>{course.shortTitle}</strong> has been logged
+                          {heroResult.referenceId ? ` (Ref: ${heroResult.referenceId})` : ''}. Our admissions counselor will call{' '}
+                          <strong>+91 {heroForm.phone}</strong>.
+                        </>
+                      ) : (
+                        <>
+                          Thank you, <strong>{heroForm.name}</strong>. {heroResult?.statusMessage || 'Automatic CRM submission is inactive here, so your details were not saved remotely.'}{' '}
+                          Send your pre-filled <strong>{course.shortTitle}</strong> enquiry below:
+                        </>
+                      )}
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '12px' }}>
                       <a
-                        href={whatsappDispatchUrl}
+                        href={heroResult?.whatsappUrl || whatsappDispatchUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className={styles.resetBtn}
-                        style={{ background: '#16a34a', color: '#fff', borderColor: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                        style={{ background: '#16a34a', color: '#fff', borderColor: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
                       >
                         <MessageSquare size={14} />
                         <span>Send via WhatsApp</span>
                       </a>
                       <a
-                        href={mailtoDispatchUrl}
+                        href={heroResult?.mailtoUrl || mailtoDispatchUrl}
                         className={styles.resetBtn}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
                       >
                         <Mail size={14} />
                         <span>Send via Email</span>
@@ -860,6 +948,7 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
                       className={styles.resetBtn}
                       onClick={() => {
                         setHeroSubmitted(false);
+                        setHeroResult(null);
                         setHeroForm({ name: '', email: '', phone: '' });
                       }}
                     >
@@ -1753,7 +1842,16 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
           9. INSTITUTE COMPARISON TABLE
           ========================================================================= */}
       <section aria-label="Institute Comparison" style={{ background: '#f1f6fa' }}>
-        <ComparisonSection onOpenDemo={handleOpenCourseDemo} instituteTitle={`${course.category} Institutes`} />
+        <ComparisonSection
+          onOpenDemo={handleOpenCourseDemo}
+          instituteTitle={comparisonConfig.instituteTitle}
+          customRows={comparisonConfig.rows}
+          authorizedBadgeText={comparisonConfig.authorizedBadgeText}
+          topRatedText={comparisonConfig.topRatedText}
+          scoreVerdictText={comparisonConfig.scoreVerdictText}
+          footerNoteText={comparisonConfig.footerNoteText}
+          sectionAriaLabel={`${course.shortTitle} Training Comparison`}
+        />
       </section>
 
       {/* =========================================================================
@@ -1763,7 +1861,12 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
         <CareerGrowthRoadmap
           onOpenDemo={handleOpenCourseDemo}
           subjectName={course.shortTitle}
-          eyebrowText={`${course.category.toUpperCase()} CAREER ROADMAP & TRAJECTORY`}
+          eyebrowText={`${course.category.toUpperCase()} CAREER ROADMAP & PROGRESSION`}
+          customSteps={careerSteps}
+          hideSalaryMetrics={true}
+          customSubtext={`Explore progression stages and industry roles aligned to ${course.shortTitle} (${course.examCode || course.certification || course.category}).`}
+          catalystHeading={`Plan Your ${course.shortTitle} Career Roadmap`}
+          catalystSubtext="Book a free 1-on-1 counseling session to map your certification sequence, practical lab path, and role readiness."
         />
       </section>
 

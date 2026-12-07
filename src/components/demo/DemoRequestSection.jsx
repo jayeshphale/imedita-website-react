@@ -16,6 +16,7 @@ import {
   MapPin,
   MessageSquare
 } from 'lucide-react';
+import { submitEnquiry } from '../../utils/enquiryClient';
 import styles from './DemoRequestSection.module.css';
 
 const COUNTRY_CODES = [
@@ -79,6 +80,7 @@ export function DemoRequestSection({ selectedCourse = '' }) {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitResult, setSubmitResult] = useState(null);
 
   const validate = () => {
     const newErrors = {};
@@ -131,17 +133,26 @@ export function DemoRequestSection({ selectedCourse = '' }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
-
-    // Simulate network submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 750);
+    const result = await submitEnquiry({
+      formType: 'home_demo',
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: `${formData.countryCode} ${formData.phone.trim()}`,
+      course: selectedCourse || 'Live Demo Session',
+      mode: formData.trainingType,
+      country: formData.country.trim(),
+      city: formData.city.trim(),
+      message: formData.inquiry.trim(),
+      sourceUrl: typeof window !== 'undefined' ? window.location.href : 'https://www.imedita.com/'
+    });
+    setSubmitResult(result);
+    setIsSubmitting(false);
+    setIsSubmitted(true);
   };
 
   const handleReset = () => {
@@ -156,6 +167,7 @@ export function DemoRequestSection({ selectedCourse = '' }) {
       inquiry: ''
     });
     setErrors({});
+    setSubmitResult(null);
     setIsSubmitted(false);
   };
 
@@ -250,7 +262,7 @@ export function DemoRequestSection({ selectedCourse = '' }) {
                 </div>
               </div>
               <div className={styles.ratingText}>
-                Trusted by 1,200+ Reviews across Google &amp; Trustpilot
+                Trusted across 2,000+ Verified Google Reviews (4.8/5)
               </div>
             </div>
           </div>
@@ -264,10 +276,43 @@ export function DemoRequestSection({ selectedCourse = '' }) {
                 <div className={styles.successIconWrapper}>
                   <CheckCircle2 size={38} strokeWidth={2.5} />
                 </div>
-                <h3 className={styles.successTitle}>Demo Request Submitted!</h3>
+                <h3 className={styles.successTitle}>
+                  {submitResult?.persisted ? 'Demo Request Received!' : 'CRM Not Connected — Send Manually'}
+                </h3>
                 <p className={styles.successDesc}>
-                  Thank you, <strong>{formData.name}</strong>. Our senior academic counselor will reach out to <strong>{formData.email}</strong> within 2 business hours to schedule your hands-on live demo.
+                  {submitResult?.persisted ? (
+                    <>
+                      Thank you, <strong>{formData.name}</strong>. Your demo request has been logged
+                      {submitResult.referenceId ? ` (Ref: ${submitResult.referenceId})` : ''}. Our admissions counselor will contact <strong>{formData.email}</strong>.
+                    </>
+                  ) : (
+                    <>
+                      Thank you, <strong>{formData.name}</strong>. {submitResult?.statusMessage || 'Automated CRM submission is inactive in this preview, so your details were not saved remotely.'} Dispatch your validated demo request directly below:
+                    </>
+                  )}
                 </p>
+                {!submitResult?.persisted && submitResult && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '12px' }}>
+                    <a
+                      href={submitResult.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.resetBtn}
+                      style={{ background: '#16a34a', color: '#fff', borderColor: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                    >
+                      <MessageSquare size={14} />
+                      <span>Send via WhatsApp</span>
+                    </a>
+                    <a
+                      href={submitResult.mailtoUrl}
+                      className={styles.resetBtn}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                    >
+                      <Mail size={14} />
+                      <span>Send via Email</span>
+                    </a>
+                  </div>
+                )}
 
                 <div className={styles.successDetailsCard}>
                   <div className={styles.detailsRow}>

@@ -8,7 +8,7 @@ export function AuthorBio({
     title: 'Founder & Senior Technical Director at I-Medita',
     credentials: 'Triple CCIE #46962 (R&S, Security, SP)',
     image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg',
-    bio: 'Saurabh Yadav is one of India’s most certified networking authorities with over 15 years of live enterprise datacenter and cloud routing deployment experience. Having mentored over 25,000+ network and cloud engineers, he specializes in high-availability enterprise architectures, BGP multi-homing, and AWS hybrid cloud peering.',
+    bio: 'Saurabh Yadav is one of India’s most certified networking authorities with over 15 years of live enterprise datacenter and cloud routing deployment experience. Having mentored over 10,000+ network and cloud engineers, he specializes in high-availability enterprise architectures, BGP multi-homing, and AWS hybrid cloud peering.',
     verifiedBadge: 'Verified Triple CCIE Faculty'
   },
   reviewer = {
@@ -47,11 +47,11 @@ export function AuthorBio({
           <div className={styles.authorTags}>
             <span className={styles.tag}>
               <Award size={12} className={styles.tagIcon} />
-              15+ Years Enterprise Experience
+              {author.tag1 || '15+ Years Enterprise Experience'}
             </span>
             <span className={styles.tag}>
               <ShieldCheck size={12} className={styles.tagIcon} />
-              25,000+ Engineers Trained
+              {author.tag2 || '10,000+ Engineers Trained'}
             </span>
           </div>
         </div>
@@ -80,11 +80,11 @@ export function AuthorBio({
             <div className={styles.authorTags}>
               <span className={styles.tag}>
                 <CheckCircle2 size={12} className={styles.tagIcon} />
-                Technical Accuracy Verified
+                {reviewer.tag1 || 'Technical Accuracy Verified'}
               </span>
               <span className={styles.tag}>
                 <ShieldCheck size={12} className={styles.tagIcon} />
-                AWS Production Architecture
+                {reviewer.tag2 || 'Enterprise & Cloud Architecture'}
               </span>
             </div>
           </div>

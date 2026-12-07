@@ -7,6 +7,7 @@ import {
   Award 
 } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
+import { buildBreadcrumbListSchema, safeJsonLd, upsertCanonical, upsertMeta } from '../utils/seoHelpers';
 import { ContactOptions } from '../components/contact/ContactOptions';
 import { ContactFormSection } from '../components/contact/ContactFormSection';
 import { ContactCampusShowcase } from '../components/contact/ContactCampusShowcase';
@@ -21,19 +22,24 @@ export function ContactPage() {
 
   // Set document title & SEO meta tags
   useEffect(() => {
-    document.title = "Contact I-Medita | Training Center in Pune, Phone, Email & Support";
-    
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content = "Contact I-Medita Learning Solutions in Baner, Pune. Reach us at +91 8750004411 or info@imedita.com for Cisco CCNA, CCNP, Cyber Security training, demo classes, and admissions.";
+    const title = "Contact I-Medita | Training Center in Pune, Phone, Email & Support";
+    const desc =
+      "Contact I-Medita Learning Solutions in Baner, Pune. Reach us at +91 8750004411 or info@imedita.com for Cisco CCNA, CCNP, Cyber Security training, demo classes, and admissions.";
+    document.title = title;
+    upsertMeta('name', 'description', desc);
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', desc);
+    upsertMeta('property', 'og:url', 'https://www.imedita.com/contact/');
+    upsertCanonical('https://www.imedita.com/contact/');
 
     // Smooth scroll to top on mount
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
+
+  const contactBreadcrumbJsonLd = buildBreadcrumbListSchema([
+    { name: 'Home', url: 'https://www.imedita.com/' },
+    { name: 'Contact Us', url: 'https://www.imedita.com/contact/' }
+  ]);
 
   // JSON-LD Structured Data for LocalBusiness & ContactPage
   const contactJsonLd = {
@@ -84,7 +90,11 @@ export function ContactPage() {
       {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(contactJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(contactBreadcrumbJsonLd) }}
       />
 
       {/* =========================================================================
@@ -108,10 +118,10 @@ export function ContactPage() {
         }
         description="Have questions about our training programs, certifications, or career opportunities? Our expert team in Baner, Pune is here to guide your next career milestone."
         stats={[
-          { isStar: true, label: '4.9/5 Rating', subtext: '11,200+ Verified Reviews', color: 'amber' },
+          { isStar: true, label: '4.8/5 Google Rating', subtext: '2,000+ Verified Reviews', color: 'amber' },
           { icon: Users, label: '10,000+ Alumni', subtext: 'Across 30+ Countries', color: 'blue' },
           { icon: Server, label: 'Physical Cisco Lab', subtext: 'Nexus 9000 & Palo Alto', color: 'cyan' },
-          { icon: Award, label: '100% Placement', subtext: 'Dedicated Career Cell', color: 'green' }
+          { icon: Award, label: 'Placement Support', subtext: 'Dedicated Career Cell', color: 'green' }
         ]}
       />
 

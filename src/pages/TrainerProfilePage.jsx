@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Link, Navigate, useOutletContext, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { trainersData, findTrainerBySlug } from '../data/trainersData';
 import { TrainersSection } from '../components/trainers/TrainersSection';
+import { buildBreadcrumbListSchema, safeJsonLd, upsertCanonical, upsertMeta } from '../utils/seoHelpers';
 import styles from './TrainerProfilePage.module.css';
 
 function getShortBadge(trainer) {
@@ -32,6 +33,7 @@ function getShortBadge(trainer) {
 
 export function TrainerProfilePage() {
   const { trainerId } = useParams();
+  const navigate = useNavigate();
   const context = useOutletContext() || {};
   const handleOpenDemo = context.handleOpenDemo || context.openDemoModal || (() => {});
 
@@ -42,29 +44,33 @@ export function TrainerProfilePage() {
     window.scrollTo({ top: 0, behavior: 'instant' });
 
     if (isDirectoryView) {
-      document.title = 'Elite Faculty & CCIE Instructors | I-Medita';
-      let metaDesc = document.querySelector('meta[name="description"]');
-      if (!metaDesc) {
-        metaDesc = document.createElement('meta');
-        metaDesc.name = 'description';
-        document.head.appendChild(metaDesc);
-      }
-      metaDesc.content =
+      const dirTitle = 'Elite Faculty & CCIE Instructors | I-Medita';
+      const dirDesc =
         'Meet I-Medita verified Cisco CCIE, Security, Cloud, NetDevOps, and Soft Skills instructors mentoring students across Baner, Pune and live online classes.';
+      document.title = dirTitle;
+      upsertMeta('name', 'description', dirDesc);
+      upsertMeta('property', 'og:title', dirTitle);
+      upsertMeta('property', 'og:description', dirDesc);
+      upsertMeta('property', 'og:url', 'https://www.imedita.com/trainers/');
+      upsertCanonical('https://www.imedita.com/trainers/');
       return;
     }
 
     if (trainer) {
-      document.title = `${trainer.name} — ${trainer.credentials} | I-Medita Faculty`;
-      let metaDesc = document.querySelector('meta[name="description"]');
-      if (!metaDesc) {
-        metaDesc = document.createElement('meta');
-        metaDesc.name = 'description';
-        document.head.appendChild(metaDesc);
+      if (trainerId && trainerId.toLowerCase() !== trainer.id.toLowerCase()) {
+        navigate(`/trainers/${trainer.id}/`, { replace: true });
       }
-      metaDesc.content = `${trainer.name} (${trainer.credentials}) — ${trainer.experience} experience specializing in ${trainer.specialization} at I-Medita.`;
+      const profileUrl = `https://www.imedita.com/trainers/${trainer.id}/`;
+      const profileTitle = `${trainer.name} — ${trainer.credentials} | I-Medita Faculty`;
+      const profileDesc = `${trainer.name} (${trainer.credentials}) — ${trainer.experience} experience specializing in ${trainer.specialization} at I-Medita.`;
+      document.title = profileTitle;
+      upsertMeta('name', 'description', profileDesc);
+      upsertMeta('property', 'og:title', profileTitle);
+      upsertMeta('property', 'og:description', profileDesc);
+      upsertMeta('property', 'og:url', profileUrl);
+      upsertCanonical(profileUrl);
     }
-  }, [isDirectoryView, trainer]);
+  }, [isDirectoryView, trainer, trainerId, navigate]);
 
   // Unknown trainer slug -> send cleanly to faculty directory
   if (!isDirectoryView && !trainer) {
@@ -73,8 +79,35 @@ export function TrainerProfilePage() {
 
   // Directory overview at /trainers
   if (isDirectoryView) {
+    const directoryItemListJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'I-Medita Elite Faculty & CCIE Instructors',
+      url: 'https://www.imedita.com/trainers/',
+      numberOfItems: trainersData.length,
+      itemListElement: trainersData.map((t, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `${t.name} (${t.credentials})`,
+        url: `https://www.imedita.com/trainers/${t.id}/`
+      }))
+    };
+
+    const directoryBreadcrumbJsonLd = buildBreadcrumbListSchema([
+      { name: 'Home', url: 'https://www.imedita.com/' },
+      { name: 'Elite Faculty', url: 'https://www.imedita.com/trainers/' }
+    ]);
+
     return (
       <main className={styles.profilePage}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(directoryItemListJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(directoryBreadcrumbJsonLd) }}
+        />
         <TrainersSection />
 
         <section className={styles.directoryDirectorySection} aria-label="Complete Instructor Profiles Directory">
@@ -153,6 +186,7 @@ export function TrainerProfilePage() {
     description: trainer.bio,
     image: trainer.imageUrl,
     url: `https://www.imedita.com/trainers/${trainer.id}/`,
+    knowsAbout: trainer.focusDomains?.map((d) => d.title) || [trainer.specialization],
     worksFor: {
       '@type': 'EducationalOrganization',
       name: 'I-Medita Learning Solutions',
@@ -160,11 +194,21 @@ export function TrainerProfilePage() {
     }
   };
 
+  const trainerBreadcrumbJsonLd = buildBreadcrumbListSchema([
+    { name: 'Home', url: 'https://www.imedita.com/' },
+    { name: 'Elite Faculty', url: 'https://www.imedita.com/trainers/' },
+    { name: trainer.name, url: `https://www.imedita.com/trainers/${trainer.id}/` }
+  ]);
+
   return (
     <main className={styles.profilePage}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(personJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(trainerBreadcrumbJsonLd) }}
       />
 
       {/* =====================================================================

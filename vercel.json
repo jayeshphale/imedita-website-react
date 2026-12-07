@@ -1,7 +1,138 @@
 {
-  "rewrites": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
     {
       "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/courses/cisco-asa-firewall-training/",
+      "destination": "/courses/ccnp-security-training/",
+      "permanent": true
+    },
+    {
+      "source": "/courses/cisco-asa-firewall-training",
+      "destination": "/courses/ccnp-security-training/",
+      "permanent": true
+    },
+    {
+      "source": "/courses/cisco-firepower-training/",
+      "destination": "/courses/ccnp-security-training/",
+      "permanent": true
+    },
+    {
+      "source": "/courses/cisco-firepower-training",
+      "destination": "/courses/ccnp-security-training/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials/",
+      "destination": "/success-stories/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/success-stories/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/saurabh-yadav-triple-ccie-46962/:path*",
+      "destination": "/trainers/saurabh-yadav/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/praveen-kumar-triple-ccie-43614-devnet/:path*",
+      "destination": "/trainers/praveen-mishra/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/baldev-singh-ccie-security-37094/:path*",
+      "destination": "/trainers/baldev-singh/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/sudhanshu-bhat-cisco-ccie-41212/:path*",
+      "destination": "/trainers/sudhanshu-bhat/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/surendra-singh-ccie-ei-60346/:path*",
+      "destination": "/trainers/surendra-singh/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/shubhm-singh/:path*",
+      "destination": "/trainers/shubham-singh/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/vikas-nichal-ccna-ccnp-encor-enarsi/:path*",
+      "destination": "/trainers/vikas-nichal/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/deep-lepcha-ccna-ccnp-ceh-ansible/:path*",
+      "destination": "/trainers/deep-lepcha/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/rahul-kamble-aws-azure-gcp-cloud-security/:path*",
+      "destination": "/trainers/rahul-kamble/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/sugandh-kansalccsi-33871-ccna-mcsa-mcse-rhcsa/:path*",
+      "destination": "/trainers/sugandh-kansal/",
+      "permanent": true
+    },
+    {
+      "source": "/trainers/shweta-goswami-soft-skills-and-behavioral/:path*",
+      "destination": "/trainers/shweta-goswami/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/|robots\\.txt$|sitemap\\.xml$|assets/|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ]

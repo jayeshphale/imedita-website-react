@@ -17,8 +17,10 @@ import {
   Star,
   MapPin,
   Laptop,
-  Building2
+  Building2,
+  MessageCircle
 } from 'lucide-react';
+import { submitEnquiry } from '../../utils/enquiryClient';
 import styles from './ContactFormSection.module.css';
 
 const COUNTRY_CODES = [
@@ -81,6 +83,7 @@ export function ContactFormSection({ onOpenDemo }) {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitResult, setSubmitResult] = useState(null);
 
   const validate = () => {
     const errs = {};
@@ -124,15 +127,24 @@ export function ContactFormSection({ onOpenDemo }) {
     setFormData((prev) => ({ ...prev, learningMode: mode }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 700);
+    const result = await submitEnquiry({
+      formType: 'contact',
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: `${formData.countryCode} ${formData.phone.trim()}`,
+      course: formData.program,
+      mode: formData.learningMode,
+      message: formData.message.trim(),
+      sourceUrl: 'https://www.imedita.com/contact/'
+    });
+    setSubmitResult(result);
+    setIsSubmitting(false);
+    setIsSubmitted(true);
   };
 
   const handleReset = () => {
@@ -146,6 +158,7 @@ export function ContactFormSection({ onOpenDemo }) {
       message: ''
     });
     setErrors({});
+    setSubmitResult(null);
     setIsSubmitted(false);
   };
 
@@ -181,10 +194,43 @@ export function ContactFormSection({ onOpenDemo }) {
                 <div className={styles.successIconCircle}>
                   <CheckCircle2 size={36} />
                 </div>
-                <h3 className={styles.successTitle}>Inquiry Sent Successfully!</h3>
+                <h3 className={styles.successTitle}>
+                  {submitResult?.persisted ? 'Inquiry Sent Successfully!' : 'CRM Not Connected — Send Manually'}
+                </h3>
                 <p className={styles.successDesc}>
-                  Thank you, <strong>{formData.name}</strong>. Our senior admissions mentor will reach out to you within <strong>2 business days</strong> at:
+                  {submitResult?.persisted ? (
+                    <>
+                      Thank you, <strong>{formData.name}</strong>. Your inquiry has been logged
+                      {submitResult.referenceId ? ` (Ref: ${submitResult.referenceId})` : ''}. Our admissions mentor will follow up with you at:
+                    </>
+                  ) : (
+                    <>
+                      Thank you, <strong>{formData.name}</strong>. {submitResult?.statusMessage || 'Automated CRM storage is inactive in this preview, so your inquiry has not been saved remotely.'} Send your pre-filled inquiry below:
+                    </>
+                  )}
                 </p>
+                {!submitResult?.persisted && submitResult && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '12px' }}>
+                    <a
+                      href={submitResult.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.resetBtn}
+                      style={{ background: '#16a34a', color: '#fff', borderColor: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                    >
+                      <MessageCircle size={14} />
+                      <span>Send via WhatsApp</span>
+                    </a>
+                    <a
+                      href={submitResult.mailtoUrl}
+                      className={styles.resetBtn}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                    >
+                      <Mail size={14} />
+                      <span>Send via Email</span>
+                    </a>
+                  </div>
+                )}
                 <div className={styles.successSummaryBox}>
                   <div className={styles.summaryItem}>
                     <span className={styles.summaryLabel}>Phone:</span>
@@ -465,8 +511,8 @@ export function ContactFormSection({ onOpenDemo }) {
                       <Star key={i} size={14} fill="#F59E0B" className={styles.starIcon} />
                     ))}
                   </div>
-                  <span className={styles.reviewScore}>4.9/5</span>
-                  <span className={styles.reviewCount}>(11,200+ Verified Reviews)</span>
+                  <span className={styles.reviewScore}>4.8/5</span>
+                  <span className={styles.reviewCount}>(2,000+ Google Reviews)</span>
                 </div>
 
                 <button 

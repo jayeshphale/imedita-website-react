@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useOutletContext } from 'react-router-dom';
+import { buildBreadcrumbListSchema, safeJsonLd, upsertCanonical, upsertMeta } from '../utils/seoHelpers';
 import { AboutHeroBrand } from '../components/about/AboutHeroBrand';
 import { AboutOriginStory } from '../components/about/AboutOriginStory';
 import { AboutMissionVisionValues } from '../components/about/AboutMissionVisionValues';
@@ -32,18 +33,23 @@ export function AboutPage() {
 
   // Set document title & SEO meta tags
   useEffect(() => {
-    document.title = "About Us | I-Medita — Maharashtra's Premier Cisco & Cyber Security Academy (Pune)";
-    
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content = "Founded in 2014 in Baner, Pune, I-Medita is Maharashtra's premier physical Cisco datacenter training academy with 0% simulators, Dual & Triple CCIE architects, and a decade of educational trust.";
+    const title = "About Us | I-Medita — Maharashtra's Premier Cisco & Cyber Security Academy (Pune)";
+    const desc =
+      "Founded in 2014 in Baner, Pune, I-Medita is Maharashtra's premier physical Cisco datacenter training academy with 0% simulators, Dual & Triple CCIE architects, and a decade of educational trust.";
+    document.title = title;
+    upsertMeta('name', 'description', desc);
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', desc);
+    upsertMeta('property', 'og:url', 'https://www.imedita.com/about-us/');
+    upsertCanonical('https://www.imedita.com/about-us/');
 
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
+
+  const aboutBreadcrumbJsonLd = buildBreadcrumbListSchema([
+    { name: 'Home', url: 'https://www.imedita.com/' },
+    { name: 'About Us', url: 'https://www.imedita.com/about-us/' }
+  ]);
 
   // Structured Data (JSON-LD) for Educational Organization
   const aboutJsonLd = {
@@ -74,9 +80,13 @@ export function AboutPage() {
   return (
     <main className={styles.aboutPage}>
       {/* SEO Schema Injection */}
-      <script 
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(aboutJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(aboutBreadcrumbJsonLd) }}
       />
 
       {/* 1. AUTHENTIC BRAND ABOUT HERO */}

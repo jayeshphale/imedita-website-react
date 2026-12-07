@@ -52,8 +52,8 @@ export const EDITORIAL_ARTICLES = [
       credential: 'Triple CCIE #46962',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg'
     },
-    url: 'https://www.imedita.com/blog/cisco-sd-wan-architecture-design/',
-    isInternal: false,
+    url: '/blog/cisco-sd-wan-interview-questions/',
+    isInternal: true,
     variant: 'split-horizontal',
     highlights: [
       'BFD echo probes configured with 100ms multiplier for sub-second failover',
@@ -78,8 +78,8 @@ export const EDITORIAL_ARTICLES = [
       credential: 'CCIE Security #37094',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/01/10071335/Baldev-Singh-imedita-3-1.svg'
     },
-    url: 'https://www.imedita.com/blog/palo-alto-certification-cost/',
-    isInternal: false,
+    url: '/blog/palo-alto-certification-cost/',
+    isInternal: true,
     variant: 'compact-horizontal'
   },
   {
@@ -100,8 +100,8 @@ export const EDITORIAL_ARTICLES = [
       credential: 'CCIE Security #37094',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/01/10071335/Baldev-Singh-imedita-3-1.svg'
     },
-    url: 'https://www.imedita.com/blog/palo-alto-pcnse-preparation-guide/',
-    isInternal: false,
+    url: '/blog/palo-alto-interview-questions/',
+    isInternal: true,
     variant: 'compact-horizontal',
     quoteAuthor: 'Baldev Singh, CCIE Security #37094'
   },
@@ -125,8 +125,8 @@ export const EDITORIAL_ARTICLES = [
       credential: 'CCIE #41212 & AWS Solutions Arch',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071359/Sudhanshu-Bhat-imedita.svg'
     },
-    url: 'https://www.imedita.com/blog/aws-transit-gateway-vpc-peering/',
-    isInternal: false,
+    url: '/courses/aws-advanced-networking-specialty/',
+    isInternal: true,
     variant: 'split-horizontal-reverse',
     highlights: [
       'Redundant 10G Direct Connect circuits with BGP path prepending',
@@ -151,8 +151,8 @@ export const EDITORIAL_ARTICLES = [
       credential: 'CCIE #41212 & AWS Solutions Arch',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071359/Sudhanshu-Bhat-imedita.svg'
     },
-    url: 'https://www.imedita.com/blog/f5-certification-cost/',
-    isInternal: false,
+    url: '/blog/f5-certification-cost/',
+    isInternal: true,
     variant: 'compact-horizontal'
   },
   {
@@ -173,8 +173,8 @@ export const EDITORIAL_ARTICLES = [
       credential: 'Triple CCIE #46962',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg'
     },
-    url: 'https://www.imedita.com/blog/network-engineer-salary-in-india/',
-    isInternal: false,
+    url: '/blog/top-networking-companies-in-india/',
+    isInternal: true,
     variant: 'featured-large',
     featuredBadge: 'Career Roadmap & Salary Report',
     highlights: [
@@ -200,8 +200,8 @@ export const EDITORIAL_ARTICLES = [
       credential: 'Triple CCIE #46962',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg'
     },
-    url: 'https://www.imedita.com/blog/cisco-ccna-200-301-syllabus-changes/',
-    isInternal: false,
+    url: '/courses/ccna-training/',
+    isInternal: true,
     variant: 'split-horizontal'
   },
 
@@ -221,11 +221,11 @@ export const EDITORIAL_ARTICLES = [
     readTime: '14 min read',
     author: {
       name: 'Surendra Singh',
-      credential: 'Triple CCIE #52981',
+      credential: 'CCIE EI #60346',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071358/surendra-singh-imedita.svg'
     },
-    url: 'https://imedita.com/blog/top-ccna-interview-questions/',
-    isInternal: false,
+    url: '/blog/top-ccna-interview-questions/',
+    isInternal: true,
     variant: 'compact-horizontal'
   },
   {
@@ -246,8 +246,8 @@ export const EDITORIAL_ARTICLES = [
       credential: 'CCIE Security #37094',
       image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/01/10071335/Baldev-Singh-imedita-3-1.svg'
     },
-    url: 'https://imedita.com/blog/top-ccnp-interview-questions-guide/',
-    isInternal: false,
+    url: '/blog/top-ccnp-interview-questions-guide/',
+    isInternal: true,
     variant: 'compact-horizontal',
     quoteAuthor: 'Baldev Singh, CCIE Security #37094'
   }

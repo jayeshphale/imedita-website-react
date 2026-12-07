@@ -42,8 +42,11 @@ import {
   Mic,
   ChevronLeft,
   ChevronRight,
-  ChevronUp
+  ChevronUp,
+  MessageSquare
 } from 'lucide-react';
+import { safeJsonLd, upsertCanonical, upsertMeta } from '../utils/seoHelpers';
+import { submitEnquiry } from '../utils/enquiryClient';
 import { LogoMarquee } from '../components/marquee/LogoMarquee';
 import { CourseStickyNav } from '../components/navigation/CourseStickyNav';
 import { TrainersSection } from '../components/trainers/TrainersSection';
@@ -602,8 +605,8 @@ const courseJsonLd = {
   ],
   "aggregateRating": {
     "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "11210",
+    "ratingValue": "4.8",
+    "reviewCount": "2000",
     "bestRating": "5",
     "worstRating": "1"
   },
@@ -612,7 +615,7 @@ const courseJsonLd = {
     "category": "Paid",
     "priceCurrency": "INR",
     "availability": "https://schema.org/InStock",
-    "url": "https://www.imedita.com/courses/ccna-training"
+    "url": "https://www.imedita.com/courses/ccna-training/"
   },
   "hasCourseInstance": [
     {
@@ -668,20 +671,14 @@ const breadcrumbJsonLd = {
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Courses",
-      "item": "https://www.imedita.com/#courses"
+      "name": "Cisco Certifications",
+      "item": "https://www.imedita.com/course-category/cisco-certifications/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Cisco",
-      "item": "https://www.imedita.com/courses/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
       "name": "CCNA 200-301 Certification",
-      "item": "https://www.imedita.com/courses/ccna-training"
+      "item": "https://www.imedita.com/courses/ccna-training/"
     }
   ]
 };
@@ -690,7 +687,7 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
   "name": "I-Medita Learning Solutions",
-  "url": "https://www.imedita.com",
+  "url": "https://www.imedita.com/",
   "logo": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/imedita_logo.svg",
   "telephone": "+91-8750004411",
   "email": "info@imedita.com",
@@ -767,26 +764,51 @@ export function CCNACoursePage() {
   const [heroForm, setHeroForm] = useState({ name: '', email: '', phone: '' });
   const [heroSubmitted, setHeroSubmitted] = useState(false);
   const [heroLoading, setHeroLoading] = useState(false);
+  const [heroResult, setHeroResult] = useState(null);
 
-  const handleHeroSubmit = (e) => {
+  const handleHeroSubmit = async (e) => {
     e.preventDefault();
     if (!heroForm.name.trim() || !heroForm.phone.trim()) return;
     setHeroLoading(true);
-    setTimeout(() => {
-      setHeroLoading(false);
-      setHeroSubmitted(true);
-    }, 600);
+    const result = await submitEnquiry({
+      formType: 'course_hero',
+      name: heroForm.name.trim(),
+      email: heroForm.email.trim(),
+      phone: `+91 ${heroForm.phone.trim()}`,
+      course: 'Cisco CCNA (200-301)',
+      sourceUrl: 'https://www.imedita.com/courses/ccna-training/'
+    });
+    setHeroResult(result);
+    setHeroLoading(false);
+    setHeroSubmitted(true);
   };
 
-  // Sync meta tags for search engines and answer bots
+  // Sync meta tags & canonical cleanly without creating duplicate <head> elements across SPA navigation
   useEffect(() => {
-    const descMeta = document.querySelector('meta[name="description"]');
-    if (descMeta) {
-      descMeta.setAttribute(
-        'content',
-        "Master Cisco CCNA 200-301 in Pune & Online with India's highest-rated networking academy. 24/7 real physical Cisco rack labs, Triple CCIE mentors, 100% placement support, and official certification preparation."
-      );
-    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const title = 'Cisco CCNA (200-301) Certification Training Course | I-Medita Pune';
+    const desc =
+      "Master Cisco CCNA 200-301 in Pune & Online with India's highest-rated networking academy. 24/7 real physical Cisco rack labs, Triple CCIE mentors, 100% placement support, and official certification preparation.";
+    const ogImg =
+      'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_71.jpg';
+    document.title = title;
+    upsertMeta('name', 'description', desc);
+    upsertMeta('property', 'og:locale', 'en_US');
+    upsertMeta('property', 'og:type', 'article');
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', desc);
+    upsertMeta('property', 'og:url', 'https://www.imedita.com/courses/ccna-training/');
+    upsertMeta('property', 'og:site_name', 'I-Medita Learning Solutions');
+    upsertMeta('property', 'og:image', ogImg);
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', 'Cisco CCNA (200-301) Certification Training Course | I-Medita');
+    upsertMeta(
+      'name',
+      'twitter:description',
+      'Master Cisco CCNA 200-301 in Pune & Online. Real Cisco hardware labs, Triple CCIE mentors, and 100% placement assistance.'
+    );
+    upsertMeta('name', 'twitter:image', ogImg);
+    upsertCanonical('https://www.imedita.com/courses/ccna-training/');
   }, []);
 
   return (
@@ -796,73 +818,23 @@ export function CCNACoursePage() {
       itemScope
       itemType="https://schema.org/Course"
     >
-      {/* =========================================================================
-          SEO & AEO DOCUMENT HEAD METADATA (React 19 Native Head Tags)
-          ========================================================================= */}
-      <title>Cisco CCNA (200-301) Certification Training Course | I-Medita Pune</title>
-      <meta
-        name="description"
-        content="Master Cisco CCNA 200-301 in Pune & Online with India's highest-rated networking academy. 24/7 real physical Cisco rack labs, Triple CCIE mentors, 100% placement support, and official certification preparation."
-      />
-      <link rel="canonical" href="https://www.imedita.com/courses/ccna-training/" />
-      <meta
-        name="keywords"
-        content="CCNA course, CCNA training, Cisco CCNA 200-301, CCNA certification Pune, Cisco training institute, CCNA networking course, CCNA syllabus 200-301, CCNA labs"
-      />
-      <meta
-        name="robots"
-        content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-      />
-
-      {/* OpenGraph & Social Sharing Meta */}
-      <meta property="og:locale" content="en_US" />
-      <meta property="og:type" content="article" />
-      <meta
-        property="og:title"
-        content="Cisco CCNA (200-301) Certification Training Course | I-Medita Pune"
-      />
-      <meta
-        property="og:description"
-        content="Master Cisco CCNA 200-301 in Pune & Online with India's highest-rated networking academy. 24/7 real physical Cisco rack labs, Triple CCIE mentors, and 100% placement support."
-      />
-      <meta property="og:url" content="https://www.imedita.com/courses/ccna-training/" />
-      <meta property="og:site_name" content="I-Medita Learning Solutions" />
-      <meta
-        property="og:image"
-        content="https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_71.jpg"
-      />
-
-      {/* Twitter Card */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta
-        name="twitter:title"
-        content="Cisco CCNA (200-301) Certification Training Course | I-Medita"
-      />
-      <meta
-        name="twitter:description"
-        content="Master Cisco CCNA 200-301 in Pune & Online. Real Cisco hardware labs, Triple CCIE mentors, and 100% placement assistance."
-      />
-      <meta
-        name="twitter:image"
-        content="https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071301/imedita_71.jpg"
-      />
 
       {/* AEO & SEO Structured Data (JSON-LD) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(courseJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(organizationJsonLd) }}
       />
 
       {/* Course Machine Microdata */}
@@ -876,7 +848,7 @@ export function CCNACoursePage() {
         itemProp="educationalCredentialAwarded"
         content="Cisco Certified Network Associate (CCNA 200-301)"
       />
-      <link itemProp="url" href="https://www.imedita.com/courses/ccna-training" />
+      <link itemProp="url" href="https://www.imedita.com/courses/ccna-training/" />
 
       {/* =========================================================================
           1. HERO HEADER WITH BREADCRUMBS & FLOATING LEAD CARD
@@ -960,10 +932,10 @@ export function CCNACoursePage() {
                 itemProp="aggregateRating"
                 itemScope
                 itemType="https://schema.org/AggregateRating"
-                aria-label="Rating 4.9 out of 5 stars based on 11,210+ verified students"
+                aria-label="Rating 4.8 out of 5 stars based on 2,000+ verified Google reviews"
               >
-                <meta itemProp="ratingValue" content="4.9" />
-                <meta itemProp="reviewCount" content="11210" />
+                <meta itemProp="ratingValue" content="4.8" />
+                <meta itemProp="reviewCount" content="2000" />
                 <meta itemProp="bestRating" content="5" />
                 <meta itemProp="worstRating" content="1" />
                 <div className={styles.liveStatusDotWrap} aria-hidden="true">
@@ -976,7 +948,7 @@ export function CCNACoursePage() {
                   ))}
                 </div>
                 <span className={styles.ratingBadgeText}>
-                  <strong>4.9/5</strong> by <strong>11,210+</strong> students
+                  <strong>4.8/5</strong> on <strong>Google (2,000+ Reviews)</strong>
                 </span>
                 <span className={styles.verifiedPartnerBadge}>
                   <CheckCircle2 size={12} className={styles.verifiedIcon} aria-hidden="true" />
@@ -1083,19 +1055,65 @@ export function CCNACoursePage() {
                 <div className={styles.leadCardTopGlow} />
 
                 {heroSubmitted ? (
-                  <div className={styles.formSuccessState}>
+                  <div className={styles.formSuccessState} role="status" aria-live="polite">
                     <div className={styles.successIconCircle}>
                       <Check size={28} />
                     </div>
-                    <h3 className={styles.successTitle}>Demo Session Reserved!</h3>
+                    <h3 className={styles.successTitle}>
+                      {heroResult?.persisted ? 'Demo Request Received!' : 'CRM Not Connected — Send Manually'}
+                    </h3>
                     <p className={styles.successMsg}>
-                      Thank you, <strong>{heroForm.name}</strong>. Our senior CCIE mentor will reach out to you on <strong>+91 {heroForm.phone}</strong> shortly with your lab credentials and batch schedule.
+                      {heroResult?.persisted ? (
+                        <>
+                          Thank you, <strong>{heroForm.name}</strong>. Your Cisco CCNA (200-301) enquiry has been logged
+                          {heroResult.referenceId ? ` (Ref: ${heroResult.referenceId})` : ''}. Our admissions counselor will contact{' '}
+                          <strong>+91 {heroForm.phone}</strong>.
+                        </>
+                      ) : (
+                        <>
+                          Thank you, <strong>{heroForm.name}</strong>. {heroResult?.statusMessage || 'Automatic CRM capture is inactive in this preview, so your details were not saved remotely.'}{' '}
+                          Send your CCNA enquiry directly via WhatsApp, Email, or Phone below:
+                        </>
+                      )}
                     </p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '12px' }}>
+                      {heroResult?.whatsappUrl && (
+                        <a
+                          href={heroResult.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.resetBtn}
+                          style={{ background: '#16a34a', color: '#fff', borderColor: '#16a34a', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                        >
+                          <MessageSquare size={14} />
+                          <span>Send via WhatsApp</span>
+                        </a>
+                      )}
+                      {heroResult?.mailtoUrl && (
+                        <a
+                          href={heroResult.mailtoUrl}
+                          className={styles.resetBtn}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                        >
+                          <Mail size={14} />
+                          <span>Send via Email</span>
+                        </a>
+                      )}
+                    </div>
+                    <a
+                      href="tel:+918750004411"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', fontWeight: 700, color: '#0066cc', textDecoration: 'none', marginBottom: '10px' }}
+                    >
+                      <PhoneCall size={14} />
+                      <span>Or Call Admissions: +91 87500 04411</span>
+                    </a>
+                    <br />
                     <button
                       type="button"
                       className={styles.resetBtn}
                       onClick={() => {
                         setHeroSubmitted(false);
+                        setHeroResult(null);
                         setHeroForm({ name: '', email: '', phone: '' });
                       }}
                     >
@@ -1183,7 +1201,7 @@ export function CCNACoursePage() {
                       <button type="submit" className={styles.heroSubmitBtn} disabled={heroLoading}>
                         <span className={styles.btnShimmer} />
                         <span className={styles.btnContent}>
-                          <span>{heroLoading ? 'Securing Seat...' : 'Book Free Demo'}</span>
+                          <span>{heroLoading ? 'Preparing Request...' : 'Book Free Demo'}</span>
                           <ArrowRight size={17} className={styles.btnArrow} />
                         </span>
                       </button>

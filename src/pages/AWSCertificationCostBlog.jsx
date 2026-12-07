@@ -47,6 +47,9 @@ import AWSSelfStudyVsTraining from '../components/blog-aws/AWSSelfStudyVsTrainin
 import AWSCareerRoles from '../components/blog-aws/AWSCareerRoles';
 import AWSTrainingIMedita from '../components/blog-aws/AWSTrainingIMedita';
 import AWSFinalCTA from '../components/blog-aws/AWSFinalCTA';
+import { BlogBlockRenderer } from '../components/blog-system/BlogBlockRenderer';
+import awsArticleData from '../data/blogs/articles/aws-certification-cost';
+import { safeJsonLd, upsertCanonical, upsertMeta } from '../utils/seoHelpers';
 
 // Homepage Reusable Showcase Sections
 import { PopularCourses } from '../components/courses/PopularCourses';
@@ -87,6 +90,7 @@ const TOC_ITEMS = [
   { id: 'self-study-vs-training', title: 'Self-Study vs. Instructor-Led Training' },
   { id: 'career-opportunities', title: 'AWS Certification Career Opportunities' },
   { id: 'imedita-training', title: 'AWS Training at I-Medita' },
+  { id: 'complete-aws-reference', title: 'Complete AWS Certification Directory & Price Breakdown' },
   { id: 'faqs', title: 'Frequently Asked Questions (12 FAQs)' },
   { id: 'related-resources', title: 'Related Resources & Guides' }
 ];
@@ -182,49 +186,45 @@ export function AWSCertificationCostBlog() {
 
   // Dynamic Head Metadata and JSON-LD injection
   useEffect(() => {
+    const prevTitle = document.title;
     document.title = pageTitle;
 
-    // Set meta description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content = pageDescription;
-
-    // Set Canonical URL
-    let linkCanonical = document.querySelector('link[rel="canonical"]');
-    if (!linkCanonical) {
-      linkCanonical = document.createElement('link');
-      linkCanonical.rel = 'canonical';
-      document.head.appendChild(linkCanonical);
-    }
-    linkCanonical.href = pageUrl;
+    upsertMeta('name', 'description', pageDescription);
+    upsertMeta('name', 'robots', 'index, follow');
+    upsertCanonical(pageUrl);
+    upsertMeta('property', 'og:type', 'article');
+    upsertMeta('property', 'og:title', pageTitle);
+    upsertMeta('property', 'og:description', pageDescription);
+    upsertMeta('property', 'og:url', pageUrl);
+    upsertMeta(
+      'property',
+      'og:image',
+      awsArticleData.heroImage?.src ||
+        'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/03/10071323/AWS-Certification-Cost-AWS-Certification-Price_.webp'
+    );
 
     // Inject JSON-LD Schema
     const articleSchema = {
       '@context': 'https://schema.org',
-      '@type': 'Article',
+      '@type': 'BlogPosting',
       'headline': 'AWS Certification Cost in 2026: Complete Exam Fee Guide',
       'description': pageDescription,
-      'image': 'https://www.imedita.com/wp-content/uploads/2024/aws-certification-cost-guide.jpg',
+      'image':
+        awsArticleData.heroImage?.src ||
+        'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/03/10071323/AWS-Certification-Cost-AWS-Certification-Price_.webp',
       'author': {
         '@type': 'Person',
         'name': 'Saurabh Yadav',
         'jobTitle': 'Triple CCIE #46962 & Enterprise Networking Specialist',
-        'url': 'https://www.imedita.com/trainers/saurabh-yadav/'
+        'url': 'https://www.imedita.com/trainers/saurabh-yadav-triple-ccie-46962/'
       },
       'publisher': {
         '@type': 'Organization',
         'name': 'I-Medita',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': 'https://www.imedita.com/wp-content/uploads/2019/11/logo.png'
-        }
+        'url': 'https://www.imedita.com/'
       },
-      'datePublished': '2026-01-15T08:00:00+05:30',
-      'dateModified': '2026-11-19T09:00:00+05:30',
+      'datePublished': awsArticleData.datePublished || '2024-03-13T05:47:43',
+      'dateModified': awsArticleData.dateModified || '2025-10-07T04:23:40',
       'mainEntityOfPage': {
         '@type': 'WebPage',
         '@id': pageUrl
@@ -269,13 +269,17 @@ export function AWSCertificationCostBlog() {
       }))
     };
 
-    const scriptTag = document.createElement('script');
-    scriptTag.type = 'application/ld+json';
-    scriptTag.id = 'aws-blog-jsonld';
-    scriptTag.text = JSON.stringify([articleSchema, breadcrumbsSchema, faqSchema]);
-    document.head.appendChild(scriptTag);
+    let scriptTag = document.getElementById('aws-blog-jsonld');
+    if (!scriptTag) {
+      scriptTag = document.createElement('script');
+      scriptTag.type = 'application/ld+json';
+      scriptTag.id = 'aws-blog-jsonld';
+      document.head.appendChild(scriptTag);
+    }
+    scriptTag.textContent = safeJsonLd([articleSchema, breadcrumbsSchema, faqSchema]);
 
     return () => {
+      document.title = prevTitle;
       const existingScript = document.getElementById('aws-blog-jsonld');
       if (existingScript) {
         document.head.removeChild(existingScript);
@@ -313,7 +317,7 @@ export function AWSCertificationCostBlog() {
         </aside>
 
         {/* Center Main Article Body */}
-        <div className={styles.mainArticleCol}>
+        <article className={styles.mainArticleCol}>
           {/* SECTION 2: QUICK ANSWER */}
           <AWSPricingCards />
 
@@ -463,6 +467,14 @@ export function AWSCertificationCostBlog() {
             <AWSTrainingIMedita onOpenDemo={handleOpenDemo} />
           </RevealOnScroll>
 
+          {/* COMPLETE ORIGINAL AWS CERTIFICATION DIRECTORY & FULL REFERENCE */}
+          <section id="complete-aws-reference" className={styles.contentSection} aria-labelledby="complete-aws-ref-heading">
+            <h2 id="complete-aws-ref-heading" className={styles.sectionH2}>
+              Complete AWS Certification Catalog &amp; Exam Fee Reference
+            </h2>
+            <BlogBlockRenderer blocks={awsArticleData.blocks} articleType="cost-guide" />
+          </section>
+
           {/* Author and Technical Reviewer Bios */}
           <RevealOnScroll animation="fade-up">
             <div className={styles.authorsWrapper}>
@@ -497,7 +509,7 @@ export function AWSCertificationCostBlog() {
           <RevealOnScroll animation="scale">
             <AWSFinalCTA onOpenDemo={handleOpenDemo} />
           </RevealOnScroll>
-        </div>
+        </article>
       </div>
 
       {/* ================= HOMEPAGE INSTITUTIONAL SHOWCASE SECTIONS ================= */}

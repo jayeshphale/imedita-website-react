@@ -53,6 +53,7 @@ import {
 } from '../../utils/geoDomainHelpers';
 import { LogoMarquee } from '../marquee/LogoMarquee';
 import { CourseStickyNav } from '../navigation/CourseStickyNav';
+import { submitEnquiry, type EnquirySubmissionResult } from '../../utils/enquiryClient';
 import { CourseCurriculum } from '../courses/CourseCurriculum';
 import { TrainersSection } from '../trainers/TrainersSection';
 import { ComparisonSection } from '../comparison/ComparisonSection';
@@ -140,6 +141,8 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
   });
   const [heroError, setHeroError] = useState<string | null>(null);
   const [heroSubmitted, setHeroSubmitted] = useState(false);
+  const [heroLoading, setHeroLoading] = useState(false);
+  const [heroResult, setHeroResult] = useState<EnquirySubmissionResult | null>(null);
 
   const slicesDeckRef = useRef<HTMLDivElement | null>(null);
 
@@ -204,7 +207,7 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
     onOpenDemo(source || `${data.courseShortName} (${data.cityName})`);
   };
 
-  const handleHeroSubmit = (e: React.FormEvent) => {
+  const handleHeroSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!heroForm.name.trim() || heroForm.name.trim().length < 2) {
       setHeroError('Please enter your full name.');
@@ -220,12 +223,25 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
       return;
     }
     setHeroError(null);
+    setHeroLoading(true);
     trackLandingEvent('enquiry_form_submit', {
       pageKey: data.key,
       course: data.defaultCourseOption,
       mode: heroForm.mode,
       location: data.defaultLocation
     });
+    const result = await submitEnquiry({
+      formType: 'geo_hero',
+      name: heroForm.name.trim(),
+      email: heroForm.email.trim(),
+      phone: `+91 ${cleanDigits}`,
+      course: data.defaultCourseOption,
+      mode: heroForm.mode,
+      city: data.cityName,
+      sourceUrl: data.canonicalUrl
+    });
+    setHeroResult(result);
+    setHeroLoading(false);
     setHeroSubmitted(true);
   };
 
@@ -640,14 +656,26 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
                     <div className={styles.successIconCircle}>
                       <Check size={28} />
                     </div>
-                    <h3 className={styles.successTitle}>Enquiry Ready to Send!</h3>
+                    <h3 className={styles.successTitle}>
+                      {heroResult?.persisted ? 'Demo Request Received!' : 'CRM Not Connected — Send Manually'}
+                    </h3>
                     <p className={styles.successMsg}>
-                      Thank you, <strong>{heroForm.name}</strong>. Send your validated enquiry for{' '}
-                      <strong>{data.defaultCourseOption}</strong> ({data.cityName}) directly to I&#8209;Medita Admissions below:
+                      {heroResult?.persisted ? (
+                        <>
+                          Thank you, <strong>{heroForm.name}</strong>. Your enquiry for{' '}
+                          <strong>{data.defaultCourseOption}</strong> ({data.cityName}) has been received
+                          {heroResult.referenceId ? ` (Ref: ${heroResult.referenceId})` : ''}. You may also message us below:
+                        </>
+                      ) : (
+                        <>
+                          Thank you, <strong>{heroForm.name}</strong>. Automated CRM storage is inactive in this preview, so your details were not saved remotely. Send your enquiry for{' '}
+                          <strong>{data.defaultCourseOption}</strong> ({data.cityName}) directly to I&#8209;Medita Admissions below:
+                        </>
+                      )}
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '12px' }}>
                       <a
-                        href={whatsappDispatchUrl}
+                        href={heroResult?.whatsappUrl || whatsappDispatchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.resetBtn}
@@ -666,7 +694,7 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
                         <span>Send via WhatsApp</span>
                       </a>
                       <a
-                        href={mailtoDispatchUrl}
+                        href={heroResult?.mailtoUrl || mailtoDispatchUrl}
                         className={styles.resetBtn}
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
                         onClick={() => trackLandingEvent('cta_click', { pageKey: data.key, action: 'mailto_dispatch' })}
@@ -698,6 +726,7 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
                       className={styles.resetBtn}
                       onClick={() => {
                         setHeroSubmitted(false);
+                        setHeroResult(null);
                         setHeroForm({ name: '', email: '', phone: '', mode: data.defaultModeOption });
                       }}
                     >
@@ -812,12 +841,13 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
 
                       <button
                         type="submit"
+                        disabled={heroLoading}
                         className={styles.heroSubmitBtn}
                         style={data.primaryCtaLabel.length > 26 ? { fontSize: '0.91rem', lineHeight: 1.25 } : undefined}
                       >
                         <span className={styles.btnShimmer} />
                         <span className={styles.btnContent}>
-                          <span>{data.primaryCtaLabel}</span>
+                          <span>{heroLoading ? 'Preparing Request...' : data.primaryCtaLabel}</span>
                           <ArrowRight size={17} className={styles.btnArrow} />
                         </span>
                       </button>
