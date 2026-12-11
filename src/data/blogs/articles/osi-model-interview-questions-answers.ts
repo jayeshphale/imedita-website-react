@@ -56,7 +56,15 @@ const articleData: BlogArticleData = {
     "ethical-hacking-interview-questions",
     "aws-certification-cost"
   ],
-  "quickAnswer": "Alright folks, buckle up because we’re diving into the nitty-gritty of OSI Model interview questions. Whether you’re a tech enthusiast gearing up for an interview or just curious about how the digital world ticks, we’ve got the lowdown for you. The OSI Model, or Open Systems Interconnection Model, stands as a fundamental framework in the realm...",
+  "categoryLink": {
+    "title": "Cisco & Core Networking Category",
+    "url": "/course-category/cisco-certifications/"
+  },
+  "voucherLink": {
+    "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+    "url": "/vouchers/"
+  },
+  "quickAnswer": "Alright folks, buckle up because we’re diving into the nitty-gritty of OSI Model interview questions. Whether you’re a tech enthusiast gearing up for an interview or just curious about how the digital world ticks, we’ve got the lowdown for you.",
   "keyHighlights": [
     "52+ curated technical interview questions & answers",
     "Introduction",
@@ -733,6 +741,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg",
     "bio": "Holding Triple CCIE certification (#46962) across Enterprise Infrastructure, Security, and Service Provider tracks, Saurabh Yadav brings over 15 years of live enterprise backbone and carrier deployment experience at I-Medita.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/saurabh-yadav/",
     "tag1": "15+ Years Enterprise Experience",
     "tag2": "Triple CCIE #46962"
   },
@@ -743,6 +752,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071358/surendra-singh-imedita.svg",
     "bio": "A CCIE Enterprise Infrastructure (#60346) architect holding SD-WAN and ENCOR certifications, Surendra Singh mentors engineers on BGP route-maps, multi-homed WANs, and Cisco SD-WAN topologies on dedicated hardware racks.",
     "verifiedBadge": "Verified CCIE EI Faculty",
+    "profileUrl": "/trainers/surendra-singh/",
     "tag1": "10+ Years Enterprise WAN",
     "tag2": "CCIE EI #60346 & SD-WAN"
   }

@@ -56,7 +56,15 @@ const articleData: BlogArticleData = {
     "ethical-hacking-interview-questions",
     "aws-certification-cost"
   ],
-  "quickAnswer": "In the rapidly evolving field of networking, professionals often seek certifications to validate their skills and enhance their career prospects. The Cisco Certified Network Professional (CCNP) certification is one such credential that holds significant value in the industry. This article aims to provide a comprehensive guide to CCNP interview questions, helping aspiring candidates navigate the challenging...",
+  "categoryLink": {
+    "title": "Cisco Certifications Category",
+    "url": "/course-category/cisco-certifications/"
+  },
+  "voucherLink": {
+    "title": "Cisco CCNP Exam Voucher",
+    "url": "/voucher/ccnp-exam-voucher-discount/"
+  },
+  "quickAnswer": "In the rapidly evolving field of networking, professionals often seek certifications to validate their skills and enhance their career prospects. The Cisco Certified Network Professional (CCNP) certification is one such credential that holds significant value in the industry.",
   "keyHighlights": [
     "150+ curated technical interview questions & answers",
     "Introduction",
@@ -761,6 +769,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071358/surendra-singh-imedita.svg",
     "bio": "A CCIE Enterprise Infrastructure (#60346) architect holding SD-WAN and ENCOR certifications, Surendra Singh mentors engineers on BGP route-maps, multi-homed WANs, and Cisco SD-WAN topologies on dedicated hardware racks.",
     "verifiedBadge": "Verified CCIE EI Faculty",
+    "profileUrl": "/trainers/surendra-singh/",
     "tag1": "10+ Years Enterprise WAN",
     "tag2": "CCIE EI #60346 & SD-WAN"
   },
@@ -771,6 +780,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/03/10071323/Praveen-Kumar-imedita-300x300-1.webp",
     "bio": "Certified as a Triple CCIE (#43614) spanning Data Center, Security, and Cisco DevNet, Praveen Mishra brings over 12 years of experience optimizing datacenter fabrics and NetDevOps workflows.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/praveen-mishra/",
     "tag1": "12+ Years Data Center & Security",
     "tag2": "Triple CCIE #43614"
   }

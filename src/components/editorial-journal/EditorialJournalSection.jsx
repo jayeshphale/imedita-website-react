@@ -377,28 +377,26 @@ export function EditorialJournalSection() {
               Looking for a Specific Blueprint, Exam Voucher, or Interview Guide?
             </h3>
             <p className={styles.archiveText}>
-              Browse over 100+ production networking tutorials, Cisco lab setup instructions, and certification price calculators on our official technical blog.
+              Browse all 41 complete engineering tutorials, certification fee breakdowns, lab guides, and interview prep collections on our official technical blog.
             </p>
             <div className={styles.archiveTags}>
               <span className={styles.archiveTag}>Cisco CCNA (200-301)</span>
               <span className={styles.archiveTag}>AWS Solutions Architect</span>
               <span className={styles.archiveTag}>CCNP Enterprise</span>
-              <span className={styles.archiveTag}>Palo Alto PCNSE</span>
+              <span className={styles.archiveTag}>Palo Alto Firewalls</span>
               <span className={styles.archiveTag}>Python Netmiko</span>
             </div>
           </div>
 
           <div className={styles.archiveAction}>
-            <a 
-              href="https://www.imedita.com/blog/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <Link
+              to="/blog/"
               className={styles.archiveBtn}
             >
-              <span>Explore All 100+ Guides</span>
+              <span>Explore All 41 Technical Guides</span>
               <ArrowUpRight size={16} />
-            </a>
-            <span className={styles.archiveNote}>Updated weekly by certified CCIE instructors</span>
+            </Link>
+            <span className={styles.archiveNote}>Reviewed by certified CCIE &amp; AWS instructors</span>
           </div>
         </div>
 

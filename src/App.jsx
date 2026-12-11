@@ -31,6 +31,9 @@ const BlogIndexPage = lazy(() =>
 const BlogPostPage = lazy(() =>
   import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage || m.default }))
 );
+const VoucherPage = lazy(() =>
+  import('./pages/VoucherPage').then((m) => ({ default: m.VoucherPage || m.default }))
+);
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage || m.default }))
 );
@@ -188,6 +191,56 @@ export default function App() {
             element={
               <Suspense fallback={<PageFallback />}>
                 <BlogPostPage />
+              </Suspense>
+            }
+          />
+
+          {/* Exam Voucher Hub, Vendor Categories & 25 Individual Voucher Pages */}
+          <Route
+            path="vouchers"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <VoucherPage explicitPath="/vouchers/" />
+              </Suspense>
+            }
+          />
+          <Route
+            path="vouchers/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <VoucherPage explicitPath="/vouchers/" />
+              </Suspense>
+            }
+          />
+          <Route
+            path="voucher/:voucherSlug"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <VoucherPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="voucher/:voucherSlug/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <VoucherPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="vouchers/:voucherSlug"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <VoucherPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="vouchers/:voucherSlug/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <VoucherPage />
               </Suspense>
             }
           />

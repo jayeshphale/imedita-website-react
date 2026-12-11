@@ -88,7 +88,13 @@ export function RelatedArticles({
               <div className={styles.cardFooter}>
                 <span className={styles.badgeText}>{item.badge}</span>
                 <span className={styles.readMore}>
-                  {item.isInternal ? 'View Curriculum →' : 'Read Article →'}
+                  {item.isInternal
+                    ? item.url?.startsWith('/blog/')
+                      ? 'Read Article →'
+                      : item.url?.startsWith('/voucher')
+                        ? 'View Voucher →'
+                        : 'View Curriculum →'
+                    : 'Read Article →'}
                 </span>
               </div>
             </>

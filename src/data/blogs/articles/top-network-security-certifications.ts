@@ -55,7 +55,15 @@ const articleData: BlogArticleData = {
     "top-10-list-of-network-simulation-tools",
     "aws-certification-cost"
   ],
-  "quickAnswer": "In the digital age, safeguarding networks is crucial, and expertise in cybersecurity is in high demand. This guide explores the 13 Top Network Security Certifications, offering a roadmap for both seasoned IT professionals and newcomers. Join us on this journey to fortify digital defenses and navigate the cyber landscape with confidence. The whole world is moving...",
+  "categoryLink": {
+    "title": "Cyber Security Courses Category",
+    "url": "/course-category/cyber-security/"
+  },
+  "voucherLink": {
+    "title": "EC-Council CEH & Security Vouchers",
+    "url": "/vouchers/ec-council/"
+  },
+  "quickAnswer": "In the digital age, safeguarding networks is crucial, and expertise in cybersecurity is in high demand. This guide explores the 13 Top Network Security Certifications, offering a roadmap for both seasoned IT professionals and newcomers.",
   "keyHighlights": [
     "What is Network Security?",
     "What is the Importance of Network Security?",
@@ -905,6 +913,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/01/10071335/Baldev-Singh-imedita-3-1.svg",
     "bio": "With over 15 years of hands-on network security engineering and CCIE Security (#37094), Palo Alto PCNSE, Check Point CCSE, and Microsoft MCSE credentials, Baldev Singh leads multi-vendor firewall instruction at I-Medita.",
     "verifiedBadge": "Verified CCIE Security Faculty",
+    "profileUrl": "/trainers/baldev-singh/",
     "tag1": "15+ Years Security Engineering",
     "tag2": "CCIE Sec #37094 & PCNSE"
   },
@@ -915,6 +924,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg",
     "bio": "Holding Triple CCIE certification (#46962) across Enterprise Infrastructure, Security, and Service Provider tracks, Saurabh Yadav brings over 15 years of live enterprise backbone and carrier deployment experience at I-Medita.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/saurabh-yadav/",
     "tag1": "15+ Years Enterprise Experience",
     "tag2": "Triple CCIE #46962"
   }

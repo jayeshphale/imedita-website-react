@@ -1,0 +1,912 @@
+/* ==========================================================================
+   I-MEDITA GLOBAL VOUCHER DESIGN SYSTEM
+   Aligned 100% with I-Medita Brand Tokens (#061733, #0c6bf5, #059669, #f8fafc)
+   ========================================================================== */
+
+.pageWrapper {
+  width: 100%;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  overflow-x: clip;
+  min-width: 0;
+}
+
+/* ---------- 1. NAVY SPLIT HERO WITH ENQUIRY FORM ---------- */
+.heroSection {
+  position: relative;
+  background-color: #061733;
+  background-image:
+    radial-gradient(ellipse 90% 75% at 75% 18%, rgba(26, 95, 185, 0.42) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 60% at 15% 80%, rgba(12, 50, 105, 0.38) 0%, transparent 70%),
+    linear-gradient(145deg, #09234d 0%, #061836 52%, #041026 100%);
+  padding: clamp(2rem, 3.5vw, 3.5rem) 1.25rem clamp(2.5rem, 4.5vw, 4rem);
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: clip;
+}
+
+.heroGridOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at 60% 40%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.25) 100%);
+  -webkit-mask-image: radial-gradient(circle at 60% 40%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0.25) 100%);
+  z-index: 0;
+}
+
+.heroGlowOrb {
+  position: absolute;
+  top: -110px;
+  right: -80px;
+  width: clamp(280px, 38vw, 520px);
+  height: clamp(280px, 38vw, 520px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, transparent 68%);
+  filter: blur(65px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heroContainer {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max, 1240px);
+  margin: 0 auto;
+}
+
+.breadcrumbWrap {
+  margin-bottom: 1.35rem;
+}
+
+.breadcrumbWrap :global(nav) {
+  margin-bottom: 0;
+}
+
+.breadcrumbWrap :global(a) {
+  color: #94a3b8;
+}
+
+.breadcrumbWrap :global(a:hover) {
+  color: #38bdf8;
+}
+
+.breadcrumbWrap :global(svg) {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.breadcrumbWrap :global(span[aria-current="page"]) {
+  color: #f8fafc;
+  font-weight: 650;
+}
+
+.heroSplitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.badgeCluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.95rem;
+}
+
+.vendorBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(12, 107, 245, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #93c5fd;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.discountBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.examCodeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.heroTitle {
+  font-size: clamp(1.65rem, 3.1vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 0.85rem;
+  overflow-wrap: break-word;
+}
+
+.heroTagline {
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.62;
+  color: #cbd5e1;
+  margin: 0 0 1.25rem;
+  max-width: 62ch;
+}
+
+.heroHighlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  margin-bottom: 1.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.heroHighlightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.heroCheckIcon {
+  color: #34d399;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.heroCtaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.35rem;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.4rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0c6bf5 0%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  box-shadow: 0 8px 24px rgba(12, 107, 245, 0.34);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(12, 107, 245, 0.45);
+  color: #ffffff;
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.25rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 650;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.btnSecondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(56, 189, 248, 0.48);
+  color: #ffffff;
+}
+
+.heroThumbStrip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  max-width: 100%;
+}
+
+.heroThumbImg {
+  width: 78px;
+  height: 52px;
+  object-fit: contain;
+  padding: 4px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.heroThumbLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+
+.heroThumbSub {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* ---------- 2. GLASS ENQUIRY FORM CARD ---------- */
+.formCard {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 16px;
+  padding: 1.45rem 1.45rem 1.35rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 22px 48px rgba(2, 6, 23, 0.42);
+  min-width: 0;
+}
+
+.formHeader {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.75rem;
+}
+
+.formEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #0c6bf5;
+  margin-bottom: 0.25rem;
+}
+
+.formTitle {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.formSubtitle {
+  font-size: 0.81rem;
+  color: #475569;
+  margin: 0.25rem 0 0;
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.formLabel {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.formInput,
+.formTextarea {
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-family: inherit;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.formInput:focus,
+.formTextarea:focus {
+  outline: none;
+  border-color: #0c6bf5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(12, 107, 245, 0.12);
+}
+
+.formTextarea {
+  min-height: 62px;
+  resize: vertical;
+}
+
+.formSubmitBtn {
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #0c6bf5 0%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 750;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.formSubmitBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(12, 107, 245, 0.28);
+}
+
+.formSubmitBtn:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.formError {
+  font-size: 0.8rem;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+}
+
+.formStatusBox {
+  border-radius: 10px;
+  padding: 0.85rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.formStatusSuccess {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+}
+
+.formStatusFallback {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.fallbackActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.fallbackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+.fallbackWhatsapp {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+
+/* ---------- 3. CONTROLLED SECTION BANDS ---------- */
+.bandWhite {
+  background: #ffffff;
+  padding: clamp(2.25rem, 4vw, 3.5rem) 1.25rem;
+}
+
+.bandMuted {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: clamp(2.25rem, 4vw, 3.5rem) 1.25rem;
+}
+
+.bandDark {
+  background: linear-gradient(155deg, #061733 0%, #0b2653 100%);
+  color: #f8fafc;
+  padding: clamp(2.5rem, 4.5vw, 3.75rem) 1.25rem;
+}
+
+.sectionInner {
+  max-width: var(--container-max, 1240px);
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.sectionHeaderRow {
+  margin-bottom: 1.75rem;
+}
+
+.sectionEyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0c6bf5;
+  margin-bottom: 0.35rem;
+}
+
+.sectionHeading {
+  font-size: clamp(1.38rem, 2.3vw, 1.95rem);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.45rem;
+  line-height: 1.25;
+}
+
+.sectionSubtext {
+  font-size: 0.96rem;
+  color: #475569;
+  margin: 0;
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+/* ---------- 4. OVERVIEW FACT CARDS & QUICK ANSWER ---------- */
+.factsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.factCard {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.factLabel {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.factValue {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.quickAnswerBox {
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1.5px solid #bfdbfe;
+  border-left: 5px solid #0c6bf5;
+  border-radius: 14px;
+  padding: 1.25rem 1.45rem;
+}
+
+.quickAnswerLabel {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0c6bf5;
+  margin-bottom: 0.4rem;
+}
+
+.quickAnswerText {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: #0f172a;
+}
+
+/* ---------- 5. TWO-COLUMN CONTENT LAYOUT (TOC + ORIGINAL EXAM CONTENT) ---------- */
+.twoColLayout {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.stickySidebar {
+  position: sticky;
+  top: 138px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.mobileTocWrap {
+  display: none;
+  margin-bottom: 1.25rem;
+}
+
+.sidebarPriceCard {
+  background: linear-gradient(160deg, #061733 0%, #0b2653 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 1.2rem;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+/* ---------- 6. VENDOR CATALOG CARDS GRID ---------- */
+.catalogFilterTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.catalogTab {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.catalogTabActive {
+  background: #0c6bf5;
+  border-color: #0c6bf5;
+  color: #ffffff;
+}
+
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.voucherCard {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.voucherCard:hover {
+  transform: translateY(-2px);
+  border-color: #0c6bf5;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+}
+
+.voucherCardMedia {
+  position: relative;
+  background: #061733;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.voucherCardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.voucherCardDiscount {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: #059669;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.voucherCardBody {
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.voucherCardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #0c6bf5;
+}
+
+.voucherCardCode {
+  font-family: var(--font-mono, monospace);
+  background: #eff6ff;
+  color: #0c6bf5;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+}
+
+.voucherCardTitle {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.voucherCardTagline {
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+
+.voucherCardFooter {
+  padding-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.voucherCardPrice {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #059669;
+}
+
+.voucherCardStrike {
+  font-size: 0.76rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+  margin-left: 0.35rem;
+}
+
+.voucherCardLink {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: #0c6bf5;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* ---------- 7. PRICING CONVERSION BANNER & FEATURE GRIDS ---------- */
+.pricingBanner {
+  background: linear-gradient(135deg, #061733 0%, #0b2c63 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 18px 36px rgba(6, 23, 51, 0.18);
+}
+
+.pricingValue {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  color: #34d399;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.pricingActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cardsGrid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cardsGrid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.featureCard {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.iconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #0c6bf5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepNumberBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0c6bf5;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.relatedLinkCard {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.1rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.relatedLinkCard:hover {
+  border-color: #0c6bf5;
+  transform: translateY(-2px);
+}
+
+/* ---------- 8. MOBILE STICKY CTA BAR ---------- */
+.mobileStickyBar {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .heroSplitGrid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.5rem;
+  }
+
+  .twoColLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .stickySidebar {
+    display: none;
+  }
+
+  .mobileTocWrap {
+    display: block;
+  }
+
+  .catalogGrid,
+  .cardsGrid3,
+  .cardsGrid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .heroSplitGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .heroHighlightsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogGrid,
+  .cardsGrid3,
+  .cardsGrid4 {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCtaRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pricingActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .mobileStickyBar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    padding: 0.65rem 0.9rem;
+    background: rgba(6, 23, 51, 0.96);
+    border-top: 1px solid rgba(56, 189, 248, 0.35);
+    backdrop-filter: blur(10px);
+  }
+
+  .pageWrapper {
+    padding-bottom: 66px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnPrimary,
+  .btnSecondary,
+  .voucherCard,
+  .relatedLinkCard,
+  .formSubmitBtn {
+    transition: none;
+  }
+}

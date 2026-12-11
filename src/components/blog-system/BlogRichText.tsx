@@ -17,7 +17,7 @@ function normalizeImeditaHref(href: string): { isInternal: boolean; targetHref: 
       return { isInternal: false, targetHref: trimmed };
     }
     if (
-      /^\/($|courses\/|course-category\/|blog\/|about-us|contact|success-stories|trainers)/i.test(pathPart)
+      /^\/($|courses\/|course-category\/|blog\/|vouchers?\/|about-us|contact|success-stories|trainers)/i.test(pathPart)
     ) {
       return { isInternal: true, targetHref: pathPart };
     }

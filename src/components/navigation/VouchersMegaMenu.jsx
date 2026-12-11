@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ChevronRight,
@@ -48,7 +49,7 @@ const iconMap = {
   Server
 };
 
-export const VouchersMegaMenu = ({ isOpen, onClose, onOpenDemo }) => {
+export const VouchersMegaMenu = ({ isOpen, onClose, onOpenDemo: _onOpenDemo }) => {
   const [activeCategoryId, setActiveCategoryId] = useState('cisco-vouchers');
 
   if (!isOpen) return null;
@@ -111,7 +112,23 @@ export const VouchersMegaMenu = ({ isOpen, onClose, onOpenDemo }) => {
           <div className="mega-courses-list">
             {currentCategory.vouchers.map((voucher, idx) => {
               const VoucherIcon = iconMap[voucher.icon] || Ticket;
-              return (
+              return voucher.link.startsWith('/') ? (
+                <Link
+                  key={idx}
+                  to={voucher.link}
+                  className="mega-course-item"
+                  onClick={onClose}
+                >
+                  <div className="mega-course-icon-box">
+                    <VoucherIcon size={14} />
+                  </div>
+                  <div className="mega-item-text">
+                    <span className="mega-item-title">{voucher.name}</span>
+                    <span className="mega-item-desc">{voucher.desc}</span>
+                  </div>
+                  <ArrowRight size={13} className="mega-item-arrow" />
+                </Link>
+              ) : (
                 <a
                   key={idx}
                   href={voucher.link}
@@ -148,18 +165,15 @@ export const VouchersMegaMenu = ({ isOpen, onClose, onOpenDemo }) => {
             <div className="mega-showcase-body">
               <p className="mega-showcase-desc">{promo.desc}</p>
 
-              <button
-                type="button"
+              <Link
+                to={currentCategory.link}
                 className="mega-showcase-cta"
-                onClick={() => {
-                  onClose();
-                  if (onOpenDemo) onOpenDemo();
-                }}
+                onClick={onClose}
               >
                 <Tag size={13} />
                 <span>{promo.ctaText}</span>
                 <ArrowRight size={13} />
-              </button>
+              </Link>
             </div>
           </div>
         </div>

@@ -1,53 +1,75 @@
-# Blog SEO, AEO & GEO Audit and Implementation Report
+# I-Medita Blog SEO, AEO & GEO Optimization Report
 
-**Project:** `D:\IMEDITA_WEBSITE_REACT`  
-**Scope:** `/blog/` Hub + All **41** I-Medita Blog Pages (`/blog/<slug>/`) + Clean `/blog/:unknown` 404 Handling  
-**Verification Basis:** Live WordPress HTML & REST API baseline capture (`scratch/blogs_extracted_all.json`, `scratch/wp_api_meta.json`), official vendor documentation (`aws.amazon.com`, `paloaltonetworks.com`, `f5.com`, `cisco.com`, `fortinet.com`), and React `vite preview` headless Chromium inspection.
-
----
-
-## 1. Technical SEO Remediation Summary
-
-| SEO Area | WordPress Baseline Issue | React Architecture Fix Implemented |
-| :--- | :--- | :--- |
-| **Canonical Tags & Trailing Slashes** | Mixed internal external links; missing React SPA canonical synchronization across client routes | `upsertCanonical(article.url)` enforces single `https://www.imedita.com/blog/<slug>/` (`https://www.imedita.com/blog/` on hub), deduplicating any stale `<link rel="canonical">` elements. |
-| **Heading Hierarchy (`H1`)** | `#15 top-ccnp-interview-questions-guide` mistakenly emitted an `<h2>` widget in WP (`0` semantic `<h1>` tags on page) | All 41 blog pages + `/blog/` hub emit exactly `1` semantic `<h1>` (`BlogArticleHero` / `AWSHero` / `BlogIndexPage`). |
-| **Structured Data (`JSON-LD`)** | WP HTML exposed only `BreadcrumbList` (`0` `BlogPosting`/`Article` schemas; `AWSCertificationCostBlog.jsx` previously used unescaped `JSON.stringify` with future `2026-01-15` dates and non-existent `.com/wp-content/.../aws-certification-cost-guide.jpg`) | All 40 articles + `AWSCertificationCostBlog.jsx` now inject `BlogPosting`, `BreadcrumbList` (plus `FAQPage` strictly when visible `<FAQAccordion>` items are present) serialized through XSS-safe `safeJsonLd()` with verified S3/CloudFront imagery and genuine WP REST API `datePublished` / `dateModified` timestamps. |
-| **404 / Unknown Blog Slugs** | App fallback `<Route path="*" element={<Navigate to="/" replace />} />` redirected invalid blog URLs to `/` (soft 404 pattern) | Added `/blog/:blogSlug/` -> `BlogPostPage.tsx`, which renders an explicit `404 — Blog Article Not Found` view with `<meta name="robots" content="noindex, nofollow">` and clear links back to `/blog/` and `/courses/ccna-training/`. |
-| **XML Sitemap** | `public/sitemap.xml` listed only `/blog/aws-certification-cost/` | Added `https://www.imedita.com/blog/` and all **40** remaining canonical `/blog/<slug>/` entries (total **42** blog URLs indexed in `public/sitemap.xml`). |
-| **Initial JS Bundle & Lazy Loading** | Naive inclusion of 58,263 editorial words in one bundle would bloat initial JS | Engineered per-article async dynamic modules (`src/data/blogs/articles/<slug>.ts`) loaded via `loadBlogArticle(slug)`, yielding crisp ~5–10 KB gzipped route chunks. |
-| **Image SEO & Lazy Restoration** | WP inline diagrams (`Types of AWS Certifications.png`, CCIE Lab Booking screenshots, Resume PNG) masked behind `data:image/svg+xml` placeholders (`data-lzl-src`) | Resolved true CloudFront/S3 URLs cleanly, assigned meaningful `alt` attributes falling back cleanly to figure captions/H1s when blank in WP (`alt=" "` fixed), and enforced `loading="lazy"` on body visuals + `loading="eager"` on hero visuals. |
+**Date:** 2026-12-11  
+**Scope:** `/blog/` Hub + All **41** Technical Blog Articles (`https://www.imedita.com/blog/<slug>/`)
 
 ---
 
-## 2. E-E-A-T, Author Attribution & Official 2026 Fact Verification
+## 1. Technical SEO Foundation Implemented
 
-1. **Zero Fabricated Authors or Claims:** Author and technical reviewer assignments across all 41 blogs draw strictly from verified faculty in `src/data/trainersData.js` (`Saurabh Yadav` Triple CCIE `#46962`, `Baldev Singh` CCIE Sec `#37094`, `Sudhanshu Bhat` CCIE `#41212`, `Surendra Singh` CCIE EI `#60346`, `Praveen Mishra` Triple CCIE `#43614`) matched by technical domain. Unverified `"25,000+ Engineers Trained"` copy in `AuthorBio.jsx` was corrected to `"10,000+ Engineers Trained"`, and hardcoded `"AWS Production Architecture"` reviewer tags were parameterized by article domain.
-2. **Official 2026 Vendor Program & Fee Verification Banner:** Without deleting or altering any original WordPress sentences or tables, verified 2026 official update notices were added where vendor programs changed:
-   - **`palo-alto-certification-cost`:** Highlights official retirement of `PCNSA` (August 31, 2024) and `PCNSE` (July 31, 2025) and transition to Palo Alto role-based tracks (`~$110–$300 USD` via Pearson VUE).
-   - **`f5-certification-cost`:** Highlights official retirement of `Exam 101` (May 1, 2025) and replacement with modular `F5CAB1–F5CAB5` exams (`$65 USD` per 30-min module) alongside `$180 USD` 90+ minute Professional exams (`201`, `301a/301b`, `302`, `303`, `304`, `401`, `402`).
-   - **`fortinet-certification-cost`:** Highlights Fortinet's pricing update effective November 2, 2026 (`FCP` updated `$200` -> `$210 USD` per exam / `$420 USD` pair; `FCSS` updated `$400` -> `$420 USD`; `FCF` `$0`; `FCX` `$420` written / `$840–$1,600` lab).
-   - **`aws-certification-cost` & `cisco-certification-cost` & `ccie-lab-exam-locations-and-centers`:** Confirmed official exam fee tiers (`AWS $100/$150/$300`, `Cisco CCNA $300 / CCNP Core $400 / Conc. $300 / CCIE Lab $1,600–$1,900`, and permanent CCIE lab hubs + rotating mobile labs) linking directly to official vendor portals.
-
----
-
-## 3. Keyword Overlap & Internal Linking Architecture
-
-### Sibling Overlap Resolution (`MPLS` Interview Guides)
-- **URL 23:** `/blog/100-top-mpls-interview-questions-and-answers/` (`1,124` original words, `<br>`-delimited rapid Q&A revision format).
-- **URL 36:** `/blog/mpls-interview-questions/` (`1,173` original words, deeper conceptual L2VPN/L3VPN/TE/LDP/RD-RT Q&As).
-- **Strategy Implemented:** Both URLs and 100% of their distinct Q&As were retained with zero consolidation loss, differentiated via distinct `metaDescription` + AEO `quickAnswer` summaries (rapid-fire revision vs. architectural deep-dive), and linked bidirectionally inside `relatedSlugs`.
-
-### Internal Link Equity Fixes Across React App
-- **`src/components/editorial-journal/editorialJournalData.js`:** Updated 7 blog entries (`cisco-sd-wan-interview-questions`, `palo-alto-certification-cost`, `palo-alto-interview-questions`, `f5-certification-cost`, `top-networking-companies-in-india`, `top-ccna-interview-questions`, `top-ccnp-interview-questions-guide`) from external links to internal SPA routes (`isInternal: true`, `/blog/<slug>/`).
-- **`src/data/footerData.js`:** Converted all 6 WordPress blog URLs in `freeResourceLinks` to clean internal React paths and added `/blog/` (`All Engineering Blogs & Guides`).
-- **`src/components/blog-common/RelatedArticles.jsx`:** Replaced 2 broken non-existent blog URLs (`/blog/cisco-ccna-200-301-syllabus-changes/` and `/blog/network-engineer-salary-in-india/`) with active internal guides (`/blog/top-ccna-interview-questions/` and `/blog/top-networking-companies-in-india/`).
-- **`src/components/blog-system/BlogRichText.tsx`:** Intercepts inline `<a href="https://www.imedita.com/...">` links targeting React-hosted `/courses/`, `/blog/`, `/course-category/`, `/about-us/`, `/contact/`, `/success-stories/`, and `/trainers/` routes to perform smooth SPA client navigation while retaining crawlable `href` attributes.
+- **Dynamic Canonical & Clean Trailing Slashes:** `upsertCanonical()` emits a single deduplicated `https://www.imedita.com/blog/<slug>/` canonical tag across every article route and `https://www.imedita.com/blog/` on the index hub.
+- **XSS-Safe Structured Data (`safeJsonLd`):**
+  - `BlogPosting`: Includes accurate `headline`, `description`, `mainEntityOfPage`, `wordCount`, WP API `datePublished` & `dateModified`, `image`, `author` (`@type: Person` with verified `/trainers/<id>/` URL), and `publisher` (`I-Medita Learning Solutions`).
+  - `BreadcrumbList`: `Home` -> `Blog` -> `Category` -> `Article Title`.
+  - `FAQPage`: Emitted **strictly** when matching visible Q&A items exist in `<FAQAccordion />` (no fabricated FAQ bloat).
+- **Crawlable Internal Link Equity:**
+  - Upgraded `BlogRichText.tsx` so inline links targeting `/courses/`, `/course-category/`, `/blog/`, `/voucher/`, `/vouchers/`, and `/trainers/` perform SPA routing without losing clean HTML `href` targets.
+  - Connected homepage `EditorialJournalSection.jsx` CTA directly to internal `/blog/` route (`Explore All 41 Technical Guides`) rather than triggering an external page reload.
+  - Added contextual **Course Category** + **Official Exam Voucher** cross-links inside `#recommended-courses` across all 41 posts and `AWSCertificationCostBlog.jsx`.
 
 ---
 
-## 4. Answer Engine Optimization (AEO) & Generative Engine Optimization (GEO)
+## 2. Answer Engine Optimization (AEO) & Generative Engine Optimization (GEO)
 
-- **Immediate 40–60 Word Quick Answer Block:** Every article opens with `#quick-answer` (grounded strictly in the article's real opening thesis, avoiding fabricated statistics) formatted cleanly for Featured Snippets and LLM citations.
-- **Full-DOM Crawlability for All 25 Interview Q&A Guides:** While `BlogPostTemplate.tsx` includes a live keyword filter toolbar (`.qaToolbar`), **100% of questions and full answers render openly in the initial DOM** (`data-dimmed` hides visually only when a user actively types a filter query), ensuring search engine crawlers and AI retrievers ingest every question and answer without needing interactive clicks.
-- **Clean Entity Triples & Section Landmarks:** Semantic `BlogPosting` JSON-LD, crisp `h2`/`h3` TOC anchors (`TableOfContents`), `author` CCIE credentials matching `trainersData.js`, and 3 contextual `Related Certification Tracks` links create strong topic-cluster authority connecting informational blog intent directly to commercial certification labs (`/courses/ccna-training/`, `/courses/ccnp-training/`, `/courses/palo-alto-firewall-training/`, etc.).
+1. **Answer-First Quick Summaries:** Every article opens with `#quick-answer` (22–65 complete-sentence thesis grounded strictly in verified article copy—no cliffhanger ellipses) tailored for Google AI Overviews, ChatGPT Search, and Perplexity extraction.
+2. **Full-DOM Crawlability on All 25 Interview Guides:** Interactive search toolbar filters visually via `data-dimmed` without removing Q&A HTML from the initial DOM tree.
+3. **Verifiable Authority Signals:** Every `AuthorBio` links directly to certified CCIE instructors' React profile pages (`/trainers/saurabh-yadav/`, etc.), reinforcing E-E-A-T entity graph clarity alongside external primary-source vendor documentation links inside `2026 Vendor Update` banners.
+4. **Pending Production Readiness Prerequisite:** Raw Vercel SSR/SSG HTML rendering and HTTP 404 status codes remain tracked in `seo-audit-2026/SSR_SSG_AND_404_ARCHITECTURE_PLAN.md` prior to DNS cutover.
+
+---
+
+## 3. Page-by-Page SEO, Intent, Schema & Linking Matrix (All 41 Articles)
+
+| # | Canonical Route | Primary Keyword | Search Intent | Title Len | Meta Len | Active JSON-LD Schemas | Category & Voucher Cross-Links |
+|---:|---|---|---|---:|---:|---|---|
+| 1 | `/blog/aws-certification-cost/` | `aws certification cost` | Commercial Investigation | 62 chars | 123 chars | BlogPosting, BreadcrumbList, FAQPage | `/course-category/aws-certifications/` & `/voucher/aws/` |
+| 2 | `/blog/palo-alto-certification-cost/` | `palo alto certification cost` | Commercial Investigation | 52 chars | 107 chars | BlogPosting, BreadcrumbList | `/course-category/palo-alto-certifications/` & `/vouchers/` |
+| 3 | `/blog/f5-certification-cost/` | `f5 certification cost` | Commercial Investigation | 53 chars | 154 chars | BlogPosting, BreadcrumbList | `/course-category/f5-networks-certifications/` & `/vouchers/` |
+| 4 | `/blog/cisco-certification-cost/` | `cisco certification cost` | Commercial Investigation | 47 chars | 141 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 5 | `/blog/ccie-lab-exam-locations-and-centers/` | `ccie lab exam locations and centers` | Informational / Career Prep | 44 chars | 131 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 6 | `/blog/cisco-ccnp-encor-350-401-certification/` | `cisco ccnp encor 350 401 certification` | Informational / Career Prep | 46 chars | 131 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/ccnp-exam-voucher-discount/` |
+| 7 | `/blog/ccie-verification-tool-how-to-verify-ccie-number/` | `ccie verification tool how to verify ccie number` | Informational / Career Prep | 56 chars | 142 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 8 | `/blog/top-network-security-certifications/` | `top network security certifications` | Commercial / Informational Comparison | 38 chars | 144 chars | BlogPosting, BreadcrumbList | `/course-category/cyber-security/` & `/vouchers/ec-council/` |
+| 9 | `/blog/ccie-lab-booking-process-step-by-step-guide/` | `ccie lab booking process step by step guide` | Informational / Career Prep | 57 chars | 143 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 10 | `/blog/fortinet-certification-cost/` | `fortinet certification cost` | Commercial Investigation | 53 chars | 152 chars | BlogPosting, BreadcrumbList, FAQPage | `/course-category/cisco-certifications/` & `/vouchers/` |
+| 11 | `/blog/cisco-certification-verification/` | `cisco certification verification` | Informational / Career Prep | 46 chars | 153 chars | BlogPosting, BreadcrumbList, FAQPage | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 12 | `/blog/cyber-security-interview-questions/` | `cyber security interview questions` | Informational / Career Prep | 53 chars | 148 chars | BlogPosting, BreadcrumbList, FAQPage | `/course-category/cyber-security/` & `/vouchers/ec-council/` |
+| 13 | `/blog/network-engineer-interview-questions/` | `network engineer interview questions` | Informational / Career Prep | 55 chars | 151 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/vouchers/` |
+| 14 | `/blog/ethical-hacking-interview-questions/` | `ethical hacking interview questions` | Informational / Career Prep | 44 chars | 128 chars | BlogPosting, BreadcrumbList | `/course-category/cyber-security/` & `/vouchers/ec-council/` |
+| 15 | `/blog/top-ccnp-interview-questions-guide/` | `top ccnp interview questions guide` | Informational / Career Prep | 55 chars | 138 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/ccnp-exam-voucher-discount/` |
+| 16 | `/blog/routing-interview-questions/` | `routing interview questions` | Informational / Career Prep | 58 chars | 124 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 17 | `/blog/dhcp-interview-questions/` | `dhcp interview questions` | Informational / Career Prep | 45 chars | 143 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/vouchers/` |
+| 18 | `/blog/top-ccna-interview-questions/` | `top ccna interview questions` | Informational / Career Prep | 55 chars | 140 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/ccna-exam-voucher-discount/` |
+| 19 | `/blog/vpn-interview-questions/` | `vpn interview questions` | Informational / Career Prep | 54 chars | 148 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/vouchers/` |
+| 20 | `/blog/checkpoint-interview-questions/` | `checkpoint interview questions` | Informational / Career Prep | 39 chars | 151 chars | BlogPosting, BreadcrumbList | `/course-category/checkpoint-certifications/` & `/vouchers/` |
+| 21 | `/blog/eigrp-interview-questions/` | `eigrp interview questions` | Informational / Career Prep | 46 chars | 105 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 22 | `/blog/top-bgp-interview-questions/` | `top bgp interview questions` | Informational / Career Prep | 42 chars | 151 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 23 | `/blog/100-top-mpls-interview-questions-and-answers/` | `100 top mpls interview questions and answers` | Informational / Career Prep | 47 chars | 156 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 24 | `/blog/cisco-asa-interview-questions/` | `cisco asa interview questions` | Informational / Career Prep | 54 chars | 129 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 25 | `/blog/switching-interview-questions/` | `switching interview questions` | Informational / Career Prep | 38 chars | 131 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 26 | `/blog/tcp-ip-interview-questions/` | `tcp ip interview questions` | Informational / Career Prep | 35 chars | 154 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/vouchers/` |
+| 27 | `/blog/palo-alto-interview-questions/` | `palo alto interview questions` | Informational / Career Prep | 47 chars | 129 chars | BlogPosting, BreadcrumbList | `/course-category/palo-alto-certifications/` & `/vouchers/` |
+| 28 | `/blog/ccie-interview-questions/` | `ccie interview questions` | Informational / Career Prep | 33 chars | 144 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 29 | `/blog/top-networking-scenario-based-questions/` | `top networking scenario based questions` | Informational / Career Prep | 43 chars | 148 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/vouchers/` |
+| 30 | `/blog/ospf-interview-questions/` | `ospf interview questions` | Informational / Career Prep | 43 chars | 142 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 31 | `/blog/f5-interview-questions/` | `f5 interview questions` | Informational / Career Prep | 56 chars | 125 chars | BlogPosting, BreadcrumbList | `/course-category/f5-networks-certifications/` & `/vouchers/` |
+| 32 | `/blog/fortinet-interview-questions/` | `fortinet interview questions` | Informational / Career Prep | 37 chars | 140 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/vouchers/` |
+| 33 | `/blog/top-cisco-ccna-voice-interview-questions/` | `top cisco ccna voice interview questions` | Informational / Career Prep | 39 chars | 145 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/ccna-exam-voucher-discount/` |
+| 34 | `/blog/cisco-sd-wan-interview-questions/` | `cisco sd wan interview questions` | Informational / Career Prep | 52 chars | 139 chars | BlogPosting, BreadcrumbList | `/course-category/network-automation-certifications/` & `/voucher/cisco/` |
+| 35 | `/blog/osi-model-interview-questions-answers/` | `osi model interview questions answers` | Informational / Career Prep | 52 chars | 121 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/vouchers/` |
+| 36 | `/blog/mpls-interview-questions/` | `mpls interview questions` | Informational / Career Prep | 45 chars | 124 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/cisco/` |
+| 37 | `/blog/network-security-engineer-resume-samples/` | `network security engineer resume samples` | Informational / Career Prep | 46 chars | 130 chars | BlogPosting, BreadcrumbList | `/course-category/cyber-security/` & `/vouchers/ec-council/` |
+| 38 | `/blog/ccna-resume-samples-for-network-engineers/` | `ccna resume samples for network engineers` | Informational / Career Prep | 48 chars | 140 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/voucher/ccna-exam-voucher-discount/` |
+| 39 | `/blog/top-networking-courses/` | `top networking courses` | Commercial / Informational Comparison | 57 chars | 123 chars | BlogPosting, BreadcrumbList | `/course-category/job-guarantee-courses/` & `/vouchers/` |
+| 40 | `/blog/top-networking-companies-in-india/` | `top networking companies in india` | Commercial / Informational Comparison | 33 chars | 116 chars | BlogPosting, BreadcrumbList | `/course-category/job-guarantee-courses/` & `/vouchers/` |
+| 41 | `/blog/top-10-list-of-network-simulation-tools/` | `top 10 list of network simulation tools` | Commercial / Informational Comparison | 44 chars | 141 chars | BlogPosting, BreadcrumbList | `/course-category/cisco-certifications/` & `/vouchers/` |

@@ -55,7 +55,15 @@ const articleData: BlogArticleData = {
     "ccie-lab-exam-locations-and-centers",
     "ccie-interview-questions"
   ],
-  "quickAnswer": "The Cisco Certified Internetwork Expert (CCIE) certification is renowned in the IT industry as a prestigious validation of expertise in networking technologies. Obtaining a CCIE number signifies a high level of skill and knowledge in designing, implementing, and managing complex network infrastructures. Verifying your CCIE number is essential for several reasons. It allows employers, clients, and...",
+  "categoryLink": {
+    "title": "Cisco Certifications Category",
+    "url": "/course-category/cisco-certifications/"
+  },
+  "voucherLink": {
+    "title": "Cisco Exam Vouchers Desk",
+    "url": "/voucher/cisco/"
+  },
+  "quickAnswer": "The Cisco Certified Internetwork Expert (CCIE) certification is renowned in the IT industry as a prestigious validation of expertise in networking technologies. Obtaining a CCIE number signifies a high level of skill and knowledge in designing, implementing, and managing complex network infrastructures.",
   "keyHighlights": [
     "Introduction to CCIE certification",
     "Importance of verifying your CCIE number",
@@ -223,6 +231,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071358/surendra-singh-imedita.svg",
     "bio": "A CCIE Enterprise Infrastructure (#60346) architect holding SD-WAN and ENCOR certifications, Surendra Singh mentors engineers on BGP route-maps, multi-homed WANs, and Cisco SD-WAN topologies on dedicated hardware racks.",
     "verifiedBadge": "Verified CCIE EI Faculty",
+    "profileUrl": "/trainers/surendra-singh/",
     "tag1": "10+ Years Enterprise WAN",
     "tag2": "CCIE EI #60346 & SD-WAN"
   },
@@ -233,6 +242,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/03/10071323/Praveen-Kumar-imedita-300x300-1.webp",
     "bio": "Certified as a Triple CCIE (#43614) spanning Data Center, Security, and Cisco DevNet, Praveen Mishra brings over 12 years of experience optimizing datacenter fabrics and NetDevOps workflows.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/praveen-mishra/",
     "tag1": "12+ Years Data Center & Security",
     "tag2": "Triple CCIE #43614"
   }

@@ -56,7 +56,15 @@ const articleData: BlogArticleData = {
     "ethical-hacking-interview-questions",
     "aws-certification-cost"
   ],
-  "quickAnswer": "Switching interviews are a crucial part of the hiring process in Networking domain, designed to assess your skills, experiences, and suitability for a new role. Whether you’re transitioning between industries or simply looking for a change, being well-prepared for switching interview questions is essential. Here in this post we have listed 100+ Top Switching Interview Questions...",
+  "categoryLink": {
+    "title": "Cisco Certifications Category",
+    "url": "/course-category/cisco-certifications/"
+  },
+  "voucherLink": {
+    "title": "Cisco Exam Vouchers Desk",
+    "url": "/voucher/cisco/"
+  },
+  "quickAnswer": "Switching interviews are a crucial part of the hiring process in Networking domain, designed to assess your skills, experiences, and suitability for a new role. Whether you’re transitioning between industries or simply looking for a change, being well-prepared for switching interview questions is essential.",
   "keyHighlights": [
     "50+ curated technical interview questions & answers",
     "Here are 100+ Top Switching Interview Questions"
@@ -453,6 +461,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg",
     "bio": "Holding Triple CCIE certification (#46962) across Enterprise Infrastructure, Security, and Service Provider tracks, Saurabh Yadav brings over 15 years of live enterprise backbone and carrier deployment experience at I-Medita.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/saurabh-yadav/",
     "tag1": "15+ Years Enterprise Experience",
     "tag2": "Triple CCIE #46962"
   },
@@ -463,6 +472,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071358/surendra-singh-imedita.svg",
     "bio": "A CCIE Enterprise Infrastructure (#60346) architect holding SD-WAN and ENCOR certifications, Surendra Singh mentors engineers on BGP route-maps, multi-homed WANs, and Cisco SD-WAN topologies on dedicated hardware racks.",
     "verifiedBadge": "Verified CCIE EI Faculty",
+    "profileUrl": "/trainers/surendra-singh/",
     "tag1": "10+ Years Enterprise WAN",
     "tag2": "CCIE EI #60346 & SD-WAN"
   }

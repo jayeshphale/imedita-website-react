@@ -56,6 +56,14 @@ const articleData: BlogArticleData = {
     "ospf-interview-questions",
     "top-ccnp-interview-questions-guide"
   ],
+  "categoryLink": {
+    "title": "Cisco Certifications Category",
+    "url": "/course-category/cisco-certifications/"
+  },
+  "voucherLink": {
+    "title": "Cisco Exam Vouchers Desk",
+    "url": "/voucher/cisco/"
+  },
   "quickAnswer": "Comprehensive core MPLS interview preparation covering label distribution protocols, MPLS L2VPN/L3VPN architecture, Traffic Engineering (TE), Route Distinguishers vs. Route Targets, and enterprise troubleshooting scenarios for network engineers.",
   "keyHighlights": [
     "100+ curated technical interview questions & answers",
@@ -583,6 +591,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071359/Sudhanshu-Bhat-imedita.svg",
     "bio": "Combining CCIE (#41212) enterprise networking depth with AWS cloud credentials, Palo Alto PCNSE, and Certified Ethical Hacker (CEH) certifications, Sudhanshu Bhat bridges datacenter networking and cloud infrastructure across 12+ years.",
     "verifiedBadge": "Verified CCIE & Cloud Faculty",
+    "profileUrl": "/trainers/sudhanshu-bhat/",
     "tag1": "12+ Years Cloud & Networking",
     "tag2": "CCIE #41212 & AWS Certified"
   },
@@ -593,6 +602,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg",
     "bio": "Holding Triple CCIE certification (#46962) across Enterprise Infrastructure, Security, and Service Provider tracks, Saurabh Yadav brings over 15 years of live enterprise backbone and carrier deployment experience at I-Medita.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/saurabh-yadav/",
     "tag1": "15+ Years Enterprise Experience",
     "tag2": "Triple CCIE #46962"
   }

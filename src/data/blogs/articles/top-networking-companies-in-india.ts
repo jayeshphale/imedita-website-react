@@ -55,7 +55,15 @@ const articleData: BlogArticleData = {
     "top-10-list-of-network-simulation-tools",
     "aws-certification-cost"
   ],
-  "quickAnswer": "Networking has changed the dimension of the IT Sector. All industries require networking these days. Innovation in the networking industry has brought a revolution in the companies as well. The Top networking Companies are welcoming this with efficiency and power. Among all the networking companies across the country, there are companies doing well in this domain....",
+  "categoryLink": {
+    "title": "Job Guaranteed Courses Category",
+    "url": "/course-category/job-guarantee-courses/"
+  },
+  "voucherLink": {
+    "title": "Certification Exam Vouchers Hub",
+    "url": "/vouchers/"
+  },
+  "quickAnswer": "Networking has changed the dimension of the IT Sector. All industries require networking these days. Innovation in the networking industry has brought a revolution in the companies as well.",
   "keyHighlights": [
     "Introduction",
     "The Importance of Networking Companies",
@@ -800,6 +808,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071359/Sudhanshu-Bhat-imedita.svg",
     "bio": "Combining CCIE (#41212) enterprise networking depth with AWS cloud credentials, Palo Alto PCNSE, and Certified Ethical Hacker (CEH) certifications, Sudhanshu Bhat bridges datacenter networking and cloud infrastructure across 12+ years.",
     "verifiedBadge": "Verified CCIE & Cloud Faculty",
+    "profileUrl": "/trainers/sudhanshu-bhat/",
     "tag1": "12+ Years Cloud & Networking",
     "tag2": "CCIE #41212 & AWS Certified"
   },
@@ -810,6 +819,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg",
     "bio": "Holding Triple CCIE certification (#46962) across Enterprise Infrastructure, Security, and Service Provider tracks, Saurabh Yadav brings over 15 years of live enterprise backbone and carrier deployment experience at I-Medita.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/saurabh-yadav/",
     "tag1": "15+ Years Enterprise Experience",
     "tag2": "Triple CCIE #46962"
   }

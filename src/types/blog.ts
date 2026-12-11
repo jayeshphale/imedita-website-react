@@ -109,6 +109,9 @@ export interface BlogAuthorProfile {
   image: string;
   bio: string;
   verifiedBadge?: string;
+  profileUrl?: string;
+  tag1?: string;
+  tag2?: string;
 }
 
 export interface BlogRelatedCourseRef {
@@ -161,6 +164,8 @@ export interface BlogManifestEntry {
   keywords: string[];
   relatedCourses: BlogRelatedCourseRef[];
   relatedSlugs: string[];
+  categoryLink?: { title: string; url: string };
+  voucherLink?: { title: string; url: string };
 }
 
 export interface BlogArticleData extends BlogManifestEntry {

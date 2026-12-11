@@ -21,6 +21,7 @@ import { FAQAccordion } from '../blog-common/FAQAccordion';
 import { AuthorBio } from '../blog-common/AuthorBio';
 import { RelatedArticles } from '../blog-common/RelatedArticles';
 import { ShareButtons } from '../blog-common/ShareButtons';
+import { ReadingProgressBar } from '../blog-common/ReadingProgressBar';
 import { DemoRequestSection } from '../demo/DemoRequestSection';
 import { BlogArticleHero } from './BlogArticleHero';
 import { BlogBlockRenderer } from './BlogBlockRenderer';
@@ -100,7 +101,10 @@ export function BlogPostTemplate({ article, relatedPosts }: BlogPostTemplateProp
         author: {
           '@type': 'Person',
           name: article.author.name,
-          jobTitle: article.author.title
+          jobTitle: article.author.title,
+          ...(article.author.profileUrl
+            ? { url: `https://www.imedita.com${article.author.profileUrl}` }
+            : {})
         },
         publisher: {
           '@type': 'Organization',
@@ -221,6 +225,7 @@ export function BlogPostTemplate({ article, relatedPosts }: BlogPostTemplateProp
 
   return (
     <div className={styles.pageWrapper}>
+      <ReadingProgressBar />
       <BlogArticleHero article={article} onOpenDemo={openDemo} />
 
       <CourseStickyNav
@@ -372,6 +377,30 @@ export function BlogPostTemplate({ article, relatedPosts }: BlogPostTemplateProp
                     </Link>
                   ))}
                 </div>
+                {(article.categoryLink || article.voucherLink) && (
+                  <div className={styles.wpCtaStrip} style={{ marginTop: '1.15rem', marginBottom: 0 }}>
+                    {article.categoryLink && (
+                      <Link to={article.categoryLink.url} className={styles.relatedCourseCard} style={{ flex: '1 1 240px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 1rem' }}>
+                        <span style={{ fontWeight: 700, fontSize: '0.86rem', color: '#0f172a' }}>
+                          {article.categoryLink.title}
+                        </span>
+                        <span className={styles.relatedCourseLink}>
+                          View Category <ArrowUpRight size={14} aria-hidden="true" />
+                        </span>
+                      </Link>
+                    )}
+                    {article.voucherLink && (
+                      <Link to={article.voucherLink.url} className={styles.relatedCourseCard} style={{ flex: '1 1 240px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 1rem' }}>
+                        <span style={{ fontWeight: 700, fontSize: '0.86rem', color: '#0f172a' }}>
+                          {article.voucherLink.title}
+                        </span>
+                        <span className={styles.relatedCourseLink}>
+                          Check Exam Vouchers <ArrowUpRight size={14} aria-hidden="true" />
+                        </span>
+                      </Link>
+                    )}
+                  </div>
+                )}
               </section>
             )}
 

@@ -55,7 +55,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "palo-alto-certification-cost",
       "fortinet-certification-cost",
       "f5-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "AWS Certifications Category",
+      "url": "/course-category/aws-certifications/"
+    },
+    "voucherLink": {
+      "title": "AWS Exam Vouchers (India)",
+      "url": "/voucher/aws/"
+    }
   },
   {
     "num": 2,
@@ -111,7 +119,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "fortinet-certification-cost",
       "cisco-certification-cost",
       "top-network-security-certifications"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Palo Alto Certifications Category",
+      "url": "/course-category/palo-alto-certifications/"
+    },
+    "voucherLink": {
+      "title": "All Official Exam Vouchers Hub",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 3,
@@ -167,7 +183,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "cisco-certification-cost",
       "palo-alto-certification-cost",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "F5 Networks Certifications Category",
+      "url": "/course-category/f5-networks-certifications/"
+    },
+    "voucherLink": {
+      "title": "All Official Exam Vouchers Hub",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 4,
@@ -223,7 +247,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "ccie-lab-booking-process-step-by-step-guide",
       "ccie-lab-exam-locations-and-centers",
       "palo-alto-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 5,
@@ -279,7 +311,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "ccie-verification-tool-how-to-verify-ccie-number",
       "cisco-certification-cost",
       "ccie-interview-questions"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 6,
@@ -335,7 +375,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "ccie-verification-tool-how-to-verify-ccie-number",
       "ccie-lab-booking-process-step-by-step-guide",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco CCNP Exam Voucher",
+      "url": "/voucher/ccnp-exam-voucher-discount/"
+    }
   },
   {
     "num": 7,
@@ -391,7 +439,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "ccie-lab-booking-process-step-by-step-guide",
       "ccie-lab-exam-locations-and-centers",
       "ccie-interview-questions"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 8,
@@ -447,7 +503,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "top-networking-companies-in-india",
       "top-10-list-of-network-simulation-tools",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cyber Security Courses Category",
+      "url": "/course-category/cyber-security/"
+    },
+    "voucherLink": {
+      "title": "EC-Council CEH & Security Vouchers",
+      "url": "/vouchers/ec-council/"
+    }
   },
   {
     "num": 9,
@@ -503,7 +567,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "ccie-verification-tool-how-to-verify-ccie-number",
       "cisco-certification-verification",
       "ccie-interview-questions"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 10,
@@ -559,7 +631,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "palo-alto-certification-cost",
       "top-network-security-certifications",
       "cisco-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco & Core Networking Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 11,
@@ -615,7 +695,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "cisco-certification-cost",
       "cisco-ccnp-encor-350-401-certification",
       "ccie-lab-booking-process-step-by-step-guide"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 12,
@@ -672,7 +760,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "ethical-hacking-interview-questions",
       "top-ccnp-interview-questions-guide",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cyber Security Courses Category",
+      "url": "/course-category/cyber-security/"
+    },
+    "voucherLink": {
+      "title": "EC-Council CEH & Security Vouchers",
+      "url": "/vouchers/ec-council/"
+    }
   },
   {
     "num": 13,
@@ -729,7 +825,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "ethical-hacking-interview-questions",
       "top-ccnp-interview-questions-guide",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco & Core Networking Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 14,
@@ -786,7 +890,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "top-ccnp-interview-questions-guide",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cyber Security Courses Category",
+      "url": "/course-category/cyber-security/"
+    },
+    "voucherLink": {
+      "title": "EC-Council CEH & Security Vouchers",
+      "url": "/vouchers/ec-council/"
+    }
   },
   {
     "num": 15,
@@ -843,7 +955,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco CCNP Exam Voucher",
+      "url": "/voucher/ccnp-exam-voucher-discount/"
+    }
   },
   {
     "num": 16,
@@ -900,7 +1020,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 17,
@@ -957,7 +1085,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco & Core Networking Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 18,
@@ -1014,7 +1150,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco CCNA (200-301) Exam Voucher",
+      "url": "/voucher/ccna-exam-voucher-discount/"
+    }
   },
   {
     "num": 19,
@@ -1071,7 +1215,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco & Core Networking Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 20,
@@ -1128,7 +1280,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Check Point Certifications Category",
+      "url": "/course-category/checkpoint-certifications/"
+    },
+    "voucherLink": {
+      "title": "All Official Exam Vouchers Hub",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 21,
@@ -1185,7 +1345,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 22,
@@ -1242,7 +1410,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 23,
@@ -1299,7 +1475,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "top-bgp-interview-questions",
       "routing-interview-questions",
       "top-ccnp-interview-questions-guide"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 24,
@@ -1356,7 +1540,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 25,
@@ -1413,7 +1605,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 26,
@@ -1470,7 +1670,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco & Core Networking Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 27,
@@ -1527,7 +1735,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Palo Alto Certifications Category",
+      "url": "/course-category/palo-alto-certifications/"
+    },
+    "voucherLink": {
+      "title": "All Official Exam Vouchers Hub",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 28,
@@ -1584,7 +1800,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 29,
@@ -1641,7 +1865,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco & Core Networking Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 30,
@@ -1698,7 +1930,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 31,
@@ -1755,7 +1995,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "F5 Networks Certifications Category",
+      "url": "/course-category/f5-networks-certifications/"
+    },
+    "voucherLink": {
+      "title": "All Official Exam Vouchers Hub",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 32,
@@ -1812,7 +2060,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco & Core Networking Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 33,
@@ -1869,7 +2125,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco CCNA (200-301) Exam Voucher",
+      "url": "/voucher/ccna-exam-voucher-discount/"
+    }
   },
   {
     "num": 34,
@@ -1926,7 +2190,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Network Automation & SD-WAN Category",
+      "url": "/course-category/network-automation-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Certification Vouchers",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 35,
@@ -1983,7 +2255,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "network-engineer-interview-questions",
       "ethical-hacking-interview-questions",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco & Core Networking Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 36,
@@ -2040,7 +2320,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "top-bgp-interview-questions",
       "ospf-interview-questions",
       "top-ccnp-interview-questions-guide"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco Exam Vouchers Desk",
+      "url": "/voucher/cisco/"
+    }
   },
   {
     "num": 37,
@@ -2096,7 +2384,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "palo-alto-interview-questions",
       "cyber-security-interview-questions",
       "top-networking-companies-in-india"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cyber Security Courses Category",
+      "url": "/course-category/cyber-security/"
+    },
+    "voucherLink": {
+      "title": "EC-Council CEH & Security Vouchers",
+      "url": "/vouchers/ec-council/"
+    }
   },
   {
     "num": 38,
@@ -2152,7 +2448,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "top-ccna-interview-questions",
       "top-networking-companies-in-india",
       "top-networking-courses"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco Certifications Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Cisco CCNA (200-301) Exam Voucher",
+      "url": "/voucher/ccna-exam-voucher-discount/"
+    }
   },
   {
     "num": 39,
@@ -2208,7 +2512,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "top-networking-companies-in-india",
       "top-10-list-of-network-simulation-tools",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Job Guaranteed Courses Category",
+      "url": "/course-category/job-guarantee-courses/"
+    },
+    "voucherLink": {
+      "title": "Certification Exam Vouchers Hub",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 40,
@@ -2264,7 +2576,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "top-networking-courses",
       "top-10-list-of-network-simulation-tools",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Job Guaranteed Courses Category",
+      "url": "/course-category/job-guarantee-courses/"
+    },
+    "voucherLink": {
+      "title": "Certification Exam Vouchers Hub",
+      "url": "/vouchers/"
+    }
   },
   {
     "num": 41,
@@ -2320,7 +2640,15 @@ export const BLOG_MANIFEST: BlogManifestEntry[] = [
       "top-networking-courses",
       "top-networking-companies-in-india",
       "aws-certification-cost"
-    ]
+    ],
+    "categoryLink": {
+      "title": "Cisco & Core Networking Category",
+      "url": "/course-category/cisco-certifications/"
+    },
+    "voucherLink": {
+      "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+      "url": "/vouchers/"
+    }
   }
 ];
 

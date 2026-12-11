@@ -44,6 +44,14 @@ export function BlogArticleHero({ article, onOpenDemo }: BlogArticleHeroProps) {
           ? Award
           : BookOpen;
 
+  const formattedPublished = article.datePublished
+    ? new Date(article.datePublished).toLocaleDateString('en-IN', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      })
+    : '';
+
   const formattedModified = article.dateModified
     ? new Date(article.dateModified).toLocaleDateString('en-IN', {
         year: 'numeric',
@@ -133,7 +141,7 @@ export function BlogArticleHero({ article, onOpenDemo }: BlogArticleHeroProps) {
                   </div>
                   <div className={styles.heroAuthorRole}>
                     {article.author.title}
-                    {formattedModified && (
+                    {formattedPublished && (
                       <>
                         {' · '}
                         <Calendar
@@ -141,6 +149,12 @@ export function BlogArticleHero({ article, onOpenDemo }: BlogArticleHeroProps) {
                           style={{ display: 'inline', verticalAlign: '-1px', marginRight: 3 }}
                           aria-hidden="true"
                         />
+                        Published {formattedPublished}
+                      </>
+                    )}
+                    {formattedModified && formattedModified !== formattedPublished && (
+                      <>
+                        {' · '}
                         Updated {formattedModified}
                       </>
                     )}
@@ -161,6 +175,9 @@ export function BlogArticleHero({ article, onOpenDemo }: BlogArticleHeroProps) {
                   width={article.heroImage.width || 640}
                   height={article.heroImage.height || 360}
                   loading="eager"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = 'none';
+                  }}
                 />
               </div>
             )}

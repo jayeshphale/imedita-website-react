@@ -56,7 +56,15 @@ const articleData: BlogArticleData = {
     "ethical-hacking-interview-questions",
     "aws-certification-cost"
   ],
-  "quickAnswer": "In today’s rapidly evolving technology landscape, proficiency in Cisco Voice technology has become a valuable skillset sought by many employers. Whether you are a seasoned professional or a newcomer to the field, preparing for a Cisco Voice interview is crucial to stand out in a competitive job market. Let’s delve into the top 50 Cisco Voice...",
+  "categoryLink": {
+    "title": "Cisco Certifications Category",
+    "url": "/course-category/cisco-certifications/"
+  },
+  "voucherLink": {
+    "title": "Cisco CCNA (200-301) Exam Voucher",
+    "url": "/voucher/ccna-exam-voucher-discount/"
+  },
+  "quickAnswer": "In today’s rapidly evolving technology landscape, proficiency in Cisco Voice technology has become a valuable skillset sought by many employers. Whether you are a seasoned professional or a newcomer to the field, preparing for a Cisco Voice interview is crucial to stand out in a competitive job market.",
   "keyHighlights": [
     "50+ curated technical interview questions & answers",
     "Introduction",
@@ -450,6 +458,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg",
     "bio": "Holding Triple CCIE certification (#46962) across Enterprise Infrastructure, Security, and Service Provider tracks, Saurabh Yadav brings over 15 years of live enterprise backbone and carrier deployment experience at I-Medita.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/saurabh-yadav/",
     "tag1": "15+ Years Enterprise Experience",
     "tag2": "Triple CCIE #46962"
   },
@@ -460,6 +469,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071358/surendra-singh-imedita.svg",
     "bio": "A CCIE Enterprise Infrastructure (#60346) architect holding SD-WAN and ENCOR certifications, Surendra Singh mentors engineers on BGP route-maps, multi-homed WANs, and Cisco SD-WAN topologies on dedicated hardware racks.",
     "verifiedBadge": "Verified CCIE EI Faculty",
+    "profileUrl": "/trainers/surendra-singh/",
     "tag1": "10+ Years Enterprise WAN",
     "tag2": "CCIE EI #60346 & SD-WAN"
   }

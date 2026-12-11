@@ -1,5 +1,12 @@
 export interface EnquiryPayload {
-  formType: 'course_hero' | 'geo_hero' | 'home_demo' | 'contact' | 'demo_modal';
+  formType:
+    | 'course_hero'
+    | 'geo_hero'
+    | 'home_demo'
+    | 'contact'
+    | 'demo_modal'
+    | 'voucher_hero'
+    | 'voucher_cta';
   name: string;
   email?: string;
   phone: string;

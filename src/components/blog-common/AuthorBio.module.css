@@ -121,6 +121,25 @@
   color: #0c6bf5;
 }
 
+.profileLink {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #0c6bf5;
+  text-decoration: none;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.profileLink:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
 @media (max-width: 860px) {
   .biosGrid {
     grid-template-columns: 1fr;

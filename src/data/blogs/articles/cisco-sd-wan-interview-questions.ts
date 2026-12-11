@@ -56,7 +56,15 @@ const articleData: BlogArticleData = {
     "ethical-hacking-interview-questions",
     "aws-certification-cost"
   ],
-  "quickAnswer": "Welcome to our guide on Cisco SD-WAN Interview Questions and Answers! Whether you’re a networking pro or prepping for an interview, our list of 50+ questions covers the ins and outs of Cisco’s SD-WAN. From architecture to security and deployment, we’ve got you covered. Explore the world of SD-WAN with this concise resource to boost your...",
+  "categoryLink": {
+    "title": "Network Automation & SD-WAN Category",
+    "url": "/course-category/network-automation-certifications/"
+  },
+  "voucherLink": {
+    "title": "Cisco Certification Vouchers",
+    "url": "/voucher/cisco/"
+  },
+  "quickAnswer": "Welcome to our guide on Cisco SD-WAN Interview Questions and Answers! Whether you’re a networking pro or prepping for an interview, our list of 50+ questions covers the ins and outs of Cisco’s SD-WAN.",
   "keyHighlights": [
     "61+ curated technical interview questions & answers",
     "Introduction to Cisco SD-WAN",
@@ -740,6 +748,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071358/surendra-singh-imedita.svg",
     "bio": "A CCIE Enterprise Infrastructure (#60346) architect holding SD-WAN and ENCOR certifications, Surendra Singh mentors engineers on BGP route-maps, multi-homed WANs, and Cisco SD-WAN topologies on dedicated hardware racks.",
     "verifiedBadge": "Verified CCIE EI Faculty",
+    "profileUrl": "/trainers/surendra-singh/",
     "tag1": "10+ Years Enterprise WAN",
     "tag2": "CCIE EI #60346 & SD-WAN"
   },
@@ -750,6 +759,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/03/10071323/Praveen-Kumar-imedita-300x300-1.webp",
     "bio": "Certified as a Triple CCIE (#43614) spanning Data Center, Security, and Cisco DevNet, Praveen Mishra brings over 12 years of experience optimizing datacenter fabrics and NetDevOps workflows.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/praveen-mishra/",
     "tag1": "12+ Years Data Center & Security",
     "tag2": "Triple CCIE #43614"
   }

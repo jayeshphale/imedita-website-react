@@ -1,5 +1,6 @@
 import React from 'react';
-import { Award, CheckCircle2, ShieldCheck, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Award, CheckCircle2, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import styles from './AuthorBio.module.css';
 
 export function AuthorBio({
@@ -9,14 +10,16 @@ export function AuthorBio({
     credentials: 'Triple CCIE #46962 (R&S, Security, SP)',
     image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg',
     bio: 'Saurabh Yadav is one of India’s most certified networking authorities with over 15 years of live enterprise datacenter and cloud routing deployment experience. Having mentored over 10,000+ network and cloud engineers, he specializes in high-availability enterprise architectures, BGP multi-homing, and AWS hybrid cloud peering.',
-    verifiedBadge: 'Verified Triple CCIE Faculty'
+    verifiedBadge: 'Verified Triple CCIE Faculty',
+    profileUrl: '/trainers/saurabh-yadav/'
   },
   reviewer = {
     name: 'Sudhanshu Bhat',
     title: 'Chief Cloud & Security Mentor',
     credentials: 'CCIE #41212 & AWS Certified Solutions Architect',
     image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071359/Sudhanshu-Bhat-imedita.svg',
-    bio: 'Sudhanshu Bhat holds dual CCIE and AWS certifications, specializing in AWS Direct Connect hybrid fabrics, Transit Gateway routing policies, and cloud infrastructure security audits.'
+    bio: 'Sudhanshu Bhat holds dual CCIE and AWS certifications, specializing in AWS Direct Connect hybrid fabrics, Transit Gateway routing policies, and cloud infrastructure security audits.',
+    profileUrl: '/trainers/sudhanshu-bhat/'
   }
 }) {
   return (
@@ -53,6 +56,12 @@ export function AuthorBio({
               <ShieldCheck size={12} className={styles.tagIcon} />
               {author.tag2 || '10,000+ Engineers Trained'}
             </span>
+            {author.profileUrl && (
+              <Link to={author.profileUrl} className={styles.profileLink}>
+                <span>Trainer Profile</span>
+                <ArrowUpRight size={12} aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
 
@@ -86,6 +95,12 @@ export function AuthorBio({
                 <ShieldCheck size={12} className={styles.tagIcon} />
                 {reviewer.tag2 || 'Enterprise & Cloud Architecture'}
               </span>
+              {reviewer.profileUrl && (
+                <Link to={reviewer.profileUrl} className={styles.profileLink}>
+                  <span>Trainer Profile</span>
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </Link>
+              )}
             </div>
           </div>
         )}

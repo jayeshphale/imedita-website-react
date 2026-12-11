@@ -56,7 +56,15 @@ const articleData: BlogArticleData = {
     "ethical-hacking-interview-questions",
     "aws-certification-cost"
   ],
-  "quickAnswer": "Network security or Cyber Security enthusiasts! Ready to ace that VPN Interviews? 🚀 Whether you’re a pro or just starting out, VPN Interview Questions can be a bit tricky. Here in this post, we have listed Top 150+ VPN Interview Questions. Virtual Private Networks (VPNs) have become integral to ensuring secure and private communication in the...",
+  "categoryLink": {
+    "title": "Cisco & Core Networking Category",
+    "url": "/course-category/cisco-certifications/"
+  },
+  "voucherLink": {
+    "title": "Exam Vouchers Desk (Cisco, CompTIA, AWS)",
+    "url": "/vouchers/"
+  },
+  "quickAnswer": "Network security or Cyber Security enthusiasts! Ready to ace that VPN Interviews? 🚀 Whether you’re a pro or just starting out, VPN Interview Questions can be a bit tricky.",
   "keyHighlights": [
     "97+ curated technical interview questions & answers",
     "Introduction",
@@ -598,6 +606,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071359/Sudhanshu-Bhat-imedita.svg",
     "bio": "Combining CCIE (#41212) enterprise networking depth with AWS cloud credentials, Palo Alto PCNSE, and Certified Ethical Hacker (CEH) certifications, Sudhanshu Bhat bridges datacenter networking and cloud infrastructure across 12+ years.",
     "verifiedBadge": "Verified CCIE & Cloud Faculty",
+    "profileUrl": "/trainers/sudhanshu-bhat/",
     "tag1": "12+ Years Cloud & Networking",
     "tag2": "CCIE #41212 & AWS Certified"
   },
@@ -608,6 +617,7 @@ const articleData: BlogArticleData = {
     "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg",
     "bio": "Holding Triple CCIE certification (#46962) across Enterprise Infrastructure, Security, and Service Provider tracks, Saurabh Yadav brings over 15 years of live enterprise backbone and carrier deployment experience at I-Medita.",
     "verifiedBadge": "Verified Triple CCIE Faculty",
+    "profileUrl": "/trainers/saurabh-yadav/",
     "tag1": "15+ Years Enterprise Experience",
     "tag2": "Triple CCIE #46962"
   }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useOutletContext, Link } from 'react-router-dom';
 import { 
   Cloud, 
@@ -32,6 +32,7 @@ import TableOfContents from '../components/blog-common/TableOfContents';
 import AuthorBio from '../components/blog-common/AuthorBio';
 import FAQAccordion from '../components/blog-common/FAQAccordion';
 import RelatedArticles from '../components/blog-common/RelatedArticles';
+import ReadingProgressBar from '../components/blog-common/ReadingProgressBar';
 import { CourseStickyNav } from '../components/navigation/CourseStickyNav';
 
 // Page-Specific AWS Blog Components
@@ -164,25 +165,9 @@ export function AWSCertificationCostBlog() {
   const handleOpenDemo = context.handleOpenDemo || (() => {});
   const selectedCourse = context.selectedCourse || 'AWS Certified Solutions Architect – Associate';
 
-  const [readingProgress, setReadingProgress] = useState(0);
-
   const pageUrl = 'https://www.imedita.com/blog/aws-certification-cost/';
   const pageTitle = 'AWS Certification Cost in 2026: Complete Exam Fee Guide | I-Medita';
   const pageDescription = 'Comprehensive 2026 guide to AWS certification exam costs, fees in India with 18% GST, interactive cost calculator, role-based roadmap, and study strategies.';
-
-  // Reading Progress Bar
-  useEffect(() => {
-    const handleScrollProgress = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const progress = (window.scrollY / totalHeight) * 100;
-        setReadingProgress(Math.min(100, Math.max(0, progress)));
-      }
-    };
-
-    window.addEventListener('scroll', handleScrollProgress, { passive: true });
-    return () => window.removeEventListener('scroll', handleScrollProgress);
-  }, []);
 
   // Dynamic Head Metadata and JSON-LD injection
   useEffect(() => {
@@ -216,7 +201,7 @@ export function AWSCertificationCostBlog() {
         '@type': 'Person',
         'name': 'Saurabh Yadav',
         'jobTitle': 'Triple CCIE #46962 & Enterprise Networking Specialist',
-        'url': 'https://www.imedita.com/trainers/saurabh-yadav-triple-ccie-46962/'
+        'url': 'https://www.imedita.com/trainers/saurabh-yadav/'
       },
       'publisher': {
         '@type': 'Organization',
@@ -289,15 +274,7 @@ export function AWSCertificationCostBlog() {
 
   return (
     <main className={styles.pageWrapper}>
-      {/* Dynamic Slim Reading Progress Bar */}
-      <div 
-        className={styles.readingProgressBar}
-        style={{ width: `${readingProgress}%` }}
-        role="progressbar"
-        aria-valuenow={Math.round(readingProgress)}
-        aria-valuemin="0"
-        aria-valuemax="100"
-      />
+      <ReadingProgressBar label="AWS certification cost guide reading progress" />
 
       {/* SECTION 1: HERO SECTION - Modern, Professional & Attractive 2-Column Masthead */}
       <AWSHero />
@@ -500,9 +477,55 @@ export function AWSCertificationCostBlog() {
             </section>
           </RevealOnScroll>
 
-          {/* SECTION 15: RELATED ARTICLES */}
+          {/* SECTION 15: RELATED ARTICLES, VOUCHERS & TRAINING */}
           <RevealOnScroll animation="fade-up">
-            <RelatedArticles />
+            <RelatedArticles
+              eyebrow="AWS TRAINING & VOUCHERS"
+              heading="Recommended AWS Courses, Vouchers & Cost Guides"
+              subtext="Connect your AWS exam fee planning with hands-on labs, category tracks, and official voucher quote options."
+              items={[
+                {
+                  id: 'aws-training-course',
+                  isInternal: true,
+                  url: '/courses/aws-solution-architect-associate-training/',
+                  category: 'Cloud Training',
+                  title: 'AWS Solutions Architect Associate (SAA-C03) Training',
+                  desc: 'Instructor-led VPC, IAM, EC2, S3, and hybrid cloud lab training aligned with SAA-C03 exam objectives.',
+                  readTime: 'Live Track',
+                  badge: 'AWS Training'
+                },
+                {
+                  id: 'aws-category',
+                  isInternal: true,
+                  url: '/course-category/aws-certifications/',
+                  category: 'Certification Track',
+                  title: 'AWS Certification Courses Category',
+                  desc: 'Compare all I-Medita AWS Foundational, Associate, and Advanced Networking cloud tracks.',
+                  readTime: 'Course Category',
+                  badge: 'Category Hub'
+                },
+                {
+                  id: 'aws-voucher-page',
+                  isInternal: true,
+                  url: '/voucher/aws/',
+                  category: 'Exam Vouchers',
+                  title: 'AWS Certification Exam Vouchers in India',
+                  desc: 'Request latest regional GST-inclusive quotes for AWS SAA-C03 and Associate/Professional exam vouchers.',
+                  readTime: 'Voucher Desk',
+                  badge: 'Official Vouchers'
+                },
+                {
+                  id: 'cisco-cost-guide',
+                  isInternal: true,
+                  url: '/blog/cisco-certification-cost/',
+                  category: 'Cost Guide',
+                  title: 'Cisco Certification Cost: Complete 2026 Exam Fee Guide',
+                  desc: 'Compare CCNA ($300), CCNP ($400/$300), and CCIE ($1,600) exam fees and lab costs in India.',
+                  readTime: '9 min read',
+                  badge: 'Related Guide'
+                }
+              ]}
+            />
           </RevealOnScroll>
 
           {/* SECTION 16: FINAL BLOG CTA */}

@@ -512,21 +512,37 @@ export const MainNavbar = ({ onOpenDemo }) => {
 
                           {isVoucherOpen && (
                             <div className="mobile-courses-tray">
-                              {cat.vouchers.map((voucher, vIdx) => (
-                                <a 
-                                  key={vIdx} 
-                                  href={voucher.link} 
-                                  onClick={() => setMobileMenuOpen(false)}
-                                  className="mobile-course-link"
-                                >
-                                  <div className="mobile-course-bullet"></div>
-                                  <div className="mobile-course-info">
-                                    <span className="mobile-course-name">{voucher.name}</span>
-                                    <span className="mobile-course-sub">{voucher.desc}</span>
-                                  </div>
-                                  <ArrowRight size={12} className="mobile-link-arrow" />
-                                </a>
-                              ))}
+                              {cat.vouchers.map((voucher, vIdx) =>
+                                voucher.link.startsWith('/') ? (
+                                  <Link
+                                    key={vIdx}
+                                    to={voucher.link}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="mobile-course-link"
+                                  >
+                                    <div className="mobile-course-bullet"></div>
+                                    <div className="mobile-course-info">
+                                      <span className="mobile-course-name">{voucher.name}</span>
+                                      <span className="mobile-course-sub">{voucher.desc}</span>
+                                    </div>
+                                    <ArrowRight size={12} className="mobile-link-arrow" />
+                                  </Link>
+                                ) : (
+                                  <a
+                                    key={vIdx}
+                                    href={voucher.link}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="mobile-course-link"
+                                  >
+                                    <div className="mobile-course-bullet"></div>
+                                    <div className="mobile-course-info">
+                                      <span className="mobile-course-name">{voucher.name}</span>
+                                      <span className="mobile-course-sub">{voucher.desc}</span>
+                                    </div>
+                                    <ArrowRight size={12} className="mobile-link-arrow" />
+                                  </a>
+                                )
+                              )}
                             </div>
                           )}
                         </div>

@@ -11,7 +11,7 @@ export const footerCompanyLinks = [
 export const footerResourceHubLinks = [
   { label: 'Free Interview Guides', href: 'https://www.imedita.com/interview-guides/' },
   { label: 'Free Resume Templates', href: 'https://www.imedita.com/resume-samples/' },
-  { label: 'Exam Discount Vouchers', href: 'https://www.imedita.com/vouchers/' },
+  { label: 'Exam Discount Vouchers', href: '/vouchers/' },
   { label: 'Free Courses', href: 'https://www.imedita.com/free-courses/' }
 ];
 
