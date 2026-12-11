@@ -188,6 +188,7 @@
   color: #0066FF;
   letter-spacing: -0.03em;
   line-height: 1.1;
+  font-variant-numeric: tabular-nums;
   margin-bottom: 6px;
 }
 

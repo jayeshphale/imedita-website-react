@@ -225,7 +225,7 @@
   cursor: pointer;
   text-decoration: none;
   box-shadow: 0 8px 24px -4px rgba(0, 102, 255, 0.45);
-  transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 220ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 220ms cubic-bezier(0.4, 0, 0.2, 1), transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .primaryBtn:hover,
@@ -253,7 +253,15 @@
   text-decoration: none;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: all 200ms ease;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.primaryBtn:focus-visible,
+.primaryCta:focus-visible,
+.secondaryBtn:focus-visible,
+.secondaryCta:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }
 
 .secondaryBtn:hover,
@@ -715,4 +723,20 @@
   font-size: 0.85rem;
   color: #94a3b8;
   font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryBtn,
+  .primaryCta,
+  .secondaryBtn,
+  .secondaryCta {
+    transition: none;
+  }
+
+  .primaryBtn:hover,
+  .primaryCta:hover,
+  .secondaryBtn:hover,
+  .secondaryCta:hover {
+    transform: none;
+  }
 }

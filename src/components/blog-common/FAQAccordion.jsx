@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import styles from './FAQAccordion.module.css';
 
 export function FAQAccordion({ items = [] }) {

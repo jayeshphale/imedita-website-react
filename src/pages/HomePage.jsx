@@ -11,6 +11,7 @@ import { WhyChooseUs } from '../components/whychoose/WhyChooseUs';
 import { TrainersSection } from '../components/trainers/TrainersSection';
 import { BatchesSection } from '../components/batches/BatchesSection';
 import { DemoRequestSection } from '../components/demo/DemoRequestSection';
+import { CinematicLabShowcase } from '../components/labs/CinematicLabShowcase';
 import { CampusLife } from '../components/campus/CampusLife';
 import { GoogleReviewsSection } from '../components/reviews/GoogleReviewsSection';
 import { EditorialJournalSection } from '../components/editorial-journal/EditorialJournalSection';
@@ -104,6 +105,9 @@ export function HomePage() {
 
       {/* 8. REQUEST FOR DEMO FORM */}
       <DemoRequestSection selectedCourse={selectedCourse} />
+
+      {/* 8B. INTERACTIVE SCROLL-SCRUBBED LAB SHOWCASE (lets-scroll + imdita3d) */}
+      <CinematicLabShowcase onOpenDemo={(course) => handleOpenDemo(course)} />
 
       {/* 9. CAMPUS & LAB LIFE SHOWCASE */}
       <CampusLife />

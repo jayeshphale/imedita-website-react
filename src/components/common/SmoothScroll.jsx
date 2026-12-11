@@ -3,17 +3,45 @@ import Lenis from 'lenis';
 
 export default function SmoothScroll({ children }) {
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      smoothTouch: false, // Keep native gesture scroll on touch devices to avoid input latency
-      touchMultiplier: 2,
-    });
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let lenis = null;
+    let animationFrameId = null;
 
-    window.__lenis = lenis;
+    const startLenis = () => {
+      if (lenis || motionQuery.matches) return;
+
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        direction: 'vertical',
+        gestureDirection: 'vertical',
+        smooth: true,
+        smoothTouch: false, // Keep native gesture scroll on touch devices to avoid input latency
+        touchMultiplier: 2,
+      });
+
+      window.__lenis = lenis;
+
+      function raf(time) {
+        if (!lenis) return;
+        lenis.raf(time);
+        animationFrameId = requestAnimationFrame(raf);
+      }
+
+      animationFrameId = requestAnimationFrame(raf);
+    };
+
+    const stopLenis = () => {
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+      if (lenis) {
+        lenis.destroy();
+        lenis = null;
+      }
+      window.__lenis = null;
+    };
 
     // Smooth navigation for all in-page hash links (#batches, #reviews, #courses, etc.)
     const handleAnchorClick = (e) => {
@@ -24,26 +52,31 @@ export default function SmoothScroll({ children }) {
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
           e.preventDefault();
-          lenis.scrollTo(targetElement, { offset: -80 });
+          if (lenis) {
+            lenis.scrollTo(targetElement, { offset: -80 });
+          } else {
+            targetElement.scrollIntoView({ behavior: motionQuery.matches ? 'auto' : 'smooth' });
+          }
         }
       }
     };
 
+    const handleMotionChange = (e) => {
+      if (e.matches) {
+        stopLenis();
+      } else {
+        startLenis();
+      }
+    };
+
+    startLenis();
     document.addEventListener('click', handleAnchorClick);
-
-    let animationFrameId;
-    function raf(time) {
-      lenis.raf(time);
-      animationFrameId = requestAnimationFrame(raf);
-    }
-
-    animationFrameId = requestAnimationFrame(raf);
+    motionQuery.addEventListener('change', handleMotionChange);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      motionQuery.removeEventListener('change', handleMotionChange);
       document.removeEventListener('click', handleAnchorClick);
-      lenis.destroy();
-      window.__lenis = null;
+      stopLenis();
     };
   }, []);
 

@@ -1,30 +1,16 @@
 import React, { useEffect } from 'react';
-import { useOutletContext, Link } from 'react-router-dom';
-import { 
-  Cloud, 
-  ShieldCheck, 
-  Clock, 
-  Calendar, 
-  ArrowDown, 
-  Calculator, 
-  Layers, 
-  CheckCircle2, 
+import { useOutletContext } from 'react-router-dom';
+import {
+  ShieldCheck,
+  Calculator,
   HelpCircle,
-  ExternalLink,
-  ChevronRight,
   TrendingUp,
-  Server,
   Zap,
   Compass,
-  Award,
   BookOpen,
   BarChart3,
   Percent,
-  DollarSign,
-  Sparkles,
-  ShieldAlert,
-  Building2,
-  FileText
+  DollarSign
 } from 'lucide-react';
 
 // Common Blog Components

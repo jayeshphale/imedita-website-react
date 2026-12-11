@@ -12,7 +12,7 @@ import { originalCategories, originalCoursesData } from './coursesData';
 
 const FALLBACK_BLUEPRINT_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'><rect width='640' height='360' fill='%230B0F19'/><text x='50%25' y='50%25' fill='%2338BDF8' font-family='monospace' font-size='14' text-anchor='middle'>[ ARCHITECTURE BLUEPRINT ]</text></svg>";
 
-export function PopularCourses({ onOpenDemo, initialLimit = 6 }) {
+export function PopularCourses({ onOpenDemo: _onOpenDemo, initialLimit = 6 }) {
   const [activeTab, setActiveTab] = useState('all');
   const [showAll, setShowAll] = useState(false);
 
@@ -73,7 +73,7 @@ export function PopularCourses({ onOpenDemo, initialLimit = 6 }) {
 
         {/* 3-Column Responsive Grid */}
         <div className={`${styles.coursesGrid} scroll-stagger-cards`}>
-          {displayedCourses.map((course) => (
+          {displayedCourses.map((course, idx) => (
             <div key={course.id} className={styles.courseCard}>
               
               {/* 16:9 Aspect Ratio Top Architecture Media Wrapper */}
@@ -84,7 +84,8 @@ export function PopularCourses({ onOpenDemo, initialLimit = 6 }) {
                   src={course.image} 
                   alt={`${course.title} architecture topology blueprint`} 
                   className={styles.courseCardImage}
-                  loading="lazy"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = FALLBACK_BLUEPRINT_SVG;

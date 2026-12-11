@@ -42,9 +42,17 @@ export function ScrollRevealManager() {
 
     observeElements();
 
-    // Re-observe when dynamic content renders (e.g., course tab switching)
-    const mutationObserver = new MutationObserver(() => {
-      observeElements();
+    // Throttle dynamic re-observation to one rAF per batch of added Element nodes
+    let rafId = null;
+    const mutationObserver = new MutationObserver((mutations) => {
+      const hasAddedElement = mutations.some((m) =>
+        Array.from(m.addedNodes).some((node) => node.nodeType === 1)
+      );
+      if (!hasAddedElement || rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        observeElements();
+      });
     });
 
     mutationObserver.observe(document.body, {

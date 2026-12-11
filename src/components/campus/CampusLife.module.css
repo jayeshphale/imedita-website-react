@@ -14,7 +14,7 @@
 
 @media (min-width: 768px) {
   .campusOuterWrapper {
-    height: 200vh; /* Responsive and brisk scroll travel */
+    height: 200dvh; /* Responsive and brisk scroll travel */
   }
 }
 
@@ -31,7 +31,7 @@
   .stickyFrame {
     position: sticky;
     top: 0;
-    height: 100vh;
+    height: 100dvh;
     padding: 2.5rem 0;
     display: flex;
     flex-direction: column;
@@ -70,7 +70,7 @@
   border-radius: 9999px;
   background-color: #eff6ff;
   border: 1px solid #dbeafe;
-  color: #0066ff;
+  color: #0452cc;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -113,11 +113,13 @@
 }
 
 .progressBarFill {
+  width: 100%;
   height: 100%;
   background: linear-gradient(90deg, #0066ff 0%, #0284c7 100%);
   border-radius: 9999px;
-  width: 0%;
-  transition: width 0.1s ease-out;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.08s ease-out;
 }
 
 /* Track Stage - Full-Bleed with Zero Start & End Gaps */
@@ -237,5 +239,30 @@
 @media (max-width: 400px) {
   .imageCard {
     flex: 0 0 clamp(240px, 78vw, 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campusOuterWrapper {
+    height: auto;
+  }
+
+  .stickyFrame {
+    position: relative;
+    height: auto;
+  }
+
+  .trackContainer {
+    overflow-x: auto;
+  }
+
+  .horizontalTrack {
+    transition: none;
+    transform: none !important;
+  }
+
+  .progressBarFill,
+  .cardImg {
+    transition: none;
   }
 }

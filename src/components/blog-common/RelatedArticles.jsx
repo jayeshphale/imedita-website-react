@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Clock, BookOpen, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, Clock, ExternalLink } from 'lucide-react';
 import styles from './RelatedArticles.module.css';
 
 const defaultRelatedResources = [

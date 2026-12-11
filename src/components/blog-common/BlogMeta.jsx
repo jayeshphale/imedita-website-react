@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, Clock, CheckCircle2, ShieldCheck, UserCheck } from 'lucide-react';
+import { Calendar, Clock, CheckCircle2, ShieldCheck } from 'lucide-react';
 import styles from './BlogMeta.module.css';
 
 export function BlogMeta({
@@ -13,7 +13,7 @@ export function BlogMeta({
     role: 'CCIE #41212 & AWS Solutions Arch',
     image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071359/Sudhanshu-Bhat-imedita.svg'
   },
-  publishedDate = '14 Nov 2026',
+  publishedDate: _publishedDate = '14 Nov 2026',
   updatedDate = '18 Nov 2026',
   readTime = '12 min read'
 }) {

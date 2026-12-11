@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ListOrdered, ChevronDown, ChevronRight, Hash } from 'lucide-react';
+import { ListOrdered, ChevronDown } from 'lucide-react';
 import styles from './TableOfContents.module.css';
 
 export function TableOfContents({ items = [], activeId = '' }) {
