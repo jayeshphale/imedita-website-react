@@ -41,13 +41,13 @@ export const paloAltoCategory: CourseCategoryData = {
     {
       title: 'Top Palo Alto Firewall Interview Questions',
       description: 'Technical scenarios on App-ID, packet flow, GlobalProtect, and HA clustering.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Palo Alto Guide'
     },
     {
       title: 'Free Resume Templates & Exam Prep',
       description: 'Firewall engineer resume formats and study guides from I-Medita.',
-      href: 'https://www.imedita.com/free-resources/',
+      href: '/free-courses/',
       tag: 'Free Resources'
     }
   ]

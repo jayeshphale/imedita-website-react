@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Plane, Building2, HelpCircle, CreditCard, Globe } from 'lucide-react';
 import { internationalMenuItems, internationalShowcase } from '../../data/internationalMenuData';
 
@@ -27,9 +28,9 @@ export const InternationalMegaMenu = ({ isOpen, onClose, onOpenDemo }) => {
             {internationalMenuItems.map((item) => {
               const IconComponent = iconMap[item.icon] || Globe;
               return (
-                <a
+                <Link
                   key={item.id}
-                  href={item.link}
+                  to={item.link}
                   className="international-item"
                   onClick={onClose}
                 >
@@ -41,7 +42,7 @@ export const InternationalMegaMenu = ({ isOpen, onClose, onOpenDemo }) => {
                     <span className="international-item-desc">{item.desc}</span>
                   </div>
                   <ArrowRight size={14} className="international-item-arrow" />
-                </a>
+                </Link>
               );
             })}
           </div>

@@ -122,13 +122,13 @@ export const awsCategory: CourseCategoryData = {
     {
       title: 'Top CCNA & CCNP Interview Questions',
       description: 'Foundational routing, BGP, IPsec, and hybrid cloud interview guides.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Interview Guide'
     },
     {
       title: 'Trending Free Resources & Resume Templates',
       description: 'Downloadable resume templates and cloud/networking exam practice materials.',
-      href: 'https://www.imedita.com/free-resources/',
+      href: '/free-courses/',
       tag: 'Free Resources'
     }
   ]

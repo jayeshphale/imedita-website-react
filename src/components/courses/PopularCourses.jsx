@@ -126,8 +126,7 @@ export function PopularCourses({ onOpenDemo: _onOpenDemo, initialLimit = 6 }) {
                   ) : (
                     <a 
                       href={course.href} 
-                      target="_blank" 
-                      rel="noreferrer" 
+                      target="_blank" rel="noopener noreferrer" 
                       className={styles.enrollBtn}
                     >
                       <span>View Course Details</span>

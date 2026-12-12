@@ -307,6 +307,7 @@
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.1;
+  font-variant-numeric: tabular-nums;
   margin-bottom: 0.4rem;
   background: linear-gradient(135deg, #0052cc 0%, #0066ff 60%, #0284c7 100%);
   -webkit-background-clip: text;

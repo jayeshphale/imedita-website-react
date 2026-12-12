@@ -1,0 +1,151 @@
+.notFoundSection {
+  min-height: 68vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.card {
+  max-width: 680px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  box-shadow: 0 20px 44px -20px rgba(15, 23, 42, 0.14);
+  text-align: center;
+}
+
+.codeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #0452cc;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.heading {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  margin: 0 0 0.85rem;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0 auto 2rem;
+  max-width: 52ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: 0.65rem;
+  background: #0b63e5;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.primaryBtn:hover {
+  background: #0952c2;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.35rem;
+  border-radius: 0.65rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.secondaryBtn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #0452cc;
+}
+
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible,
+.quickLink:focus-visible {
+  outline: 2px solid #0b63e5;
+  outline-offset: 2px;
+}
+
+.quickLinksTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+  margin: 0 0 0.75rem;
+}
+
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.quickLink {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0452cc;
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.quickLink:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryBtn,
+  .secondaryBtn,
+  .quickLink {
+    transition: none;
+  }
+
+  .primaryBtn:hover {
+    transform: none;
+  }
+}

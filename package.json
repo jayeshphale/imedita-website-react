@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender-ssr.mjs",
+    "prerender": "vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender-ssr.mjs",
+    "build:ssg": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender-ssr.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

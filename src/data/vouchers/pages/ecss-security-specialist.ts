@@ -17,7 +17,7 @@ const voucherPageData: VoucherPageData = {
   "metaDescription": "Buy your EC Council ECSS exam voucher. Get instant delivery, 12-month validity, Pearson VUE access, expert support. Save with ECSS discount voucher!",
   "h1": "Buy ECSS Exam Voucher | EC-Council Security Specialist",
   "shortTitle": "ECSS Exam Voucher",
-  "tagline": "ECSS Exam Voucher Discount 2025: Get your ECSS exam voucher now! Affordable pricing for both Knowledge and Practical exams. Training bundles available—start your cybersecurity journey today!",
+  "tagline": "ECSS Exam Voucher Discount 2026: Get your ECSS exam voucher now! Affordable pricing for both Knowledge and Practical exams. Training bundles available—start your cybersecurity journey today!",
   "examCode": "ECSS",
   "discountBadge": "05-20% OFF",
   "hasVerifiedPrice": false,

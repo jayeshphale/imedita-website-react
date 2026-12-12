@@ -1575,7 +1575,7 @@ const voucherPageData: VoucherPageData = {
       "slug": "ccnp-exam-voucher-discount",
       "url": "/voucher/ccnp-exam-voucher-discount/",
       "vendor": "Cisco",
-      "title": "Cisco CCNP Certification Voucher| Discounted CCNP Exam Voucher 2025",
+      "title": "Cisco CCNP Certification Voucher| Discounted CCNP Exam Voucher 2026",
       "shortTitle": "Cisco CCNP Exam Voucher",
       "examCode": "350-401 ENCOR / Concentration",
       "discountBadge": "05-20% OFF",

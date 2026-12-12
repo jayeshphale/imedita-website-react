@@ -75,7 +75,7 @@ export const ciscoCategory: CourseCategoryData = {
       originalTitle: 'Cisco ASA Firewall Training - Cisco Firewall Training',
       filterTag: 'Security & VPN',
       sourceUnavailable404: true,
-      originalSourceUrl: 'https://www.imedita.com/courses/cisco-asa-firewall-training',
+      originalSourceUrl: 'https://www.imedita.com/courses/ccnp-security-training/',
       fallbackBadge: 'Cisco Security',
       fallbackImage: '/assets/courses/cisco-asa.svg',
       fallbackDuration: 'Instructor-Led',
@@ -112,25 +112,25 @@ export const ciscoCategory: CourseCategoryData = {
     {
       title: 'Top CCNA Interview Questions and Answers',
       description: 'Core networking, OSI/TCP-IP, VLAN, OSPF, and ACL interview preparation guides.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Interview Guide'
     },
     {
       title: 'Top CCNP Interview Questions and Answers',
       description: 'Advanced ENCOR, ENARSI, BGP, and enterprise switching interview walkthroughs.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Interview Guide'
     },
     {
       title: 'Top Cisco SD-WAN Interview Questions',
       description: 'Controller plane (vManage, vSmart, vBond), OMP routing, and policy preparation.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'SD-WAN Guide'
     },
     {
       title: 'Top CCNA Resume Templates & Free Resources',
       description: 'Downloadable resume templates and exam practice question sets from I-Medita.',
-      href: 'https://www.imedita.com/free-resources/',
+      href: '/free-courses/',
       tag: 'Free Resources'
     }
   ]

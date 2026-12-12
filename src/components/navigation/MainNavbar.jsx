@@ -306,7 +306,7 @@ export const MainNavbar = ({ onOpenDemo }) => {
             }}
           >
             <Link 
-              to="/contact" 
+              to="/contact/" 
               className="main-nav-link"
             >
               <span>Contact</span>

@@ -100,19 +100,19 @@ export const cyberSecurityCategory: CourseCategoryData = {
     {
       title: 'Top Palo Alto Firewall Interview Questions',
       description: 'Technical scenarios on App-ID, User-ID, NAT, VPNs, and PAN-OS HA troubleshooting.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Firewall Guide'
     },
     {
       title: 'Top CCNA & CCNP Security Interview Questions',
       description: 'Curated interview prep for perimeter security and core network defense roles.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Interview Guide'
     },
     {
       title: 'Free Resume Templates & Exam Prep',
       description: 'Official downloadable resume guides and practice resources from I-Medita.',
-      href: 'https://www.imedita.com/free-resources/',
+      href: '/free-courses/',
       tag: 'Free Resources'
     }
   ]

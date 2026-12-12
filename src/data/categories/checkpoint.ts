@@ -50,13 +50,13 @@ export const checkpointCategory: CourseCategoryData = {
     {
       title: 'Top Palo Alto & Firewall Interview Questions',
       description: 'Firewall architecture, NAT, and site-to-site IPsec VPN interview questions.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Firewall Guide'
     },
     {
       title: 'Free Resume Templates & Exam Prep',
       description: 'Downloadable network security resume templates and practice questions.',
-      href: 'https://www.imedita.com/free-resources/',
+      href: '/free-courses/',
       tag: 'Free Resources'
     }
   ]

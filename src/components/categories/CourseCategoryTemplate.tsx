@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CourseCategoryData } from '../../types/category';
 import { getCourseBySlug } from '../../data/courses';
+import { safeJsonLd, upsertCanonical } from '../../utils/seoHelpers';
 import { CategoryHero } from './CategoryHero';
 import { CategoryIntro } from './CategoryIntro';
 import { CategoryBenefitsBand } from './CategoryBenefitsBand';
@@ -40,20 +41,10 @@ export const CourseCategoryTemplate: React.FC<CourseCategoryTemplateProps> = ({
     upsertMeta('property', 'og:description', category.metaDescription);
     upsertMeta('property', 'og:type', 'website');
 
-    const canonicalUrl = category.canonicalUrl;
+    const canonicalUrl = upsertCanonical(category.canonicalUrl);
 
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:image', category.heroImage);
-
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    const hadCanonical = Boolean(canonicalLink);
-    const prevCanonicalHref = canonicalLink?.getAttribute('href') || '';
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', canonicalUrl);
 
     const origin =
       typeof window !== 'undefined' ? window.location.origin : 'https://www.imedita.com';
@@ -117,7 +108,7 @@ export const CourseCategoryTemplate: React.FC<CourseCategoryTemplateProps> = ({
       scriptTag.type = 'application/ld+json';
       document.head.appendChild(scriptTag);
     }
-    scriptTag.textContent = JSON.stringify(schemaData);
+    scriptTag.textContent = safeJsonLd(schemaData);
 
     if (window.location.hash === '#category-catalog') {
       requestAnimationFrame(() => {
@@ -129,9 +120,6 @@ export const CourseCategoryTemplate: React.FC<CourseCategoryTemplateProps> = ({
 
     return () => {
       document.title = prevTitle;
-      if (hadCanonical && canonicalLink && prevCanonicalHref) {
-        canonicalLink.setAttribute('href', prevCanonicalHref);
-      }
       scriptTag?.remove();
     };
   }, [category]);

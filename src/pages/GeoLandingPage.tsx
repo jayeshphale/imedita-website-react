@@ -1,7 +1,8 @@
 import React from 'react';
-import { Navigate, useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
 import { GeoLandingTemplate } from '../components/landing-pages/GeoLandingTemplate';
 import { getGeoLandingByKey } from '../data/landing-pages';
+import { NotFoundPage } from './NotFoundPage';
 
 interface GeoLandingPageProps {
   landingKey: string;
@@ -16,7 +17,7 @@ export const GeoLandingPage: React.FC<GeoLandingPageProps> = ({ landingKey }) =>
 
   const data = getGeoLandingByKey(landingKey);
   if (!data) {
-    return <Navigate to="/" replace />;
+    return <NotFoundPage entityLabel="Landing Page" />;
   }
 
   return <GeoLandingTemplate key={data.key} data={data} onOpenDemo={onOpenDemo} />;

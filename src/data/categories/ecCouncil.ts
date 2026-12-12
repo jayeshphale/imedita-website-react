@@ -51,13 +51,13 @@ export const ecCouncilCategory: CourseCategoryData = {
     {
       title: 'Top Networking & Security Interview Questions',
       description: 'Interview question sets across ethical hacking, network security, and firewalls.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Blog Guides'
     },
     {
       title: 'Free Resume Templates & Study Guides',
       description: 'Downloadable cybersecurity resume formats and exam practice sets.',
-      href: 'https://www.imedita.com/free-resources/',
+      href: '/free-courses/',
       tag: 'Free Resources'
     }
   ]

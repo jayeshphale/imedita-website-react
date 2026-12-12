@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Briefcase, Building2, TrendingUp, Users, ArrowRight } from 'lucide-react';
 import { clientLogos } from '../../data/clientLogos';
 import styles from './PlacementPartners.module.css';
@@ -193,15 +194,13 @@ export function PlacementPartners() {
               pre-evaluated technical talent.
             </p>
           </div>
-          <a
-            href="https://www.imedita.com/hire-from-us/"
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/hire-from-us/"
             className={styles.hireBtn}
           >
             <span>Post a Requirement</span>
             <ArrowRight size={14} />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowLeft, Ticket } from 'lucide-react';
 import { VoucherPageData } from '../types/voucher';
@@ -8,6 +8,7 @@ import {
   VOUCHER_MANIFEST
 } from '../data/vouchers/manifest';
 import { VoucherPostTemplate } from '../components/voucher-system/VoucherPostTemplate';
+import { SsrPreloadContext } from '../context/SsrPreloadContext';
 import { upsertMeta } from '../utils/seoHelpers';
 import styles from '../components/voucher-system/VoucherPage.module.css';
 
@@ -18,6 +19,7 @@ interface VoucherPageProps {
 export function VoucherPage({ explicitPath }: VoucherPageProps) {
   const location = useLocation();
   const params = useParams<{ voucherSlug?: string }>();
+  const ssrPreload = useContext(SsrPreloadContext);
 
   const normalizedLookupPath = explicitPath
     ? explicitPath
@@ -56,15 +58,20 @@ export function VoucherPage({ explicitPath }: VoucherPageProps) {
     };
   }, [manifestEntry]);
 
-  const voucherData =
-    manifestEntry && loadedState?.slug === manifestEntry.slug && !loadedState.error
-      ? loadedState.data
+  const preloadedVoucher =
+    manifestEntry && ssrPreload?.voucherData?.slug === manifestEntry.slug
+      ? ssrPreload.voucherData
       : null;
+
+  const voucherData =
+    (manifestEntry && loadedState?.slug === manifestEntry.slug && !loadedState.error
+      ? loadedState.data
+      : null) || preloadedVoucher;
   const loadError = Boolean(
     manifestEntry && loadedState?.slug === manifestEntry.slug && loadedState.error
   );
   const loading = Boolean(
-    manifestEntry && loadedState?.slug !== manifestEntry.slug
+    manifestEntry && !voucherData && loadedState?.slug !== manifestEntry.slug
   );
 
   if (!manifestEntry || loadError) {
@@ -89,7 +96,7 @@ export function VoucherPage({ explicitPath }: VoucherPageProps) {
             We couldn&apos;t find that certification voucher page
           </h1>
           <p style={{ color: '#475569', margin: '0 0 1.5rem', lineHeight: 1.6 }}>
-            Browse all {VOUCHER_MANIFEST.length - 1} Cisco, CompTIA, EC-Council, and AWS exam voucher options on our voucher hub.
+            Browse all {VOUCHER_MANIFEST.length - 1} Cisco, CompTIA, EC-Council, AWS, and Fortinet exam voucher options on our voucher hub.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem' }}>
             <Link to="/vouchers/" className={styles.btnPrimary}>

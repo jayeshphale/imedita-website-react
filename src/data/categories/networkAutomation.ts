@@ -42,13 +42,13 @@ export const networkAutomationCategory: CourseCategoryData = {
     {
       title: 'Top CCNA & Cisco SD-WAN Interview Questions',
       description: 'Core networking, REST APIs, and programmable infrastructure interview preparation.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Interview Guide'
     },
     {
       title: 'Free Resume Templates & Exam Prep',
       description: 'Network engineer and automation resume templates and practice resources.',
-      href: 'https://www.imedita.com/free-resources/',
+      href: '/free-courses/',
       tag: 'Free Resources'
     }
   ]

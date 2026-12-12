@@ -1,7 +1,8 @@
 import React from 'react';
-import { Navigate, useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router-dom';
 import { CourseDetailTemplate } from '../../components/courses/CourseDetailTemplate';
 import { getCourseBySlug, getRelatedCoursesFor } from '../../data/courses';
+import { NotFoundPage } from '../NotFoundPage';
 
 interface CoursePageProps {
   explicitSlug?: string;
@@ -19,7 +20,7 @@ export const CoursePage: React.FC<CoursePageProps> = ({ explicitSlug }) => {
   const course = getCourseBySlug(resolvedSlug);
 
   if (!course) {
-    return <Navigate to="/" replace />;
+    return <NotFoundPage entityLabel="Course" />;
   }
 
   const relatedCourses = getRelatedCoursesFor(course);

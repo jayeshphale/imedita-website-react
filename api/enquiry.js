@@ -196,7 +196,8 @@ export default async function handler(req, res) {
         {
           method: 'POST',
           headers: hsHeaders,
-          body: JSON.stringify(hsPayload)
+          body: JSON.stringify(hsPayload),
+          signal: AbortSignal.timeout(10_000)
         }
       );
 
@@ -226,6 +227,7 @@ export default async function handler(req, res) {
     const whRes = await fetch(webhookUrl, {
       method: 'POST',
       headers: webhookHeaders,
+      signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
         submittedAt: new Date().toISOString(),
         formType,

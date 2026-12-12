@@ -57,7 +57,7 @@ import {
   buildDomainCareerSteps,
   buildDomainComparisonConfig
 } from '../../utils/domainContentHelpers';
-import { buildBreadcrumbListSchema, safeJsonLd } from '../../utils/seoHelpers';
+import { buildBreadcrumbListSchema, safeJsonLd, upsertCanonical } from '../../utils/seoHelpers';
 import styles from '../../pages/CCNACoursePage.module.css';
 import relStyles from './RelatedPrograms.module.css';
 
@@ -383,14 +383,7 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
     upsertMeta('property', 'og:type', 'article');
     upsertMeta('property', 'og:url', course.canonicalUrl);
     upsertMeta('property', 'og:image', course.heroImage);
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', course.canonicalUrl);
+    upsertCanonical(course.canonicalUrl);
   }, [course]);
 
   // Lenis wheel isolation inside active slice body

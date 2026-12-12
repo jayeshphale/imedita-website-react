@@ -1,24 +1,25 @@
 export const footerCompanyLinks = [
   { label: 'About us', href: '/about-us/' },
-  { label: 'Privacy Policy', href: 'https://www.imedita.com/privacy-policy/' },
-  { label: 'Terms of Use', href: 'https://www.imedita.com/terms-and-policies/' },
-  { label: 'Online Payment Gateway', href: 'https://www.imedita.com/payment-modes/' },
-  { label: 'Refund Policy', href: 'https://www.imedita.com/refund-policy/' },
-  { label: 'Support - Submit a Ticket', href: 'https://www.imedita.com/submit-support-ticket/' },
+  { label: 'Privacy Policy', href: '/privacy-policy/' },
+  { label: 'Terms of Use', href: '/terms-and-policies/' },
+  { label: 'Online Payment Gateway', href: '/myfees/' },
+  { label: 'Refund Policy', href: '/refund-policy/' },
+  { label: 'Support - Submit a Ticket', href: '/submit-support-ticket/' },
+  { label: 'HTML Sitemap', href: '/sitemap/' },
   { label: 'Contact Us', href: '/contact/' }
 ];
 
 export const footerResourceHubLinks = [
-  { label: 'Free Interview Guides', href: 'https://www.imedita.com/interview-guides/' },
-  { label: 'Free Resume Templates', href: 'https://www.imedita.com/resume-samples/' },
+  { label: 'Free Interview Guides', href: '/interview-guides/' },
+  { label: 'Free Resume Templates', href: '/resume-samples/' },
   { label: 'Exam Discount Vouchers', href: '/vouchers/' },
-  { label: 'Free Courses', href: 'https://www.imedita.com/free-courses/' }
+  { label: 'Free Courses', href: '/free-courses/' }
 ];
 
 export const footerEnterpriseLinks = [
-  { label: 'Corporate Training', href: 'https://www.imedita.com/corporate-training/' },
-  { label: 'Hire from us', href: 'https://www.imedita.com/hire-from-us/' },
-  { label: 'Industrial Visit For Colleges', href: 'https://www.imedita.com/industrial-visit/' },
+  { label: 'Corporate Training', href: '/corporate-training/' },
+  { label: 'Hire from us', href: '/hire-from-us/' },
+  { label: 'Industrial Visit For Colleges', href: '/industrial-visit/' },
   { label: 'Success Stories', href: '/success-stories/' },
   { label: 'Elite Faculty', href: '/trainers/' }
 ];

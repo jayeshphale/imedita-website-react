@@ -292,7 +292,7 @@ export function VoucherPostTemplate({ voucher }: VoucherPostTemplateProps) {
 
             {voucher.kind === 'vouchers-hub' && (
               <div className={styles.catalogFilterTabs} role="tablist" aria-label="Filter vouchers by vendor">
-                {['All', 'Cisco', 'CompTIA', 'EC-Council', 'AWS'].map((tab) => (
+                {['All', 'Cisco', 'CompTIA', 'EC-Council', 'AWS', 'Fortinet'].map((tab) => (
                   <button
                     key={tab}
                     type="button"

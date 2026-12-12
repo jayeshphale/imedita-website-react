@@ -288,7 +288,8 @@
 }
 
 .rosterTile:focus-visible {
-  box-shadow: 0 0 0 2px #38bdf8;
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }
 
 /* Highlighted Trainer Tile (Hover, Focus, or Selected) */

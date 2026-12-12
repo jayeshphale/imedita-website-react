@@ -19,9 +19,6 @@ const CourseCategoryPage = lazy(() =>
 const CCNACoursePage = lazy(() =>
   import('./pages/CCNACoursePage').then((m) => ({ default: m.CCNACoursePage || m.default }))
 );
-const CCNAAutomationCoursePage = lazy(() =>
-  import('./pages/CCNAAutomationCoursePage').then((m) => ({ default: m.CCNAAutomationCoursePage || m.default }))
-);
 const AWSCertificationCostBlog = lazy(() =>
   import('./pages/AWSCertificationCostBlog').then((m) => ({ default: m.AWSCertificationCostBlog || m.default }))
 );
@@ -51,6 +48,17 @@ const TrainerProfilePage = lazy(() =>
 const GeoLandingPage = lazy(() =>
   import('./pages/GeoLandingPage').then((m) => ({ default: m.GeoLandingPage || m.default }))
 );
+const CoursesCatalogPage = lazy(() =>
+  import('./pages/CoursesCatalogPage').then((m) => ({
+    default: m.CoursesCatalogPage || m.default
+  }))
+);
+const InfoPage = lazy(() =>
+  import('./pages/InfoPage').then((m) => ({ default: m.InfoPage || m.default }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage || m.default }))
+);
 
 const PageFallback = () => (
   <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -67,12 +75,28 @@ const PageFallback = () => (
   </div>
 );
 
-export default function App() {
+export function AppRoutes() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<HomePage />} />
+
+          <Route
+            path="courses"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <CoursesCatalogPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="courses/"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <CoursesCatalogPage />
+              </Suspense>
+            }
+          />
           
           <Route
             path="courses/:courseSlug"
@@ -421,9 +445,65 @@ export default function App() {
           <Route path="ccie-bootcamp" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccieBootcamp" /></Suspense>} />
           <Route path="ccie-bootcamp/" element={<Suspense fallback={<PageFallback />}><GeoLandingPage landingKey="ccieBootcamp" /></Suspense>} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {/* Production Parity Info, B2B, Legal, International, Utility & Resource Routes */}
+          <Route path="events" element={<Navigate to="/courses/" replace />} />
+          <Route path="events/" element={<Navigate to="/courses/" replace />} />
+          <Route path="our-trainers" element={<Navigate to="/trainers/" replace />} />
+          <Route path="our-trainers/" element={<Navigate to="/trainers/" replace />} />
+          <Route path="corporate-training" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="corporate-training" /></Suspense>} />
+          <Route path="corporate-training/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="corporate-training" /></Suspense>} />
+          <Route path="hire-from-us" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="hire-from-us" /></Suspense>} />
+          <Route path="hire-from-us/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="hire-from-us" /></Suspense>} />
+          <Route path="industrial-visit" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="industrial-visit" /></Suspense>} />
+          <Route path="industrial-visit/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="industrial-visit" /></Suspense>} />
+          <Route path="privacy-policy" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="privacy-policy" /></Suspense>} />
+          <Route path="privacy-policy/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="privacy-policy" /></Suspense>} />
+          <Route path="refund-policy" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="refund-policy" /></Suspense>} />
+          <Route path="refund-policy/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="refund-policy" /></Suspense>} />
+          <Route path="terms-and-policies" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="terms-and-policies" /></Suspense>} />
+          <Route path="terms-and-policies/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="terms-and-policies" /></Suspense>} />
+          <Route path="payment-modes" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="payment-modes" /></Suspense>} />
+          <Route path="payment-modes/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="payment-modes" /></Suspense>} />
+          <Route path="myfees" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="myfees" /></Suspense>} />
+          <Route path="myfees/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="myfees" /></Suspense>} />
+          <Route path="submit-support-ticket" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="submit-support-ticket" /></Suspense>} />
+          <Route path="submit-support-ticket/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="submit-support-ticket" /></Suspense>} />
+          <Route path="visa-help-desk" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="visa-help-desk" /></Suspense>} />
+          <Route path="visa-help-desk/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="visa-help-desk" /></Suspense>} />
+          <Route path="accommodation-and-stay" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="accommodation-and-stay" /></Suspense>} />
+          <Route path="accommodation-and-stay/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="accommodation-and-stay" /></Suspense>} />
+          <Route path="frequently-asked-questions" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="frequently-asked-questions" /></Suspense>} />
+          <Route path="frequently-asked-questions/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="frequently-asked-questions" /></Suspense>} />
+          <Route path="register-for-demo" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="register-for-demo" /></Suspense>} />
+          <Route path="register-for-demo/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="register-for-demo" /></Suspense>} />
+          <Route path="interview-guides" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="interview-guides" /></Suspense>} />
+          <Route path="interview-guides/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="interview-guides" /></Suspense>} />
+          <Route path="resume-samples" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="resume-samples" /></Suspense>} />
+          <Route path="resume-samples/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="resume-samples" /></Suspense>} />
+          <Route path="free-courses" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="free-courses" /></Suspense>} />
+          <Route path="free-courses/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="free-courses" /></Suspense>} />
+          <Route path="gallery" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="gallery" /></Suspense>} />
+          <Route path="gallery/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="gallery" /></Suspense>} />
+          <Route path="sitemap" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="sitemap" /></Suspense>} />
+          <Route path="sitemap/" element={<Suspense fallback={<PageFallback />}><InfoPage pageSlug="sitemap" /></Suspense>} />
+
+          <Route
+            path="*"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <NotFoundPage />
+              </Suspense>
+            }
+          />
         </Route>
       </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

@@ -48,7 +48,7 @@ const CATEGORY_ROUTE_MAP = {
   'job-guarantee': '/course-category/job-guarantee-courses/',
   cisco: '/course-category/cisco-certifications/',
   'palo-alto': '/course-category/palo-alto-certifications/',
-  fortinet: '/course-category/cyber-security/',
+  fortinet: '/course-category/fortinet-certifications/',
   checkpoint: '/course-category/checkpoint-certifications/',
   'ec-council': '/course-category/ec-council-certifications/',
   'f5-networks': '/course-category/f5-networks-certifications/',

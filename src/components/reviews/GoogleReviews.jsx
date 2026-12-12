@@ -102,18 +102,26 @@ const reviewsCol3 = [
   }
 ];
 
+function getInitials(name = '') {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return 'IM';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
 function ReviewCardItem({ rev }) {
   return (
     <div className={styles.reviewCard}>
       {/* Card Header: Author Info + Google Brand Icon */}
       <div className={styles.cardHeader}>
         <div className={styles.authorBox}>
-          <img 
-            src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(rev.name)}&backgroundColor=${rev.avatarBg}&textColor=ffffff`} 
-            alt={rev.name} 
-            className={styles.avatar} 
-            loading="lazy"
-          />
+          <span
+            className={styles.avatar}
+            style={{ backgroundColor: `#${rev.avatarBg || '0066ff'}` }}
+            aria-hidden="true"
+          >
+            {getInitials(rev.name)}
+          </span>
           <div className={styles.authorDetails}>
             <span className={styles.authorName}>{rev.name}</span>
             <span className={styles.placedTag}>{rev.placedAt}</span>

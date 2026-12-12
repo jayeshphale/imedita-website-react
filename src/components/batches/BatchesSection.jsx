@@ -199,8 +199,7 @@ export function BatchesSection({ onOpenDemo }) {
                     ) : (
                       <a 
                         href={item.enrollUrl} 
-                        target="_blank" 
-                        rel="noreferrer" 
+                        target="_blank" rel="noopener noreferrer" 
                         className={styles.enrollTableBtn}
                         onClick={(e) => {
                           if (onOpenDemo && item.enrollUrl.startsWith('#')) {
@@ -270,8 +269,7 @@ export function BatchesSection({ onOpenDemo }) {
               ) : (
                 <a 
                   href={item.enrollUrl} 
-                  target="_blank" 
-                  rel="noreferrer" 
+                  target="_blank" rel="noopener noreferrer" 
                   className={styles.mobileEnrollBtn}
                   onClick={(e) => {
                     if (onOpenDemo && item.enrollUrl.startsWith('#')) {

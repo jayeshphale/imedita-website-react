@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Link, Navigate, useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { NotFoundPage } from './NotFoundPage';
 import {
   ArrowLeft,
   ArrowRight,
@@ -72,9 +73,9 @@ export function TrainerProfilePage() {
     }
   }, [isDirectoryView, trainer, trainerId, navigate]);
 
-  // Unknown trainer slug -> send cleanly to faculty directory
+  // Unknown trainer slug -> render clean 404 state rather than soft-404 redirect
   if (!isDirectoryView && !trainer) {
-    return <Navigate to="/trainers" replace />;
+    return <NotFoundPage entityLabel="Trainer Profile" />;
   }
 
   // Directory overview at /trainers

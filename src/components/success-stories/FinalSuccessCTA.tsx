@@ -21,9 +21,9 @@ export function FinalSuccessCTA({ alumniAvatars, onRequestCallback }: FinalSucce
             </span>
             <h2 id="final-success-cta-heading" className={styles.finalCtaTitle}>
               Craft your very own success story with I-Medita&apos;s{' '}
-              <em className={styles.heroSerifEmphasis} style={{ display: 'inline' }}>
+              <span className={styles.heroSerifEmphasis} style={{ display: 'inline' }}>
                 job-aligned courses.
-              </em>
+              </span>
             </h2>
             <p className={styles.finalCtaText}>
               Speak with an I-Medita academic advisor to map your certification track, dedicated

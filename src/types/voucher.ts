@@ -2,7 +2,7 @@ import type { BlogBlock, BlogFaqItem } from './blog';
 
 export type VoucherPageKind = 'exam-voucher' | 'vendor-category' | 'vouchers-hub';
 
-export type VoucherVendor = 'Cisco' | 'CompTIA' | 'EC-Council' | 'AWS' | 'All Vendors';
+export type VoucherVendor = 'Cisco' | 'CompTIA' | 'EC-Council' | 'AWS' | 'Fortinet' | 'All Vendors';
 
 export interface VoucherFactItem {
   label: string;

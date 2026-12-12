@@ -1,7 +1,8 @@
 import React from 'react';
-import { Navigate, useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router-dom';
 import { getAllCategories, getCategoryBySlug } from '../../data/categories';
 import { CourseCategoryTemplate } from '../../components/categories/CourseCategoryTemplate';
+import { NotFoundPage } from '../NotFoundPage';
 
 interface LayoutOutletContext {
   handleOpenDemo?: (courseTitle?: string) => void;
@@ -17,7 +18,7 @@ export const CourseCategoryPage: React.FC = () => {
   const category = getCategoryBySlug(normalizedSlug);
 
   if (!category) {
-    return <Navigate to="/" replace />;
+    return <NotFoundPage entityLabel="Category" />;
   }
 
   const allCategories = getAllCategories();

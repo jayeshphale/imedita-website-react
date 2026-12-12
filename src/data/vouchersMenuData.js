@@ -110,5 +110,26 @@ export const voucherCategories = [
         link: '/voucher/aws/'
       }
     ]
+  },
+  {
+    id: 'fortinet-vouchers',
+    name: 'Fortinet Vouchers',
+    desc: 'Official Fortinet NSE 1–NSE 8 discount vouchers',
+    icon: 'ShieldCheck',
+    link: '/voucher/buy-official-fortinet-exam-vouchers-at-discounted-prices/',
+    promo: {
+      eyebrow: 'Fortinet NSE Vouchers',
+      title: 'Fortinet NSE Exam Vouchers',
+      desc: 'Institutional discounts on official Fortinet NSE 1 through NSE 8 Pearson VUE exam registration vouchers.',
+      ctaText: 'View Fortinet Vouchers'
+    },
+    vouchers: [
+      {
+        name: 'Fortinet NSE 1–8 Exam Vouchers',
+        desc: 'Official Pearson VUE Fortinet NSE Discount Voucher',
+        icon: 'ShieldCheck',
+        link: '/voucher/buy-official-fortinet-exam-vouchers-at-discounted-prices/'
+      }
+    ]
   }
 ];

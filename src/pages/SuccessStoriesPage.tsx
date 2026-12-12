@@ -17,6 +17,7 @@ import { ReviewsRecognition } from '../components/success-stories/ReviewsRecogni
 import { GoogleReviews } from '../components/reviews/GoogleReviews';
 import { FinalSuccessCTA } from '../components/success-stories/FinalSuccessCTA';
 import { VideoModal, type ActiveVideoModalData } from '../components/success-stories/VideoModal';
+import { buildBreadcrumbListSchema, safeJsonLd, upsertCanonical, upsertMeta } from '../utils/seoHelpers';
 import styles from '../components/success-stories/SuccessStories.module.css';
 
 interface LayoutOutletContext {
@@ -29,17 +30,8 @@ export function SuccessStoriesPage() {
   const [activeVideo, setActiveVideo] = useState<ActiveVideoModalData | null>(null);
 
   useEffect(() => {
-    document.title = 'Success Stories | I-Medita Alumni Placements, Reviews & Career Journeys';
-
-    const setMetaTag = (attrName: 'name' | 'property', key: string, content: string) => {
-      let tag = document.querySelector(`meta[${attrName}="${key}"]`) as HTMLMetaElement | null;
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute(attrName, key);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('content', content);
-    };
+    const title = 'Success Stories | I-Medita Alumni Placements, Reviews & Career Journeys';
+    document.title = title;
 
     const uniqueVideoTotal = new Set([
       ...VIDEO_TESTIMONIALS.map((v) => v.youtubeId),
@@ -49,19 +41,41 @@ export function SuccessStoriesPage() {
     const pageDescription =
       `Explore 685+ verified I-Medita alumni success stories, ${uniqueVideoTotal}+ YouTube video journeys, CCIE & multi-vendor certification milestones, and 4.8 rating across 2,000+ Google reviews.`;
 
-    setMetaTag('name', 'description', pageDescription);
-    setMetaTag('property', 'og:title', 'Success Stories | I-Medita');
-    setMetaTag('property', 'og:description', pageDescription);
+    upsertMeta('name', 'description', pageDescription);
+    upsertMeta('property', 'og:title', 'Success Stories | I-Medita');
+    upsertMeta('property', 'og:description', pageDescription);
+    const canonicalUrl = upsertCanonical('https://www.imedita.com/success-stories/');
+    upsertMeta('property', 'og:url', canonicalUrl);
 
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
+    const schemaId = 'success-stories-jsonld';
+    let scriptEl = document.getElementById(schemaId) as HTMLScriptElement | null;
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = schemaId;
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
     }
-    canonical.setAttribute('href', 'https://www.imedita.com/success-stories/');
+    scriptEl.textContent = safeJsonLd({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          name: title,
+          description: pageDescription,
+          url: canonicalUrl,
+          isPartOf: { '@id': 'https://www.imedita.com/#website' }
+        },
+        buildBreadcrumbListSchema([
+          { name: 'Home', url: 'https://www.imedita.com/' },
+          { name: 'Success Stories', url: canonicalUrl }
+        ])
+      ]
+    });
 
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    return () => {
+      scriptEl?.remove();
+    };
   }, []);
 
   const totalUniqueVideos = new Set([

@@ -173,7 +173,8 @@ export function ContactCampusShowcase() {
                   src={mapsEmbedUrl}
                   className={styles.mapIframe}
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
+                  sandbox="allow-scripts allow-same-origin allow-popups"
+                  referrerPolicy="strict-origin-when-downgrade"
                   allowFullScreen
                 />
               ) : (

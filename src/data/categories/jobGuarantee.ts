@@ -48,13 +48,13 @@ export const jobGuaranteeCategory: CourseCategoryData = {
     {
       title: 'Top CCNA Resume Templates & Career Guides',
       description: 'Resume formatting templates and entry-to-engineer interview guidance.',
-      href: 'https://www.imedita.com/free-resources/',
+      href: '/free-courses/',
       tag: 'Free Resources'
     },
     {
       title: 'Top CCNA & CCNP Interview Questions',
       description: 'Technical question sets covering routing, switching, and security screening rounds.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Interview Prep'
     }
   ]

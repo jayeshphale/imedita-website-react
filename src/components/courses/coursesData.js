@@ -135,7 +135,7 @@ export const originalCoursesData = [
       "Site-to-Site & RA VPN Design"
     ],
     duration: "35 Hours",
-    href: "https://www.imedita.com/courses/cisco-asa-firewall-training/"
+    href: "/courses/ccnp-security-training/"
   },
   {
     id: "cisco-ftd-training",
@@ -151,7 +151,7 @@ export const originalCoursesData = [
       "Next-Gen Intrusion Prevention"
     ],
     duration: "40 Hours",
-    href: "https://www.imedita.com/courses/cisco-firepower-training/"
+    href: "/courses/ccnp-security-training/"
   },
   {
     id: "ceh-training",

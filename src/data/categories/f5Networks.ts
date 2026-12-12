@@ -35,13 +35,13 @@ export const f5NetworksCategory: CourseCategoryData = {
     {
       title: 'Top CCNP Interview Questions and Answers',
       description: 'Core switching, routing, and enterprise infrastructure interview prep.',
-      href: 'https://www.imedita.com/blog/',
+      href: '/blog/',
       tag: 'Interview Guide'
     },
     {
       title: 'Free Resume Templates & Exam Resources',
       description: 'Infrastructure engineering resume templates and practice resources.',
-      href: 'https://www.imedita.com/free-resources/',
+      href: '/free-courses/',
       tag: 'Free Resources'
     }
   ]

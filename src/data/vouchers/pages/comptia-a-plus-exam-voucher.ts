@@ -13,7 +13,7 @@ const voucherPageData: VoucherPageData = {
   "vendor": "CompTIA",
   "vendorSlug": "comptia",
   "vendorCategoryUrl": "/voucher/comptia/",
-  "title": "CompTIA A+ Exam Voucher Discount 2025",
+  "title": "CompTIA A+ Exam Voucher Discount 2026",
   "metaDescription": "Buy CompTIA A+ exam voucher at discounted price. 12-month validity, instant delivery, Pearson VUE redeemable, 24/7 support.",
   "h1": "CompTIA A+ Exam Voucher – CompTIA A+ Voucher Discount",
   "shortTitle": "CompTIA A+ Exam Voucher",

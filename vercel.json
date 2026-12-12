@@ -1,6 +1,33 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": true,
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "has": [
@@ -75,6 +102,26 @@
       "permanent": true
     },
     {
+      "source": "/events/",
+      "destination": "/courses/",
+      "permanent": true
+    },
+    {
+      "source": "/events",
+      "destination": "/courses/",
+      "permanent": true
+    },
+    {
+      "source": "/our-trainers/",
+      "destination": "/trainers/",
+      "permanent": true
+    },
+    {
+      "source": "/our-trainers",
+      "destination": "/trainers/",
+      "permanent": true
+    },
+    {
       "source": "/trainers/saurabh-yadav-triple-ccie-46962/:path*",
       "destination": "/trainers/saurabh-yadav/",
       "permanent": true
@@ -128,12 +175,86 @@
       "source": "/trainers/shweta-goswami-soft-skills-and-behavioral/:path*",
       "destination": "/trainers/shweta-goswami/",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
     {
-      "source": "/((?!api/|robots\\.txt$|sitemap\\.xml$|assets/|.*\\.[a-zA-Z0-9]+$).*)",
-      "destination": "/index.html"
+      "source": "/courses/cisco-ccnp-security-training/",
+      "destination": "/courses/ccnp-security-training/",
+      "permanent": true
+    },
+    {
+      "source": "/courses/ccna-course/",
+      "destination": "/courses/ccna-training/",
+      "permanent": true
+    },
+    {
+      "source": "/courses/ccna/",
+      "destination": "/courses/ccna-training/",
+      "permanent": true
+    },
+    {
+      "source": "/ccna-training/",
+      "destination": "/courses/ccna-training/",
+      "permanent": true
+    },
+    {
+      "source": "/courses/cisco-ccna-automation-training/",
+      "destination": "/courses/ccna-automation-training/",
+      "permanent": true
+    },
+    {
+      "source": "/courses/ccna-automation/",
+      "destination": "/courses/ccna-automation-training/",
+      "permanent": true
+    },
+    {
+      "source": "/ccna-automation-training/",
+      "destination": "/courses/ccna-automation-training/",
+      "permanent": true
+    },
+    {
+      "source": "/aws-certification-cost/",
+      "destination": "/blog/aws-certification-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/success-story/",
+      "destination": "/success-stories/",
+      "permanent": true
+    },
+    {
+      "source": "/vouchers/cisco/",
+      "destination": "/voucher/cisco/",
+      "permanent": true
+    },
+    {
+      "source": "/vouchers/aws/",
+      "destination": "/voucher/aws/",
+      "permanent": true
+    },
+    {
+      "source": "/vouchers/comptia/",
+      "destination": "/voucher/comptia/",
+      "permanent": true
+    },
+    {
+      "source": "/voucher/ec-council/",
+      "destination": "/vouchers/ec-council/",
+      "permanent": true
+    },
+    {
+      "source": "/voucher/fortinet/",
+      "destination": "/voucher/buy-official-fortinet-exam-vouchers-at-discounted-prices/",
+      "permanent": true
     }
   ]
 }

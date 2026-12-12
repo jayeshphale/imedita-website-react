@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   build: {
@@ -20,6 +19,21 @@ export default defineConfig({
           }
           if (id.includes('node_modules/lucide-react/')) {
             return 'vendor-icons';
+          }
+          if (id.includes('node_modules/lenis/')) {
+            return 'vendor-lenis';
+          }
+          if (id.includes('/src/data/blogs/manifest') || id.includes('\\src\\data\\blogs\\manifest')) {
+            return 'data-blog-manifest';
+          }
+          if (id.includes('/src/data/landingPages/') || id.includes('\\src\\data\\landingPages\\')) {
+            return 'data-geo-landings';
+          }
+          if (id.includes('/src/data/courses/') || id.includes('\\src\\data\\courses\\')) {
+            return 'data-courses';
+          }
+          if (id.includes('/src/data/infoPagesData') || id.includes('\\src\\data\\infoPagesData')) {
+            return 'data-info-pages';
           }
         }
       }

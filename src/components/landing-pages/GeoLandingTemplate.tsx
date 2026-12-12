@@ -40,7 +40,7 @@ import {
 import { GeoBenefitItem, GeoLandingPageData } from '../../types/geoLanding';
 import { getCourseBySlug, getRelatedCoursesFor } from '../../data/courses';
 import { Course } from '../../types/course';
-import { safeJsonLd, trackLandingEvent } from '../../utils/seoHelpers';
+import { safeJsonLd, trackLandingEvent, upsertCanonical } from '../../utils/seoHelpers';
 import {
   getGeoCareerSteps,
   getGeoComparisonConfig,
@@ -159,14 +159,7 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', data.ogTitle);
     upsertMeta('name', 'twitter:description', data.ogDescription);
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', data.canonicalUrl);
+    upsertCanonical(data.canonicalUrl);
 
     trackLandingEvent('landing_page_view', {
       pageKey: data.key,

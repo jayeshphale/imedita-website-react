@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 import { BlogArticleData } from '../types/blog';
 import { BLOG_MANIFEST, getBlogManifestBySlug, loadBlogArticle } from '../data/blogs/manifest';
 import { BlogPostTemplate } from '../components/blog-system/BlogPostTemplate';
+import { SsrPreloadContext } from '../context/SsrPreloadContext';
 import { upsertMeta } from '../utils/seoHelpers';
 import styles from '../components/blog-system/BlogPost.module.css';
 
@@ -11,6 +12,7 @@ export function BlogPostPage() {
   const { blogSlug = '' } = useParams<{ blogSlug: string }>();
   const cleanSlug = blogSlug.replace(/^\/+|\/+$/g, '').toLowerCase();
   const manifestEntry = getBlogManifestBySlug(cleanSlug);
+  const ssrPreload = useContext(SsrPreloadContext);
 
   const [loadedState, setLoadedState] = useState<{
     slug: string;
@@ -41,15 +43,20 @@ export function BlogPostPage() {
     };
   }, [manifestEntry]);
 
-  const article =
-    manifestEntry && loadedState?.slug === manifestEntry.slug && !loadedState.error
-      ? loadedState.data
+  const preloadedArticle =
+    manifestEntry && ssrPreload?.blogArticle?.slug === manifestEntry.slug
+      ? ssrPreload.blogArticle
       : null;
+
+  const article =
+    (manifestEntry && loadedState?.slug === manifestEntry.slug && !loadedState.error
+      ? loadedState.data
+      : null) || preloadedArticle;
   const loadError = Boolean(
     manifestEntry && loadedState?.slug === manifestEntry.slug && loadedState.error
   );
   const loading = Boolean(
-    manifestEntry && loadedState?.slug !== manifestEntry.slug
+    manifestEntry && !article && loadedState?.slug !== manifestEntry.slug
   );
 
   const relatedPosts = useMemo(() => {

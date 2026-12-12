@@ -8,6 +8,7 @@ import { f5NetworksCategory } from './f5Networks';
 import { paloAltoCategory } from './paloAlto';
 import { networkAutomationCategory } from './networkAutomation';
 import { awsCategory } from './aws';
+import { fortinetCategory } from './fortinet';
 
 const ALL_CATEGORIES: CourseCategoryData[] = [
   ciscoCategory,
@@ -17,6 +18,7 @@ const ALL_CATEGORIES: CourseCategoryData[] = [
   ecCouncilCategory,
   f5NetworksCategory,
   paloAltoCategory,
+  fortinetCategory,
   networkAutomationCategory,
   awsCategory
 ];

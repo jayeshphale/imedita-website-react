@@ -52,7 +52,7 @@ export function SuccessStoriesHero({
 
             <h1 id="success-hero-heading" className={styles.heroTitle}>
               Real Engineers.
-              <em className={styles.heroSerifEmphasis}>Unstoppable Careers.</em>
+              <span className={styles.heroSerifEmphasis}>Unstoppable Careers.</span>
             </h1>
 
             <p className={styles.heroLead}>

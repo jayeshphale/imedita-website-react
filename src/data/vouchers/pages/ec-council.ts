@@ -1726,7 +1726,7 @@ const voucherPageData: VoucherPageData = {
       "slug": "ceh-exam-voucher-discount",
       "url": "/voucher/ceh-exam-voucher-discount/",
       "vendor": "EC-Council",
-      "title": "CEH Exam Voucher 2025 - Certified Ethical Hacker Exam Voucher",
+      "title": "CEH Exam Voucher 2026 - Certified Ethical Hacker Exam Voucher",
       "shortTitle": "CEH Exam Voucher",
       "examCode": "312-50",
       "discountBadge": "05-20% OFF",
@@ -1838,7 +1838,7 @@ const voucherPageData: VoucherPageData = {
       "shortTitle": "ECSS Exam Voucher",
       "examCode": "ECSS",
       "discountBadge": "05-20% OFF",
-      "tagline": "ECSS Exam Voucher Discount 2025: Get your ECSS exam voucher now! Affordable pricing for both Knowledge and Practical exams. Training bundles available—start your cybersecurity journey today!",
+      "tagline": "ECSS Exam Voucher Discount 2026: Get your ECSS exam voucher now! Affordable pricing for both Knowledge and Practical exams. Training bundles available—start your cybersecurity journey today!",
       "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/04/09063448/image-removebg-preview-7.png"
     },
     {
