@@ -16,91 +16,91 @@ const batchSchedule = [
     category: "enterprise",
     course: "Cisco CCNA (200-301)",
     track: "Foundations",
-    date: "14 Nov 2026",
+    date: "Upcoming Weekly Cohort",
     schedule: "Weekend (Sat - Sun)",
     timing: "10:00 AM - 01:00 PM IST",
     mode: "Live Online + Classroom Labs",
     status: "Filling Fast",
     statusType: "filling",
-    enrollUrl: "/courses/ccna-training"
+    enrollUrl: "/courses/ccna-training/"
   },
   {
     id: "batch-ccnp-encor",
     category: "enterprise",
     course: "Cisco CCNP Enterprise (ENCOR 350-401)",
     track: "Professional",
-    date: "16 Nov 2026",
+    date: "Upcoming Weekly Cohort",
     schedule: "Weekday (Mon - Thu)",
     timing: "08:00 PM - 10:00 PM IST",
     mode: "Live Interactive Online",
     status: "Seats Available",
     statusType: "available",
-    enrollUrl: "https://www.imedita.com/courses/ccnp-training/"
+    enrollUrl: "/courses/ccnp-training/"
   },
   {
     id: "batch-palo-alto",
     category: "security",
     course: "Palo Alto Firewall (PCNSA / PCNSE)",
     track: "Cyber Security",
-    date: "21 Nov 2026",
+    date: "Upcoming Weekly Cohort",
     schedule: "Weekend (Sat - Sun)",
     timing: "02:00 PM - 05:00 PM IST",
     mode: "Dedicated PA-400 Labs",
     status: "Filling Fast",
     statusType: "filling",
-    enrollUrl: "https://www.imedita.com/courses/palo-alto-firewall-training/"
+    enrollUrl: "/courses/palo-alto-firewall-training/"
   },
   {
     id: "batch-checkpoint-ccse",
     category: "security",
     course: "Check Point Quantum CCSE (R81.20)",
     track: "Cyber Security",
-    date: "23 Nov 2026",
+    date: "Upcoming Weekly Cohort",
     schedule: "Weekday (Mon - Thu)",
     timing: "07:00 PM - 09:00 PM IST",
     mode: "ClusterXL Appliance Labs",
     status: "Seats Available",
     statusType: "available",
-    enrollUrl: "https://www.imedita.com/courses/checkpoint-firewall-training/"
+    enrollUrl: "/courses/checkpoint-firewall-training/"
   },
   {
     id: "batch-multitrack-guarantee",
     category: "enterprise",
     course: "100% Job Guaranteed Network Engineer Track",
     track: "Job Guarantee",
-    date: "28 Nov 2026",
+    date: "Upcoming Monthly Intake",
     schedule: "Daily Intensive",
     timing: "10:30 AM - 04:30 PM IST",
     mode: "Pune Campus / Hybrid",
     status: "Filling Fast",
     statusType: "filling",
-    enrollUrl: "https://www.imedita.com/courses/job-guaranteed-training-for-network-engineers/"
+    enrollUrl: "/courses/job-guaranteed-training-for-network-engineers/"
   },
   {
     id: "batch-cisco-sdwan",
     category: "cloud",
     course: "Cisco SD-WAN Solutions (ENSDWI 300-415)",
     track: "SDN Overlay",
-    date: "05 Dec 2026",
+    date: "Upcoming Weekly Cohort",
     schedule: "Weekend (Sat - Sun)",
     timing: "06:00 PM - 09:00 PM IST",
     mode: "vManage Controller Labs",
     status: "Seats Available",
     statusType: "available",
-    enrollUrl: "https://www.imedita.com/courses/sd-wan-training/"
+    enrollUrl: "/courses/sd-wan-training/"
   },
   {
     id: "batch-aws-architect",
     category: "cloud",
     course: "AWS Solutions Architect Associate (SAA-C03)",
     track: "Cloud Architecture",
-    date: "08 Dec 2026",
+    date: "Upcoming Weekly Cohort",
     schedule: "Weekday (Tue - Fri)",
     timing: "08:30 PM - 10:30 PM IST",
     mode: "Enterprise VPC Cloud Pods",
     status: "Seats Available",
     statusType: "available",
-    enrollUrl: "https://www.imedita.com/courses/aws-solution-architect-associate-training/"
+    enrollUrl: "/courses/aws-solution-architect-associate-training/"
   }
 ];
 

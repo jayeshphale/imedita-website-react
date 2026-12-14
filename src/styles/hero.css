@@ -1864,3 +1864,10 @@
     transform: none;
   }
 }
+
+@media (max-width: 767px) {
+  .hero-orbit-inner,
+  .hero-orbit-outer {
+    opacity: 0.22;
+  }
+}

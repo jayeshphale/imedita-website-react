@@ -200,10 +200,10 @@ export function TopCategories({ onOpenDemo: _onOpenDemo }) {
           </div>
 
           {/* Right Dark Focus Showcase Card */}
-          <a
-            href="#courses"
+          <Link
+            to="/courses/"
             className={`${styles.moreCoursesCard} scroll-reveal-right`}
-            aria-label={`Explore ${totalCourses} verified certification courses across ${totalCategories} categories on homepage`}
+            aria-label={`Explore ${totalCourses} verified certification courses across ${totalCategories} categories`}
           >
             <div className={styles.moreTopArea}>
               <div className={styles.liveBeaconPill}>
@@ -222,10 +222,10 @@ export function TopCategories({ onOpenDemo: _onOpenDemo }) {
             </div>
 
             <span className={styles.getStartedBtn}>
-              <span>Browse Popular Courses</span>
+              <span>Explore Full Catalog</span>
               <ArrowRight size={15} strokeWidth={2.2} className={styles.ctaArrow} aria-hidden="true" />
             </span>
-          </a>
+          </Link>
 
         </div>
 
