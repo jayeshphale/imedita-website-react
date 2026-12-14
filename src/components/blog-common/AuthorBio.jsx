@@ -3,6 +3,32 @@ import { Link } from 'react-router-dom';
 import { Award, CheckCircle2, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import styles from './AuthorBio.module.css';
 
+/**
+ * @param {{
+ *   author?: {
+ *     name: string;
+ *     title: string;
+ *     credentials: string;
+ *     image: string;
+ *     bio: string;
+ *     verifiedBadge?: string;
+ *     profileUrl?: string;
+ *     tag1?: string;
+ *     tag2?: string;
+ *   };
+ *   reviewer?: {
+ *     name: string;
+ *     title: string;
+ *     credentials: string;
+ *     image: string;
+ *     bio: string;
+ *     verifiedBadge?: string;
+ *     profileUrl?: string;
+ *     tag1?: string;
+ *     tag2?: string;
+ *   };
+ * }} props
+ */
 export function AuthorBio({
   author = {
     name: 'Saurabh Yadav',

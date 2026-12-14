@@ -160,7 +160,7 @@ function ReviewCardItem({ rev }) {
   );
 }
 
-export function GoogleReviews({ customHeading, customSubheading } = {}) {
+export function GoogleReviews({ customHeading = undefined, customSubheading = undefined } = {}) {
   return (
     <section className={styles.reviewsSection} id="reviews" aria-label="Student Google Reviews">
       <span id="success-stories" style={{ display: 'block', position: 'relative', top: '-80px', visibility: 'hidden' }} />

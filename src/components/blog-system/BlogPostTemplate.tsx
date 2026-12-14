@@ -35,6 +35,7 @@ import styles from './BlogPost.module.css';
 
 interface OutletContextShape {
   openEnquiryModal?: (source?: string) => void;
+  handleOpenDemo?: (source?: string) => void;
 }
 
 interface BlogPostTemplateProps {
@@ -51,7 +52,9 @@ interface BlogPostTemplateProps {
 export function BlogPostTemplate({ article, relatedPosts }: BlogPostTemplateProps) {
   const outletCtx = (useOutletContext() as OutletContextShape) || {};
   const openDemo = () => {
-    if (typeof outletCtx?.openEnquiryModal === 'function') {
+    if (typeof outletCtx?.handleOpenDemo === 'function') {
+      outletCtx.handleOpenDemo(article.title);
+    } else if (typeof outletCtx?.openEnquiryModal === 'function') {
       outletCtx.openEnquiryModal(article.title);
     } else {
       const formEl = document.getElementById('enquiry-form-section');

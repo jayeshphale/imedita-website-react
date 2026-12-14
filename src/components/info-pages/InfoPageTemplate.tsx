@@ -119,19 +119,12 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
         name: cleanName,
         phone: cleanPhone,
         email: cleanEmail,
-        courseInterest: page.h1,
+        course: page.h1,
         message: notes.trim(),
         sourceUrl: typeof window !== 'undefined' ? window.location.href : canonicalFallback(page.url),
         companyTrap
       });
-      if (!res.ok) {
-        setErrorMsg(
-          res.error ||
-            'Unable to record your request right now. Please call +91 87500 04411 or email info@imedita.com.'
-        );
-      } else {
-        setSubmitResult(res);
-      }
+      setSubmitResult(res);
     } catch {
       setErrorMsg('Network error submitting your request. Please retry or email info@imedita.com.');
     } finally {
@@ -520,15 +513,62 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
                   'Share your details below and our academic or corporate team will respond within 24–48 business hours.'}
               </p>
 
-              {submitResult?.ok ? (
-                <div className={styles.successAlert} role="status">
+              {submitResult ? (
+                <div
+                  className={submitResult.persisted ? styles.successAlert : styles.fallbackAlert}
+                  role="status"
+                  aria-live="polite"
+                >
                   <CheckCircle2
                     size={20}
                     aria-hidden="true"
                     style={{ verticalAlign: 'middle', marginRight: 6 }}
                   />
-                  <strong>Request Recorded!</strong> Reference ID: <code>{submitResult.leadId || 'Confirmed'}</code>.
-                  Our team will reach out shortly on your email/phone.
+                  <strong>
+                    {submitResult.persisted
+                      ? 'Request Recorded!'
+                      : 'CRM Not Connected — Send Directly'}
+                  </strong>
+                  {submitResult.referenceId && (
+                    <>
+                      {' '}
+                      Reference ID: <code>{submitResult.referenceId}</code>.
+                    </>
+                  )}
+                  <p style={{ margin: '8px 0 0' }}>{submitResult.statusMessage}</p>
+                  {!submitResult.persisted && (
+                    <div className={styles.heroActions} style={{ marginTop: 12 }}>
+                      <a
+                        href={submitResult.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.btnPrimary}
+                        style={{ background: '#16a34a', borderColor: '#16a34a' }}
+                      >
+                        Send via WhatsApp
+                      </a>
+                      <a href={submitResult.mailtoUrl} className={styles.btnSecondary}>
+                        Send via Email
+                      </a>
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSubmitResult(null)}
+                    style={{
+                      marginTop: 12,
+                      background: 'none',
+                      border: 'none',
+                      padding: 0,
+                      color: '#0b63e5',
+                      fontSize: '0.82rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      textDecoration: 'underline'
+                    }}
+                  >
+                    Submit another request
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleEnquirySubmit} noValidate>

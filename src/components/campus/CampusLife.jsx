@@ -41,7 +41,7 @@ const galleryItems = [
   }
 ];
 
-export function CampusLife({ customHeading, customSubtext } = {}) {
+export function CampusLife({ customHeading = undefined, customSubtext = undefined } = {}) {
   const outerWrapperRef = useRef(null);
   const trackRef = useRef(null);
   const progressBarRef = useRef(null);

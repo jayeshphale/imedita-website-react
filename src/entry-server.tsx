@@ -548,7 +548,7 @@ async function resolveRouteSpec(routePath: string): Promise<{
               },
               buildBreadcrumbListSchema([
                 { name: 'Home', url: '/' },
-                { name: geo.h1Title || geo.courseName, url: cleanPath }
+                { name: geo.h1 || geo.courseName, url: cleanPath }
               ])
             ]
           }
@@ -580,11 +580,12 @@ export async function renderPrerenderRoute(routePath: string): Promise<{
     </React.StrictMode>
   );
 
-  const chunks: Buffer[] = [];
-  for await (const chunk of prelude) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  const decoder = new TextDecoder();
+  let html = '';
+  for await (const chunk of prelude as unknown as AsyncIterable<Uint8Array | string>) {
+    html += typeof chunk === 'string' ? chunk : decoder.decode(chunk, { stream: true });
   }
-  const html = Buffer.concat(chunks).toString('utf8');
+  html += decoder.decode();
 
   const tagParts = [
     `<meta name="robots" content="${escapeAttr(head.robots)}" />`,

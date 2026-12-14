@@ -67,7 +67,7 @@ export function AboutFacilityTour({ onOpenDemo }) {
       icon: Shield,
       tag: 'ZONE 02 · CYBERSECURITY OPERATIONS',
       status: 'High-Availability Threat Cluster',
-      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071302/imedita_64.jpg',
+      image: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071303/imedita_64.jpg',
       description: 'Dedicated enterprise security wing equipped with active-passive clusters of Palo Alto PA-3220 next-generation firewalls, Check Point Quantum gateways, and Fortinet FortiGate appliances for live threat inspection.',
       specs: [
         { label: 'Firewall Appliances', value: 'Palo Alto PA-3220 & Check Point' },

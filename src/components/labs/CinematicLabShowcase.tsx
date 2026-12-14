@@ -113,8 +113,18 @@ export function CinematicLabShowcase({ onOpenDemo }: CinematicLabShowcaseProps) 
   const stillRefs = useRef<(HTMLImageElement | null)[]>([]);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
+  const [useMobilePoster, setUseMobilePoster] = useState(false);
 
   const chapter = LAB_CHAPTERS[activeChapterIdx] || LAB_CHAPTERS[0];
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(max-width: 860px)');
+    const sync = () => setUseMobilePoster(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -353,9 +363,6 @@ export function CinematicLabShowcase({ onOpenDemo }: CinematicLabShowcaseProps) 
     }
     setActiveChapterIdx(chapterIndex);
   };
-
-  const useMobilePoster =
-    typeof window !== 'undefined' && window.matchMedia('(max-width: 860px)').matches;
 
   return (
     <section

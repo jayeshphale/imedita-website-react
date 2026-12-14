@@ -392,14 +392,14 @@ export const faqsData = [
 ];
 
 export function CCNAFaqSection({
-  customFaqs,
+  customFaqs = undefined,
   courseTag = 'CCNA 200-301',
-  onOpenDemo,
-  customHeading,
-  customSubheading,
-  advisorSubheading,
+  onOpenDemo = undefined,
+  customHeading = undefined,
+  customSubheading = undefined,
+  advisorSubheading = undefined,
   verifiedLabel = 'Verified by CCIE Faculty'
-}) {
+} = {}) {
   const sourceFaqs = useMemo(() => {
     if (!customFaqs || customFaqs.length === 0) return faqsData;
     return customFaqs.map((item, idx) => {

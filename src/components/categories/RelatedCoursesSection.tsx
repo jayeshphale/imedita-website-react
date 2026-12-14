@@ -73,13 +73,13 @@ export const RelatedCoursesSection: React.FC<RelatedCoursesSectionProps> = ({
     .map((group) => {
       const items: CategoryListingEntry[] = group.courseSlugs
         .filter((slug) => !excluded.has(slug))
-        .map((slug) => {
+        .map((slug): CategoryListingEntry | null => {
           const course = getCourseBySlug(slug);
           if (!course) return null;
           return {
             originalTitle: course.title,
             courseSlug: course.slug,
-            originalSourceUrl: course.originalUrl || `/courses/${course.slug}/`
+            originalSourceUrl: course.sourceUrl || course.canonicalUrl || `/courses/${course.slug}/`
           };
         })
         .filter((item): item is CategoryListingEntry => item !== null);

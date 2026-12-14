@@ -228,11 +228,17 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
           <div className={styles.headerRow}>
             <div>
               <h3 id="demo-modal-title" className={styles.modalTitle}>
-                {submitted ? 'Your Demo Pass Is Reserved!' : 'Book Your Free Practical Demo'}
+                {submitted
+                  ? submitResult?.persisted
+                    ? 'Demo Request Received!'
+                    : 'Complete Your Demo Request'
+                  : 'Book Your Free Practical Demo'}
               </h3>
               <p className={styles.modalSubtitle}>
                 {submitted
-                  ? 'Counselor & lab orientation details are ready below.'
+                  ? submitResult?.persisted
+                    ? 'Counselor & lab orientation details are ready below.'
+                    : 'CRM storage is inactive here — send your pre-filled details via WhatsApp or Email below.'
                   : 'Fill in your details below — takes less than 20 seconds.'}
               </p>
             </div>

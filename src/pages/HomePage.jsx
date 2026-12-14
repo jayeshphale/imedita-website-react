@@ -41,7 +41,7 @@ export function HomePage() {
     name: 'I-Medita Learning Solutions Private Limited',
     alternateName: 'I-Medita',
     url: 'https://www.imedita.com/',
-    logo: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/imedita_logo.svg',
+    logo: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071337/imedita-logo.png',
     telephone: '+91-8750004411',
     email: 'info@imedita.com',
     foundingDate: '2014',

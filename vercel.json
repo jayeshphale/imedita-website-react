@@ -112,6 +112,41 @@
       "permanent": true
     },
     {
+      "source": "/events/:slug*",
+      "destination": "/courses/",
+      "permanent": true
+    },
+    {
+      "source": "/all-events-page/",
+      "destination": "/courses/",
+      "permanent": true
+    },
+    {
+      "source": "/all-events-page",
+      "destination": "/courses/",
+      "permanent": true
+    },
+    {
+      "source": "/uncategorized/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/uncategorized",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/imedita/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/imedita",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
       "source": "/our-trainers/",
       "destination": "/trainers/",
       "permanent": true

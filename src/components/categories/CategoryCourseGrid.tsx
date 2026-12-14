@@ -48,7 +48,7 @@ export const CategoryCourseGrid: React.FC<CategoryCourseGridProps> = ({
         item.filterTag,
         item.fallbackDescription,
         course?.title,
-        course?.subtitle,
+        course?.heroDescription,
         course?.examCode,
         course?.category
       ]

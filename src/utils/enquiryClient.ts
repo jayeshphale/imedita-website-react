@@ -6,7 +6,15 @@ export interface EnquiryPayload {
     | 'contact'
     | 'demo_modal'
     | 'voucher_hero'
-    | 'voucher_cta';
+    | 'voucher_cta'
+    | 'corporate_training'
+    | 'hire_from_us'
+    | 'industrial_visit'
+    | 'support_ticket'
+    | 'visa_help_desk'
+    | 'accommodation_stay'
+    | 'register_for_demo'
+    | 'info_page';
   name: string;
   email?: string;
   phone: string;
@@ -16,6 +24,7 @@ export interface EnquiryPayload {
   country?: string;
   message?: string;
   sourceUrl?: string;
+  companyTrap?: string;
 }
 
 export interface EnquirySubmissionResult {

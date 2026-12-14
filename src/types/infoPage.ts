@@ -1,4 +1,5 @@
 import type { BlogFaqItem } from './blog';
+import type { EnquiryPayload } from '../utils/enquiryClient';
 
 export type InfoPageKind =
   | 'b2b'
@@ -66,7 +67,7 @@ export interface InfoPageConfig {
   showEnquiryForm?: boolean;
   enquiryFormTitle?: string;
   enquiryFormSubtitle?: string;
-  enquiryFormSource?: string;
+  enquiryFormSource?: EnquiryPayload['formType'];
   blogFilterTag?: 'interview-qa' | 'resume-sample';
   isHtmlSitemap?: boolean;
 }

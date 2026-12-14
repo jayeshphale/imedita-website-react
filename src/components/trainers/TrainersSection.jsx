@@ -39,10 +39,10 @@ const matchesFilter = (trainer, filterId) => {
 };
 
 export function TrainersSection({
-  preferredTrainerIds,
-  customHeading,
-  customSubtext,
-  customEyebrow,
+  preferredTrainerIds = undefined,
+  customHeading = undefined,
+  customSubtext = undefined,
+  customEyebrow = undefined,
 } = {}) {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedId, setSelectedId] = useState(

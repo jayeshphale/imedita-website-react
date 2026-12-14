@@ -93,7 +93,7 @@ export function EditorialJournalSection() {
               <article className={styles.featuredCard}>
                 <div className={styles.featuredMediaWrap}>
                   {featuredArticle.isInternal ? (
-                    <Link to={featuredArticle.url} className={styles.featuredImageLink} tabIndex={-1}>
+                    <Link to={featuredArticle.url} className={styles.featuredImageLink} tabIndex={-1} aria-hidden="true">
                       <img 
                         src={featuredArticle.image || '/server-datacenter-engineer.jpg'} 
                         alt={featuredArticle.title}
@@ -105,7 +105,7 @@ export function EditorialJournalSection() {
                       />
                     </Link>
                   ) : (
-                    <a href={featuredArticle.url} target="_blank" rel="noopener noreferrer" className={styles.featuredImageLink} tabIndex={-1}>
+                    <a href={featuredArticle.url} target="_blank" rel="noopener noreferrer" className={styles.featuredImageLink} tabIndex={-1} aria-hidden="true">
                       <img 
                         src={featuredArticle.image || '/server-datacenter-engineer.jpg'} 
                         alt={featuredArticle.title}
@@ -234,7 +234,7 @@ export function EditorialJournalSection() {
                 return (
                   <article key={article.id} className={styles.sideCard}>
                     <div className={styles.sideMediaWrap}>
-                      <LinkComponent {...linkProps} className={styles.sideImageLink} tabIndex={-1}>
+                      <LinkComponent {...linkProps} className={styles.sideImageLink} tabIndex={-1} aria-hidden="true">
                         <img 
                           src={article.image || '/server-datacenter-engineer.jpg'} 
                           alt={article.title}
