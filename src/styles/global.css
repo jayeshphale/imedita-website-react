@@ -113,10 +113,16 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text-heading);
   font-weight: 700;
   line-height: 1.25;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
 }
 
 a {
@@ -129,8 +135,16 @@ button {
   font-family: inherit;
   cursor: pointer;
   border: none;
-  outline: none;
   background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 /* Layout Utilities */
@@ -216,8 +230,17 @@ button {
 html,
 body,
 .app-root {
-  max-width: 100vw;
+  max-width: 100%;
   overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  button:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 img,

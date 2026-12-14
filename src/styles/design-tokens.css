@@ -15,18 +15,29 @@
   --color-brand-blue: #0c6bf5;
   --color-brand-electric: #0c6bf5;
   --color-brand-bright: #0284c7;
+  --color-brand-tint: #eff6ff;
+  --color-brand-border-soft: #bfdbfe;
+  --color-brand-border-mid: #93c5fd;
+  --color-brand-ink-accent: #38bdf8;
   --color-brand-emerald: #059669;
 
   /* Text & Foreground - Clean Contrast */
   --color-text-heading: #0f172a;
   --color-text-body: #475569;
+  --color-text-strong: #334155;
   --color-text-muted: #64748b;
   --color-text-light: #94a3b8;
 
-  /* Borders - Subtle & Minimal */
+  /* Borders & Ink Surface */
   --color-border-subtle: #e2e8f0;
   --color-border-hover: #cbd5e1;
   --color-border-active: #0c6bf5;
+  --color-bg-ink: #0b1120;
+  --color-border-ink: rgba(255, 255, 255, 0.12);
+  --color-ink-heading: #f8fafc;
+  --color-ink-body: #cbd5e1;
+  --color-ink-muted: #94a3b8;
+  --color-ink-paper: #f8faff;
 
   /* Gradients */
   --gradient-brand-btn: #0c6bf5;
@@ -41,6 +52,7 @@
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* Layout Spacing & Radii */
