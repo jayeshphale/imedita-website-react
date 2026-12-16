@@ -118,35 +118,35 @@ export function HomePage() {
       {/* 3. TOP CATEGORIES & VALUE PILLARS */}
       <TopCategories onOpenDemo={(course) => handleOpenDemo(course)} />
 
-      {/* 4. POPULAR CERTIFICATION COURSES */}
+      {/* 4. POPULAR CERTIFICATION COURSES (SLATE) */}
       <PopularCourses onOpenDemo={(course) => handleOpenDemo(course)} />
 
-      {/* 5. WHY CHOOSE I-MEDITA */}
-      <WhyChooseUs />
-
-      {/* 6. ELITE CCIE INSTRUCTORS & TRAINERS */}
+      {/* 5. ELITE CCIE INSTRUCTORS & TRAINERS (DARK) */}
       <TrainersSection />
 
-      {/* 7. UPCOMING LIVE BATCHES */}
+      {/* 6. WHY CHOOSE I-MEDITA (SLATE) */}
+      <WhyChooseUs />
+
+      {/* 7. UPCOMING LIVE BATCHES (WHITE) */}
       <BatchesSection onOpenDemo={(course) => handleOpenDemo(course)} />
 
-      {/* 8. REQUEST FOR DEMO FORM */}
-      <DemoRequestSection selectedCourse={selectedCourse} />
-
-      {/* 8B. INTERACTIVE SCROLL-SCRUBBED LAB SHOWCASE (lets-scroll + imdita3d) */}
+      {/* 8. INTERACTIVE SCROLL-SCRUBBED LAB SHOWCASE (DARK) */}
       <CinematicLabShowcase onOpenDemo={(course) => handleOpenDemo(course)} />
 
-      {/* 9. CAMPUS & LAB LIFE SHOWCASE */}
-      <CampusLife />
+      {/* 9. AUTHORIZED PARTNERS & PLACEMENT ALLIANCES (WHITE) */}
+      <AuthorizedPartnersSection surface="white" />
 
-      {/* 10. GOOGLE REVIEWS & SOCIAL PROOF */}
+      {/* 10. GOOGLE REVIEWS & SOCIAL PROOF (DARK) */}
       <GoogleReviewsSection />
 
-      {/* 11. KNOWLEDGE BASE & LATEST BLOGS (EDITORIAL JOURNAL) */}
-      <EditorialJournalSection />
+      {/* 11. CAMPUS & LAB FACILITIES SHOWCASE (WHITE — ABOVE JOURNAL & EXCELLENCE DEMO) */}
+      <CampusLife surface="white" />
 
-      {/* 12. AUTHORIZED PARTNERS & ACCREDITATIONS */}
-      <AuthorizedPartnersSection />
+      {/* 12. I-MEDITA TECH JOURNAL • 2026 EDITION (SLATE — DIRECTLY ABOVE EXPERIENCE I-MEDITA EXCELLENCE) */}
+      <EditorialJournalSection surface="muted" />
+
+      {/* 13. EXPERIENCE I-MEDITA EXCELLENCE / FREE LIVE DEMO FORM (DARK NAVY — RIGHT ABOVE FOOTER) */}
+      <DemoRequestSection selectedCourse={selectedCourse} />
     </>
   );
 }

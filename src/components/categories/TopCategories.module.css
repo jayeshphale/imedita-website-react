@@ -1,23 +1,24 @@
 /* ==========================================================================
-   SECTION 3: TOP CATEGORIES & FEATURE STRIP (PREMIUM SAAS THEME)
-   Strictly Zero Raster Images | Strictly Zero Emojis | Lucide SVG Only
+   SECTION 3: CURATED TRACKS & DOMAIN WORKBENCH
+   Slate surface (#f8fafc) alternating cleanly below White LogoMarquee (#ffffff)
    ========================================================================== */
 
 .topCategoriesSection {
   position: relative;
   width: 100%;
-  background-color: #ffffff;
-  background-image: 
-    radial-gradient(circle at 85% 5%, rgba(0, 102, 255, 0.045) 0%, transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(2, 132, 199, 0.035) 0%, transparent 45%);
-  padding-top: 5.5rem;
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(12, 107, 245, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 12% 75%, rgba(2, 132, 199, 0.045) 0%, transparent 45%);
+  padding-top: 4.5rem;
+  border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
-  overflow: hidden;
+  overflow: clip;
 }
 
 @media (min-width: 768px) {
   .topCategoriesSection {
-    padding-top: 6.5rem;
+    padding-top: 5.75rem;
   }
 }
 
@@ -34,38 +35,45 @@
 }
 
 /* ==========================================================================
-   1. SECTION HEADER
+   1. HEADER & SPECIALIZATION FILTER RAIL
    ========================================================================== */
-.headerBlock {
+.headerShell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  max-width: 720px;
-  margin: 0 auto 3.5rem;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.headerBlock {
+  max-width: 700px;
 }
 
 .eyebrowBadge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.95rem;
+  gap: 0.45rem;
+  padding: 0.34rem 0.9rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  background: #eff6ff;
   border: 1px solid #bfdbfe;
-  color: #0066ff;
-  font-size: 0.725rem;
+  color: #0952c4;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.06);
+  margin-bottom: 0.9rem;
 }
 
 .sectionHeading {
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-size: clamp(1.95rem, 3.6vw, 2.7rem);
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.028em;
-  line-height: 1.18;
-  margin: 0 0 0.85rem;
+  line-height: 1.16;
+  text-wrap: balance;
+  margin: 0 0 0.75rem;
 }
 
 .gradientAccent {
@@ -74,71 +82,135 @@
 
 .sectionSubtext {
   font-size: 1rem;
-  color: #64748b;
-  line-height: 1.6;
+  color: #475569;
+  line-height: 1.62;
+  text-wrap: pretty;
   margin: 0 auto;
 }
 
+.filterRail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.42rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.12);
+}
+
+.filterTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition-property: background-color, color, border-color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filterTab:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.filterTab:focus-visible {
+  outline: 2px solid #0952c4;
+  outline-offset: 2px;
+}
+
+.filterTabActive {
+  background: #0b0f19;
+  color: #ffffff;
+  box-shadow: 0 8px 16px -8px rgba(11, 15, 25, 0.45);
+}
+
+.filterTabActive:hover {
+  background: #0b0f19;
+  color: #ffffff;
+}
+
+.filterTabCount {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.08rem 0.42rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.filterTabActive .filterTabCount {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 /* ==========================================================================
-   2. MAIN CONTENT SPLIT (9 Cards + 1 Dark Focus Card)
+   2. MAIN WORKBENCH SPLIT (DOMAIN MATRIX + OBSIDIAN SPOTLIGHT CONSOLE)
    ========================================================================== */
 .contentSplit {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-  margin-bottom: 4.5rem;
+  margin-bottom: 4.25rem;
+  align-items: start;
 }
 
 @media (min-width: 1024px) {
   .contentSplit {
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1.38fr) minmax(340px, 0.92fr);
     gap: 1.75rem;
-    align-items: stretch;
   }
 }
 
-/* Balanced 2x5 Desktop Grid (Zero Orphan 10th Card) */
 .categoriesGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  gap: 0.9rem;
   min-width: 0;
 }
 
 @media (min-width: 640px) {
   .categoriesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem;
   }
 }
 
-/* Modern SaaS Category Card */
 .categoryCard {
   display: flex;
   flex-direction: column;
-  min-width: 0;
   justify-content: space-between;
-  padding: 1.25rem 1.25rem 1.15rem;
-  border-radius: 1.15rem;
+  gap: 0.95rem;
+  min-width: 0;
+  padding: 1.15rem 1.2rem;
+  border-radius: 16px;
   border: 1px solid #e2e8f0;
-  text-decoration: none;
   background-color: #ffffff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
-  position: relative;
-  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.08);
+  transition-property: transform, border-color, box-shadow, background-color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 }
 
 .categoryCard:hover,
-.categoryCard:focus-visible {
-  transform: translateY(-3px);
-  border-color: #93c5fd;
-  box-shadow: 0 14px 28px -8px rgba(12, 107, 245, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+.categoryCard:focus-visible,
+.categoryCardActive {
+  transform: translateY(-2px);
+  border-color: var(--card-accent, #0952c4);
+  box-shadow: 0 14px 26px -12px rgba(15, 23, 42, 0.16);
 }
 
 .categoryCard:focus-visible {
-  outline: 2px solid #0c6bf5;
+  outline: 2px solid #0952c4;
   outline-offset: 2px;
 }
 
@@ -146,326 +218,487 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.95rem;
+  gap: 0.65rem;
 }
 
-.iconCircle {
-  width: 44px;
-  height: 44px;
+.iconWell {
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
+  border: 1px solid transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-weight: 800;
-  font-size: 0.725rem;
-  letter-spacing: 0.05em;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-  transition: transform 200ms ease;
+  transition-property: transform;
+  transition-duration: 180ms;
 }
 
-.categoryCard:hover .iconCircle,
-.categoryCard:focus-visible .iconCircle {
+.categoryCard:hover .iconWell,
+.categoryCardActive .iconWell {
   transform: scale(1.06);
 }
 
 .cardMetaGroup {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.groupChip {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  white-space: nowrap;
 }
 
 .badgePill {
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.03em;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
   background-color: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  color: #475569;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition-property: background-color, border-color, color;
+  transition-duration: 170ms;
 }
 
 .categoryCard:hover .badgePill,
-.categoryCard:focus-visible .badgePill {
+.categoryCardActive .badgePill {
   background-color: #eff6ff;
   border-color: #bfdbfe;
-  color: #0066ff;
+  color: #0952c4;
 }
 
 .arrowCircle {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: 9999px;
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
-  transition: all 200ms ease;
+  color: #64748b;
+  flex-shrink: 0;
+  transition-property: background-color, border-color, color, transform;
+  transition-duration: 180ms;
 }
 
 .categoryCard:hover .arrowCircle,
-.categoryCard:focus-visible .arrowCircle {
-  background-color: #0066ff;
-  border-color: #0066ff;
+.categoryCardActive .arrowCircle {
+  background-color: var(--card-accent, #0952c4);
+  border-color: var(--card-accent, #0952c4);
   color: #ffffff;
-  transform: translate(2px, -2px);
-  box-shadow: 0 4px 10px rgba(0, 102, 255, 0.25);
+  transform: translate(1px, -1px);
 }
 
 .cardBody {
-  margin-top: 0.25rem;
+  min-width: 0;
 }
 
 .categoryName {
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.015em;
   line-height: 1.3;
-  margin: 0 0 0.3rem;
-  transition: color 180ms ease;
+  margin: 0 0 0.25rem;
+  transition-property: color;
+  transition-duration: 160ms;
 }
 
 .categoryCard:hover .categoryName,
-.categoryCard:focus-visible .categoryName {
-  color: #0066ff;
+.categoryCardActive .categoryName {
+  color: var(--card-accent, #0952c4);
 }
 
 .categorySubtext {
-  font-size: 0.775rem;
-  color: #64748b;
-  line-height: 1.45;
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.48;
   margin: 0;
 }
 
 /* ==========================================================================
-   3. RIGHT DARK SHOWCASE CARD (112 More Courses)
+   3. RIGHT OBSIDIAN TRACK SPOTLIGHT CONSOLE (LIVE CURATED INSPECTOR)
    ========================================================================== */
 .moreCoursesCard {
-  background: linear-gradient(165deg, #0b0f19 0%, #111827 50%, #1e293b 100%);
-  border: 1px solid #334155;
-  border-radius: 1.35rem;
-  padding: 2.5rem 2rem;
+  position: relative;
+  border-radius: 20px;
+  background-color: #0b0f19;
+  background-image:
+    radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.22), transparent 52%),
+    linear-gradient(160deg, #0b0f19 0%, #111b33 55%, #0c1428 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 1.65rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  text-align: center;
+  gap: 1.4rem;
   color: #ffffff;
-  text-decoration: none;
-  min-height: 380px;
-  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.35);
-  transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
+  box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.45);
   overflow: hidden;
 }
 
-.moreCoursesCard::before {
-  content: '';
+@media (min-width: 1024px) {
+  .moreCoursesCard {
+    position: sticky;
+    top: 6.25rem;
+  }
+}
+
+.spotlightBackdropGlow {
   position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(0, 102, 255, 0.32), transparent 70%);
+  top: -70px;
+  right: -70px;
+  width: 210px;
+  height: 210px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--spotlight-glow, #38bdf8), transparent 68%);
+  opacity: 0.22;
   pointer-events: none;
 }
 
-.moreCoursesCard:hover,
-.moreCoursesCard:focus-visible {
-  transform: translateY(-4px);
-  border-color: #60a5fa;
-  box-shadow: 0 24px 48px -12px rgba(0, 102, 255, 0.35);
-}
-
-.moreCoursesCard:focus-visible {
-  outline: 2px solid #38bdf8;
-  outline-offset: 2px;
-}
-
 .moreTopArea {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+}
+
+.consoleStatusRow {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .liveBeaconPill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.675rem;
+  gap: 0.42rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  padding: 0.3rem 0.75rem;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  padding: 0.28rem 0.7rem;
   border-radius: 9999px;
-  margin-bottom: 1.5rem;
 }
 
 .beaconDot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 9999px;
   background-color: #38bdf8;
   box-shadow: 0 0 8px #38bdf8;
-  animation: pulseBeacon 2s infinite ease-in-out;
+  animation: pulseBeacon 2.2s infinite ease-in-out;
 }
 
 @keyframes pulseBeacon {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.5); opacity: 0.5; }
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.55;
+  }
+}
+
+.consoleCountBadge {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.24rem 0.62rem;
+  border-radius: 9999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.spotlightHeadingRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
 }
 
 .iconOrb {
-  width: 68px;
-  height: 68px;
-  border-radius: 1.25rem;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(0, 102, 255, 0.2) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #38bdf8;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 8px 24px rgba(0, 102, 255, 0.2);
-  transition: transform 200ms ease;
+  color: #7dd3fc;
+  flex-shrink: 0;
 }
 
-.moreCoursesCard:hover .iconOrb {
-  transform: scale(1.08) rotate(-2deg);
+.spotlightGroupLabel {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 0.18rem;
 }
 
 .moreCoursesTitle {
-  font-size: 1.55rem;
+  font-size: 1.38rem;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.02em;
-  margin: 0 0 0.65rem;
-  line-height: 1.25;
+  margin: 0;
+  line-height: 1.24;
 }
 
 .moreCoursesDesc {
-  font-size: 0.825rem;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.58;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.previewCoursesBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.previewCoursesLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: #94a3b8;
-  line-height: 1.55;
-  margin: 0 auto 1.5rem;
-  max-width: 240px;
+}
+
+.previewCoursesList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.previewCourseLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.52rem 0.68rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.35;
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+}
+
+.previewCourseLink:hover,
+.previewCourseLink:focus-visible {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #ffffff;
+}
+
+.previewCourseTitle {
+  min-width: 0;
+}
+
+.previewCourseArrow {
+  flex-shrink: 0;
+  color: #7dd3fc;
+}
+
+.spotlightActions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 .getStartedBtn {
   width: 100%;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.86rem;
+  font-weight: 800;
   color: #ffffff;
-  background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
-  border: none;
-  padding: 0.75rem 1.25rem;
-  border-radius: 0.85rem;
+  background: #0c6bf5;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.78rem 1.15rem;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 4px 16px rgba(0, 102, 255, 0.35);
-  transition: all 200ms ease;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -8px rgba(12, 107, 245, 0.65);
+  transition-property: background-color, transform, box-shadow;
+  transition-duration: 170ms;
 }
 
-.moreCoursesCard:hover .getStartedBtn {
-  background: linear-gradient(135deg, #0052cc 0%, #004099 100%);
-  box-shadow: 0 6px 20px rgba(0, 102, 255, 0.5);
+.getStartedBtn:hover,
+.getStartedBtn:focus-visible {
+  background: #0952c4;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(12, 107, 245, 0.8);
 }
 
 .ctaArrow {
-  transition: transform 180ms ease;
+  transition-property: transform;
+  transition-duration: 160ms;
 }
 
-.moreCoursesCard:hover .ctaArrow {
-  transform: translateX(4px);
+.getStartedBtn:hover .ctaArrow {
+  transform: translateX(3px);
+}
+
+.spotlightSecondaryRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.catalogOutlineBtn,
+.counsellingBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.56rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+}
+
+.catalogOutlineBtn:hover,
+.catalogOutlineBtn:focus-visible,
+.counsellingBtn:hover,
+.counsellingBtn:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffff;
 }
 
 /* ==========================================================================
-   4. BOTTOM 5-PILLAR BLUE FEATURE STRIP
+   4. BOTTOM 5-PILLAR NAVY ARCHITECTURAL FEATURE RIBBON
    ========================================================================== */
 .bottomFeatureBar {
   width: 100%;
-  background: linear-gradient(135deg, #0052cc 0%, #0066ff 50%, #0b63e5 100%);
-  padding: 2.25rem 1.5rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #061733 0%, #0b244e 55%, #0e3a7a 100%);
+  padding: 2.15rem 1.25rem;
+  border-top: 1px solid rgba(56, 189, 248, 0.22);
 }
 
 .pillarsWrapper {
   max-width: 1280px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
 @media (min-width: 640px) {
   .pillarsWrapper {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .pillarsWrapper {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.15rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
   }
 }
 
 .pillarCard {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 1rem 1.15rem;
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  transition: all 200ms ease;
+  gap: 0.8rem;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition-property: background-color, border-color, transform;
+  transition-duration: 170ms;
 }
 
 .pillarCard:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.35);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(56, 189, 248, 0.36);
+  transform: translateY(-2px);
 }
 
 .pillarIconWrap {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #7dd3fc;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  transition: transform 200ms ease;
+  transition-property: transform;
+  transition-duration: 170ms;
 }
 
 .pillarCard:hover .pillarIconWrap {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .pillarText {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .pillarTitle {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.01em;
@@ -473,26 +706,51 @@
 }
 
 .pillarSub {
-  font-size: 0.725rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.25;
-  margin-top: 3px;
+  color: #cbd5e1;
+  line-height: 1.28;
+  margin-top: 2px;
 }
-
 
 @media (max-width: 480px) {
   .pillarsWrapper {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.7rem;
   }
 
   .moreCoursesCard {
-    padding: 1.75rem 1.2rem;
-    min-height: 0;
+    padding: 1.35rem 1.15rem;
+  }
+
+  .spotlightSecondaryRow {
+    grid-template-columns: 1fr;
   }
 
   .categoryCard {
     padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beaconDot {
+    animation: none !important;
+  }
+
+  .filterTab,
+  .categoryCard,
+  .iconWell,
+  .badgePill,
+  .arrowCircle,
+  .categoryName,
+  .previewCourseLink,
+  .getStartedBtn,
+  .ctaArrow,
+  .catalogOutlineBtn,
+  .counsellingBtn,
+  .pillarCard,
+  .pillarIconWrap {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }

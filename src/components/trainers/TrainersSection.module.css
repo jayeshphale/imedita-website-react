@@ -1,7 +1,7 @@
 /* ==========================================================================
-   I-MEDITA ELITE FACULTY — CREATIVE INTERACTIVE SPOTLIGHT & CONSTELLATION
-   Deep Tech Navy (#061733) • Interactive Hover/Tap Selection • High-Contrast White Dossier
-   100% Responsive Across 320px Mobile, Tablet, Laptop & 1440px Desktop
+   I-MEDITA ELITE FACULTY — ARCHITECTURAL CONSTELLATION & VERIFIED DOSSIER
+   Deep Tech Navy (#061733) · Crisp Un-Dimmed Portraits · Full Credential Brief
+   Responsive across 360px Mobile, 768px Tablet & 1440px Desktop
    ========================================================================== */
 
 .trainersSection {
@@ -9,18 +9,19 @@
   width: 100%;
   background-color: #061733;
   background-image:
-    radial-gradient(ellipse 90% 75% at 75% 18%, rgba(26, 95, 185, 0.42) 0%, transparent 62%),
-    radial-gradient(ellipse 70% 60% at 15% 80%, rgba(12, 50, 105, 0.38) 0%, transparent 70%),
-    linear-gradient(145deg, #09234d 0%, #061836 50%, #041026 100%);
-  padding: 5.5rem 1.5rem 6rem;
+    radial-gradient(ellipse 85% 70% at 78% 18%, rgba(14, 165, 233, 0.2) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 58% at 14% 82%, rgba(12, 107, 245, 0.22) 0%, transparent 68%),
+    linear-gradient(150deg, #09234d 0%, #061733 52%, #041026 100%);
+  padding: 5rem 1.25rem 5.75rem;
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: #cbd5e1;
   overflow: clip;
 }
 
 @media (min-width: 768px) {
   .trainersSection {
-    padding: 6.5rem 2rem 7rem;
+    padding: 6rem 2rem 6.75rem;
   }
 }
 
@@ -38,61 +39,45 @@
   position: absolute;
   top: -80px;
   left: -80px;
-  width: clamp(320px, 45vw, 600px);
-  height: clamp(320px, 45vw, 600px);
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, rgba(2, 132, 199, 0.06) 50%, transparent 70%);
-  filter: blur(75px);
-  border-radius: 50%;
+  width: clamp(320px, 45vw, 560px);
+  height: clamp(320px, 45vw, 560px);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, transparent 68%);
+  border-radius: 9999px;
 }
 
 .glowOrbOrange {
   position: absolute;
-  top: 25%;
-  right: -100px;
-  width: clamp(340px, 48vw, 640px);
-  height: clamp(340px, 48vw, 640px);
-  background: radial-gradient(circle, rgba(255, 107, 0, 0.10) 0%, rgba(234, 88, 12, 0.03) 50%, transparent 70%);
-  filter: blur(85px);
-  border-radius: 50%;
-}
-
-.heroGridOverlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(60% 50% at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
-}
-
-.ambientGlow {
-  position: absolute;
-  top: 25%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(0, 102, 255, 0.15) 0%, transparent 70%);
-  filter: blur(80px);
+  bottom: -100px;
+  right: -80px;
+  width: clamp(320px, 45vw, 560px);
+  height: clamp(320px, 45vw, 560px);
+  background: radial-gradient(circle, rgba(12, 107, 245, 0.16) 0%, transparent 68%);
+  border-radius: 9999px;
 }
 
 .orbitRingBg {
   position: absolute;
-  top: 24%;
-  right: 6%;
-  width: 480px;
-  height: 480px;
-  border-radius: 50%;
-  border: 1px dashed rgba(56, 189, 248, 0.16);
-  animation: orbitRotate 50s linear infinite;
+  top: 20%;
+  right: 5%;
+  width: 460px;
+  height: 460px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(56, 189, 248, 0.14);
+  animation: orbitRotate 54s linear infinite;
 }
 
 @keyframes orbitRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .sectionContainer {
   position: relative;
-  max-width: 1220px;
+  max-width: 1260px;
   margin: 0 auto;
   z-index: 10;
 }
@@ -100,26 +85,24 @@
 /* Header */
 .headerBlock {
   text-align: center;
-  max-width: 680px;
-  margin: 0 auto 2.25rem;
+  max-width: 700px;
+  margin: 0 auto 2rem;
 }
 
 .eyebrowBadge {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.4rem 1.1rem;
+  gap: 0.45rem;
+  padding: 0.36rem 0.95rem;
   border-radius: 9999px;
-  background-color: rgba(0, 102, 255, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #38bdf8;
-  font-size: 0.74rem;
-  font-weight: 750;
-  letter-spacing: 0.12em;
+  background-color: rgba(12, 107, 245, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #7dd3fc;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  margin-bottom: 1rem;
-  box-shadow: 0 0 16px rgba(0, 102, 255, 0.22);
-  backdrop-filter: blur(8px);
+  margin-bottom: 0.9rem;
 }
 
 .badgeIcon {
@@ -127,13 +110,13 @@
 }
 
 .sectionHeading {
-  font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
   font-weight: 850;
   color: #ffffff;
   letter-spacing: -0.025em;
   line-height: 1.18;
-  margin: 0 0 0.85rem;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+  text-wrap: balance;
+  margin: 0 0 0.75rem;
 }
 
 .gradientHighlight {
@@ -141,11 +124,12 @@
 }
 
 .sectionSubtext {
-  font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+  font-size: clamp(0.94rem, 1.4vw, 1.02rem);
   color: #cbd5e1;
   line-height: 1.62;
+  text-wrap: pretty;
   margin: 0 auto;
-  max-width: 600px;
+  max-width: 620px;
 }
 
 /* Filter Pill Bar */
@@ -153,71 +137,77 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .filterPill {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.5rem 1rem;
-  border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
+  padding: 0.48rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
   font-size: 0.8rem;
-  font-weight: 650;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(10px);
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 160ms;
 }
 
 .filterPill:hover {
-  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(56, 189, 248, 0.42);
   color: #ffffff;
-  transform: translateY(-1px);
+}
+
+.filterPill:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }
 
 .filterPillActive {
-  background: linear-gradient(135deg, #0066ff 0%, #0284c7 100%);
+  background: #0c6bf5;
   border-color: #38bdf8;
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 102, 255, 0.38);
+  box-shadow: 0 8px 20px -6px rgba(12, 107, 245, 0.55);
+}
+
+.filterPillActive:hover {
+  background: #0952c4;
 }
 
 .filterCount {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  padding: 0.1rem 0.45rem;
+  padding: 0.08rem 0.42rem;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================================================
-   MAIN 2-COLUMN SPOTLIGHT STAGE
-   ========================================================================== */
+/* Main 2-Column Split */
 .spotlightGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: 1.75rem;
   align-items: stretch;
 }
 
-/* Left Column: Interactive Faculty Roster */
+/* LEFT: Interactive Faculty Constellation (Crisp Un-Dimmed Portraits) */
 .rosterColumn {
-  background: rgba(10, 22, 46, 0.65);
-  border: 1px solid rgba(56, 189, 248, 0.18);
-  border-radius: 1.5rem;
+  background: rgba(8, 22, 49, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 22px;
   padding: 1.35rem;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
   min-width: 0;
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.45);
 }
 
 .rosterHintRow {
@@ -227,60 +217,60 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .rosterHintBadge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #38bdf8;
-  letter-spacing: 0.03em;
+  font-size: 0.75rem;
+  font-weight: 750;
+  color: #7dd3fc;
 }
 
 .rosterCounter {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.78rem;
-  font-weight: 750;
-  color: #94a3b8;
-  background: rgba(255, 255, 255, 0.06);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 0.2rem 0.6rem;
-  border-radius: 6px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 .rosterGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: 0.78rem;
+  flex: 1;
 }
 
-/* Individual Interactive Trainer Tile */
 .rosterTile {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.55rem;
-  padding: 0.85rem 0.65rem;
+  gap: 0.5rem;
+  padding: 0.78rem 0.6rem 0.85rem;
   border-radius: 14px;
-  background: rgba(15, 30, 60, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   cursor: pointer;
   color: #ffffff;
-  outline: none;
   min-width: 0;
-  transform-origin: center center;
-  transition:
-    transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 320ms ease,
-    filter 320ms ease,
-    border-color 280ms ease,
-    background-color 280ms ease,
-    box-shadow 340ms ease;
-  will-change: transform, opacity, filter;
+  transition-property: transform, border-color, background-color, box-shadow;
+  transition-duration: 190ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rosterTile:hover {
+  transform: translateY(-2px);
+  background: rgba(56, 189, 248, 0.11);
+  border-color: rgba(56, 189, 248, 0.45);
 }
 
 .rosterTile:focus-visible {
@@ -288,76 +278,82 @@
   outline-offset: 2px;
 }
 
-/* Highlighted Trainer Tile (Hover, Focus, or Selected) */
 .rosterTileActive {
-  z-index: 15;
-  transform: translateY(-6px) scale(1.06);
-  background: linear-gradient(160deg, rgba(12, 107, 245, 0.32) 0%, rgba(15, 30, 60, 0.92) 100%);
+  background: linear-gradient(160deg, rgba(12, 107, 245, 0.34) 0%, rgba(15, 36, 78, 0.95) 100%);
   border-color: #38bdf8;
   box-shadow:
-    0 14px 30px -6px rgba(0, 102, 255, 0.45),
-    0 0 18px rgba(56, 189, 248, 0.28);
-  opacity: 1 !important;
-  filter: brightness(1.08) contrast(1.03) !important;
+    0 12px 26px -10px rgba(12, 107, 245, 0.55),
+    0 0 0 1px rgba(56, 189, 248, 0.35);
 }
 
-/* Dimmed Non-Active Tiles */
-.rosterTileDimmed {
-  opacity: 0.58;
-  transform: scale(0.97);
-  filter: brightness(0.72) saturate(0.85);
+.tileTopRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 18px;
+}
+
+.tileExpChip {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.1rem 0.42rem;
+  border-radius: 9999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tileTripleChip {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  padding: 0.08rem 0.4rem;
+  border-radius: 9999px;
 }
 
 .tileAvatarWrap {
   position: relative;
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  padding: 2.5px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(0, 102, 255, 0.2));
-  transition: background 280ms ease, transform 320ms ease;
+  width: 66px;
+  height: 66px;
+  border-radius: 9999px;
+  padding: 2px;
+  background: rgba(56, 189, 248, 0.28);
   flex-shrink: 0;
+  transition-property: background-color, box-shadow;
+  transition-duration: 180ms;
 }
 
 .rosterTileActive .tileAvatarWrap {
-  background: linear-gradient(135deg, #38bdf8 0%, #0066ff 100%);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+  background: linear-gradient(135deg, #38bdf8 0%, #0c6bf5 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.48);
 }
 
 .tileAvatar {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: 9999px;
   object-fit: cover;
   object-position: top;
   display: block;
-  background: radial-gradient(circle at 50% 25%, #1e3a5f 0%, #0b162c 100%);
-}
-
-.tileTripleDot {
-  position: absolute;
-  bottom: 1px;
-  right: 1px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #f59e0b;
-  border: 2px solid #0b1936;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+  background: #10254a;
 }
 
 .tileText {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.16rem;
   min-width: 0;
   width: 100%;
 }
 
 .tileName {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 750;
-  color: #f8fafc;
+  color: #ffffff;
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
@@ -365,7 +361,7 @@
 }
 
 .tileCred {
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 650;
   color: #7dd3fc;
   line-height: 1.2;
@@ -374,43 +370,90 @@
   text-overflow: ellipsis;
 }
 
+/* 12th Symmetrical Directory Card */
+.directoryTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 0.85rem 0.65rem;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px dashed rgba(56, 189, 248, 0.42);
+  color: #ffffff;
+  text-decoration: none;
+  transition-property: background-color, border-color, transform;
+  transition-duration: 180ms;
+}
+
+.directoryTile:hover,
+.directoryTile:focus-visible {
+  background: rgba(12, 107, 245, 0.25);
+  border-style: solid;
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.directoryIconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.directoryText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.directoryTitle {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.directorySub {
+  font-size: 0.68rem;
+  color: #bae6fd;
+  font-weight: 600;
+}
+
+.directoryArrow {
+  color: #7dd3fc;
+  display: inline-flex;
+}
+
 /* ==========================================================================
-   RIGHT COLUMN: PINNED HIGH-CONTRAST MENTOR DOSSIER CARD
+   RIGHT COLUMN: RICH CREDENTIAL & LAB DOSSIER CARD
    ========================================================================== */
 .dossierCard {
   position: relative;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1.5rem;
-  padding: 1.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 22px;
+  padding: 1.55rem 1.65rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-shadow:
-    0 24px 55px -12px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
-  overflow: hidden;
+  gap: 1.05rem;
+  box-shadow: 0 24px 52px -16px rgba(0, 0, 0, 0.5);
   min-width: 0;
-  animation: dossierEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes dossierEnter {
-  from {
-    opacity: 0.65;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  color: #0f172a;
 }
 
 .dossierHeaderBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  gap: 0.65rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #e2e8f0;
   flex-wrap: wrap;
 }
 
@@ -418,89 +461,89 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.42rem;
 }
 
 .badgeTriple,
 .badgeExpert,
-.badgeExp {
+.badgeExp,
+.badgeVerified {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.75rem;
+  gap: 0.32rem;
+  padding: 0.28rem 0.68rem;
   border-radius: 9999px;
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 750;
 }
 
 .badgeTriple {
   background: #fef3c7;
   border: 1px solid #fde68a;
-  color: #b45309;
+  color: #92400e;
 }
 
 .badgeExpert {
   background: #e0f2fe;
   border: 1px solid #bae6fd;
-  color: #0284c7;
+  color: #0369a1;
 }
 
 .badgeExp {
   background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  color: #475569;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+.badgeVerified {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
 }
 
 .navArrows {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .navArrowBtn {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
   color: #0f172a;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 180ms ease;
+  transition-property: background-color, border-color, color;
+  transition-duration: 160ms;
 }
 
 .navArrowBtn:hover {
-  background: #0066ff;
-  border-color: #0066ff;
+  background: #0952c4;
+  border-color: #0952c4;
   color: #ffffff;
 }
 
 .dossierHeroRow {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
+  gap: 1.15rem;
 }
 
 .spotlightPortraitFrame {
   position: relative;
-  width: 128px;
-  height: 152px;
-  border-radius: 1rem;
+  width: 112px;
+  height: 132px;
+  border-radius: 16px;
   overflow: hidden;
   flex-shrink: 0;
-  background: radial-gradient(circle at 50% 24%, #1e3a5f 0%, #0b162c 100%);
-  border: 1px solid #334155;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
-}
-
-.portraitAuraGlow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 30%, rgba(0, 102, 255, 0.14) 0%, transparent 70%);
-  pointer-events: none;
+  background: radial-gradient(circle at 50% 24%, #1e3a6e 0%, #0b162c 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 10px 22px -10px rgba(15, 23, 42, 0.25);
 }
 
 .spotlightPortraitImg {
@@ -511,131 +554,249 @@
   display: block;
 }
 
-.verifiedChip {
-  position: absolute;
-  bottom: 6px;
-  left: 6px;
-  right: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 3px 6px;
-  border-radius: 6px;
-  background: rgba(15, 23, 42, 0.84);
-  color: #38bdf8;
-  font-size: 0.62rem;
-  font-weight: 750;
-  backdrop-filter: blur(6px);
-}
-
 .dossierIdentity {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 0.24rem;
   min-width: 0;
 }
 
+.roleEyebrow {
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+
 .trainerName {
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.32rem, 2.1vw, 1.68rem);
   font-weight: 850;
   color: #0f172a;
   letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin: 0 0 0.3rem;
+  line-height: 1.18;
+  margin: 0;
 }
 
 .credentials {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #0284c7;
-  margin: 0 0 0.7rem;
-  line-height: 1.4;
-}
-
-.specializationBox {
-  display: flex;
-  flex-wrap: wrap;
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: #0369a1;
+  margin: 0;
+  line-height: 1.38;
 }
 
 .specializationTag {
+  margin-top: 0.2rem;
   display: inline-block;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #0369a1;
-  background-color: #f0f9ff;
-  border: 1px solid #bae6fd;
-  padding: 0.35rem 0.7rem;
+  color: #0f172a;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 0.28rem 0.65rem;
   border-radius: 8px;
   line-height: 1.35;
 }
 
 .bioText {
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: #334155;
-  line-height: 1.68;
-  margin: 0 0 1.5rem;
-  flex: 1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.certsSection,
+.domainsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dossierSubLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.dossierSubLabel svg {
+  color: #0952c4;
+}
+
+.certsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.certPillCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding: 0.52rem 0.7rem;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  min-width: 0;
+}
+
+.certCode {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0b0f19;
+}
+
+.certDetail {
+  font-size: 0.71rem;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.domainsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.domainRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.domainIcon {
+  color: #0952c4;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.domainTextWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.domainTitle {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.domainSummary {
+  font-size: 0.75rem;
+  color: #475569;
+  line-height: 1.42;
 }
 
 .dossierFooter {
+  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 1.1rem;
+  padding-top: 0.9rem;
   border-top: 1px solid #e2e8f0;
   flex-wrap: wrap;
+}
+
+.footerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .profileLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.65rem 1.15rem;
+  gap: 0.4rem;
+  padding: 0.62rem 1.05rem;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0066ff 0%, #0284c7 100%);
+  background: #0b0f19;
   color: #ffffff;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 750;
   text-decoration: none;
-  box-shadow: 0 6px 16px rgba(0, 102, 255, 0.28);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition-property: background-color, transform;
+  transition-duration: 160ms;
 }
 
-.profileLink:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0, 102, 255, 0.38);
+.profileLink:hover,
+.profileLink:focus-visible {
+  background: #0952c4;
+  transform: translateY(-1px);
   color: #ffffff;
 }
 
 .arrowIcon {
-  transition: transform 180ms ease;
+  transition-property: transform;
+  transition-duration: 160ms;
 }
 
 .profileLink:hover .arrowIcon {
   transform: translate(2px, -2px);
 }
 
-.footerIndexPill {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #64748b;
+.allFacultyLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
   background: #f1f5f9;
-  padding: 0.35rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition-property: background-color, border-color;
+  transition-duration: 150ms;
+}
+
+.allFacultyLink:hover,
+.allFacultyLink:focus-visible {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.footerIndexPill {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 750;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 0.3rem 0.7rem;
   border-radius: 9999px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS (1024px, 768px, 640px, 380px)
+   RESPONSIVE BREAKPOINTS
    ========================================================================== */
-
 @media (max-width: 1080px) {
   .spotlightGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
 
-  /* Put Dossier first on tablet/mobile so bio reads immediately, roster strip toggles underneath */
   .dossierCard {
     order: -1;
   }
@@ -664,7 +825,7 @@
     justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.45rem;
     scrollbar-width: none;
   }
 
@@ -675,37 +836,33 @@
   .filterPill {
     white-space: nowrap;
     flex-shrink: 0;
-    padding: 0.45rem 0.85rem;
-    font-size: 0.76rem;
   }
 
   .dossierCard {
-    padding: 1.25rem;
-    border-radius: 1.25rem;
+    padding: 1.2rem;
+    border-radius: 18px;
   }
 
   .dossierHeroRow {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
-  .spotlightPortraitFrame {
-    width: 110px;
-    height: 132px;
+  .certsGrid {
+    grid-template-columns: 1fr;
   }
 
   .rosterColumn {
     padding: 1rem;
-    border-radius: 1.25rem;
+    border-radius: 18px;
   }
 
-  /* Horizontal touch-scrollable interactive roster on small phones */
   .rosterGrid {
     display: flex;
     overflow-x: auto;
-    gap: 0.7rem;
-    padding: 0.5rem 0.2rem 0.65rem;
+    gap: 0.65rem;
+    padding: 0.35rem 0.15rem 0.5rem;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
@@ -714,18 +871,19 @@
     display: none;
   }
 
-  .rosterTile {
-    flex: 0 0 112px;
-    scroll-snap-align: center;
-    padding: 0.75rem 0.5rem;
+  .rosterTile,
+  .directoryTile {
+    flex: 0 0 124px;
+    scroll-snap-align: start;
   }
 
-  .rosterTileActive {
-    transform: translateY(-4px) scale(1.04);
-  }
-
-  .profileLink {
+  .footerActions {
     width: 100%;
+  }
+
+  .profileLink,
+  .allFacultyLink {
+    flex: 1 1 auto;
     justify-content: center;
   }
 
@@ -735,19 +893,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbitRingBg,
-  .dossierCard {
+  .orbitRingBg {
     animation: none !important;
   }
 
-  .rosterTile,
   .filterPill,
-  .profileLink {
-    transition: none !important;
-  }
-
-  .rosterTileActive,
-  .rosterTileDimmed {
-    transform: none;
+  .rosterTile,
+  .tileAvatarWrap,
+  .directoryTile,
+  .navArrowBtn,
+  .profileLink,
+  .arrowIcon,
+  .allFacultyLink {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }

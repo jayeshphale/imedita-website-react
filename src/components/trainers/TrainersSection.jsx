@@ -2,12 +2,15 @@ import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
+  CheckCircle2,
   Clock,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Layers,
   ShieldCheck,
   Sparkles,
+  Users
 } from 'lucide-react';
 import { trainersData } from '../../data/trainersData';
 import styles from './TrainersSection.module.css';
@@ -16,7 +19,7 @@ const DOMAIN_FILTERS = [
   { id: 'all', label: 'All Faculty' },
   { id: 'ccie', label: 'CCIE Architects' },
   { id: 'security', label: 'Security & Firewalls' },
-  { id: 'cloud', label: 'Cloud & Automation' },
+  { id: 'cloud', label: 'Cloud & Automation' }
 ];
 
 const getTrainerBadge = (trainer) => {
@@ -42,7 +45,7 @@ export function TrainersSection({
   preferredTrainerIds = undefined,
   customHeading = undefined,
   customSubtext = undefined,
-  customEyebrow = undefined,
+  customEyebrow = undefined
 } = {}) {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedId, setSelectedId] = useState(
@@ -79,12 +82,10 @@ export function TrainersSection({
     return [...preferred, ...rest];
   }, [preferredTrainerIds]);
 
-  const filteredTrainers = orderedTrainers.filter((t) =>
-    matchesFilter(t, activeFilter)
-  );
+  const filteredTrainers = orderedTrainers.filter((t) => matchesFilter(t, activeFilter));
   const activeId = hoveredId || selectedId;
   const activeTrainer =
-    trainersData.find((t) => t.id === activeId) ||
+    filteredTrainers.find((t) => t.id === activeId) ||
     filteredTrainers[0] ||
     trainersData[0];
 
@@ -95,7 +96,7 @@ export function TrainersSection({
 
   const handleFilterChange = (filterId) => {
     setActiveFilter(filterId);
-    const nextList = trainersData.filter((t) => matchesFilter(t, filterId));
+    const nextList = orderedTrainers.filter((t) => matchesFilter(t, filterId));
     if (nextList.length > 0 && !nextList.some((t) => t.id === selectedId)) {
       setSelectedId(nextList[0].id);
     }
@@ -117,37 +118,32 @@ export function TrainersSection({
     setHoveredId(null);
   };
 
-  const handleRosterMouseLeave = () => {
-    setHoveredId(null);
-  };
-
   const badgeText = getTrainerBadge(activeTrainer);
   const isTriple = activeTrainer.isTripleCCIE;
-  const isDimMode = hoveredId !== null;
+  const certList = (activeTrainer.certBadges || []).slice(0, 4);
+  const domainsList = (activeTrainer.focusDomains || []).slice(0, 3);
 
   return (
     <section
       className={styles.trainersSection}
       id="trainers"
-      aria-label="Elite Faculty Mentors"
+      aria-labelledby="trainers-heading"
     >
       {/* Background Decor Container */}
       <div className={styles.bgDecorationContainer} aria-hidden="true">
         <div className={styles.glowOrbBlue} />
         <div className={styles.glowOrbOrange} />
-        <div className={styles.heroGridOverlay} />
-        <div className={styles.ambientGlow} />
         <div className={styles.orbitRingBg} />
       </div>
 
       <div className={styles.sectionContainer}>
-        {/* Header Block */}
+        {/* Header + Filter Controls */}
         <div className={styles.headerBlock}>
           <div className={styles.eyebrowBadge}>
-            <Award size={14} className={styles.badgeIcon} />
+            <Award size={14} className={styles.badgeIcon} aria-hidden="true" />
             <span>{customEyebrow || 'Elite Faculty'}</span>
           </div>
-          <h2 className={styles.sectionHeading}>
+          <h2 id="trainers-heading" className={styles.sectionHeading}>
             {customHeading ? (
               customHeading
             ) : (
@@ -159,14 +155,14 @@ export function TrainersSection({
           </h2>
           <p className={styles.sectionSubtext}>
             {customSubtext ||
-              'Hover or tap any instructor to inspect their verified Cisco CCIE credentials, datacenter specializations, and mentoring experience.'}
+              'Inspect our mentors’ verified Cisco CCIE certifications, datacenter lab specializations, and decades of hands-on production teaching.'}
           </p>
         </div>
 
         {/* Interactive Domain Filter Pills */}
         <div className={styles.filterBar} role="tablist" aria-label="Filter faculty by domain">
           {DOMAIN_FILTERS.map((f) => {
-            const count = trainersData.filter((t) => matchesFilter(t, f.id)).length;
+            const count = orderedTrainers.filter((t) => matchesFilter(t, f.id)).length;
             const isSel = activeFilter === f.id;
             return (
               <button
@@ -184,20 +180,20 @@ export function TrainersSection({
           })}
         </div>
 
-        {/* Main 2-Column Creative Spotlight Stage */}
+        {/* Main 2-Column Faculty Spotlight Stage */}
         <div className={styles.spotlightGrid}>
-          {/* LEFT: Interactive Faculty Portrait Constellation / Roster */}
+          {/* LEFT: Crisp Un-Dimmed Faculty Roster Grid */}
           <div
             ref={rosterRef}
-            className={`${styles.rosterColumn} ${isDimMode ? styles.rosterHovering : ''}`}
-            onMouseLeave={handleRosterMouseLeave}
+            className={styles.rosterColumn}
+            onMouseLeave={() => setHoveredId(null)}
             role="listbox"
             aria-label="Select an instructor"
           >
             <div className={styles.rosterHintRow}>
               <span className={styles.rosterHintBadge}>
-                <Sparkles size={12} />
-                <span>Interactive Roster · {filteredTrainers.length} Mentors</span>
+                <Sparkles size={13} aria-hidden="true" />
+                <span>Interactive Roster &middot; {filteredTrainers.length} Mentors</span>
               </span>
               <span className={styles.rosterCounter}>
                 {String(activeIdxInFiltered + 1).padStart(2, '0')} /{' '}
@@ -207,20 +203,17 @@ export function TrainersSection({
 
             <div className={styles.rosterGrid}>
               {filteredTrainers.map((trainer) => {
-                const isActive = activeTrainer.id === trainer.id;
-                const isSelected = selectedId === trainer.id && hoveredId === null;
-                const isHighlighted = isActive || isSelected;
-                const isDimmed = hoveredId !== null ? hoveredId !== trainer.id : selectedId !== trainer.id;
+                const isSelected = activeTrainer.id === trainer.id;
 
                 return (
                   <button
                     key={trainer.id}
                     type="button"
                     role="option"
-                    aria-selected={isHighlighted}
+                    aria-selected={isSelected}
                     className={`${styles.rosterTile} ${
-                      isHighlighted ? styles.rosterTileActive : ''
-                    } ${isDimmed ? styles.rosterTileDimmed : ''}`}
+                      isSelected ? styles.rosterTileActive : ''
+                    }`}
                     onMouseEnter={() => setHoveredId(trainer.id)}
                     onFocus={() => setHoveredId(trainer.id)}
                     onBlur={() => setHoveredId(null)}
@@ -229,6 +222,15 @@ export function TrainersSection({
                       setHoveredId(null);
                     }}
                   >
+                    <div className={styles.tileTopRow}>
+                      <span className={styles.tileExpChip}>{trainer.experience}</span>
+                      {trainer.isTripleCCIE && (
+                        <span className={styles.tileTripleChip} title="Triple CCIE">
+                          3&times; CCIE
+                        </span>
+                      )}
+                    </div>
+
                     <div className={styles.tileAvatarWrap}>
                       <img
                         src={trainer.imageUrl}
@@ -237,9 +239,6 @@ export function TrainersSection({
                         loading="eager"
                         decoding="async"
                       />
-                      {trainer.isTripleCCIE && (
-                        <span className={styles.tileTripleDot} title="Triple CCIE" />
-                      )}
                     </div>
 
                     <div className={styles.tileText}>
@@ -249,26 +248,46 @@ export function TrainersSection({
                   </button>
                 );
               })}
+
+              {/* Balanced 12th Summary Card when All Faculty (11) is shown */}
+              {activeFilter === 'all' && (
+                <Link to="/trainers/" className={styles.directoryTile}>
+                  <div className={styles.directoryIconWrap} aria-hidden="true">
+                    <Users size={20} />
+                  </div>
+                  <div className={styles.directoryText}>
+                    <span className={styles.directoryTitle}>Full Directory</span>
+                    <span className={styles.directorySub}>All {trainersData.length} Profiles</span>
+                  </div>
+                  <span className={styles.directoryArrow} aria-hidden="true">
+                    <ArrowUpRight size={14} />
+                  </span>
+                </Link>
+              )}
             </div>
           </div>
 
-          {/* RIGHT: Live Active Mentor Dossier Spotlight */}
+          {/* RIGHT: Complete Verified Faculty Dossier */}
           <article
             key={activeTrainer.id}
             className={styles.dossierCard}
             aria-live="polite"
             aria-label={`Featured instructor: ${activeTrainer.name}`}
           >
-            {/* Top Bar: Stepper & Navigation */}
+            {/* Header Bar */}
             <div className={styles.dossierHeaderBar}>
               <div className={styles.badgesRow}>
                 <span className={isTriple ? styles.badgeTriple : styles.badgeExpert}>
-                  <Award size={13} />
+                  <Award size={13} aria-hidden="true" />
                   <span>{badgeText}</span>
                 </span>
                 <span className={styles.badgeExp}>
-                  <Clock size={13} />
+                  <Clock size={13} aria-hidden="true" />
                   <span>{activeTrainer.experience}</span>
+                </span>
+                <span className={styles.badgeVerified}>
+                  <ShieldCheck size={13} aria-hidden="true" />
+                  <span>Verified Faculty</span>
                 </span>
               </div>
 
@@ -279,7 +298,7 @@ export function TrainersSection({
                   onClick={handlePrev}
                   aria-label="Previous instructor"
                 >
-                  <ChevronLeft size={16} />
+                  <ChevronLeft size={16} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -287,51 +306,88 @@ export function TrainersSection({
                   onClick={handleNext}
                   aria-label="Next instructor"
                 >
-                  <ChevronRight size={16} />
+                  <ChevronRight size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Active Portrait + Headline Identity */}
+            {/* Portrait & Identity */}
             <div className={styles.dossierHeroRow}>
               <div className={styles.spotlightPortraitFrame}>
-                <div className={styles.portraitAuraGlow} aria-hidden="true" />
                 <img
                   src={activeTrainer.imageUrl}
                   alt={activeTrainer.name}
                   className={styles.spotlightPortraitImg}
                 />
-                <div className={styles.verifiedChip}>
-                  <ShieldCheck size={12} />
-                  <span>Verified Faculty</span>
-                </div>
               </div>
 
               <div className={styles.dossierIdentity}>
+                {activeTrainer.roleTitle && (
+                  <span className={styles.roleEyebrow}>{activeTrainer.roleTitle}</span>
+                )}
                 <h3 className={styles.trainerName}>{activeTrainer.name}</h3>
                 <p className={styles.credentials}>{activeTrainer.credentials}</p>
-                <div className={styles.specializationBox}>
-                  <span className={styles.specializationTag}>
-                    {activeTrainer.specialization}
-                  </span>
-                </div>
+                <span className={styles.specializationTag}>{activeTrainer.specialization}</span>
               </div>
             </div>
 
-            {/* Bio & Action Footer */}
+            {/* Bio Summary */}
             <p className={styles.bioText}>{activeTrainer.bio}</p>
 
+            {/* Verified Certification Pills */}
+            {certList.length > 0 && (
+              <div className={styles.certsSection}>
+                <span className={styles.dossierSubLabel}>
+                  <Award size={12} aria-hidden="true" />
+                  <span>Verified Industry Certifications</span>
+                </span>
+                <div className={styles.certsGrid}>
+                  {certList.map((cert) => (
+                    <div key={`${cert.code}-${cert.detail}`} className={styles.certPillCard}>
+                      <span className={styles.certCode}>{cert.code}</span>
+                      <span className={styles.certDetail}>{cert.detail}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Core Teaching & Lab Focus Domains */}
+            {domainsList.length > 0 && (
+              <div className={styles.domainsSection}>
+                <span className={styles.dossierSubLabel}>
+                  <Layers size={12} aria-hidden="true" />
+                  <span>Core Hardware Lab Focus</span>
+                </span>
+                <ul className={styles.domainsList}>
+                  {domainsList.map((domain) => (
+                    <li key={domain.title} className={styles.domainRow}>
+                      <CheckCircle2 size={15} className={styles.domainIcon} aria-hidden="true" />
+                      <div className={styles.domainTextWrap}>
+                        <span className={styles.domainTitle}>{domain.title}</span>
+                        <span className={styles.domainSummary}>{domain.summary}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Action Footer */}
             <div className={styles.dossierFooter}>
-              <Link
-                to={`/trainers/${activeTrainer.id}`}
-                className={styles.profileLink}
-              >
-                <span>View Full Instructor Profile</span>
-                <ArrowUpRight size={15} className={styles.arrowIcon} />
-              </Link>
+              <div className={styles.footerActions}>
+                <Link to={`/trainers/${activeTrainer.id}/`} className={styles.profileLink}>
+                  <span>View Full Profile</span>
+                  <ArrowUpRight size={15} className={styles.arrowIcon} aria-hidden="true" />
+                </Link>
+                <Link to="/trainers/" className={styles.allFacultyLink}>
+                  <span>All {trainersData.length} Mentors</span>
+                </Link>
+              </div>
 
               <span className={styles.footerIndexPill}>
-                Mentor {activeIdxInFiltered + 1} of {filteredTrainers.length}
+                Mentor {String(activeIdxInFiltered + 1).padStart(2, '0')} of{' '}
+                {String(filteredTrainers.length).padStart(2, '0')}
               </span>
             </div>
           </article>
@@ -340,3 +396,5 @@ export function TrainersSection({
     </section>
   );
 }
+
+export default TrainersSection;
