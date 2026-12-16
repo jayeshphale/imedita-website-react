@@ -279,7 +279,7 @@ export function ComparisonSection({
 
               {/* Table Body */}
               <tbody>
-                {filteredData.map((item, index) => {
+                {filteredData.map((item) => {
                   const Icon = item.icon;
                   return (
                     <tr key={item.id} className={styles.dataRow}>

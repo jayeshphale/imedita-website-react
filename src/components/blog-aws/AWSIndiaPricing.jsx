@@ -1,14 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
-  IndianRupee,
+  
   ShieldCheck,
   CreditCard,
   Building,
-  CheckCircle2,
-  AlertTriangle,
-  FileText,
-  Calculator,
-  Percent,
+
   Receipt
 } from 'lucide-react';
 import styles from './AWSIndiaPricing.module.css';

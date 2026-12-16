@@ -50,9 +50,7 @@
 }
 
 .gradientAccent {
-  background: linear-gradient(135deg, #0056e0 0%, #0066ff 50%, #0284c7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-blue, #0c6bf5);
 }
 
 .sectionSubtext {
@@ -85,29 +83,17 @@
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
   position: relative;
   overflow: hidden;
 }
 
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #0066ff, #38bdf8);
-  opacity: 0;
-  transition: opacity 220ms ease;
+.card_green:hover {
+  border-color: #86efac;
 }
 
-.card_green::before {
-  background: linear-gradient(90deg, #10b981, #34d399);
-}
-
-.card_indigo::before {
-  background: linear-gradient(90deg, #6366f1, #818cf8);
+.card_indigo:hover {
+  border-color: #a5b4fc;
 }
 
 .card:hover {

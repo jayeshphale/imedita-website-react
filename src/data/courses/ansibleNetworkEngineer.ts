@@ -351,5 +351,5 @@ export const ansibleNetworkEngineer: Course = {
     "ccnp-training"
   ],
   "metaTitle": "Ansible for Network Engineers Training",
-  "metaDescription": "Elevate your career with top-notch Ansible for Network Engineers Training. Learn from Certified Industry Experts. Join for Free Demo today!!"
+  "metaDescription": "Write production Ansible playbooks, YAML inventories, and SSH automation workflows for network engineers in Baner Pune or Live Online classes with CCIE mentors."
 };

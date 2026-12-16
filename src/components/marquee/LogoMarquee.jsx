@@ -2,10 +2,11 @@ import React from 'react';
 import { row1Logos, row2Logos } from '../../data/clientLogos';
 import '../../styles/marquee.css';
 
-export function LogoMarquee() {
+export function LogoMarquee({ surface = 'white' } = {}) {
   return (
-    <section 
-      className="marquee-section" 
+    <section
+      className={`marquee-section ${surface === 'muted' ? 'marquee-section--muted' : ''}`}
+      data-surface={surface}
       aria-label="Supporting Enterprises Around The Globe"
     >
       {/* Edge Fade Gradients (Left and Right) */}

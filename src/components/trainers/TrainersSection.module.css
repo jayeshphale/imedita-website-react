@@ -59,10 +59,8 @@
 .heroGridOverlay {
   position: absolute;
   inset: 0;
-  background-size: 38px 38px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  pointer-events: none;
+  background: radial-gradient(60% 50% at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
 }
 
 .ambientGlow {
@@ -139,9 +137,7 @@
 }
 
 .gradientHighlight {
-  background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 60%, #93c5fd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-sky, #38bdf8);
 }
 
 .sectionSubtext {
@@ -335,7 +331,7 @@
   object-fit: cover;
   object-position: top;
   display: block;
-  background: #e2e8f0;
+  background: radial-gradient(circle at 50% 25%, #1e3a5f 0%, #0b162c 100%);
 }
 
 .tileTripleDot {
@@ -407,15 +403,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.dossierTopGlow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #0066ff 0%, #38bdf8 50%, #0066ff 100%);
 }
 
 .dossierHeaderBar {
@@ -504,9 +491,9 @@
   border-radius: 1rem;
   overflow: hidden;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  background: radial-gradient(circle at 50% 24%, #1e3a5f 0%, #0b162c 100%);
+  border: 1px solid #334155;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
 }
 
 .portraitAuraGlow {

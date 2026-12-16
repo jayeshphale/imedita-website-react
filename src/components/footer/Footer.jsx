@@ -43,13 +43,13 @@ export function Footer() {
           <div className={styles.logoCol}>
             <Link to="/" aria-label="I-Medita Home">
               <img 
-                src="https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2022/06/10071502/i-medita-logo-White-1-1024x287.png" 
+                src="/assets/i-medita-logo-white.png" 
                 alt="I-Medita" 
+                width={170}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 className={styles.logoImg}
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = "/assets/i-medita-logo-white.png";
-                }}
               />
             </Link>
           </div>

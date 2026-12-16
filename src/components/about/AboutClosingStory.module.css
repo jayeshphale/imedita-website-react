@@ -93,9 +93,7 @@
 }
 
 .gradientAccent {
-  background: linear-gradient(135deg, #38bdf8 0%, #0066ff 50%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-sky, #38bdf8);
   display: inline-block;
 }
 

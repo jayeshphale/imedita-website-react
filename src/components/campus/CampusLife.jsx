@@ -41,7 +41,11 @@ const galleryItems = [
   }
 ];
 
-export function CampusLife({ customHeading = undefined, customSubtext = undefined } = {}) {
+export function CampusLife({
+  customHeading = undefined,
+  customSubtext = undefined,
+  surface = 'white'
+} = {}) {
   const outerWrapperRef = useRef(null);
   const trackRef = useRef(null);
   const progressBarRef = useRef(null);
@@ -111,13 +115,14 @@ export function CampusLife({ customHeading = undefined, customSubtext = undefine
   }, []);
 
   return (
-    <section 
-      ref={outerWrapperRef} 
-      className={styles.campusOuterWrapper} 
+    <section
+      ref={outerWrapperRef}
+      className={`${styles.campusOuterWrapper} ${surface === 'muted' ? styles.surfaceMuted : ''}`}
+      data-surface={surface}
       id="campus"
     >
       <span id="gallery" style={{ display: 'block', position: 'relative', top: '-80px', visibility: 'hidden' }} />
-      <div className={styles.stickyFrame}>
+      <div className={`${styles.stickyFrame} ${surface === 'muted' ? styles.surfaceMuted : ''}`}>
         
         {/* Header Block with Standard Lateral Padding */}
         <div className={styles.sectionContainer}>

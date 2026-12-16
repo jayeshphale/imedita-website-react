@@ -12,7 +12,7 @@ export const ccnpDelhi: GeoLandingPageData = {
   regionLabel: 'Delhi / NCR / Gurgaon, India',
   hasLocalClassroom: false,
 
-  seoTitle: 'Best CCNP Training in Delhi-Gurgaon | CCNP Course in Delhi | I-Medita',
+  seoTitle: 'CCNP Training in Delhi NCR & Gurgaon | Live Labs | I-Medita',
   metaDescription:
     'Live online CCNP Enterprise (ENCOR 350-401 + ENARSI 300-410) training for Delhi-Gurgaon engineers. 150+ hrs, 40+ hands-on labs & 24x7 lab access.',
   canonicalUrl: 'https://www.imedita.com/ccnp-training-delhi/',

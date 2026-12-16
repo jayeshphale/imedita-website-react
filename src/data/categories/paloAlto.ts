@@ -12,9 +12,9 @@ export const paloAltoCategory: CourseCategoryData = {
   heroImageAlt: 'Palo Alto Firewall PCNSA PCNSE Security Architecture',
   sourceUrl: 'https://www.imedita.com/course-category/palo-alto-certifications/',
   canonicalUrl: 'https://www.imedita.com/course-category/palo-alto-certifications/',
-  metaTitle: 'Palo Alto Courses | PCNSA & PCNSE Firewall Training | I-Medita',
+  metaTitle: 'Palo Alto Courses | PCNSA & PCNSE Firewalls | I-Medita',
   metaDescription:
-    'Explore Palo Alto Firewall PCNSA/PCNSE Training at I-Medita with real PAN-OS firewall policies, App-ID, GlobalProtect VPN, Threat Prevention, and Active/Passive HA labs.',
+    'Train on Palo Alto Next-Gen Firewalls (PCNSA and PCNSE) at I-Medita with PAN-OS policies, App-ID, GlobalProtect VPN, Threat Prevention, and HA labs.',
   enableDiscoveryControls: false,
   listings: [
     {

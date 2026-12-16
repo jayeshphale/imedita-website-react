@@ -52,7 +52,11 @@ export function TrainersSection({
   const [hoveredId, setHoveredId] = useState(null);
   const rosterRef = useRef(null);
 
-  React.useEffect(() => {
+  const preferredKey = (preferredTrainerIds || []).join(',');
+  const [prevPreferredKey, setPrevPreferredKey] = useState(preferredKey);
+
+  if (preferredKey !== prevPreferredKey) {
+    setPrevPreferredKey(preferredKey);
     const firstPreferred = preferredTrainerIds?.find((id) =>
       trainersData.some((t) => t.id === id)
     );
@@ -61,7 +65,7 @@ export function TrainersSection({
       setSelectedId(firstPreferred);
       setHoveredId(null);
     }
-  }, [preferredTrainerIds]);
+  }
 
   const orderedTrainers = React.useMemo(() => {
     if (!preferredTrainerIds || preferredTrainerIds.length === 0) {
@@ -255,8 +259,6 @@ export function TrainersSection({
             aria-live="polite"
             aria-label={`Featured instructor: ${activeTrainer.name}`}
           >
-            <div className={styles.dossierTopGlow} aria-hidden="true" />
-
             {/* Top Bar: Stepper & Navigation */}
             <div className={styles.dossierHeaderBar}>
               <div className={styles.badgesRow}>

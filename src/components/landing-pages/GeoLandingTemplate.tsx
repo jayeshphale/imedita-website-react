@@ -40,7 +40,7 @@ import {
 import { GeoBenefitItem, GeoLandingPageData } from '../../types/geoLanding';
 import { getCourseBySlug, getRelatedCoursesFor } from '../../data/courses';
 import { Course } from '../../types/course';
-import { safeJsonLd, trackLandingEvent, upsertCanonical } from '../../utils/seoHelpers';
+import { safeJsonLd, trackLandingEvent, upsertCanonical, upsertMeta } from '../../utils/seoHelpers';
 import {
   getGeoCareerSteps,
   getGeoComparisonConfig,
@@ -87,16 +87,6 @@ const BENEFIT_ICONS: Record<GeoBenefitItem['iconKey'], React.ComponentType<{ siz
   career: Briefcase,
   schedule: Clock
 };
-
-function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
-  let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`);
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute(attrName, attrValue);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute('content', content);
-}
 
 function getRelatedCourseVisual(rc: Course): string {
   const localSvgMap: Record<string, string> = {
@@ -486,8 +476,16 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
   const currentStage = roadmapStages[activeRoadmapStage];
   const CurrentStageIcon = currentStage.tabIcon;
 
+  const isBootcamp = data.pageType === 'bootcamp';
+  const isLocalPune = data.pageType === 'city-pune';
+  const heroArchetypeClass = isBootcamp
+    ? styles.geoHeroBootcamp
+    : isLocalPune
+      ? styles.geoHeroPune
+      : styles.geoHeroOnline;
+
   return (
-    <main className={styles.coursePageRoot} id="main-content" itemScope itemType="https://schema.org/Course">
+    <div className={styles.coursePageRoot} id="main-content" itemScope itemType="https://schema.org/Course">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(orgSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(courseSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />
@@ -497,9 +495,9 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
       )}
 
       {/* =========================================================================
-          1. GLOBAL COURSE HERO SECTION (EXACT CCNA MASTER DESIGN + GEO CONTENT)
+          1. PAGE-ARCHETYPE HERO SECTION (CAMPUS PUNE / LIVE ONLINE / BOOTCAMP)
           ========================================================================= */}
-      <header className={styles.courseHero} role="banner" aria-labelledby="geo-hero-h1">
+      <header className={`${styles.courseHero} ${heroArchetypeClass}`} role="banner" aria-labelledby="geo-hero-h1">
         <div className={styles.glowOrbBlue} aria-hidden="true" />
         <div className={styles.glowOrbOrange} aria-hidden="true" />
         <div className={styles.heroGridOverlay} aria-hidden="true" />
@@ -544,11 +542,18 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
                   ))}
                 </div>
                 <span className={styles.ratingBadgeText}>
-                  <strong>{data.categoryLabel}</strong> · <strong>{data.cityName}</strong>
+                  <strong>
+                    {isBootcamp
+                      ? 'Accelerated Bootcamp'
+                      : isLocalPune
+                        ? 'Pune Campus + Online'
+                        : `Live Online for ${data.cityName}`}
+                  </strong>{' '}
+                  · <strong>{data.categoryLabel}</strong>
                 </span>
                 <span className={styles.verifiedPartnerBadge}>
                   <CheckCircle2 size={12} className={styles.verifiedIcon} aria-hidden="true" />
-                  <span>{data.hasLocalClassroom ? 'Baner, Pune + Online' : 'Live Online + Remote Labs'}</span>
+                  <span>{data.hasLocalClassroom ? 'Baner Campus Open' : '24×7 Remote Racks'}</span>
                 </span>
               </div>
 
@@ -563,12 +568,8 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
                 }
               >
                 {headlineParts.prefix ? `${headlineParts.prefix} ` : ''}
-                <span className={styles.highlightWrapper}>
-                  <span className={styles.highlightOrange}>{headlineParts.highlight}</span>
-                  <svg className={styles.doodleUnderline} viewBox="0 0 280 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M 3 8 C 70 3, 175 3, 277 8" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" />
-                    <path d="M 12 14 C 85 11, 185 11, 266 14" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" opacity="0.9" />
-                  </svg>
+                <span className={isBootcamp ? styles.geoHighlightAmber : styles.geoHighlightAccent}>
+                  {headlineParts.highlight}
                 </span>
                 {headlineParts.suffix ? ` ${headlineParts.suffix}` : ''}
               </h1>
@@ -892,6 +893,64 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
         courseTitle={`${data.courseShortName} · ${data.cityName}`}
         onOpenDemo={handleOpenCourseDemo}
       />
+
+      {/* =========================================================================
+          3B. ARCHETYPE DELIVERY & ACCESS CONTEXT STRIP
+          ========================================================================= */}
+      <section className={styles.geoDeliveryBand} aria-label="Program Delivery Context">
+        <div className={styles.container}>
+          <div className={styles.geoDeliveryGrid}>
+            {isLocalPune ? (
+              <>
+                <div className={styles.geoDeliveryCard}>
+                  <div className={styles.geoDeliveryEyebrowPune}>Physical Campus Location</div>
+                  <div className={styles.geoDeliveryValue}>Aditi Samruddhi, Baner Road, Pune</div>
+                </div>
+                <div className={styles.geoDeliveryCard}>
+                  <div className={styles.geoDeliveryEyebrowPune}>Campus Lab Floor</div>
+                  <div className={styles.geoDeliveryValue}>Mon–Sat 10 AM–7 PM + 24×7 Racks</div>
+                </div>
+                <div className={styles.geoDeliveryCard}>
+                  <div className={styles.geoDeliveryEyebrowPune}>Hybrid Flexibility</div>
+                  <div className={styles.geoDeliveryValue}>Switch Offline / Online &amp; Replay</div>
+                </div>
+              </>
+            ) : isBootcamp ? (
+              <>
+                <div className={styles.geoDeliveryCard}>
+                  <div className={styles.geoDeliveryEyebrowBootcamp}>Bootcamp Cadence</div>
+                  <div className={styles.geoDeliveryValue}>
+                    {compactDuration} ({compactHours})
+                  </div>
+                </div>
+                <div className={styles.geoDeliveryCard}>
+                  <div className={styles.geoDeliveryEyebrowBootcamp}>Practical Sprint Ratio</div>
+                  <div className={styles.geoDeliveryValue}>Instructor Labs + Guided Mock Scenarios</div>
+                </div>
+                <div className={styles.geoDeliveryCard}>
+                  <div className={styles.geoDeliveryEyebrowBootcamp}>Attendance Options</div>
+                  <div className={styles.geoDeliveryValue}>Baner Pune Campus or Live Stream</div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className={styles.geoDeliveryCard}>
+                  <div className={styles.geoDeliveryEyebrowOnline}>Remote Cohort Delivery</div>
+                  <div className={styles.geoDeliveryValue}>Live Interactive for {data.cityName}</div>
+                </div>
+                <div className={styles.geoDeliveryCard}>
+                  <div className={styles.geoDeliveryEyebrowOnline}>Hardware Lab Connectivity</div>
+                  <div className={styles.geoDeliveryValue}>24×7 Remote SSH/Console to Pune Racks</div>
+                </div>
+                <div className={styles.geoDeliveryCard}>
+                  <div className={styles.geoDeliveryEyebrowOnline}>Physical Campus Location</div>
+                  <div className={styles.geoDeliveryValue}>Pune Offline Lab (No Commute Needed)</div>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
 
       {/* =========================================================================
           4. OVERVIEW: WHY CHOOSE I-MEDITA (LOCATION-SPECIFIC PILLARS + CTA BANNER)
@@ -1271,10 +1330,10 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
                           <div
                             key={`aeo-${qaIdx}`}
                             style={{
-                              padding: '0.85rem 1rem',
+                              padding: '0.9rem 1.05rem',
                               background: '#f8fafc',
-                              borderLeft: '3px solid #0066cc',
-                              borderRadius: '0.5rem'
+                              border: '1px solid #bfdbfe',
+                              borderRadius: '0.65rem'
                             }}
                           >
                             <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', fontWeight: 750, color: '#0b1f3a' }}>
@@ -1920,7 +1979,7 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
           </div>
         </div>
       </footer>
-    </main>
+    </div>
   );
 };
 

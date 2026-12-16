@@ -94,6 +94,17 @@ const categories = [
     href: '/course-category/palo-alto-certifications/'
   },
   {
+    id: 'fortinet',
+    categorySlug: 'fortinet-certifications',
+    name: 'Fortinet',
+    subtext: 'FortiGate NGFW & NSE Tracks',
+    logoText: 'FN',
+    bg: '#FEF2F2',
+    border: '#FECACA',
+    color: '#DC2626',
+    href: '/course-category/fortinet-certifications/'
+  },
+  {
     id: 'network-automation',
     categorySlug: 'network-automation-certifications',
     name: 'Network Automation',
@@ -147,10 +158,10 @@ export function TopCategories({ onOpenDemo: _onOpenDemo }) {
           </p>
         </div>
 
-        {/* 9 Pills Grid + 1 Dark Highlight Showcase Card */}
+        {/* 10 Category Cards Grid + 1 Dark Highlight Showcase Card */}
         <div className={styles.contentSplit}>
           
-          {/* 3x3 Responsive Grid */}
+          {/* Balanced Responsive Grid */}
           <div className={`${styles.categoriesGrid} scroll-stagger-cards`}>
             {categories.map((item) => {
               const categoryData = getCategoryBySlug(item.categorySlug);

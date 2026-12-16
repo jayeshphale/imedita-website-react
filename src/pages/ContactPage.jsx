@@ -22,9 +22,9 @@ export function ContactPage() {
 
   // Set document title & SEO meta tags
   useEffect(() => {
-    const title = "Contact I-Medita | Training Center in Pune, Phone, Email & Support";
+    const title = 'Contact I-Medita | Baner Pune Campus, Phone & Support';
     const desc =
-      "Contact I-Medita Learning Solutions in Baner, Pune. Reach us at +91 8750004411 or info@imedita.com for Cisco CCNA, CCNP, Cyber Security training, demo classes, and admissions.";
+      'Reach I-Medita in Baner, Pune at +91 8750004411 or info@imedita.com for Cisco CCNA, CCNP, CCIE, and Cybersecurity batches, demos, and admissions.';
     document.title = title;
     upsertMeta('name', 'description', desc);
     upsertMeta('property', 'og:title', title);
@@ -52,7 +52,7 @@ export function ContactPage() {
       '@type': 'EducationalOrganization',
       'name': 'I-Medita Learning Solutions',
       'url': 'https://www.imedita.com',
-      'logo': 'https://www.imedita.com/assets/logo.png',
+      'logo': 'https://www.imedita.com/assets/i-medita-logo-white.png',
       'telephone': '+918750004411',
       'email': 'info@imedita.com',
       'address': {

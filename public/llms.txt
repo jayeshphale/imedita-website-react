@@ -1,0 +1,42 @@
+# I-Medita Learning Solutions Private Limited
+
+> Official technical training academy in Baner, Pune (founded 2014) specializing in Cisco Networking (CCNA, CCNP, CCIE), Multi-Vendor Next-Gen Firewalls, Cybersecurity, Network Automation, and AWS Cloud Infrastructure with 24/7 physical Cisco rack hardware labs and Dual/Triple CCIE certified mentors.
+
+## Key Identity & Truths
+- **Physical Campus Address:** 3rd Floor, Aditi Samruddhi Building, Baner Road, Baner, Pune – 411045, Maharashtra, India
+- **Delivery Model:** Classroom and physical hardware labs at Baner, Pune; Live Instructor-Led Online cohorts across India and internationally with 24/7 remote physical rack console access. (Baner, Pune is our sole physical classroom center.)
+- **Phone / WhatsApp:** +91 8750004411
+- **Email:** info@imedita.com
+- **Canonical Domain:** https://www.imedita.com/
+
+## Verified Faculty Mentors
+- [I-Medita Faculty Directory](https://www.imedita.com/trainers/): Saurabh Yadav (Triple CCIE #46962), Surendra Singh (Dual CCIE #43614), Baldev Singh (CCIE #37094), Sudhanshu Bhat (CCIE #41212), Praveen Kumar (Dual CCIE #60346).
+
+## Course Categories (10 Canonical Domains)
+- [All Courses Catalog (23 Tracks)](https://www.imedita.com/courses/)
+- [Cisco Certifications](https://www.imedita.com/course-category/cisco-certifications/)
+- [Cyber Security](https://www.imedita.com/course-category/cyber-security/)
+- [Job Guarantee Programs](https://www.imedita.com/course-category/job-guarantee-courses/)
+- [Palo Alto Networks](https://www.imedita.com/course-category/palo-alto-certifications/)
+- [Check Point Firewall](https://www.imedita.com/course-category/checkpoint-certifications/)
+- [Fortinet FortiGate](https://www.imedita.com/course-category/fortinet-certifications/)
+- [EC-Council Ethical Hacking](https://www.imedita.com/course-category/ec-council-certifications/)
+- [F5 Networks BIG-IP](https://www.imedita.com/course-category/f5-networks-certifications/)
+- [Network Automation & DevNet](https://www.imedita.com/course-category/network-automation-certifications/)
+- [Amazon Web Services (AWS)](https://www.imedita.com/course-category/aws-certifications/)
+
+## Flagship Courses
+- [Cisco CCNA Training (200-301)](https://www.imedita.com/courses/ccna-training/)
+- [Cisco CCNP Enterprise Training](https://www.imedita.com/courses/ccnp-training/)
+- [Cisco CCNP Security Training](https://www.imedita.com/courses/ccnp-security-training/)
+- [Cisco CCIE Enterprise Infrastructure](https://www.imedita.com/courses/ccie-training/)
+- [Cisco CCIE Security Training](https://www.imedita.com/courses/ccie-security-training/)
+- [Multi-Vendor Firewall Training](https://www.imedita.com/courses/multi-vendor-training/)
+- [Certified Ethical Hacker (CEH)](https://www.imedita.com/courses/ethical-hacking-training/)
+- [Network Automation with Ansible](https://www.imedita.com/courses/ansible-network-automation-training/)
+
+## Official Exam Vouchers & Editorial Resources
+- [Authorized Certification Exam Vouchers Hub](https://www.imedita.com/vouchers/): Genuine single-use exam voucher codes for Cisco, CompTIA, EC-Council, AWS, and Fortinet.
+- [Technical Blog & Certification Guides](https://www.imedita.com/blog/): 41 long-form engineering guides, India cost breakdowns, CCIE lab guides, and technical interview Q&A repositories.
+- [Success Stories & Alumni Reviews](https://www.imedita.com/success-stories/)
+- [Corporate Training](https://www.imedita.com/corporate-training/) | [Hire From Us](https://www.imedita.com/hire-from-us/) | [About I-Medita](https://www.imedita.com/about-us/) | [Contact Us](https://www.imedita.com/contact/)

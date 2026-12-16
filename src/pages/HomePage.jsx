@@ -23,25 +23,33 @@ export function HomePage() {
   const selectedCourse = context.selectedCourse || 'Cisco CCNA (200-301)';
 
   useEffect(() => {
-    const title = "I-MEDITA | India's Premier Cisco & Cybersecurity Training Academy (Baner, Pune)";
+    const title = 'I-Medita | Cisco & Cybersecurity Training Academy in Pune';
     const description =
-      'Master Cisco CCNA, CCNP, CCIE, Next-Gen Firewalls, and Cloud Networking with 24/7 dedicated Cisco rack hardware labs, CCIE-certified instructors, and dedicated placement assistance.';
+      'Learn Cisco CCNA, CCNP, CCIE, Next-Gen Firewalls & Cloud Networking in Baner, Pune or Live Online with 24/7 hardware rack labs & CCIE-certified mentors.';
+    const ogImg = 'https://www.imedita.com/assets/cinematic/still_networking_lab.webp';
     document.title = title;
     upsertMeta('name', 'description', description);
+    upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', 'https://www.imedita.com/');
+    upsertMeta('property', 'og:image', ogImg);
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', title);
+    upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', ogImg);
     upsertCanonical('https://www.imedita.com/');
   }, []);
 
   const homeOrgJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
+    '@type': ['EducationalOrganization', 'LocalBusiness'],
     '@id': 'https://www.imedita.com/#organization',
     name: 'I-Medita Learning Solutions Private Limited',
     alternateName: 'I-Medita',
     url: 'https://www.imedita.com/',
-    logo: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071337/imedita-logo.png',
+    logo: 'https://www.imedita.com/assets/i-medita-logo-white.png',
+    image: 'https://www.imedita.com/assets/cinematic/still_networking_lab.webp',
     telephone: '+91-8750004411',
     email: 'info@imedita.com',
     foundingDate: '2014',
@@ -53,11 +61,25 @@ export function HomePage() {
       postalCode: '411045',
       addressCountry: 'IN'
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 18.562253,
+      longitude: 73.784405
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '10:00',
+        closes: '19:00'
+      }
+    ],
     sameAs: [
       'https://www.facebook.com/imeditaindia/',
       'https://twitter.com/i_medita',
       'https://www.youtube.com/user/imeditaindia',
-      'https://www.linkedin.com/company/i-medita/'
+      'https://www.linkedin.com/company/i-medita/',
+      'https://www.instagram.com/imedita_learning'
     ]
   };
 
@@ -69,6 +91,11 @@ export function HomePage() {
     url: 'https://www.imedita.com/',
     publisher: {
       '@id': 'https://www.imedita.com/#organization'
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://www.imedita.com/courses/?q={search_term_string}',
+      'query-input': 'required name=search_term_string'
     }
   };
 

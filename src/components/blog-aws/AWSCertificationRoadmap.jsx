@@ -7,8 +7,7 @@ import {
   ShieldCheck, 
   Sparkles, 
   ArrowRight,
-  Info,
-  CheckCircle2
+  Info
 } from 'lucide-react';
 import styles from './AWSCertificationRoadmap.module.css';
 

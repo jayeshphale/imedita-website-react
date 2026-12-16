@@ -10,14 +10,14 @@ export const networkEngineerJobGuarantee: Course = {
   "category": "Job Guarantee Programs",
   "certification": "100% Written Placement Guarantee Track",
   "heroHeading": "Multi-Track Job Guaranteed Training for Network Engineers",
-  "heroDescription": "Welcome to our industry oriented Multi-Track Job Guaranteed Training for Network Engineers! Dive into the dynamic world of networking with expert instructors, offering a hands-on experience through Real-Labs available 24*7. Our comprehensive curriculum, endorsed by Cisco, ensures you’re well-equipped for success. With placement assistance, embark on a transformative journey towards a rewarding career in networking. Elevate your skills, secure your future – enroll now!",
-  "heroImage": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071317/Job-Guaranteed-Training-for-Network-Engineers.png",
+  "heroDescription": "Structured 8–10 month Multi-Track Job Guaranteed Training covering Cisco CCNA, CCNP Enterprise (ENCOR + ENARSI), Multi-Vendor Firewalls, SD-WAN, and 24×7 physical rack practice backed by dedicated mock interviews and hiring referrals.",
+  "heroImage": "/assets/courses/job-guaranteed-network.svg",
   "heroImageAlt": "Multi-Track Job Guarantee Network Engineer at I-Medita",
   "highlights": [
     "Total Duration : 8-10 Months",
     "Batches : Weekdays/Weekends",
     "Training Level : Advanced",
-    "Lab Access: Yes, 24*7",
+    "Lab Access: Yes, 24×7",
     "Training Mode: Classroom & Online",
     "Language: English, Hindi"
   ],
@@ -500,5 +500,5 @@ export const networkEngineerJobGuarantee: Course = {
     "ccnp-training"
   ],
   "metaTitle": "Multi-Track Job Guaranteed Training for Network Engineers",
-  "metaDescription": "Launch your career as Network Engineer & Security Expert with our Job Guaranteed Training for Network Engineers! Elevate your skills and become employable."
+  "metaDescription": "Prepare for Enterprise Network Engineer roles in 8–10 months across CCNA, CCNP, SD-WAN, and Firewalls with 24×7 physical racks and written job placement support."
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { PhoneCall, MessageCircle, Mail, ArrowUpRight, Clock, Sparkles } from 'lucide-react';
+import { PhoneCall, MessageCircle, Mail, ArrowUpRight, Clock } from 'lucide-react';
 import styles from './ContactOptions.module.css';
 
 const CONTACT_CHANNELS = [

@@ -12,7 +12,7 @@ export const cloudPune: GeoLandingPageData = {
   regionLabel: 'Pune, Maharashtra, India',
   hasLocalClassroom: true,
 
-  seoTitle: 'Best Cloud Course in Pune - Cloud Computing Classes in Pune | I-Medita',
+  seoTitle: 'Cloud Computing Course in Pune | AWS & DevOps | I-Medita',
   metaDescription:
     'Join Cloud Computing classes in Pune covering virtualization, IaaS/PaaS/SaaS, AWS/Azure/GCP concepts, Terraform, CloudFormation & CI/CD across 12 modules.',
   canonicalUrl: 'https://www.imedita.com/cloud-computing-courses-pune/',

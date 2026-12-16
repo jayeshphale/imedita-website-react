@@ -7,12 +7,8 @@ import {
   Clock, 
   Flame, 
   Award, 
-  ShieldCheck,
-  Layers,
-  ArrowRight,
-  Cpu,
-  Target,
-  Sparkles
+
+  Target
 } from 'lucide-react';
 import styles from './AWSPreparationGuide.module.css';
 

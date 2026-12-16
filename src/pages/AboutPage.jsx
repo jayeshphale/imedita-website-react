@@ -33,9 +33,9 @@ export function AboutPage() {
 
   // Set document title & SEO meta tags
   useEffect(() => {
-    const title = "About Us | I-Medita — Maharashtra's Premier Cisco & Cyber Security Academy (Pune)";
+    const title = 'About I-Medita | Cisco & Cybersecurity Academy Since 2014';
     const desc =
-      "Founded in 2014 in Baner, Pune, I-Medita is Maharashtra's premier physical Cisco datacenter training academy with 0% simulators, Dual & Triple CCIE architects, and a decade of educational trust.";
+      'Founded in 2014 in Baner, Pune, I-Medita trains engineers on physical Cisco hardware racks with Dual & Triple CCIE mentors—zero simulator shortcuts.';
     document.title = title;
     upsertMeta('name', 'description', desc);
     upsertMeta('property', 'og:title', title);
@@ -58,7 +58,7 @@ export function AboutPage() {
     "name": "I-Medita Learning Solutions",
     "alternateName": "I-Medita",
     "url": "https://www.imedita.com/about-us/",
-    "logo": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071337/imedita-logo.png",
+    "logo": "https://www.imedita.com/assets/i-medita-logo-white.png",
     "description": "Maharashtra's premier Cisco and Cyber Security training academy in Baner, Pune. 5,000+ sq. ft. physical datacenter lab with 0% simulators and Dual/Triple CCIE certified faculty.",
     "foundingDate": "2014",
     "address": {
@@ -78,7 +78,7 @@ export function AboutPage() {
   };
 
   return (
-    <main className={styles.aboutPage}>
+    <div className={styles.aboutPage}>
       {/* SEO Schema Injection */}
       <script
         type="application/ld+json"
@@ -115,7 +115,7 @@ export function AboutPage() {
 
       {/* 9. A NOTE FROM THE ACADEMY: CLOSING LAUNCHPAD */}
       <AboutClosingStory onOpenDemo={handleOpenDemo} />
-    </main>
+    </div>
   );
 }
 

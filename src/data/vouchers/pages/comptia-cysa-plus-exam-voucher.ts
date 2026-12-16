@@ -13,7 +13,7 @@ const voucherPageData: VoucherPageData = {
   "vendor": "CompTIA",
   "vendorSlug": "comptia",
   "vendorCategoryUrl": "/voucher/comptia/",
-  "title": "CompTIA CySA+ Voucher 2026 | Cybersecurity Analyst (CySA+) Exam Voucher",
+  "title": "CompTIA CySA+ Exam Voucher (CS0-003) 2026 | I-Medita",
   "metaDescription": "Get your affordable CompTIA CySA+ voucher today! Valid for 12 months, easy to redeem, and instantly delivered. Start your cybersecurity career with I-MEDITA.",
   "h1": "CompTIA CySA+ Voucher 2026 | Cybersecurity Analyst (CySA+) Exam Voucher",
   "shortTitle": "CompTIA CySA+ Exam Voucher",
@@ -376,8 +376,8 @@ const voucherPageData: VoucherPageData = {
     },
     {
       "type": "paragraph",
-      "html": "For any questions, contact us at <a href=\"mailto:info@imedita.com\">info@imedita.com</a> or call <a href=\"tel:+9187500044411\">+91-87500044411</a>.",
-      "text": "For any questions, contact us at info@imedita.com or call +91-87500044411."
+      "html": "For any questions, contact us at <a href=\"mailto:info@imedita.com\">info@imedita.com</a> or call <a href=\"tel:+918750004411\">+91-8750004411</a>.",
+      "text": "For any questions, contact us at info@imedita.com or call +91-8750004411."
     },
     {
       "type": "heading",
@@ -438,13 +438,6 @@ const voucherPageData: VoucherPageData = {
       "type": "paragraph",
       "html": "This approach will enable you to prepare effectively, feel more confident, and help you succeed in passing the exam on your first attempt.",
       "text": "This approach will enable you to prepare effectively, feel more confident, and help you succeed in passing the exam on your first attempt."
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "frequently-asked-questions-faq",
-      "text": "Frequently Asked Questions (FAQ)",
-      "html": "Frequently Asked Questions (FAQ)"
     }
   ],
   "faqs": [

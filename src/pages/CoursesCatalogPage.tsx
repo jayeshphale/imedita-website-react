@@ -42,9 +42,9 @@ export function CoursesCatalogPage() {
 
   useEffect(() => {
     const prevTitle = document.title;
-    const title = 'All Courses | Cisco, Cybersecurity, Firewalls & Cloud Training | I-Medita';
+    const title = 'All Networking & Cybersecurity Courses | I-Medita';
     const desc =
-      'Browse all 23 instructor-led Cisco CCNA, CCNP, CCIE, Firewall (Palo Alto, Check Point, Fortinet), F5, AWS, Network Automation, and Job Guaranteed courses at I-Medita.';
+      'Browse 23 instructor-led Cisco CCNA, CCNP, CCIE, Firewall, F5, AWS, and Network Automation courses with Baner Pune and Live Online batches.';
     document.title = title;
     const canonical = upsertCanonical('/courses/');
     upsertMeta('name', 'description', desc);

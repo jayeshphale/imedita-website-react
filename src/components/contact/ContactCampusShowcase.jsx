@@ -10,9 +10,7 @@ import {
   Server,
   Car,
   Tv,
-  Camera,
-  Layers,
-  Award
+  Camera
 } from 'lucide-react';
 import styles from './ContactCampusShowcase.module.css';
 

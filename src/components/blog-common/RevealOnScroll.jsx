@@ -9,13 +9,14 @@ export function RevealOnScroll({
   threshold = 0.12,
   className = ''
 }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const domRef = useRef(null);
 
   useEffect(() => {
     // Respect user's motion preferences
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setIsVisible(true);
       return;
     }
 

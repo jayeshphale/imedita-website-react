@@ -320,5 +320,5 @@ export const sdwanTraining: Course = {
     "ccna-training"
   ],
   "metaTitle": "Cisco SD-WAN Training | ENSDWI 300-415 Certification",
-  "metaDescription": "Cisco SD-WAN (Catalyst SD-WAN) training with hands-on vManage/vSmart/vBond labs. Prepare for 300-415 ENSDWI & CCNP Enterprise. Live online & classroom batches."
+  "metaDescription": "Cisco Catalyst SD-WAN training with hands-on vManage, vSmart, and vBond hardware labs. Prepare for 300-415 ENSDWI and CCNP Enterprise certification."
 };

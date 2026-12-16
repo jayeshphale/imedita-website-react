@@ -7,11 +7,7 @@ import {
   ArrowUpRight, 
   Sparkles, 
   Calendar,
-  Layers,
-  ChevronRight,
-  ExternalLink,
-  ShieldCheck,
-  TrendingUp,
+
   Award
 } from 'lucide-react';
 import { EDITORIAL_ARTICLES, EDITORIAL_CATEGORIES } from './editorialJournalData';

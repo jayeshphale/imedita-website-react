@@ -46,6 +46,7 @@ import { WhyChooseUs } from '../components/whychoose/WhyChooseUs';
 import { CampusLife } from '../components/campus/CampusLife';
 import { GoogleReviewsSection } from '../components/reviews/GoogleReviewsSection';
 import { AuthorizedPartnersSection } from '../components/partners/AuthorizedPartnersSection';
+import { LogoMarquee } from '../components/marquee/LogoMarquee';
 import { DemoRequestSection } from '../components/demo/DemoRequestSection';
 
 // Animation Utilities (Essayist Motion Reference)
@@ -259,7 +260,7 @@ export function AWSCertificationCostBlog() {
   }, []);
 
   return (
-    <main className={styles.pageWrapper}>
+    <div className={styles.pageWrapper}>
       <ReadingProgressBar label="AWS certification cost guide reading progress" />
 
       {/* SECTION 1: HERO SECTION - Modern, Professional & Attractive 2-Column Masthead */}
@@ -543,9 +544,12 @@ export function AWSCertificationCostBlog() {
       {/* 7. Authorized Partners & Placement Alliances */}
       <AuthorizedPartnersSection />
 
-      {/* 8. Book Free Demo Class CTA Form */}
+      {/* 8. Enterprise Recognition (Global Clients Logo Marquee) */}
+      <LogoMarquee surface="muted" />
+
+      {/* 9. Book Free Demo Class CTA Form */}
       <DemoRequestSection selectedCourse={selectedCourse} />
-    </main>
+    </div>
   );
 }
 

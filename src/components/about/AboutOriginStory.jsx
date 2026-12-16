@@ -1,12 +1,12 @@
 import React from 'react';
 import { 
   Compass, 
-  CheckCircle2, 
+   
   Quote, 
   Building, 
   Calendar, 
   Award,
-  Sparkles,
+  
   Server
 } from 'lucide-react';
 import styles from './AboutOriginStory.module.css';

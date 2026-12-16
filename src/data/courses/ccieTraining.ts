@@ -10,15 +10,15 @@ export const ccieTraining: Course = {
   "category": "Advanced Enterprise Networking",
   "certification": "CCIE Enterprise Infrastructure Lab",
   "examCode": "350-401 ENCOR + CCIE Lab",
-  "heroHeading": "CCIE Online Training – CCIE Course",
-  "heroDescription": "Welcome to our CCIE Enterprise Infrastructure Training! Master advanced networking with expert instructors, 24*7 access to real physical racks, and the official Cisco curriculum. Elevate your expertise across dual-stack enterprise networks, SD-WAN, SDA, and network automation with dedicated placement assistance.",
+  "heroHeading": "Cisco CCIE Enterprise Infrastructure (EI v1.1) Training",
+  "heroDescription": "Master complex enterprise routing, switching, SD-WAN, SD-Access, MPLS, and Python automation with 24×7 access to physical Cisco hardware racks and official blueprint labs led by Triple & Dual CCIE instructors.",
   "heroImage": "/assets/courses/ccie-enterprise.svg",
   "heroImageAlt": "CCIE Enterprise Infrastructure at I-Medita",
   "highlights": [
     "Total Duration : 300 Hrs (6/8 Months)",
     "Batches : Weekdays/Weekends",
     "Training Level : Expert",
-    "Lab Access: Yes, 24*7",
+    "Lab Access: Yes, 24×7",
     "Training Mode: Classroom & Online",
     "Language: English, Hindi"
   ],
@@ -499,5 +499,5 @@ export const ccieTraining: Course = {
     "ccna-training"
   ],
   "metaTitle": "CCIE Training Online | CCIE Course | Best CCIE EI Training",
-  "metaDescription": "Elevate your career with top-notch CCIE training online. Dive into hands-on learning, real-world scenarios, and ace the exam! Join now."
+  "metaDescription": "Master CCIE Enterprise Infrastructure v1.1 practical labs across OSPF, BGP, SD-WAN, SDA, and automation with 24×7 physical Cisco racks and CCIE mentors."
 };

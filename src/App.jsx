@@ -7,58 +7,39 @@ import './styles/scroll-animations.css';
 
 import { MainLayout } from './components/layout/MainLayout';
 import { HomePage } from './pages/HomePage';
+import { PRELOADED_COMPONENTS, ROUTE_LOADERS } from './routeRegistry';
 
-const CoursePage = lazy(() =>
-  import('./pages/courses/CoursePage').then((m) => ({ default: m.CoursePage || m.default }))
-);
-const CourseCategoryPage = lazy(() =>
-  import('./pages/categories/CourseCategoryPage').then((m) => ({
-    default: m.CourseCategoryPage || m.default
-  }))
-);
-const CCNACoursePage = lazy(() =>
-  import('./pages/CCNACoursePage').then((m) => ({ default: m.CCNACoursePage || m.default }))
-);
-const AWSCertificationCostBlog = lazy(() =>
-  import('./pages/AWSCertificationCostBlog').then((m) => ({ default: m.AWSCertificationCostBlog || m.default }))
-);
-const BlogIndexPage = lazy(() =>
-  import('./pages/BlogIndexPage').then((m) => ({ default: m.BlogIndexPage || m.default }))
-);
-const BlogPostPage = lazy(() =>
-  import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage || m.default }))
-);
-const VoucherPage = lazy(() =>
-  import('./pages/VoucherPage').then((m) => ({ default: m.VoucherPage || m.default }))
-);
-const ContactPage = lazy(() =>
-  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage || m.default }))
-);
-const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage || m.default }))
-);
-const SuccessStoriesPage = lazy(() =>
-  import('./pages/SuccessStoriesPage').then((m) => ({
-    default: m.SuccessStoriesPage || m.default
-  }))
-);
-const TrainerProfilePage = lazy(() =>
-  import('./pages/TrainerProfilePage').then((m) => ({ default: m.TrainerProfilePage || m.default }))
-);
-const GeoLandingPage = lazy(() =>
-  import('./pages/GeoLandingPage').then((m) => ({ default: m.GeoLandingPage || m.default }))
-);
-const CoursesCatalogPage = lazy(() =>
-  import('./pages/CoursesCatalogPage').then((m) => ({
-    default: m.CoursesCatalogPage || m.default
-  }))
-);
-const InfoPage = lazy(() =>
-  import('./pages/InfoPage').then((m) => ({ default: m.InfoPage || m.default }))
-);
-const NotFoundPage = lazy(() =>
-  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage || m.default }))
-);
+function makeRouteComponent(key) {
+  const LazyComp = lazy(async () => {
+    const Comp = await ROUTE_LOADERS[key]();
+    PRELOADED_COMPONENTS[key] = Comp;
+    return { default: Comp };
+  });
+
+  return function RouteComponent(props) {
+    const Preloaded = PRELOADED_COMPONENTS[key];
+    if (Preloaded) {
+      return <Preloaded {...props} />;
+    }
+    return <LazyComp {...props} />;
+  };
+}
+
+const CoursePage = makeRouteComponent('CoursePage');
+const CourseCategoryPage = makeRouteComponent('CourseCategoryPage');
+const CCNACoursePage = makeRouteComponent('CCNACoursePage');
+const AWSCertificationCostBlog = makeRouteComponent('AWSCertificationCostBlog');
+const BlogIndexPage = makeRouteComponent('BlogIndexPage');
+const BlogPostPage = makeRouteComponent('BlogPostPage');
+const VoucherPage = makeRouteComponent('VoucherPage');
+const ContactPage = makeRouteComponent('ContactPage');
+const AboutPage = makeRouteComponent('AboutPage');
+const SuccessStoriesPage = makeRouteComponent('SuccessStoriesPage');
+const TrainerProfilePage = makeRouteComponent('TrainerProfilePage');
+const GeoLandingPage = makeRouteComponent('GeoLandingPage');
+const CoursesCatalogPage = makeRouteComponent('CoursesCatalogPage');
+const InfoPage = makeRouteComponent('InfoPage');
+const NotFoundPage = makeRouteComponent('NotFoundPage');
 
 const PageFallback = () => (
   <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

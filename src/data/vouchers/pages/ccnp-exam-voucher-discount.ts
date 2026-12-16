@@ -13,7 +13,7 @@ const voucherPageData: VoucherPageData = {
   "vendor": "Cisco",
   "vendorSlug": "cisco",
   "vendorCategoryUrl": "/voucher/cisco/",
-  "title": "Cisco CCNP Exam Voucher 2026 | Get Discounted Cisco Certification Vouchers",
+  "title": "Cisco CCNP Exam Voucher 2026 | Discount Deals | I-Medita",
   "metaDescription": "Save on your Cisco CCNP certification with our discounted exam voucher for 2026. Get verified vouchers, easy redemption, and boost your IT career today!",
   "h1": "Cisco CCNP Certification Voucher| Discounted CCNP Exam Voucher 2026",
   "shortTitle": "Cisco CCNP Exam Voucher",

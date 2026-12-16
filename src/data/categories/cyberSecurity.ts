@@ -12,9 +12,9 @@ export const cyberSecurityCategory: CourseCategoryData = {
   heroImageAlt: 'Multi-Vendor Cyber Security & Network Defense Architecture',
   sourceUrl: 'https://www.imedita.com/course-category/cyber-security/',
   canonicalUrl: 'https://www.imedita.com/course-category/cyber-security/',
-  metaTitle: 'Cyber Security Courses | Cisco Security, Firewalls & F5 Training | I-Medita',
+  metaTitle: 'Cyber Security Courses | Cisco, Firewalls & F5 | I-Medita',
   metaDescription:
-    'Browse all 11 courses listed in I-Medita’s Cyber Security category including CCNP/CCIE Security, Palo Alto, Check Point, Fortinet, F5 BIG-IP, SD-WAN, SD-Access, CCNP Enterprise, and CCNA.',
+    'Explore 11 cybersecurity and infrastructure courses at I-Medita: CCNP/CCIE Security, Palo Alto, Check Point, FortiGate, F5 BIG-IP, SD-WAN, and core routing.',
   enableDiscoveryControls: true,
   listings: [
     {

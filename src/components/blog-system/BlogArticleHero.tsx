@@ -29,6 +29,12 @@ const ARTICLE_TYPE_LABELS: Record<BlogArticleData['articleType'], string> = {
 };
 
 export function BlogArticleHero({ article, onOpenDemo }: BlogArticleHeroProps) {
+  const [imgFailed, setImgFailed] = React.useState(false);
+  const [prevSlug, setPrevSlug] = React.useState(article.slug);
+  if (article.slug !== prevSlug) {
+    setPrevSlug(article.slug);
+    setImgFailed(false);
+  }
   const breadcrumbItems = [
     { label: 'Blog', href: '/blog/' },
     { label: article.category, href: `/blog/?category=${encodeURIComponent(article.categorySlug)}` },
@@ -166,7 +172,7 @@ export function BlogArticleHero({ article, onOpenDemo }: BlogArticleHeroProps) {
 
           {/* Right Column: Featured Visual + Key Highlights Showcase */}
           <div className={styles.heroVisualCard}>
-            {article.heroImage?.src && (
+            {article.heroImage?.src && !imgFailed && (
               <div className={styles.heroImageFrame}>
                 <img
                   src={article.heroImage.src}
@@ -175,9 +181,7 @@ export function BlogArticleHero({ article, onOpenDemo }: BlogArticleHeroProps) {
                   width={article.heroImage.width || 640}
                   height={article.heroImage.height || 360}
                   loading="eager"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = 'none';
-                  }}
+                  onError={() => setImgFailed(true)}
                 />
               </div>
             )}

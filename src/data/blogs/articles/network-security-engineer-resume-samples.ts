@@ -63,7 +63,7 @@ const articleData: BlogArticleData = {
     "title": "EC-Council CEH & Security Vouchers",
     "url": "/vouchers/ec-council/"
   },
-  "quickAnswer": "In the vast landscape of information security, where digital threats loom large, the role of network security professionals has become increasingly pivotal. Crafting an effective network security resume is not just a routine step in a job application process; it’s a strategic move to showcase your skills, experiences, and qualifications as a shield against potential cyber threats.",
+  "quickAnswer": "Download ATS-friendly Network Security Engineer resume samples featuring clear firewall project topologies (Palo Alto, Check Point, FortiGate, ASA/FTD), VPN architecture summaries, and certification formatting.",
   "keyHighlights": [
     "Key Components of a Network Security Resume",
     "Anatomy of Resume Structure",

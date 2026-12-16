@@ -83,6 +83,8 @@ export function PopularCourses({ onOpenDemo: _onOpenDemo, initialLimit = 6 }) {
                 <img 
                   src={course.image} 
                   alt={`${course.title} architecture topology blueprint`} 
+                  width={640}
+                  height={360}
                   className={styles.courseCardImage}
                   loading={idx < 3 ? 'eager' : 'lazy'}
                   decoding="async"

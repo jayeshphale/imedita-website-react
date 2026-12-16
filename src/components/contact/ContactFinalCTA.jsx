@@ -36,7 +36,7 @@ export function ContactFinalCTA({ onOpenDemo }) {
             {/* Action Buttons */}
             <div className={styles.actionsGroup}>
               <Link 
-                to="/cisco-ccna-200-301-course-pune/" 
+                to="/courses/" 
                 className={styles.primaryBtn}
                 title="Explore Certification Courses"
               >

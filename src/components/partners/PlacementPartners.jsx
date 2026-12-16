@@ -88,7 +88,7 @@ const partnersData = [
   },
 ];
 
-export function PlacementPartners() {
+export function PlacementPartners({ surface = 'white' } = {}) {
   const [activeTab, setActiveTab] = useState('all');
 
   const filteredPartners =
@@ -98,7 +98,8 @@ export function PlacementPartners() {
 
   return (
     <section
-      className={styles.partnersSection}
+      className={`${styles.partnersSection} ${surface === 'muted' ? styles.surfaceMuted : ''}`}
+      data-surface={surface}
       id="partners"
       aria-label="Global Placement & Industry Partners"
     >

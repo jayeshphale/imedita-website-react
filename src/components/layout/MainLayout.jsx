@@ -38,7 +38,11 @@ export function MainLayout() {
       <ScrollToTop />
       <ScrollRevealManager />
 
-      <div className="app-root" style={{ minHeight: '100vh', background: '#F8FAFC', color: '#0F172A' }}>
+      <div className="app-root" style={{ minHeight: '100vh', background: 'var(--color-bg-secondary)', color: 'var(--color-text-heading)' }}>
+        <a href="#main-viewport-content" className="skip-to-content">
+          Skip to main content
+        </a>
+
         {/* =========================================================================
             GLOBAL COMPONENT 1: TOP NAVBAR (Contact & Social Ribbon)
             ========================================================================= */}
@@ -52,7 +56,7 @@ export function MainLayout() {
         {/* =========================================================================
             DYNAMIC PAGE OUTLET (Renders Home, Course Pages, etc.)
             ========================================================================= */}
-        <main className="main-viewport-content" style={{ minHeight: 'calc(100vh - 110px)', background: '#F8FAFC' }}>
+        <main id="main-viewport-content" className="main-viewport-content" tabIndex={-1} style={{ minHeight: 'calc(100vh - 110px)', background: 'var(--color-bg-secondary)' }}>
           <Outlet context={{ handleOpenDemo, selectedCourse, setSelectedCourse }} />
         </main>
 

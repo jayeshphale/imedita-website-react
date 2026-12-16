@@ -13,7 +13,7 @@ export const INFO_PAGES: InfoPageConfig[] = [
     eyebrow: 'Enterprise Learning & Consulting',
     title: 'Corporate IT & Networking Training Programs | I-Medita',
     metaDescription:
-      'Partner with I-Medita for customized corporate IT training and technical consulting across Cisco networking, multi-vendor firewalls, cybersecurity, AWS, and automation.',
+      'Partner with I-Medita for customized corporate IT training across Cisco networking, multi-vendor firewalls, cybersecurity, AWS, and automation.',
     h1: 'Corporate IT & Networking Training Solutions',
     subtitle:
       'Customized enterprise upskilling led by CCIE and multi-vendor certified faculty — equipping IT engineering teams across networking, security, and cloud infrastructure.',
@@ -498,9 +498,9 @@ export const INFO_PAGES: InfoPageConfig[] = [
     canonicalUrl: '/myfees/',
     kind: 'utility',
     eyebrow: 'Official Fee Portal',
-    title: 'Online Payment Gateway | Pay Training Fees | I-Medita',
+    title: 'Online Fee Payment Gateway | Pay Training Fees | I-Medita',
     metaDescription:
-      'Pay your I-Medita training fees online safely via UPI Scan & Pay or official Razorpay portals for INR Cards, Net-Banking, No-Cost EMI, and USD International Cards.',
+      'Pay I-Medita training fees online safely via UPI Scan and Pay or official Razorpay portals for INR Cards, NetBanking, No-Cost EMI, and USD Cards.',
     h1: 'Online Payment Gateway',
     subtitle:
       'Select your currency and preferred payment channel below to proceed to I-Medita’s verified payment checkout links.',
@@ -511,7 +511,7 @@ export const INFO_PAGES: InfoPageConfig[] = [
         id: 'verified-gateways',
         heading: 'Select Your Payment Channel',
         paragraphs: [
-          'All fees paid are governed by the official I-Medita Payment & Refund Policy (/refund-policy/). For invoice confirmation or EMI guidance before paying, call +91 87500 04411.'
+          'All fee payments are governed by the official I-Medita Payment & Refund Policy. For invoice confirmation or EMI guidance before paying, call +91 87500 04411.'
         ],
         cards: [
           {
@@ -586,9 +586,9 @@ export const INFO_PAGES: InfoPageConfig[] = [
     canonicalUrl: '/visa-help-desk/',
     kind: 'international',
     eyebrow: 'International Student Desk',
-    title: 'Visa Help Desk – India E-Visa & Training Invitation Support | I-Medita',
+    title: 'Visa Help Desk | India E-Visa & Training Support | I-Medita',
     metaDescription:
-      'Complete guide for international trainees travelling to India for CCNA, CCNP, CCIE, and security bootcamps — 161+ E-Visa countries, invitation letters, airport pickup & embassies.',
+      'Visa guide for international trainees travelling to India for CCNA, CCNP, CCIE, and security courses: E-Visa rules, invitation letters, and pickup.',
     h1: 'International Student Visa Help Desk',
     subtitle:
       'Step-by-step E-Visa (Visa on Arrival) and Indian Embassy invitation letter assistance for international engineers joining I-Medita classroom bootcamps in India.',
@@ -736,9 +736,9 @@ export const INFO_PAGES: InfoPageConfig[] = [
     canonicalUrl: '/frequently-asked-questions/',
     kind: 'faq-hub',
     eyebrow: 'Candidate Knowledge Base',
-    title: 'Frequently Asked Questions (FAQs) | Training, Fees, Visa & Stay | I-Medita',
+    title: 'FAQs | Training, Batches, Fees, Visa & Stay | I-Medita',
     metaDescription:
-      'Answers to common questions about I-Medita classroom & online training, batch size limits (max 20 students), fee payments, hostel stays, food, and travel/visa rules.',
+      'Answers to common questions about I-Medita classroom and online training, batch size limits, fee payments, hostel stays, food, and visa procedures.',
     h1: 'Frequently Asked Questions',
     subtitle:
       'Get direct answers to common questions about I-Medita courses, class batch sizes, training modes, payment options, accommodation, and international travel/visa arrangements.',
@@ -845,7 +845,7 @@ export const INFO_PAGES: InfoPageConfig[] = [
     canonicalUrl: '/register-for-demo/',
     kind: 'utility',
     eyebrow: 'Free Career Counseling & Demo',
-    title: 'Register for a Free Networking & Cybersecurity Demo Session | I-Medita',
+    title: 'Register for a Free Technical Demo Class | I-Medita',
     metaDescription:
       'Book a free live technical demo session with I-Medita’s CCIE faculty covering CCNA, CCNP, CCIE, Firewalls, Ethical Hacking, and AWS.',
     h1: 'Register for a Free Technical Demo Class',
@@ -888,9 +888,9 @@ export const INFO_PAGES: InfoPageConfig[] = [
     canonicalUrl: '/interview-guides/',
     kind: 'resource-hub',
     eyebrow: 'Free Technical Prep Library',
-    title: 'Free Networking & Cyber Security Interview Guides | I-Medita',
+    title: 'Free Networking & Security Interview Guides | I-Medita',
     metaDescription:
-      'Access all 25 comprehensive I-Medita technical interview Q&A guides covering CCNA, CCNP, CCIE, BGP, OSPF, Palo Alto, Fortinet, Cyber Security, Ethical Hacking & F5.',
+      'Access 25 technical interview Q&A guides covering CCNA, CCNP, CCIE, BGP, OSPF, Palo Alto, Fortinet, Cyber Security, Ethical Hacking, and F5.',
     h1: 'Free Networking & Security Interview Guides',
     subtitle:
       'Explore I-Medita’s curated library of protocol deep-dives and scenario-based interview Q&As prepared by experienced CCIE and cybersecurity mentors.',
@@ -949,7 +949,7 @@ export const INFO_PAGES: InfoPageConfig[] = [
     eyebrow: 'Free Video Training Library',
     title: 'Free Networking, Firewall & AWS Video Courses | I-Medita',
     metaDescription:
-      'Watch 60+ hours of free full video courses by I-Medita instructors covering CCNA (20+ hrs), Palo Alto Firewall (11+ hrs Hindi), OSPF/EIGRP/BGP (9+ hrs), IPv4/IPv6 & AWS.',
+      'Watch 60+ hours of free video courses by I-Medita instructors covering CCNA, Palo Alto Firewall, OSPF/EIGRP/BGP, IPv4/IPv6 subnetting, and AWS.',
     h1: 'Free Networking, Security & Cloud Video Courses',
     subtitle:
       'Start learning fundamentals free through I-Medita’s full-length YouTube training playlists covering CCNA, Palo Alto, Advanced Routing, Network Security, and AWS.',
@@ -1078,9 +1078,9 @@ export const INFO_PAGES: InfoPageConfig[] = [
     canonicalUrl: '/sitemap/',
     kind: 'sitemap-hub',
     eyebrow: 'Site Navigation Directory',
-    title: 'HTML Sitemap | All Courses, Categories, Vouchers & Blogs | I-Medita',
+    title: 'HTML Sitemap | Courses, Categories & Blogs | I-Medita',
     metaDescription:
-      'Browse I-Medita’s complete HTML sitemap organized across 23 core training courses, 10 certification categories, 30 exam vouchers, 41 technical blogs, and faculty profiles.',
+      'Browse I-Medita’s complete HTML sitemap organized across 23 core training courses, 10 categories, 30 exam vouchers, 41 technical blogs, and faculty.',
     h1: 'I-Medita Website Sitemap',
     subtitle:
       'Complete navigable index of core courses, certification category hubs, exam discount vouchers, technical blog guides, faculty profiles, and student policies.',

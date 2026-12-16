@@ -10,7 +10,7 @@ export const ciscoISE: Course = {
   "category": "Cisco Security",
   "certification": "CCNP Security Concentration (SISE)",
   "examCode": "300-715 SISE",
-  "heroHeading": "Best Cisco ISE Training – Cisco ISE Training & Certification",
+  "heroHeading": "Cisco Identity Services Engine (ISE 300-715 SISE) Training",
   "heroDescription": "Get Cisco ISE certified with hands-on Identity Services Engine labs, Zero Trust policy configuration, BYOD and guest access implementation, and placement assistance. Prepare for the Cisco 300-715 SISE exam — a core requirement for CCNP Security and the Cisco Certified Specialist – Security Identity Management Implementation certification — through instructor-led training and real ISE deployment labs.",
   "heroImage": "/assets/courses/cisco-asa.svg",
   "heroImageAlt": "Cisco ISE Training (300-715 SISE) at I-Medita",
@@ -346,5 +346,5 @@ export const ciscoISE: Course = {
     "cisco-sda-training"
   ],
   "metaTitle": "Best Cisco ISE Training | Cisco ISE Course | 300-715 SISE",
-  "metaDescription": "Enhance your expertise with Cisco ISE Training. Get comprehensive knowledge and hands-on experience. 24*7 Labs Available, Expert Instructors."
+  "metaDescription": "Master Cisco Identity Services Engine (ISE 300-715 SISE) covering 802.1X, NAC, TrustSec, and profiling on live 24×7 lab racks with CCIE Security mentors."
 };

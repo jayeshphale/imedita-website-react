@@ -12,9 +12,9 @@ export const ccnpBootcamp: GeoLandingPageData = {
   regionLabel: 'India (30-Day Intensive Bootcamp)',
   hasLocalClassroom: true,
 
-  seoTitle: 'Cisco CCNP Bootcamp - Cisco Certified Network Professional | I-Medita',
+  seoTitle: 'Cisco CCNP Bootcamp | 30-Day Intensive Labs | I-Medita',
   metaDescription:
-    'Master ENCOR 350-401 & ENARSI 300-410 in a concentrated 30-day Cisco CCNP Bootcamp. 25 days technology labs + 5 days intensive mock labs (60% lecture / 40% lab).',
+    'Master ENCOR 350-401 and ENARSI 300-410 in a concentrated 30-day Cisco CCNP Bootcamp with 25 days of technology labs and 5 days of mock exams.',
   canonicalUrl: 'https://www.imedita.com/ccnp-bootcamp/',
   ogTitle: 'Cisco CCNP Bootcamp - Cisco Certified Network Professional | I-Medita',
   ogDescription:

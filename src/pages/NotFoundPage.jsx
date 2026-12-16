@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, BookOpen, Compass, PhoneCall } from 'lucide-react';
+import { AlertCircle, ArrowLeft, BookOpen,  PhoneCall } from 'lucide-react';
 import { upsertMeta } from '../utils/seoHelpers';
 import styles from './NotFoundPage.module.css';
 

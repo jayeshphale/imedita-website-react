@@ -14,7 +14,7 @@ export const ccieDelhi: GeoLandingPageData = {
 
   seoTitle: 'Best CCIE Classes in Delhi - CCIE in Delhi | I-Medita',
   metaDescription:
-    'Join Live Online CCIE Enterprise Infrastructure training for Delhi NCR & Gurgaon engineers. 300+ hours, 24x7 virtualized/rack labs & 30 dedicated lab prep sessions.',
+    'Live Online CCIE Enterprise Infrastructure training for Delhi NCR and Gurgaon engineers: 300+ hrs, 24x7 remote hardware racks, and 30 mock lab sessions.',
   canonicalUrl: 'https://www.imedita.com/ccie-training-delhi/',
   ogTitle: 'Best CCIE Classes in Delhi - CCIE in Delhi | I-Medita',
   ogDescription:

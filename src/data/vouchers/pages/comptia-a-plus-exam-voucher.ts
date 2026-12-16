@@ -517,13 +517,6 @@ const voucherPageData: VoucherPageData = {
     {
       "type": "heading",
       "level": 2,
-      "id": "faqs-about-ccse-certificationvoucher",
-      "text": "FAQs About CCSE Certification/Voucher",
-      "html": "FAQs About CCSE Certification/Voucher"
-    },
-    {
-      "type": "heading",
-      "level": 2,
       "id": "get-started-today",
       "text": "Get Started Today",
       "html": "Get Started Today"

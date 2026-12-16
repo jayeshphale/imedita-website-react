@@ -40,11 +40,12 @@ function isRateLimited(req) {
 
 function sanitizeText(value, maxLen) {
   if (typeof value !== 'string') return '';
-  return value
-    .replace(/[\u0000-\u001F\u007F]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
+  let cleaned = '';
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    cleaned += code < 32 || code === 127 ? ' ' : value[i];
+  }
+  return cleaned.replace(/\s+/g, ' ').trim().slice(0, maxLen);
 }
 
 function isValidEmail(email) {

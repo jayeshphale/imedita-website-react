@@ -12,9 +12,9 @@ export const cehPune: GeoLandingPageData = {
   regionLabel: 'Pune, Maharashtra, India',
   hasLocalClassroom: true,
 
-  seoTitle: 'CEH Training in Pune | Ethical Hacking Course | Hacking Classes | I-Medita',
+  seoTitle: 'CEH v13 Training in Pune | Ethical Hacking Course | I-Medita',
   metaDescription:
-    'Official EC-Council ATC CEH v13 Training in Pune near Hinjewadi & Kothrud. 20 modules, 80+ hours of hands-on ethical hacking labs, 125-MCQ exam prep & placement support.',
+    'Official EC-Council ATC CEH v13 Training in Pune near Hinjewadi and Kothrud: 20 modules, 80+ hours of ethical hacking labs, 125-MCQ exam prep.',
   canonicalUrl: 'https://www.imedita.com/ceh-ethical-hacking-training-pune/',
   ogTitle: 'CEH Training in Pune | Ethical Hacking Course | Hacking Classes | I-Medita',
   ogDescription:

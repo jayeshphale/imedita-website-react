@@ -14,7 +14,7 @@ export const ccieBangalore: GeoLandingPageData = {
 
   seoTitle: 'Best CCIE Training in Bangalore - CCIE in Bangalore | I-Medita',
   metaDescription:
-    'Live online Cisco CCIE Enterprise Infrastructure training for Bengaluru network engineers. 300+ hours, v1.1 blueprint, 24x7 remote lab access & 30 mock lab prep sessions.',
+    'Live online Cisco CCIE Enterprise Infrastructure training for Bengaluru engineers. 300+ hrs, v1.1 blueprint, 24x7 remote racks, and 30 mock lab prep sessions.',
   canonicalUrl: 'https://www.imedita.com/ccie-training-bangalore/',
   ogTitle: 'Best CCIE Training in Bangalore - CCIE in Bangalore | I-Medita',
   ogDescription:

@@ -15,13 +15,13 @@ const voucherPageData: VoucherPageData = {
   vendor: 'Fortinet',
   vendorSlug: 'fortinet',
   vendorCategoryUrl: '/vouchers/',
-  title: 'Buy Fortinet Exam Vouchers – Official NSE Discount Voucher | I-Medita',
+  title: 'Buy Fortinet NSE Exam Vouchers | Discounted | I-Medita',
   metaDescription:
     'Get official Fortinet NSE exam vouchers (NSE 1 to NSE 8) at discounted institutional rates in India with email delivery and Pearson VUE scheduling support.',
   h1: 'Buy Fortinet Exam Vouchers – Fortinet NSE Discount Voucher',
   shortTitle: 'Fortinet NSE Exam Vouchers',
   tagline:
-    'Elevate your cybersecurity credentials with discounted Fortinet NSE certification exam vouchers redeemable online via Pearson VUE OnVUE or authorized test centers.',
+    'Prepare for Fortinet NSE 1–8 exams with discounted official certification vouchers redeemable online via Pearson VUE OnVUE or authorized test centers.',
   examCode: 'NSE 1–NSE 8',
   discountBadge: 'Institutional Quote',
   hasVerifiedPrice: false,

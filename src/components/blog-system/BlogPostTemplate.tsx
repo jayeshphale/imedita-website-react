@@ -23,6 +23,9 @@ import { RelatedArticles } from '../blog-common/RelatedArticles';
 import { ShareButtons } from '../blog-common/ShareButtons';
 import { ReadingProgressBar } from '../blog-common/ReadingProgressBar';
 import { DemoRequestSection } from '../demo/DemoRequestSection';
+import { CampusLife } from '../campus/CampusLife';
+import { AuthorizedPartnersSection } from '../partners/AuthorizedPartnersSection';
+import { LogoMarquee } from '../marquee/LogoMarquee';
 import { BlogArticleHero } from './BlogArticleHero';
 import { BlogBlockRenderer } from './BlogBlockRenderer';
 import {
@@ -237,7 +240,7 @@ export function BlogPostTemplate({ article, relatedPosts }: BlogPostTemplateProp
         onOpenDemo={openDemo}
       />
 
-      <main className={styles.mainShell}>
+      <div className={styles.mainShell}>
         {/* Mobile Collapsible Table of Contents */}
         <div className={styles.mobileTocBar}>
           <TableOfContents items={tocItemsForSidebar} activeId={activeId} />
@@ -428,7 +431,12 @@ export function BlogPostTemplate({ article, relatedPosts }: BlogPostTemplateProp
             )}
           </article>
         </div>
-      </main>
+      </div>
+
+      {/* Campus & Lab Facilities, Placement Alliances & Enterprise Recognition */}
+      <CampusLife surface="muted" />
+      <AuthorizedPartnersSection surface="white" />
+      <LogoMarquee surface="muted" />
 
       {/* Conversion Lead Capture Form Section matching I-Medita Course Pages */}
       <div id="enquiry-form-section">

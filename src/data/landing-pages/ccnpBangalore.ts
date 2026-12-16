@@ -12,9 +12,9 @@ export const ccnpBangalore: GeoLandingPageData = {
   regionLabel: 'Bengaluru, Karnataka, India',
   hasLocalClassroom: false,
 
-  seoTitle: 'Best CCNP Training in Bangalore - CCNP Course in Bangalore | I-Medita',
+  seoTitle: 'CCNP Training in Bangalore | Live Online Labs | I-Medita',
   metaDescription:
-    'Advance your career from Bengaluru with Live Online Cisco CCNP Enterprise (ENCOR 350-401 + ENARSI 300-410) training. 44 hands-on labs, 150+ hours & CCIE mentors.',
+    'Advance your career from Bengaluru with Live Online Cisco CCNP Enterprise (ENCOR 350-401 + ENARSI 300-410) training: 44 rack labs and CCIE mentors.',
   canonicalUrl: 'https://www.imedita.com/ccnp-training-bangalore/',
   ogTitle: 'Best CCNP Training in Bangalore - CCNP Course in Bangalore | I-Medita',
   ogDescription:

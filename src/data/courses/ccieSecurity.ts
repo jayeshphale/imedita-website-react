@@ -10,15 +10,15 @@ export const ccieSecurity: Course = {
   "category": "Cisco Security",
   "certification": "CCIE Security v6.1 Certification",
   "examCode": "350-701 SCOR + CCIE Security Lab v6.1",
-  "heroHeading": "CCIE Security Training – CCIE Security Course",
-  "heroDescription": "Embark on a transformative journey in the dynamic realm of cybersecurity with I-Medita’s CCIE Security Training. Our comprehensive program, led by seasoned industry experts, provides a unique blend of theoretical knowledge and hands-on practical skills. Gain exclusive access to our state-of-the-art online labs, ensuring a real-world experience in configuring, troubleshooting, and securing complex networks. Elevate your exam preparation with our tailored curriculum, designed to not only meet but exceed the rigorous standards of the CCIE Security certification. Join us and empower yourself with the expertise needed to navigate and safeguard today’s intricate network security landscape.",
+  "heroHeading": "Cisco CCIE Security v6.1 Certification Training",
+  "heroDescription": "Build hands-on expertise across Cisco Firepower Threat Defense (FTD), ASA, ISE, Stealthwatch, and perimeter cryptography on live security labs. Prepare systematically for SCOR 350-701 and the CCIE Security v6.1 practical lab exam with CCIE Security instructors.",
   "heroImage": "/assets/courses/cisco-ftd.svg",
   "heroImageAlt": "CCIE Security Training at I-Medita",
   "highlights": [
     "Total Duration : 200 Hrs (5/6 Months)",
     "Batches : Weekdays/Weekends",
     "Training Level : Expert",
-    "Lab Access: Yes, 24*7",
+    "Lab Access: Yes, 24×7",
     "Training Mode: Classroom & Online",
     "Language: English, Hindi"
   ],
@@ -288,5 +288,5 @@ export const ccieSecurity: Course = {
     "palo-alto-firewall-training"
   ],
   "metaTitle": "CCIE Security Training | CCIE Security Course",
-  "metaDescription": "Explore CCIE Security training for top-notch skills in cybersecurity. Elevate your career with hands-on learning. Dive in now!"
+  "metaDescription": "Train on Cisco FTD, ISE, and perimeter defense hardware labs for CCIE Security v6.1 and 350-701 SCOR with CCIE-certified mentors in Pune or live online."
 };

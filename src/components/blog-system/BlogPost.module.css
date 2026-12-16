@@ -236,8 +236,8 @@
 .heroImageFrame {
   border-radius: 10px;
   overflow: hidden;
-  background: #0b162d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   margin-bottom: 0.9rem;
 }
 
@@ -359,9 +359,8 @@
 
 /* ---------- 3. QUICK ANSWER & OFFICIAL VENDOR UPDATE CALLOUTS ---------- */
 .quickAnswerCard {
-  background: linear-gradient(180deg, #f0f7ff 0%, #f8fafc 100%);
-  border: 1.5px solid #bfdbfe;
-  border-left: 5px solid #0c6bf5;
+  background: var(--color-brand-tint, #eff6ff);
+  border: 1px solid var(--color-brand-border-soft, #bfdbfe);
   border-radius: 14px;
   padding: 1.35rem 1.5rem;
   margin-bottom: 1.75rem;
@@ -388,8 +387,7 @@
 
 .vendorUpdateBox {
   background: #ecfdf5;
-  border: 1.5px solid #6ee7b7;
-  border-left: 5px solid #059669;
+  border: 1px solid #6ee7b7;
   border-radius: 14px;
   padding: 1.25rem 1.4rem;
   margin-bottom: 1.75rem;
@@ -606,10 +604,9 @@
 /* Highlighted Question paragraph inside Interview Q&A streams */
 .questionLeadCard {
   margin: 1.5rem 0 0.65rem;
-  padding: 0.85rem 1.1rem;
+  padding: 0.9rem 1.15rem;
   background: #f8fafc;
   border: 1px solid #cbd5e1;
-  border-left: 4px solid #0c6bf5;
   border-radius: 10px;
   color: #0f172a;
   font-weight: 650;
@@ -725,10 +722,11 @@
 
 .quoteBlock {
   margin: 1.65rem 0;
-  padding: 1.15rem 1.4rem;
+  padding: 1.25rem 1.45rem;
   background: #f8fafc;
-  border-left: 4px solid #0284c7;
-  border-radius: 0 12px 12px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-family: var(--font-editorial, Georgia, serif);
   font-style: italic;
   color: #1e293b;
 }
@@ -858,7 +856,7 @@
 .indexSearchWrap {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 640px;
 }
 
 .indexFilterTabs {

@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Certification Costs",
   "categorySlug": "cost-guide",
   "title": "Palo Alto Certification Cost : A Comprehensive Guide",
-  "metaDescription": "Unveil Your Future: Palo Alto Certification Cost Revealed! Get PCNSA, PCNSE Certified Discover Pricing Now!",
+  "metaDescription": "Compare 2026 Palo Alto Networks certification exam fees (~$110–$300 USD via Pearson VUE), role-based track transitions from PCNSA/PCNSE, and lab renewal options.",
   "h1": "Palo Alto Certification Cost - PCNSA, PCNSE: A Comprehensive Guide",
-  "excerpt": "Unveil Your Future: Palo Alto Certification Cost Revealed! Get PCNSA, PCNSE Certified Discover Pricing Now!",
+  "excerpt": "Compare 2026 Palo Alto Networks certification exam fees (~$110–$300 USD via Pearson VUE), role-based track transitions from PCNSA/PCNSE, and lab renewal options.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/Palo%20Alto%20Certification%20Cost-PCNSA-PCNSE.png",
     "alt": "Palo Alto Certification Cost-PCNSA-PCNSE",

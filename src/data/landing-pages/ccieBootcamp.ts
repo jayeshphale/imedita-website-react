@@ -12,9 +12,9 @@ export const ccieBootcamp: GeoLandingPageData = {
   regionLabel: 'India (CCIE Lab Exam Bootcamp)',
   hasLocalClassroom: true,
 
-  seoTitle: 'Cisco CCIE Enterprise Bootcamp - CCIE Bootcamp | I-Medita',
+  seoTitle: 'Cisco CCIE Enterprise Bootcamp | Lab Sprint | I-Medita',
   metaDescription:
-    'Accelerate CCIE EI v1.1 practical readiness in I-Medita’s intensive CCIE Enterprise Bootcamp: full 8-hour mock labs (3h Design + 5h DOO), 30×4h lab prep & 24x7 enterprise racks.',
+    'Accelerate CCIE EI v1.1 readiness in I-Medita’s intensive CCIE Bootcamp with 8-hour mock labs, 30x4h lab prep sessions, and 24x7 enterprise racks.',
   canonicalUrl: 'https://www.imedita.com/ccie-bootcamp/',
   ogTitle: 'Cisco CCIE Enterprise Bootcamp - CCIE Bootcamp | I-Medita',
   ogDescription:

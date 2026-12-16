@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Career & Tools",
   "categorySlug": "listicle-tool",
   "title": "Top Networking Companies in India",
-  "metaDescription": "Unleash the Power of Connectivity with the Top Networking Companies in India! Elevate your digital experience today.",
+  "metaDescription": "Explore top networking, telecom, ISP, and cybersecurity employers in India hiring CCNA, CCNP, CCIE, and firewall engineers across major IT hubs.",
   "h1": "Top Networking Companies in India",
-  "excerpt": "Unleash the Power of Connectivity with the Top Networking Companies in India! Elevate your digital experience today.",
+  "excerpt": "Explore top networking, telecom, ISP, and cybersecurity employers in India hiring CCNA, CCNP, CCIE, and firewall engineers across major IT hubs.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/Top%20Networking%20Companies%20in%20India.png",
     "alt": "Top Networking Companies in India",

@@ -9,7 +9,6 @@ import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  CheckCircle2,
   Terminal,
   Server,
   Cpu,
@@ -129,12 +128,9 @@ export function CareerGrowthRoadmap({
   }, [customSteps]);
 
   const [activeStepId, setActiveStepId] = useState(activeSteps[0]?.id || 'step-1');
-
-  React.useEffect(() => {
-    if (activeSteps.length > 0 && !activeSteps.some((s) => s.id === activeStepId)) {
-      setActiveStepId(activeSteps[0].id);
-    }
-  }, [activeSteps, activeStepId]);
+  const effectiveActiveStepId = activeSteps.some((s) => s.id === activeStepId)
+    ? activeStepId
+    : (activeSteps[0]?.id || 'step-1');
 
   const handleLinkClick = (e, targetRole) => {
     e.preventDefault();
@@ -184,7 +180,7 @@ export function CareerGrowthRoadmap({
           {/* Quick Stage Stepper Navigation Pills */}
           <div className={styles.quickStepNav} role="tablist" aria-label="Career Milestones">
             {activeSteps.map((step) => {
-              const isActive = activeStepId === step.id;
+              const isActive = effectiveActiveStepId === step.id;
               return (
                 <button
                   key={`pill-${step.id}`}
@@ -219,7 +215,7 @@ export function CareerGrowthRoadmap({
               const NodeIcon = step.nodeIcon;
               const isRoleLeft = step.rolePosition === 'left';
               const isFinal = step.isFinal;
-              const isActive = activeStepId === step.id;
+              const isActive = effectiveActiveStepId === step.id;
 
               return (
                 <div

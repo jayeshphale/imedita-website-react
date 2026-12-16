@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Award, Download, CheckCircle2, Server, Cpu } from 'lucide-react';
 import { HeroTrainersStage } from './HeroTrainersStage';
+import { trackLandingEvent } from '../../utils/seoHelpers';
 import careerRoadmapImg from '../../assets/career-roadmap.webp';
 import serverEngineerImg from '../../assets/server-datacenter-engineer.webp';
 import examTeamImg from '../../assets/exam-vouchers-team.webp';
@@ -22,7 +24,9 @@ const SLIDES_DATA = [
     ),
     subheadline: 'Learn from top industry experts with hands-on programs designed to fast-track your career.',
     primaryCta: 'Explore Our Courses',
+    primaryHref: '/courses/',
     secondaryCta: 'Talk to an Expert',
+    secondaryDemoCourse: 'Course Consultation',
     secondaryIcon: null,
     imageType: 'interactive-trainers',
     altText: 'I-MEDITA Certified & World Class Cisco Instructors',
@@ -49,7 +53,9 @@ const SLIDES_DATA = [
     ),
     subheadline: 'Master in-demand skills through real-time industry projects, rigorous practical lab training, and complete placement assistance.',
     primaryCta: 'Explore Courses',
+    primaryHref: '/course-category/job-guarantee-courses/',
     secondaryCta: 'Download Syllabus',
+    secondaryDemoCourse: 'Job Guaranteed Track Syllabus',
     secondaryIcon: 'download',
     trustType: 'checkpoints',
     trustCheckpoints: [
@@ -81,7 +87,9 @@ const SLIDES_DATA = [
     ),
     subheadline: 'Train on real enterprise server racks, Cisco routers, and modern cloud topologies with live industrial hands-on exposure.',
     primaryCta: 'Talk to Our Experts',
+    primaryDemoCourse: 'Physical Rack & Lab Training',
     secondaryCta: 'View Lab Infrastructure',
+    secondaryAnchor: 'labs',
     secondaryIcon: 'cpu',
     trustType: 'checkpoints',
     trustCheckpoints: [
@@ -106,29 +114,32 @@ const SLIDES_DATA = [
     },
     headline: (
       <>
-        SAVE UP TO 45% ON <br className="hero-br-desktop" />
+        OFFICIAL DISCOUNTED <br className="hero-br-desktop" />
         <span className="hero-headline-highlight">CISCO &amp; EC-COUNCIL</span> <br className="hero-br-desktop" />
-        <span className="hero-headline-highlight">GLOBAL EXAMS</span> <br className="hero-br-desktop" />
-        WITH ASSURANCE.
+        <span className="hero-headline-highlight">EXAM VOUCHERS</span> <br className="hero-br-desktop" />
+        FOR INDIA.
       </>
     ),
-    subheadline: 'Official exam vouchers for CCNA, CCNP, CEH v13, CompTIA Security+ with 100% pass guarantee.',
+    subheadline: 'Genuine single-use exam vouchers for Cisco CCNA, CCNP, CEH v13, CompTIA Security+, AWS & Fortinet with fast email delivery.',
     primaryCta: 'Get Exam Vouchers',
-    secondaryCta: 'Check Discounts',
+    primaryHref: '/vouchers/',
+    secondaryCta: 'Compare Vendor Vouchers',
+    secondaryHref: '/voucher/cisco/',
     secondaryIcon: null,
     image: examTeamImg,
     imageClass: 'hero-exam-team-cutout',
     altText: 'Cisco & EC-Council Global Exam Certification Advisors',
     statusBadge: {
       tag: 'OFFICIAL VOUCHERS',
-      title: 'Authorized Exam Center',
-      pill: 'SAVE UP TO 45%',
+      title: 'Authorized Voucher Desk',
+      pill: '05–20% OFFICIAL SAVINGS',
       dotColor: '#8B5CF6'
     }
   }
 ];
 
 export function HeroSlider({ onOpenDemo }) {
+  const navigate = useNavigate();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isTrainerInteracting, setIsTrainerInteracting] = useState(false);
@@ -137,16 +148,12 @@ export function HeroSlider({ onOpenDemo }) {
   const touchEndX = useRef(null);
   const touchEndY = useRef(null);
 
-  // Reset active trainer interaction whenever slide changes
-  useEffect(() => {
-    setIsTrainerInteracting(false);
-  }, [currentSlide]);
-
   // Auto-play interval (pauses when hovering slider or interacting with a trainer)
   useEffect(() => {
     if (isPaused || isTrainerInteracting) return;
 
     const timer = setInterval(() => {
+      setIsTrainerInteracting(false);
       setCurrentSlide((prev) => (prev + 1) % SLIDES_DATA.length);
     }, 8000);
 
@@ -154,10 +161,12 @@ export function HeroSlider({ onOpenDemo }) {
   }, [isPaused, isTrainerInteracting]);
 
   const goToPrev = () => {
+    setIsTrainerInteracting(false);
     setCurrentSlide((prev) => (prev === 0 ? SLIDES_DATA.length - 1 : prev - 1));
   };
 
   const goToNext = () => {
+    setIsTrainerInteracting(false);
     setCurrentSlide((prev) => (prev + 1) % SLIDES_DATA.length);
   };
 
@@ -298,26 +307,49 @@ export function HeroSlider({ onOpenDemo }) {
           {/* Action Buttons & Trust Marker */}
           <div className="hero-cta-row">
             {/* Primary Action Button */}
-            <button 
+            <button
               type="button"
               className="hero-btn-primary"
-              onClick={onOpenDemo}
+              onClick={() => {
+                trackLandingEvent('cta_click', { location: 'hero_primary', slide: slide.id, label: slide.primaryCta });
+                if (slide.primaryHref) {
+                  navigate(slide.primaryHref);
+                } else {
+                  onOpenDemo(slide.primaryDemoCourse || slide.primaryCta);
+                }
+              }}
             >
               <span>{slide.primaryCta}</span>
-              <ArrowUpRight className="hero-btn-icon" />
+              <ArrowUpRight className="hero-btn-icon" aria-hidden="true" />
             </button>
 
             {/* Secondary Action Button */}
-            <button 
+            <button
               type="button"
               className="hero-btn-secondary"
-              onClick={onOpenDemo}
+              onClick={() => {
+                trackLandingEvent('cta_click', { location: 'hero_secondary', slide: slide.id, label: slide.secondaryCta });
+                if (slide.secondaryHref) {
+                  navigate(slide.secondaryHref);
+                } else if (slide.secondaryAnchor) {
+                  const target = document.getElementById(slide.secondaryAnchor);
+                  if (target) {
+                    if (window.__lenis) {
+                      window.__lenis.scrollTo(target, { offset: -70 });
+                    } else {
+                      target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }
+                } else {
+                  onOpenDemo(slide.secondaryDemoCourse || slide.secondaryCta);
+                }
+              }}
             >
               {slide.secondaryIcon === 'download' && (
-                <Download size={15} strokeWidth={2.2} style={{ marginRight: 6 }} />
+                <Download size={15} strokeWidth={2.2} style={{ marginRight: 6 }} aria-hidden="true" />
               )}
               {slide.secondaryIcon === 'cpu' && (
-                <Cpu size={15} strokeWidth={2.2} style={{ marginRight: 6, color: '#475569' }} />
+                <Cpu size={15} strokeWidth={2.2} style={{ marginRight: 6, color: '#475569' }} aria-hidden="true" />
               )}
               <span>{slide.secondaryCta}</span>
             </button>
@@ -418,7 +450,10 @@ export function HeroSlider({ onOpenDemo }) {
             aria-selected={currentSlide === idx}
             aria-label={`Go to slide ${idx + 1}`}
             className={`hero-dot-btn ${currentSlide === idx ? 'active' : ''}`}
-            onClick={() => setCurrentSlide(idx)}
+            onClick={() => {
+              setIsTrainerInteracting(false);
+              setCurrentSlide(idx);
+            }}
           />
         ))}
       </div>

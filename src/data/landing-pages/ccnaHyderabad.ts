@@ -12,7 +12,7 @@ export const ccnaHyderabad: GeoLandingPageData = {
   regionLabel: 'Hyderabad, Telangana, India',
   hasLocalClassroom: false,
 
-  seoTitle: 'Best CCNA Training in Hyderabad - CCNA Course in Hyderabad | I-Medita',
+  seoTitle: 'CCNA Training in Hyderabad | Live Online Course | I-Medita',
   metaDescription:
     'Join live online CCNA 200-301 training from Hyderabad. Master binary math, subnetting, routing, switching, OSPF, NAT & HSRP with 24x7 remote Cisco labs.',
   canonicalUrl: 'https://www.imedita.com/ccna-training-hyderabad/',

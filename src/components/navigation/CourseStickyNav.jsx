@@ -5,7 +5,7 @@ import {
   UserCheck, 
   Briefcase, 
   Star, 
-  Calendar, 
+   
   HelpCircle, 
   PhoneCall 
 } from 'lucide-react';

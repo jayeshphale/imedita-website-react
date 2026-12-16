@@ -454,13 +454,6 @@ const voucherPageData: VoucherPageData = {
       "type": "paragraph",
       "html": "This approach will help you build confidence and increase your chances of passing the <strong>Cloud+</strong> exam on your first attempt. Whether you choose to test <strong>online or in person through Pearson VUE</strong>, your preparation strategy remains the key to success in cloud and IT infrastructure.",
       "text": "This approach will help you build confidence and increase your chances of passing the Cloud+ exam on your first attempt. Whether you choose to test online or in person through Pearson VUE, your preparation strategy remains the key to success in cloud and IT infrastructure."
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "faqs-about-ccse-certificationvoucher",
-      "text": "FAQs About CCSE Certification/Voucher",
-      "html": "FAQs About CCSE Certification/Voucher"
     }
   ],
   "faqs": [

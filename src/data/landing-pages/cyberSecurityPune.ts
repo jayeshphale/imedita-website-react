@@ -12,7 +12,7 @@ export const cyberSecurityPune: GeoLandingPageData = {
   regionLabel: 'Pune, Maharashtra, India',
   hasLocalClassroom: true,
 
-  seoTitle: 'Best Cyber Security Course in Pune - Cyber Security Classes | I-Medita',
+  seoTitle: 'Cyber Security Course in Pune | CEH & SOC Labs | I-Medita',
   metaDescription:
     'Join Cyber Security Course in Pune at an EC-Council Accredited Training Center. 20 modules, 80+ hours of SOC defense, ethical hacking labs & placement support.',
   canonicalUrl: 'https://www.imedita.com/cyber-security-course-pune/',

@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Certification & Lab Guides",
   "categorySlug": "tech-guide",
   "title": "What is Cisco CCNP ENCOR 350 401 Certification",
-  "metaDescription": "Elevate your career with Cisco CCNP ENCOR 350 401 Certification. Explore the benefits, exam details, study resources in this guide.",
+  "metaDescription": "Complete guide to Cisco CCNP ENCOR (350-401): blueprint domains, exam format, prerequisites, lab topics, and CCNP/CCIE certification pathways.",
   "h1": "What is Cisco CCNP ENCOR 350 401 Certification",
-  "excerpt": "Elevate your career with Cisco CCNP ENCOR 350 401 Certification. Explore the benefits, exam details, study resources in this guide.",
+  "excerpt": "Complete guide to Cisco CCNP ENCOR (350-401): blueprint domains, exam format, prerequisites, lab topics, and CCNP/CCIE certification pathways.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/Cisco%20CCNP%20ENCOR%20350%20401%20Certification.png",
     "alt": "Cisco CCNP ENCOR 350 401 Certification",

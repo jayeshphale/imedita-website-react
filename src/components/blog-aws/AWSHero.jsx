@@ -8,11 +8,9 @@ import {
   Calendar, 
   Clock, 
   CheckCircle2, 
-  ExternalLink,
+  
   Zap,
-  Award,
-  Layers,
-  ArrowRight
+  Award
 } from 'lucide-react';
 import BlogBreadcrumbs from '../blog-common/BlogBreadcrumbs';
 import styles from './AWSHero.module.css';

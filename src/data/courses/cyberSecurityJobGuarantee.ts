@@ -10,14 +10,14 @@ export const cyberSecurityJobGuarantee: Course = {
   "category": "Job Guarantee Programs",
   "certification": "Multi-Track Job Guaranteed Program",
   "heroHeading": "Cyber Security Engineer Job Guaranteed Training",
-  "heroDescription": "Welcome to our Cyber Security Engineer Job Guaranteed Training course! Embark on a transformative journey with expert instructors, offering hands-on learning through Real-Labs available 24*7. Master the skills demanded by the industry with our official Cisco curriculum, ensuring you’re well-equipped for success. Our commitment goes beyond training – we provide placement assistance, guaranteeing you a pathway to a rewarding Cyber Security Engineer career. Join us and turn your passion into a profession!",
-  "heroImage": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071316/Cyber-Security-Engineer-Job-Guaranteed-Training.png",
+  "heroDescription": "Intensive 8–10 month multi-track cybersecurity program combining Cisco networking fundamentals, CCNA/CCNP Security, multi-vendor firewalls, ethical hacking, and 24×7 practical rack labs with dedicated placement assistance in Pune or live online.",
+  "heroImage": "/assets/courses/job-guaranteed-cyber.svg",
   "heroImageAlt": "Cyber Security Engineer Job Guarantee at I-Medita",
   "highlights": [
     "Total Duration : 8-10 Months",
     "Batches : Weekdays/Weekends",
     "Training Level : Advanced",
-    "Lab Access: Yes, 24*7",
+    "Lab Access: Yes, 24×7",
     "Training Mode: Classroom & Online",
     "Language: English, Hindi"
   ],
@@ -641,5 +641,5 @@ export const cyberSecurityJobGuarantee: Course = {
     "palo-alto-firewall-training"
   ],
   "metaTitle": "Cyber Security Engineer Job Guaranteed Training",
-  "metaDescription": "Launch your career as Cyber Security Engineer with our Cyber Security Engineer Job Guaranteed Training! Elevate your skills and become employable."
+  "metaDescription": "Train for SOC and Network Security roles in our 8–10 month Cyber Security Engineer job guaranteed program with 24×7 hardware racks and interview prep."
 };

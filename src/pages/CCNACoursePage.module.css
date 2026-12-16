@@ -73,12 +73,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  background-size: 38px 38px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  mask-image: radial-gradient(circle at 60% 40%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.3) 100%);
-  -webkit-mask-image: radial-gradient(circle at 60% 40%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.3) 100%);
+  background: radial-gradient(60% 52% at 60% 40%, rgba(56, 189, 248, 0.08) 0%, transparent 72%);
   z-index: 1;
 }
 
@@ -267,12 +262,9 @@
 }
 
 .highlightOrange {
-  background: linear-gradient(135deg, #ff8a00 0%, #ff5200 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #fb923c;
   font-weight: 850;
   display: inline-block;
-  filter: drop-shadow(0 4px 16px rgba(255, 107, 0, 0.32));
 }
 
 .doodleUnderline {
@@ -583,12 +575,7 @@
 }
 
 .leadCardTopGlow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #ff6b00 0%, #38bdf8 50%, #0066ff 100%);
+  display: none;
 }
 
 .leadPill {
@@ -1477,9 +1464,7 @@
 
 .gradientText {
   display: inline-block;
-  background: linear-gradient(135deg, #0066ff 0%, #0284c7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-blue, #0c6bf5);
 }
 
 .curriculumSubtext {
@@ -1528,7 +1513,7 @@
   border-radius: 1.35rem;
   padding: 1.85rem 1.65rem;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-  transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
   display: flex;
   flex-direction: column;
   text-align: left;
@@ -1536,27 +1521,10 @@
   overflow: hidden;
 }
 
-/* Subtle Top Accent Line */
-.curriculumCard::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #0066cc 0%, #38bdf8 50%, #0066cc 100%);
-  opacity: 0;
-  transition: opacity 260ms ease;
-}
-
 .curriculumCard:hover {
   transform: translateY(-6px);
-  border-color: #bfdbfe;
-  box-shadow: 0 20px 40px -10px rgba(0, 102, 255, 0.12), 0 0 0 1px rgba(0, 102, 255, 0.15);
-}
-
-.curriculumCard:hover::before {
-  opacity: 1;
+  border-color: #93c5fd;
+  box-shadow: 0 20px 40px -10px rgba(12, 107, 245, 0.12), 0 0 0 1px rgba(12, 107, 245, 0.15);
 }
 
 /* Top Row: Squircle Icon + Module Badge */
@@ -3612,9 +3580,7 @@
 }
 
 .handsOnHighlight {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 55%, #1d4ed8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-bright, #0369a1);
 }
 
 .handsOnSubtext {
@@ -4632,9 +4598,7 @@
 }
 
 .highlightText {
-  background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-sky, #38bdf8);
   display: inline-block;
 }
 
@@ -4765,5 +4729,91 @@
   .bottomCtaSection {
     padding: 2.75rem 0.75rem 3.25rem;
   }
+}
+
+.geoHeroPune {
+  background-color: #061733;
+  background-image: radial-gradient(ellipse 85% 70% at 75% 15%, rgba(16, 185, 129, 0.16) 0%, transparent 60%);
+}
+
+.geoHeroOnline {
+  background-color: #07162e;
+  background-image: radial-gradient(ellipse 85% 70% at 75% 15%, rgba(56, 189, 248, 0.18) 0%, transparent 60%);
+}
+
+.geoHeroBootcamp {
+  background-color: #091326;
+  background-image: radial-gradient(ellipse 85% 70% at 75% 15%, rgba(245, 158, 11, 0.16) 0%, transparent 60%);
+}
+
+.geoHighlightAccent {
+  color: #38bdf8;
+  border-bottom: 2px solid rgba(56, 189, 248, 0.55);
+  padding-bottom: 2px;
+}
+
+.geoHighlightAmber {
+  color: #fbbf24;
+  border-bottom: 2px solid rgba(251, 191, 36, 0.6);
+  padding-bottom: 2px;
+}
+
+.geoDeliveryBand {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1.15rem 0;
+}
+
+.geoDeliveryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (max-width: 767px) {
+  .geoDeliveryGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.geoDeliveryCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+
+.geoDeliveryEyebrowPune {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #047857;
+  margin-bottom: 0.2rem;
+}
+
+.geoDeliveryEyebrowOnline {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0369a1;
+  margin-bottom: 0.2rem;
+}
+
+.geoDeliveryEyebrowBootcamp {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #b45309;
+  margin-bottom: 0.2rem;
+}
+
+.geoDeliveryValue {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
 }
 

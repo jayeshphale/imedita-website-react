@@ -150,8 +150,20 @@ export const MainNavbar = ({ onOpenDemo }) => {
         setIsInternationalOpen(false);
       }
     };
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsLiveTrainingOpen(false);
+        setIsVouchersOpen(false);
+        setIsInternationalOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   return (
@@ -163,7 +175,7 @@ export const MainNavbar = ({ onOpenDemo }) => {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="main-nav-menu">
+        <nav className="main-nav-menu" aria-label="Primary navigation">
           {/* 1. Live Training with Modern 3-Column Framer-Style Mega Menu */}
           <div 
             ref={navItemRef}
@@ -177,6 +189,8 @@ export const MainNavbar = ({ onOpenDemo }) => {
           >
             <a 
               href="#training" 
+              aria-expanded={isLiveTrainingOpen}
+              aria-haspopup="true"
               className={`main-nav-link ${isLiveTrainingOpen ? 'is-dropdown-open' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
@@ -186,7 +200,7 @@ export const MainNavbar = ({ onOpenDemo }) => {
               }}
             >
               <span>Live Training</span>
-              <ChevronDown size={14} className={`nav-chevron ${isLiveTrainingOpen ? 'rotate' : ''}`} />
+              <ChevronDown size={14} className={`nav-chevron ${isLiveTrainingOpen ? 'rotate' : ''}`} aria-hidden="true" />
             </a>
 
             {/* Framer-Style 3-Column Mega Menu (Domains | Courses | Promotions) */}
@@ -210,6 +224,8 @@ export const MainNavbar = ({ onOpenDemo }) => {
           >
             <a 
               href="#vouchers" 
+              aria-expanded={isVouchersOpen}
+              aria-haspopup="true"
               className={`main-nav-link ${isVouchersOpen ? 'is-dropdown-open' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
@@ -219,7 +235,7 @@ export const MainNavbar = ({ onOpenDemo }) => {
               }}
             >
               <span>Vouchers</span>
-              <ChevronDown size={14} className={`nav-chevron ${isVouchersOpen ? 'rotate' : ''}`} />
+              <ChevronDown size={14} className={`nav-chevron ${isVouchersOpen ? 'rotate' : ''}`} aria-hidden="true" />
             </a>
 
             <VouchersMegaMenu 
@@ -242,6 +258,8 @@ export const MainNavbar = ({ onOpenDemo }) => {
           >
             <a 
               href="#international" 
+              aria-expanded={isInternationalOpen}
+              aria-haspopup="true"
               className={`main-nav-link ${isInternationalOpen ? 'is-dropdown-open' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
@@ -251,7 +269,7 @@ export const MainNavbar = ({ onOpenDemo }) => {
               }}
             >
               <span>International</span>
-              <ChevronDown size={14} className={`nav-chevron ${isInternationalOpen ? 'rotate' : ''}`} />
+              <ChevronDown size={14} className={`nav-chevron ${isInternationalOpen ? 'rotate' : ''}`} aria-hidden="true" />
             </a>
 
             <InternationalMegaMenu 

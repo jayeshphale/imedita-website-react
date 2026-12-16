@@ -516,13 +516,6 @@ const voucherPageData: VoucherPageData = {
       "type": "paragraph",
       "html": "With the right preparation and consistent effort, you’ll be confident and ready to pass your Security+ exam successfully.",
       "text": "With the right preparation and consistent effort, you’ll be confident and ready to pass your Security+ exam successfully."
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "faqs-about-ecss-certificationvoucher",
-      "text": "FAQs About ECSS Certification/Voucher",
-      "html": "FAQs About ECSS Certification/Voucher"
     }
   ],
   "faqs": [

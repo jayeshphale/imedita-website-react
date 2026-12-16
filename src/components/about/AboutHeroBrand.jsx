@@ -1,14 +1,13 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  Sparkles, 
+   
   ArrowDown, 
-  ShieldCheck, 
+   
   Server, 
   Award, 
   CheckCircle2, 
-  Users, 
-  Clock, 
+
   MapPin, 
   ChevronRight, 
   Home,

@@ -6,14 +6,12 @@ import {
   ArrowRight, 
   Clock, 
   CheckCircle2,
-  Layers,
-  ShieldCheck,
+
   Target,
   FileText,
   LayoutGrid,
   Maximize2,
-  ExternalLink,
-  ChevronRight
+  ExternalLink
 } from 'lucide-react';
 import styles from './AWSPricingCards.module.css';
 

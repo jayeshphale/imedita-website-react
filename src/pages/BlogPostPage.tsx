@@ -5,6 +5,7 @@ import { BlogArticleData } from '../types/blog';
 import { BLOG_MANIFEST, getBlogManifestBySlug, loadBlogArticle } from '../data/blogs/manifest';
 import { BlogPostTemplate } from '../components/blog-system/BlogPostTemplate';
 import { SsrPreloadContext } from '../context/SsrPreloadContext';
+import { PRELOADED_BLOG_ARTICLES } from '../routeRegistry';
 import { upsertMeta } from '../utils/seoHelpers';
 import styles from '../components/blog-system/BlogPost.module.css';
 
@@ -44,9 +45,11 @@ export function BlogPostPage() {
   }, [manifestEntry]);
 
   const preloadedArticle =
-    manifestEntry && ssrPreload?.blogArticle?.slug === manifestEntry.slug
+    (manifestEntry &&
+      (PRELOADED_BLOG_ARTICLES as Record<string, BlogArticleData>)[manifestEntry.slug]) ||
+    (manifestEntry && ssrPreload?.blogArticle?.slug === manifestEntry.slug
       ? ssrPreload.blogArticle
-      : null;
+      : null);
 
   const article =
     (manifestEntry && loadedState?.slug === manifestEntry.slug && !loadedState.error

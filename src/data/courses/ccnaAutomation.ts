@@ -316,7 +316,7 @@ export const ccnaAutomation: Course = {
     {
       "category": "Prerequisites",
       "question": "Who should join this course?",
-      "answer": "This course is ideal for:CCNA EngineersNetwork EngineersSystem AdministratorsNOC EngineersDevOps BeginnersCloud EngineersSoftware Engineers interested in networkingStudents preparing for Cisco certifications"
+      "answer": "Ideal for CCNA Engineers, Network Engineers, System Administrators, NOC Engineers, DevOps Beginners, Cloud Engineers, Software Engineers moving into networking, and certification candidates."
     },
     {
       "category": "Prerequisites",
@@ -326,7 +326,7 @@ export const ccnaAutomation: Course = {
     {
       "category": "Placement",
       "question": "Is placement assistance included?",
-      "answer": "Yes. Every student receives:Resume BuildingLinkedIn Profile OptimizationMock Technical InterviewsHR Interview PreparationJob Referral AssistanceCareer Guidance"
+      "answer": "Yes. Every student receives resume building, LinkedIn profile optimization, mock technical interviews, HR interview preparation, job referral assistance, and career guidance."
     },
     {
       "category": "Placement",
@@ -336,7 +336,7 @@ export const ccnaAutomation: Course = {
     {
       "category": "Placement",
       "question": "What salary can I expect after CCNA Automation certification?",
-      "answer": "Typical salary ranges in India:Freshers: ₹4–7 LPA2–4 Years Experience: ₹8–14 LPASenior Automation Engineers: ₹15–25+ LPAActual salary depends on technical skills, project experience, location, and interview performance."
+      "answer": "Typical Indian salary ranges depend on technical skills, project experience, location, and interviews: freshers around ₹4–7 LPA, engineers with 2–4 years experience ₹8–14 LPA, and senior automation engineers ₹15–25+ LPA."
     },
     {
       "category": "Placement",
@@ -351,5 +351,5 @@ export const ccnaAutomation: Course = {
     "ccnp-training"
   ],
   "metaTitle": "Best Cisco CCNA Automation Training & Certification",
-  "metaDescription": "Get Cisco CCNA Automation certified with hands-on Python, API & network automation training. Classroom in Pune + live online batches for India & global learners."
+  "metaDescription": "Get Cisco CCNA Automation certified with hands-on Python, API, and network automation training in Pune or live online across India and globally."
 };

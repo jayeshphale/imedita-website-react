@@ -4,15 +4,20 @@
    ========================================================================== */
 
 .marquee-section {
+  --marquee-bg: #FFFFFF;
   position: relative;
   width: 100%;
   max-width: 100%;
-  background: #FFFFFF;
+  background: var(--marquee-bg);
   border-top: 1px solid #E2E8F0;
   border-bottom: 1px solid #E2E8F0;
   padding: 52px 0 56px;
   overflow: hidden;
   box-sizing: border-box;
+}
+
+.marquee-section--muted {
+  --marquee-bg: #F8FAFC;
 }
 
 /* ==========================================================================
@@ -207,12 +212,12 @@
 
 .marquee-edge-left {
   left: 0;
-  background: linear-gradient(to right, #FFFFFF 12%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(to right, var(--marquee-bg, #FFFFFF) 12%, transparent 100%);
 }
 
 .marquee-edge-right {
   right: 0;
-  background: linear-gradient(to left, #FFFFFF 12%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(to left, var(--marquee-bg, #FFFFFF) 12%, transparent 100%);
 }
 
 /* ==========================================================================

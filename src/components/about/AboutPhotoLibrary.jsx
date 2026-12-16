@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Compass, 
+   
   Maximize2, 
   X, 
   MapPin, 
@@ -8,8 +8,7 @@ import {
   ChevronRight, 
   LayoutGrid, 
   Columns3, 
-  Layers,
-  Sparkles,
+
   Camera
 } from 'lucide-react';
 import styles from './AboutPhotoLibrary.module.css';

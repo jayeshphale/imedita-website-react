@@ -6,7 +6,12 @@ import { useState, useEffect, useRef } from 'react';
  * Uses requestAnimationFrame with cubic easeOutQuart deceleration
  */
 export function useCountUp(targetValue, duration = 1600) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return targetValue;
+    }
+    return 0;
+  });
   const ref = useRef(null);
   const hasAnimated = useRef(false);
 
@@ -14,9 +19,8 @@ export function useCountUp(targetValue, duration = 1600) {
     const el = ref.current;
     if (!el) return;
 
-    // Check if prefers reduced motion
+    // Respect prefers-reduced-motion without synchronous setState in effect
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setCount(targetValue);
       return;
     }
 

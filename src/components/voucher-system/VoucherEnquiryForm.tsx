@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Mail, MessageCircle, PhoneCall, Send } from 'lucide-react';
+import { ArrowRight, Lock, Mail, MessageCircle, PhoneCall } from 'lucide-react';
 import {
   EnquirySubmissionResult,
   submitEnquiry
@@ -22,9 +22,7 @@ export function VoucherEnquiryForm({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [voucherTopic, setVoucherTopic] = useState(
-    examCode ? `${voucherName} (${examCode})` : voucherName
-  );
+  const [orderType, setOrderType] = useState<'single' | 'bulk'>('single');
   const [message, setMessage] = useState('');
   const [companyTrap, setCompanyTrap] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -56,13 +54,15 @@ export function VoucherEnquiryForm({
 
     setIsSubmitting(true);
     try {
+      const orderTag =
+        orderType === 'bulk' ? '[Corporate / Bulk Voucher Order (5+)] ' : '[Individual Voucher] ';
       const res = await submitEnquiry({
         formType,
         name: cleanName,
         email: cleanEmail,
         phone: cleanPhone,
-        course: voucherTopic.trim() || voucherName,
-        message: message.trim()
+        course: examCode ? `${voucherName} (${examCode})` : voucherName,
+        message: `${orderTag}${message.trim()}`.trim()
       });
       setResult(res);
     } finally {
@@ -73,14 +73,11 @@ export function VoucherEnquiryForm({
   return (
     <div id={formId} className={styles.formCard}>
       <div className={styles.formHeader}>
-        <div className={styles.formEyebrow}>
-          <CheckCircle2 size={13} aria-hidden="true" />
-          <span>Official Exam Voucher Desk</span>
+        <div className={styles.formHeaderTop}>
+          <h2 className={styles.formTitle}>Request Voucher Quote</h2>
+          {examCode && <span className={styles.formCodeBadge}>{examCode}</span>}
         </div>
-        <h2 className={styles.formTitle}>Request Latest Voucher Price</h2>
-        <p className={styles.formSubtitle}>
-          Get verified regional pricing, validity window, and redemption guidance from I-Medita.
-        </p>
+        <p className={styles.formSubtitle}>{voucherName}</p>
       </div>
 
       {result ? (
@@ -90,9 +87,9 @@ export function VoucherEnquiryForm({
           }`}
           role="status"
         >
-          <p style={{ margin: '0 0 0.5rem', fontWeight: 700 }}>{result.statusMessage}</p>
+          <p className={styles.formStatusHeading}>{result.statusMessage}</p>
           {result.referenceId && (
-            <p style={{ margin: '0 0 0.5rem', fontSize: '0.78rem' }}>
+            <p className={styles.formStatusRef}>
               Reference ID: <strong>{result.referenceId}</strong>
             </p>
           )}
@@ -112,30 +109,19 @@ export function VoucherEnquiryForm({
             </a>
             <a href="tel:+918750004411" className={styles.fallbackBtn}>
               <PhoneCall size={14} aria-hidden="true" />
-              <span>Call +91 87500 04411</span>
+              <span>Call Desk</span>
             </a>
           </div>
           <button
             type="button"
             onClick={() => setResult(null)}
-            style={{
-              marginTop: '0.65rem',
-              background: 'none',
-              border: 'none',
-              padding: 0,
-              color: '#0c6bf5',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              textDecoration: 'underline'
-            }}
+            className={styles.formResetBtn}
           >
-            Submit another voucher enquiry
+            Submit another enquiry
           </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className={styles.formGrid} noValidate>
-          {/* Hidden honeypot anti-spam trap */}
           <input
             type="text"
             tabIndex={-1}
@@ -146,19 +132,59 @@ export function VoucherEnquiryForm({
             aria-hidden="true"
           />
 
-          <div className={styles.formField}>
-            <label htmlFor={`${formId}-name`} className={styles.formLabel}>
-              Full Name *
-            </label>
-            <input
-              id={`${formId}-name`}
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Enter your full name"
-              className={styles.formInput}
-            />
+          <div className={styles.segmentedControl} role="group" aria-label="Select voucher order type">
+            <button
+              type="button"
+              aria-pressed={orderType === 'single'}
+              onClick={() => setOrderType('single')}
+              className={`${styles.segmentedBtn} ${
+                orderType === 'single' ? styles.segmentedBtnActive : ''
+              }`}
+            >
+              Single Candidate
+            </button>
+            <button
+              type="button"
+              aria-pressed={orderType === 'bulk'}
+              onClick={() => setOrderType('bulk')}
+              className={`${styles.segmentedBtn} ${
+                orderType === 'bulk' ? styles.segmentedBtnActive : ''
+              }`}
+            >
+              Bulk / Corporate (5+)
+            </button>
+          </div>
+
+          <div className={styles.formTwoCol}>
+            <div className={styles.formField}>
+              <label htmlFor={`${formId}-name`} className={styles.formLabel}>
+                Full Name *
+              </label>
+              <input
+                id={`${formId}-name`}
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your full name"
+                className={styles.formInput}
+              />
+            </div>
+
+            <div className={styles.formField}>
+              <label htmlFor={`${formId}-phone`} className={styles.formLabel}>
+                Phone / WhatsApp *
+              </label>
+              <input
+                id={`${formId}-phone`}
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91 98XXXXXXXX"
+                className={styles.formInput}
+              />
+            </div>
           </div>
 
           <div className={styles.formField}>
@@ -171,58 +197,44 @@ export function VoucherEnquiryForm({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@example.com"
-              className={styles.formInput}
-            />
-          </div>
-
-          <div className={styles.formField}>
-            <label htmlFor={`${formId}-phone`} className={styles.formLabel}>
-              Phone / WhatsApp Number *
-            </label>
-            <input
-              id={`${formId}-phone`}
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+91 98XXXXXXXX"
-              className={styles.formInput}
-            />
-          </div>
-
-          <div className={styles.formField}>
-            <label htmlFor={`${formId}-voucher`} className={styles.formLabel}>
-              Certification Voucher
-            </label>
-            <input
-              id={`${formId}-voucher`}
-              type="text"
-              value={voucherTopic}
-              onChange={(e) => setVoucherTopic(e.target.value)}
+              placeholder="name@company.com"
               className={styles.formInput}
             />
           </div>
 
           <div className={styles.formField}>
             <label htmlFor={`${formId}-msg`} className={styles.formLabel}>
-              Message (Optional)
+              {orderType === 'bulk' ? 'Team Size & Organization' : 'Preferred Exam Window (Optional)'}
             </label>
-            <textarea
+            <input
               id={`${formId}-msg`}
+              type="text"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Single voucher, retake bundle, or bulk corporate order..."
-              className={styles.formTextarea}
+              placeholder={
+                orderType === 'bulk'
+                  ? 'Team size (e.g. 10 seats), GST invoice notes...'
+                  : 'Target exam month or country...'
+              }
+              className={styles.formInput}
             />
           </div>
 
-          {errorMsg && <div className={styles.formError}>{errorMsg}</div>}
+          {errorMsg && (
+            <div className={styles.formError} role="alert">
+              {errorMsg}
+            </div>
+          )}
 
           <button type="submit" disabled={isSubmitting} className={styles.formSubmitBtn}>
-            <Send size={15} aria-hidden="true" />
-            <span>{isSubmitting ? 'Submitting...' : 'Get Latest Voucher Price'}</span>
+            <span>{isSubmitting ? 'Submitting quote request...' : 'Get Latest Price'}</span>
+            <ArrowRight size={15} aria-hidden="true" />
           </button>
+
+          <p className={styles.formSecurityFoot}>
+            <Lock size={12} aria-hidden="true" />
+            <span>Authorized single-use code · Email dispatch · GST billing</span>
+          </p>
         </form>
       )}
     </div>

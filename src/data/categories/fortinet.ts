@@ -12,9 +12,9 @@ export const fortinetCategory: CourseCategoryData = {
   heroImageAlt: 'Fortinet FortiGate Firewall Training at I-Medita',
   sourceUrl: 'https://www.imedita.com/course-category/fortinet-certifications/',
   canonicalUrl: 'https://www.imedita.com/course-category/fortinet-certifications/',
-  metaTitle: 'Fortinet Courses | FortiGate Firewall & NSE Certification Training | I-Medita',
+  metaTitle: 'Fortinet Courses | FortiGate Firewall & NSE | I-Medita',
   metaDescription:
-    'Explore Fortinet FortiGate Firewall training at I-Medita covering FortiOS firewall policies, IPsec/SSL VPN, NAT, High Availability, and Fortinet NSE certification prep.',
+    'Master FortiGate Next-Gen Firewall deployment at I-Medita covering FortiOS security policies, IPsec and SSL VPN, NAT, HA clusters, and Fortinet NSE prep.',
   enableDiscoveryControls: false,
   listings: [
     {

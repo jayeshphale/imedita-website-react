@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Check, Clock, AlertCircle, Info, Filter } from 'lucide-react';
+import { ExternalLink,  Clock, AlertCircle } from 'lucide-react';
 import styles from './AWSFeesTable.module.css';
 
 const activeCertifications = [

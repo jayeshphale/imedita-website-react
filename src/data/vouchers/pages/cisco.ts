@@ -844,21 +844,6 @@ const voucherPageData: VoucherPageData = {
       "html": "Why Cisco Exams Matter for Your IT Certification?"
     },
     {
-      "type": "image",
-      "src": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/07/03052336/UPST0007-1.png",
-      "alt": "UPST0007 1"
-    },
-    {
-      "type": "image",
-      "src": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/09/02102310/image-removebg-preview-8.png",
-      "alt": "image removebg preview 8"
-    },
-    {
-      "type": "paragraph",
-      "html": "Cisco is a leading company in networking, cybersecurity, and IT infrastructure. Their technologies enable everything that we do with enterprise LANs and WANs, cloud-native offerings, and secure remote access to applications. Cisco’s certification program have given trust to IT professionals around the world, seeking validation of their key technical skills and expertise from IT fundamentals to advanced enterprise architectures and automation.",
-      "text": "Cisco is a leading company in networking, cybersecurity, and IT infrastructure. Their technologies enable everything that we do with enterprise LANs and WANs, cloud-native offerings, and secure remote access to applications. Cisco’s certification program have given trust to IT professionals around the world, seeking validation of their key technical skills and expertise from IT fundamentals to advanced enterprise architectures and automation."
-    },
-    {
       "type": "paragraph",
       "html": "When you purchase a Cisco certification voucher, you are not only saving money but also accelerating your pathway to earning globally recognized credentials. Whether you’re earning your first certification like CCNA or planning for the expert-level roles with CCIE, Cisco exams lay the groundwork for promotions, higher salaries and industry recognition.",
       "text": "When you purchase a Cisco certification voucher, you are not only saving money but also accelerating your pathway to earning globally recognized credentials. Whether you’re earning your first certification like CCNA or planning for the expert-level roles with CCIE, Cisco exams lay the groundwork for promotions, higher salaries and industry recognition."
@@ -1440,16 +1425,6 @@ const voucherPageData: VoucherPageData = {
       "html": "Maximize Your Cisco Exam Voucher with Training"
     },
     {
-      "type": "image",
-      "src": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/07/03052336/UPST0007-1.png",
-      "alt": "UPST0007 1"
-    },
-    {
-      "type": "paragraph",
-      "html": "Plan your studying and exam well before your voucher expires to avoid complications right before you intend to utilize the voucher.",
-      "text": "Plan your studying and exam well before your voucher expires to avoid complications right before you intend to utilize the voucher."
-    },
-    {
       "type": "list",
       "ordered": false,
       "items": [
@@ -1475,28 +1450,6 @@ const voucherPageData: VoucherPageData = {
       "type": "paragraph",
       "html": "Often we bundle CCNA, CCNP, or DevNet training due to their value that enables a high success rate.",
       "text": "Often we bundle CCNA, CCNP, or DevNet training due to their value that enables a high success rate."
-    },
-    {
-      "type": "image",
-      "src": "https://img.freepik.com/premium-vector/video-call-conversations-computers_18660-6877.jpg",
-      "alt": "video call conversations computers 18660 6877"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "frequently-asked-questions-faqs",
-      "text": "Frequently Asked Questions (FAQs)",
-      "html": "Frequently Asked Questions (FAQs)"
-    },
-    {
-      "type": "image",
-      "src": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/07/03052336/UPST0007-1.png",
-      "alt": "UPST0007 1"
-    },
-    {
-      "type": "image",
-      "src": "https://cdn3d.iconscout.com/3d/premium/thumb/customer-support-3d-icon-png-download-4487272.png?f=webp",
-      "alt": "customer support 3d icon png download 4487272"
     },
     {
       "type": "heading",
@@ -1542,7 +1495,7 @@ const voucherPageData: VoucherPageData = {
     },
     {
       "question": "Can I reschedule my Cisco exam if something comes up?",
-      "answer": "Can I reschedule my Cisco exam if something comes up?"
+      "answer": "Yes, you can reschedule your scheduled Cisco exam appointment directly in your Pearson VUE candidate portal ahead of the exam window while your voucher remains valid, subject to Pearson VUE rescheduling notice timelines."
     },
     {
       "question": "Is my Cisco voucher tied to a specific exam?",

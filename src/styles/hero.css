@@ -293,7 +293,7 @@
   }
 }
 
-/* Full Hero Background Grid Overlay (Replaces Small Isolated Corner Box) */
+/* Subtle Architectural Horizon Backdrop (Replaces Grid Slop) */
 .hero-grid-overlay,
 .heroGridOverlay {
   position: absolute;
@@ -302,14 +302,9 @@
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  /* 40px clean engineering blueprint grid */
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-  /* Vignette mask to make it fade gently toward the edges */
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0.3) 100%);
-  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0.3) 100%);
+  background:
+    radial-gradient(62% 52% at 22% 18%, rgba(12, 107, 245, 0.14) 0%, transparent 70%),
+    radial-gradient(48% 58% at 78% 72%, rgba(56, 189, 248, 0.08) 0%, transparent 72%);
 }
 
 .hero-bg-grid {
@@ -449,13 +444,8 @@
 .hero-headline-highlight,
 .titleAccent,
 .highlightText {
-  color: #38bdf8;
-  /* Vivid cyan-blue for striking visibility on dark */
-  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-sky, #38bdf8);
   display: inline;
-  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.4));
 }
 
 /* Sub-headline description */
@@ -1199,6 +1189,14 @@
   }
 }
 
+@media (max-width: 991px) {
+  .hero-dot-blue,
+  .hero-dot-cyan,
+  .hero-dot-teal {
+    display: none;
+  }
+}
+
 /* --------------------------------------------------------------------------
    D. Tablets Portrait & Large Mobile Screens (600px - 860px)
    Transition to high-impact centered presentation
@@ -1849,9 +1847,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-radial-glow,
+  .hero-orbit-inner,
+  .hero-orbit-outer,
+  .hero-content-col,
   .hero-trainer-layer,
   .hero-trainer-layer-img,
-  .hero-trainer-tooltip {
+  .hero-trainer-tooltip,
+  .ambientCircle,
+  .hero-curves-svg path {
     transition: none !important;
     animation: none !important;
   }

@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Interview Questions",
   "categorySlug": "interview-qa",
   "title": "200+ Top CCIE Interview Questions",
-  "metaDescription": "Elevate your CCIE interview preparation with our comprehensive guide. Explore top CCIE interview questions and expert answers to secure success.",
+  "metaDescription": "Review 200+ CCIE technical interview questions and scenario-based answers covering BGP, MPLS L3VPN, OSPF, DMVPN, and enterprise troubleshooting.",
   "h1": "200+ Top CCIE Interview Questions",
-  "excerpt": "Elevate your CCIE interview preparation with our comprehensive guide. Explore top CCIE interview questions and expert answers to secure success.",
+  "excerpt": "Review 200+ CCIE technical interview questions and scenario-based answers covering BGP, MPLS L3VPN, OSPF, DMVPN, and enterprise troubleshooting.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/Top-CCIE-Interview-Questions.png",
     "alt": "Top CCIE Interview Questions",

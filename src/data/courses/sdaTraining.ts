@@ -9,15 +9,15 @@ export const sdaTraining: Course = {
   "shortTitle": "Cisco SD-Access (SDA) Training",
   "category": "Advanced Enterprise Networking",
   "certification": "Cisco DNA Center & SD-Access",
-  "heroHeading": "Cisco SDA Training – Cisco SD Access Training",
-  "heroDescription": "Unlock the power of Cisco SD-Access with I-Medita’s training. Elevate your skills through hands-on learning, gaining a competitive edge in the evolving world of networking. Join us for a transformative experience and master the latest in network architecture. Stay ahead with I-Medita’s Cisco SD-Access Training.",
-  "heroImage": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071316/Cisco-SDA-Training-Cisco-SD-Access-Training-Cisco-DNA-Center.png",
+  "heroHeading": "Cisco SD-Access (SDA) & Catalyst Center Training",
+  "heroDescription": "Build hands-on proficiency in Cisco Software-Defined Access (SD-Access) fabric provisioning, Cisco Catalyst Center (DNA Center), LISP/VXLAN overlays, ISE policy integration, and campus automation.",
+  "heroImage": "/assets/courses/cisco-sdaccess.svg",
   "heroImageAlt": "Cisco SD-Access (SDA) Training at I-Medita",
   "highlights": [
     "Total Duration : 40 Hrs (2 Months)",
     "Batches : Weekdays/Weekends",
     "Training Level : Advanced",
-    "Lab Access: Yes, 24*7",
+    "Lab Access: Yes, 24×7",
     "Training Mode: Classroom & Online",
     "Language: English, Hindi"
   ],
@@ -366,5 +366,5 @@ export const sdaTraining: Course = {
     "cisco-ise-training"
   ],
   "metaTitle": "Cisco SDA Training | Cisco SD Access Training | DNA Center",
-  "metaDescription": "Explore the best Cisco SDA training for enhanced skills in Cisco SD Access. Elevate your expertise with comprehensive courses."
+  "metaDescription": "Master Cisco SD-Access (SDA), DNA/Catalyst Center fabric orchestration, LISP/VXLAN, and ISE policy integration through practical hardware and virtual labs."
 };

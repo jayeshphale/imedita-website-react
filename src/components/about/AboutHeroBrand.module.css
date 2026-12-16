@@ -54,12 +54,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse at 50% 30%, black 40%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 40%, transparent 80%);
+  background: radial-gradient(60% 50% at 50% 25%, rgba(12, 107, 245, 0.045) 0%, transparent 72%);
 }
 
 .container {
@@ -184,10 +179,7 @@
 }
 
 .gradientAccent {
-  background: linear-gradient(135deg, #0066ff 0%, #0284c7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-blue, #0c6bf5);
   display: inline-block;
   position: relative;
 }
@@ -442,16 +434,16 @@
   font-size: 0.6rem;
   font-weight: 800;
   color: #ffffff;
-  background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
-  padding: 0.08rem 0.35rem;
+  background: #0952c4;
+  padding: 0.1rem 0.4rem;
   border-radius: 4px;
   letter-spacing: 0.04em;
 }
 
-.beaconText span {
+.beaconText > span:not(.liveTag) {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.68rem;
-  color: #64748b;
+  color: #475569;
 }
 
 /* Floating Badge 2: CCIE Faculty Card */

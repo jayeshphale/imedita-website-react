@@ -12,9 +12,9 @@ export const jobGuaranteeCategory: CourseCategoryData = {
   heroImageAlt: 'Job Guarantee Network & Security Training Architecture',
   sourceUrl: 'https://www.imedita.com/course-category/job-guarantee-courses/',
   canonicalUrl: 'https://www.imedita.com/course-category/job-guarantee-courses/',
-  metaTitle: '100% Job Courses | Job Guarantee Networking & Cyber Security | I-Medita',
+  metaTitle: '100% Job Guarantee Networking & Security | I-Medita',
   metaDescription:
-    'Explore 100% Job Courses at I-Medita: Multi-Track Job Guaranteed Training for Network Engineers, Cyber Security Engineer Job Guaranteed Training, and Multi-Vendor Network Security Training.',
+    'Explore 100% job guarantee programs at I-Medita: Multi-Track Network Engineer, Cyber Security Engineer, and Multi-Vendor Firewall tracks with rack labs.',
   enableDiscoveryControls: false,
   listings: [
     {

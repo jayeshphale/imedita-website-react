@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CourseCategoryData } from '../../types/category';
 import { getCourseBySlug } from '../../data/courses';
-import { safeJsonLd, upsertCanonical } from '../../utils/seoHelpers';
+import { safeJsonLd, upsertCanonical, upsertMeta } from '../../utils/seoHelpers';
 import { CategoryHero } from './CategoryHero';
 import { CategoryIntro } from './CategoryIntro';
 import { CategoryBenefitsBand } from './CategoryBenefitsBand';
@@ -16,16 +16,6 @@ interface CourseCategoryTemplateProps {
   category: CourseCategoryData;
   allCategories: CourseCategoryData[];
   onOpenDemo: (courseTitle?: string) => void;
-}
-
-function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
-  let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`);
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute(attrName, attrValue);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute('content', content);
 }
 
 export const CourseCategoryTemplate: React.FC<CourseCategoryTemplateProps> = ({

@@ -368,5 +368,5 @@ export const f5Training: Course = {
     "aws-advanced-networking-specialty"
   ],
   "metaTitle": "F5 Training | F5 Course | F5 Networks Certification",
-  "metaDescription": "Explore our F5 Training Course online to enhance your skills. Join now for comprehensive F5 training. Elevate your expertise with our F5 course."
+  "metaDescription": "Configure and troubleshoot F5 BIG-IP LTM and DNS load balancers, iRules, SSL offload, and TMOS high availability through hands-on labs at I-Medita."
 };

@@ -136,9 +136,18 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
     ? BLOG_MANIFEST.filter((b) => b.articleType === page.blogFilterTag)
     : [];
 
+  const heroVariantClass =
+    page.kind === 'b2b'
+      ? styles.heroSectionB2B
+      : page.kind === 'international'
+        ? styles.heroSectionInternational
+        : page.kind === 'resource-hub'
+          ? styles.heroSectionResource
+          : '';
+
   return (
     <div className={styles.pageWrapper}>
-      <section className={styles.heroSection}>
+      <section className={`${styles.heroSection} ${heroVariantClass}`}>
         <div className={styles.heroInner}>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
             <Link to="/" className={styles.breadcrumbLink}>
@@ -215,7 +224,7 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
           page.showEnquiryForm ? styles.contentLayoutWithAside : ''
         }`}
       >
-        <main className={styles.mainColumn}>
+        <div className={styles.mainColumn}>
           {page.sections.map((section) => (
             <section key={section.id} id={section.id} className={styles.sectionCard}>
               <h2 className={styles.sectionHeading}>{section.heading}</h2>
@@ -500,7 +509,7 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
               </div>
             </section>
           )}
-        </main>
+        </div>
 
         {page.showEnquiryForm && (
           <aside className={styles.asideColumn} id="enquiry-desk">

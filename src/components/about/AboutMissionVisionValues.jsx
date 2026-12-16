@@ -5,10 +5,7 @@ import {
   ShieldCheck, 
   Cpu, 
   Users, 
-  Clock, 
-  CheckCircle2, 
-  Sparkles,
-  Layers
+  Clock
 } from 'lucide-react';
 import styles from './AboutMissionVisionValues.module.css';
 

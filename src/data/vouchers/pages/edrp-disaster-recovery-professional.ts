@@ -13,7 +13,7 @@ const voucherPageData: VoucherPageData = {
   "vendor": "EC-Council",
   "vendorSlug": "ec-council",
   "vendorCategoryUrl": "/vouchers/ec-council/",
-  "title": "Buy EC-Council EDRP Voucher – Certified Disaster Recovery Professional",
+  "title": "Buy EC-Council EDRP Exam Voucher (312-76) | I-Medita",
   "metaDescription": "Buy your Certified Disaster Recovery Professional voucher from I-MEDITA. Valid 6 months, instant delivery, Pearson VUE booking, 24/7 support.",
   "h1": "Buy EC-Council EDRP Voucher – Certified Disaster Recovery Professional",
   "shortTitle": "EDRP Exam Voucher",
@@ -533,7 +533,7 @@ const voucherPageData: VoucherPageData = {
       "title": "CND Exam Voucher",
       "url": "/voucher/cnd-certified-network-defender/",
       "badge": "312-38",
-      "desc": "Get your CND exam voucher!Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
+      "desc": "Get your CND exam voucher! Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
     }
   ],
   "relatedCoursesAndGuides": [

@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Interview Questions",
   "categorySlug": "interview-qa",
   "title": "Top 200+ Network Engineer Interview Questions & Answers",
-  "metaDescription": "Unlock success in your Network Engineer interview! Explore Top 200+ Network Engineer Interview Questions & Answers. Ace your interview with confidence.",
+  "metaDescription": "Prepare with 200+ Network Engineer interview questions covering OSI layers, subnetting, VLANs, STP, OSPF, BGP, NAT, firewalls, and real CLI troubleshooting.",
   "h1": "Top 200 Network Engineer Interview Questions",
-  "excerpt": "Unlock success in your Network Engineer interview! Explore Top 200+ Network Engineer Interview Questions & Answers. Ace your interview with confidence.",
+  "excerpt": "Prepare with 200+ Network Engineer interview questions covering OSI layers, subnetting, VLANs, STP, OSPF, BGP, NAT, firewalls, and real CLI troubleshooting.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/Top%20Network%20Engineer%20Interview%20Questions%20&%20Answers.jpg",
     "alt": "network engineer interview questions",

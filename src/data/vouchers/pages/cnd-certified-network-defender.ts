@@ -17,7 +17,7 @@ const voucherPageData: VoucherPageData = {
   "metaDescription": "Get your official CND 312-38 exam voucher from I-MEDITA. Instant delivery, 12-month validity, and secure checkout for EC-Council certification.",
   "h1": "Buy Certified Network Defender (CND) Exam Voucher",
   "shortTitle": "CND Exam Voucher",
-  "tagline": "Get your CND exam voucher!Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!",
+  "tagline": "Get your CND 312-38 exam voucher at institutional pricing for network defense engineers. Training and voucher bundles available.",
   "examCode": "312-38",
   "discountBadge": "05-20% OFF",
   "hasVerifiedPrice": false,
@@ -96,8 +96,8 @@ const voucherPageData: VoucherPageData = {
   "blocks": [
     {
       "type": "paragraph",
-      "html": "Get your CND exam voucher!Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!",
-      "text": "Get your CND exam voucher!Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
+      "html": "Get your CND exam voucher! Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!",
+      "text": "Get your CND exam voucher! Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
     },
     {
       "type": "heading",

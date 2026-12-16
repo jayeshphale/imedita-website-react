@@ -30,7 +30,7 @@ export function SuccessStoriesPage() {
   const [activeVideo, setActiveVideo] = useState<ActiveVideoModalData | null>(null);
 
   useEffect(() => {
-    const title = 'Success Stories | I-Medita Alumni Placements, Reviews & Career Journeys';
+    const title = 'Alumni Success Stories & Reviews | I-Medita Placements';
     document.title = title;
 
     const uniqueVideoTotal = new Set([
@@ -39,7 +39,7 @@ export function SuccessStoriesPage() {
     ]).size;
 
     const pageDescription =
-      `Explore 685+ verified I-Medita alumni success stories, ${uniqueVideoTotal}+ YouTube video journeys, CCIE & multi-vendor certification milestones, and 4.8 rating across 2,000+ Google reviews.`;
+      `Explore verified I-Medita alumni stories, ${uniqueVideoTotal}+ YouTube journeys, CCIE certification milestones, and 4.8-star Google reviews across networking.`;
 
     upsertMeta('name', 'description', pageDescription);
     upsertMeta('property', 'og:title', 'Success Stories | I-Medita');

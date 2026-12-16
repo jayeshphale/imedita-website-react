@@ -13,7 +13,7 @@ const voucherPageData: VoucherPageData = {
   "vendor": "EC-Council",
   "vendorSlug": "ec-council",
   "vendorCategoryUrl": "/vouchers/ec-council/",
-  "title": "CEH Exam Voucher 2026 | Certified Ethical Hacker Voucher at Discounted Price",
+  "title": "CEH v13 Exam Voucher 2026 | EC-Council Discount | I-Medita",
   "metaDescription": "Buy your CEH Exam Voucher for 2026 at a discounted rate. Prepare for the Certified Ethical Hacker exam with cost-effective, official EC-Council vouchers.",
   "h1": "CEH Exam Voucher 2026 - Certified Ethical Hacker Exam Voucher",
   "shortTitle": "CEH Exam Voucher",
@@ -368,7 +368,7 @@ const voucherPageData: VoucherPageData = {
       "title": "CND Exam Voucher",
       "url": "/voucher/cnd-certified-network-defender/",
       "badge": "312-38",
-      "desc": "Get your CND exam voucher!Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
+      "desc": "Get your CND exam voucher! Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
     }
   ],
   "relatedCoursesAndGuides": [

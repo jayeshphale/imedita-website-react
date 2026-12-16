@@ -1,195 +1,454 @@
+/* ==========================================================================
+   CREATIVE INTERACTIVE CHAPTER OUTLINE (TABLE OF CONTENTS)
+   Inherits vendor accent tokens (--v-accent, --v-accent-bright, --v-tint)
+   with safe fallbacks for blog & guide articles.
+   ========================================================================== */
+
 .tocWrapper {
   position: relative;
   width: 100%;
+  min-width: 0;
 }
 
-/* Mobile Accordion Button */
+/* ---------- MOBILE INTERACTIVE OBSIDIAN TRIGGER ---------- */
 .mobileToggleBtn {
   display: none;
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1.15rem;
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  color: #0f172a;
+  gap: 0.75rem;
+  padding: 0.78rem 1rem;
+  background: #0b0f19;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 13px;
+  color: #f8fafc;
   font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
+  text-align: left;
   cursor: pointer;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-  transition: all 0.2s ease;
+  box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.35);
+  transition-property: border-color, box-shadow, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobileToggleBtn:hover {
+  border-color: var(--v-accent-bright, #38bdf8);
 }
 
 .mobileToggleLeft {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.68rem;
+  min-width: 0;
+  flex: 1;
 }
 
-.tocIcon {
-  color: #0c6bf5;
-}
-
-.itemsCountBadge {
+.mobileIndexPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.5rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--v-accent-bright, #38bdf8);
+  font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.72rem;
-  font-weight: 650;
-  color: #64748b;
-  background: #f1f5f9;
-  padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.mobileTextStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.mobileToggleLabel {
+  font-size: 0.68rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #94a3b8;
+}
+
+.mobileActivePreview {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .chevron {
-  color: #64748b;
-  transition: transform 0.25s ease;
+  color: #cbd5e1;
+  flex-shrink: 0;
+  transition-property: transform, color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .chevronOpen {
   transform: rotate(180deg);
+  color: var(--v-accent-bright, #38bdf8);
 }
 
-/* Desktop Floating TOC Navigation Rail (Open, Airy, Modern) */
+/* ---------- ARCHITECTURAL TOC CARD ---------- */
 .tocCard {
-  background: transparent;
-  border: none;
-  padding: 0;
-  box-shadow: none;
-  max-height: calc(100vh - 120px);
-  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.1);
 }
 
-.desktopTocHeader {
+/* Dark Obsidian Header Stage */
+.tocHeaderStage {
+  position: relative;
+  background-color: #0b0f19;
+  background-image: radial-gradient(
+    circle at 90% 15%,
+    var(--v-tint, rgba(12, 107, 245, 0.22)),
+    transparent 62%
+  );
+  padding: 0.9rem 1rem 0.82rem;
+  color: #f8fafc;
+}
+
+.tocHeaderTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.85rem;
-  border-bottom: 1px solid #f1f5f9;
+  gap: 0.65rem;
 }
 
-.headerLeft {
+.headerMetaCol {
   display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.headerEyebrow {
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.32rem;
+  font-size: 0.64rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--v-accent-bright, #38bdf8);
 }
 
 .tocTitle {
-  font-size: 0.75rem;
+  font-size: 0.94rem;
   font-weight: 800;
-  color: #0f172a;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  line-height: 1.25;
 }
 
-.sectionsCount {
-  font-size: 0.7rem;
-  color: #64748b;
-  font-weight: 600;
-  background: #f1f5f9;
-  padding: 0.15rem 0.45rem;
+/* Live Radial Progress Ring */
+.progressBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.2rem 0.52rem 0.2rem 0.26rem;
   border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.ringSvg {
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 2.5;
+}
+
+.ringFill {
+  fill: none;
+  stroke: var(--v-accent-bright, #38bdf8);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition-property: stroke-dashoffset;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ringCount {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.headerProgressRail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.headerProgressFill {
+  height: 100%;
+  background: var(--v-accent-bright, #38bdf8);
+  transform-origin: left center;
+  transition-property: transform;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- STEPPED VERTICAL CHAPTER RAIL ---------- */
+.tocBody {
+  padding: 0.7rem 0.65rem;
+  max-height: calc(100vh - 280px);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .tocList {
+  position: relative;
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  border-left: 2px solid #f1f5f9;
+  gap: 0.24rem;
+}
+
+/* Continuous subtle vertical spine anchored cleanly through step nodes */
+.tocList::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 16px;
+  bottom: 16px;
+  width: 1.5px;
+  background: #e2e8f0;
+  pointer-events: none;
 }
 
 .tocItem {
+  position: relative;
   margin: 0;
 }
 
 .tocSubItem {
-  padding-left: 0.65rem;
+  padding-left: 0.85rem;
 }
 
 .tocLink {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding: 0.45rem 0.75rem;
-  border-radius: 0 8px 8px 0;
-  color: #64748b;
-  font-size: 0.8125rem;
+  align-items: center;
+  gap: 0.62rem;
+  padding: 0.48rem 0.55rem 0.48rem 0.38rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: #475569;
+  font-size: 0.815rem;
   font-weight: 550;
-  line-height: 1.45;
+  line-height: 1.4;
   text-decoration: none;
-  transition: all 0.18s ease;
-  border-left: 2px solid transparent;
-  margin-left: -2px;
+  transition-property: background-color, border-color, color, transform, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.itemNumber {
-  color: #94a3b8;
-  font-size: 0.72rem;
-  font-family: ui-monospace, monospace;
-  font-weight: 600;
+.tocLink:focus-visible {
+  outline: 2px solid var(--v-accent, #0c6bf5);
+  outline-offset: 1px;
+}
+
+.stepNode {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #64748b;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.67rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  margin-top: 1px;
+  transition-property: background-color, border-color, color, transform, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .itemText {
   flex: 1;
+  min-width: 0;
 }
 
+.activeArrow {
+  color: var(--v-accent, #0c6bf5);
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition-property: opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.activeArrowVisible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Hover Interaction */
 .tocLink:hover {
-  color: #0c6bf5;
-  background: rgba(12, 107, 245, 0.03);
+  background: #f8fafc;
+  color: #0f172a;
 }
 
+.tocLink:hover .stepNode {
+  border-color: var(--v-accent, #0c6bf5);
+  color: var(--v-accent, #0c6bf5);
+}
+
+/* Completed Chapters (Scrolled Past) */
+.tocLinkCompleted {
+  color: #334155;
+}
+
+.tocLinkCompleted .stepNode {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+/* Active Chapter Highlight */
 .tocLinkActive {
-  color: #0c6bf5 !important;
-  font-weight: 750 !important;
-  background: rgba(12, 107, 245, 0.06) !important;
-  border-left-color: #0c6bf5 !important;
+  background: var(--v-tint-surface, #eff6ff);
+  border-color: var(--v-tint-border, #bfdbfe);
+  color: #0f172a;
+  font-weight: 700;
+  box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
 }
 
-.tocLinkActive .itemNumber {
-  color: #0c6bf5;
-  font-weight: 750;
+.tocLinkActive:hover {
+  background: var(--v-tint-surface, #eff6ff);
+  color: #0f172a;
 }
 
-/* Mobile Breakpoint */
+.tocLinkActive .stepNode {
+  background: var(--v-accent, #0c6bf5);
+  border-color: var(--v-accent, #0c6bf5);
+  color: #ffffff;
+  box-shadow: 0 4px 10px -2px var(--v-tint, rgba(12, 107, 245, 0.35));
+}
+
+/* ---------- FOOTER UTILITY BAR ---------- */
+.tocFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.62rem 0.95rem;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.tocFooterStatus {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+.backTopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition-property: border-color, color, transform;
+  transition-duration: 160ms;
+}
+
+.backTopBtn:hover {
+  border-color: var(--v-accent, #0c6bf5);
+  color: var(--v-accent, #0c6bf5);
+  transform: translateY(-1px);
+}
+
+/* ---------- MOBILE RESPONSIVE COLLAPSE ---------- */
 @media (max-width: 1024px) {
   .mobileToggleBtn {
     display: flex;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.55rem;
   }
 
-  .desktopTocHeader {
+  .tocHeaderStage {
     display: none;
   }
 
   .tocCard {
     display: none;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    max-height: 380px;
-    padding: 0.85rem;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    border-radius: 14px;
+    box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.12);
+  }
+
+  .tocBody {
+    max-height: 340px;
   }
 
   .tocCardMobileOpen {
     display: block;
-    animation: slideDown 0.22s ease-out;
+    animation: slideDown 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @keyframes slideDown {
     from {
       opacity: 0;
-      transform: translateY(-8px);
+      transform: translateY(-6px);
     }
     to {
       opacity: 1;
       transform: translateY(0);
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileToggleBtn,
+  .chevron,
+  .ringFill,
+  .headerProgressFill,
+  .tocLink,
+  .stepNode,
+  .activeArrow,
+  .backTopBtn {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+
+  .tocCardMobileOpen {
+    animation: none !important;
   }
 }

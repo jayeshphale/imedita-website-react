@@ -15,7 +15,7 @@ const voucherPageData: VoucherPageData = {
   "vendor": "EC-Council",
   "vendorSlug": "ec-council",
   "vendorCategoryUrl": "/vouchers/ec-council/",
-  "title": "EC-Council Vouchers »",
+  "title": "Official EC-Council Exam Vouchers | Discounted | I-Medita",
   "metaDescription": "Save money on EC-Council exam vouchers with I-Medita. Get official discount vouchers, instant delivery, flexible scheduling, and 24/7 support.",
   "h1": "Buy EC-Council Exam Vouchers at Discounted Prices",
   "shortTitle": "EC-Council Vouchers",
@@ -161,186 +161,6 @@ const voucherPageData: VoucherPageData = {
     {
       "type": "heading",
       "level": 2,
-      "id": "ec-council-vouchers",
-      "text": "EC-Council Vouchers",
-      "html": "EC-Council Vouchers"
-    },
-    {
-      "type": "image",
-      "src": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/07/03052336/UPST0007-1.png",
-      "alt": "UPST0007 1"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "ceh-exam-voucher-discount-2025",
-      "text": "CEH Exam Voucher Discount 2025",
-      "html": "CEH Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: ₹36000₹65000",
-      "text": "Price: ₹36000₹65000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "cpent-exam-voucher-discount-2025",
-      "text": "CPENT Exam Voucher Discount 2025",
-      "html": "CPENT Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $1000 ₹38000",
-      "text": "Price: $1000 ₹38000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "chfi-exam-voucher-discount-2025",
-      "text": "CHFI Exam Voucher Discount 2025",
-      "html": "CHFI Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $550 ₹29000",
-      "text": "Price: $550 ₹29000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "cdn-exam-voucher-discount-2025",
-      "text": "CDN Exam Voucher Discount 2025",
-      "html": "CDN Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $450 ₹31000",
-      "text": "Price: $450 ₹31000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "edrp-exam-voucher-discount-2025",
-      "text": "EDRP Exam Voucher Discount 2025",
-      "html": "EDRP Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $450 ₹28000",
-      "text": "Price: $450 ₹28000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "ecih-exam-voucher-discount-2025",
-      "text": "ECIH Exam Voucher Discount 2025",
-      "html": "ECIH Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $450 ₹24000",
-      "text": "Price: $450 ₹24000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "ctia-exam-voucher-discount-2025",
-      "text": "CTIA Exam Voucher Discount 2025",
-      "html": "CTIA Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $450 ₹24000",
-      "text": "Price: $450 ₹24000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "csa-exam-voucher-discount-2025",
-      "text": "CSA Exam Voucher Discount 2025",
-      "html": "CSA Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $350 ₹24000",
-      "text": "Price: $350 ₹24000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "eces-exam-voucher-discount-2025",
-      "text": "ECES Exam Voucher Discount 2025",
-      "html": "ECES Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $250 ₹24000",
-      "text": "Price: $250 ₹24000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "ccse-exam-voucher-discount-2025",
-      "text": "CCSE Exam Voucher Discount 2025",
-      "html": "CCSE Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $500 ₹32000",
-      "text": "Price: $500 ₹32000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "ec-council-cct-exam-voucher-discount-2025",
-      "text": "EC-Council CCT Exam Voucher Discount 2025",
-      "html": "EC-Council CCT Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $200 ₹27000",
-      "text": "Price: $200 ₹27000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "ecde-exam-voucher-discount-2025",
-      "text": "ECDE Exam Voucher Discount 2025",
-      "html": "ECDE Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $450 ₹31000",
-      "text": "Price: $450 ₹31000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "ceh-ilab-exam-voucher-discount-2025",
-      "text": "CEH iLab Exam Voucher Discount 2025",
-      "html": "CEH iLab Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $100 ₹10000",
-      "text": "Price: $100 ₹10000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "id": "ecss-exam-voucher-discount-2025",
-      "text": "ECSS Exam Voucher Discount 2025",
-      "html": "ECSS Exam Voucher Discount 2025"
-    },
-    {
-      "type": "paragraph",
-      "html": "Price: $250 ₹24000",
-      "text": "Price: $250 ₹24000"
-    },
-    {
-      "type": "heading",
-      "level": 2,
       "id": "ec-council-certifications-overview",
       "text": "EC-Council Certifications Overview",
       "html": "EC-Council Certifications Overview"
@@ -465,7 +285,7 @@ const voucherPageData: VoucherPageData = {
     },
     {
       "type": "image",
-      "src": "/certified-badge.png",
+      "src": "/assets/certified-badge.webp",
       "alt": "ICS SCADA White Logo 1"
     },
     {
@@ -1790,7 +1610,7 @@ const voucherPageData: VoucherPageData = {
       "shortTitle": "CND Exam Voucher",
       "examCode": "312-38",
       "discountBadge": "05-20% OFF",
-      "tagline": "Get your CND exam voucher!Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!",
+      "tagline": "Get your CND exam voucher! Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!",
       "image": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/04/10071752/CND.webp"
     },
     {

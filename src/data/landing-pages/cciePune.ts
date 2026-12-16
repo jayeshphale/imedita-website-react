@@ -14,7 +14,7 @@ export const cciePune: GeoLandingPageData = {
 
   seoTitle: 'Best CCIE Training in Pune - CCIE Training in India | I-Medita',
   metaDescription:
-    'Flagship CCIE Training in Pune at Baner physical Cisco hardware labs. 300+ hours covering ENCOR 350-401, CCIE EI v1.1 practical lab, 8-hour mock exams & automation.',
+    'CCIE Training in Pune at Baner physical Cisco hardware labs: 300+ hrs covering ENCOR 350-401, CCIE EI v1.1 practical labs, 8-hour mocks, and automation.',
   canonicalUrl: 'https://www.imedita.com/ccie-training-pune/',
   ogTitle: 'Best CCIE Training in Pune - CCIE Training in India | I-Medita',
   ogDescription:

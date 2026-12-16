@@ -12,6 +12,10 @@
   border-bottom: 1px solid #e2e8f0;
 }
 
+.surfaceMuted {
+  background-color: #f8fafc;
+}
+
 @media (min-width: 768px) {
   .partnersSection {
     padding: 6.5rem 2rem 8rem;

@@ -10,7 +10,7 @@ export const vpnTraining: Course = {
   "category": "Cisco Security",
   "certification": "CCNP Security Concentration (SVPN)",
   "examCode": "300-730 SVPN",
-  "heroHeading": "Best Cisco VPN Training - VPN Course 300-730 SVPN",
+  "heroHeading": "Cisco Secure VPN Solutions (300-730 SVPN) Training",
   "heroDescription": "Become job-ready in enterprise VPN technologies in just 1 month* with hands-on IPSec, DMVPN, GETVPN, SSL VPN and FlexVPN labs, expert-led instruction, and placement assistance. Prepare for the Cisco 300-730 SVPN certification exam through instructor-led training on the official Cisco curriculum and real-world VPN deployment scenarios.",
   "heroImage": "/assets/courses/cisco-ftd.svg",
   "heroImageAlt": "Cisco VPN Training (300-730 SVPN) at I-Medita",
@@ -332,5 +332,5 @@ export const vpnTraining: Course = {
     "ccie-security-training"
   ],
   "metaTitle": "Best Cisco VPN Training | VPN Course | 300-730 SVPN",
-  "metaDescription": "Elevate your networking skills with our comprehensive Cisco VPN Training course. Gain expertise in configuring, managing, and troubleshooting VPNs."
+  "metaDescription": "Master Cisco VPN (300-730 SVPN) covering site-to-site IPsec, DMVPN, FlexVPN, and AnyConnect remote access on live enterprise lab racks with CCIE mentors."
 };

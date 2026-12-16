@@ -62,8 +62,13 @@ export function TrainerProfilePage() {
         navigate(`/trainers/${trainer.id}/`, { replace: true });
       }
       const profileUrl = `https://www.imedita.com/trainers/${trainer.id}/`;
-      const profileTitle = `${trainer.name} — ${trainer.credentials} | I-Medita Faculty`;
-      const profileDesc = `${trainer.name} (${trainer.credentials}) — ${trainer.experience} experience specializing in ${trainer.specialization} at I-Medita.`;
+      const shortBadge = getShortBadge(trainer);
+      const profileTitle = `${trainer.name} — ${shortBadge} | I-Medita Faculty`;
+      const rawDesc = `${trainer.name} (${trainer.credentials}) brings ${trainer.experience} experience mentoring ${trainer.specialization} at I-Medita.`;
+      const profileDesc =
+        rawDesc.length > 160
+          ? `${trainer.name} brings ${trainer.experience} experience mentoring ${trainer.specialization} at I-Medita.`
+          : rawDesc;
       document.title = profileTitle;
       upsertMeta('name', 'description', profileDesc);
       upsertMeta('property', 'og:title', profileTitle);
@@ -100,7 +105,7 @@ export function TrainerProfilePage() {
     ]);
 
     return (
-      <main className={styles.profilePage}>
+      <div className={styles.profilePage}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(directoryItemListJsonLd) }}
@@ -169,7 +174,7 @@ export function TrainerProfilePage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     );
   }
 
@@ -202,7 +207,7 @@ export function TrainerProfilePage() {
   ]);
 
   return (
-    <main className={styles.profilePage}>
+    <div className={styles.profilePage}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(personJsonLd) }}
@@ -560,7 +565,7 @@ export function TrainerProfilePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

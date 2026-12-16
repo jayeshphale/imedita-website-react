@@ -13,7 +13,7 @@ const voucherPageData: VoucherPageData = {
   "vendor": "EC-Council",
   "vendorSlug": "ec-council",
   "vendorCategoryUrl": "/vouchers/ec-council/",
-  "title": "Buy CHFI Exam Voucher (312-49) – Computer Hacking Forensic Investigator",
+  "title": "Buy CHFI Exam Voucher (312-49) | EC-Council | I-Medita",
   "metaDescription": "Get official CHFI exam vouchers from I-MEDITA. Save money, schedule via Pearson VUE or ECC EXAM Portal, valid 12 months. Instant delivery & 24/7 support.",
   "h1": "Buy CHFI Exam Voucher (312-49) – Computer Hacking Forensic Investigator",
   "shortTitle": "CHFI Exam Voucher",
@@ -550,7 +550,7 @@ const voucherPageData: VoucherPageData = {
       "title": "CND Exam Voucher",
       "url": "/voucher/cnd-certified-network-defender/",
       "badge": "312-38",
-      "desc": "Get your CND exam voucher!Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
+      "desc": "Get your CND exam voucher! Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
     }
   ],
   "relatedCoursesAndGuides": [

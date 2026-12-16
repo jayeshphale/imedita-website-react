@@ -32,7 +32,7 @@ export default function AWSFinalCTA({ onOpenDemo = () => {} }) {
               <ArrowRight className={styles.btnArrow} aria-hidden="true" />
             </button>
             <a 
-              href="/contact-us" 
+              href="/contact/" 
               className={styles.secondaryBtn}
             >
               <span>Speak to an Academic Advisor</span>

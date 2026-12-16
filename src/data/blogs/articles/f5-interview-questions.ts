@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Interview Questions",
   "categorySlug": "interview-qa",
   "title": "100+ F5 Interview Questions | F5 Load Balancer Questions",
-  "metaDescription": "Explore the best F5 interview questions. Elevate your preparation with our top 100+ F5 interview questions guide for success.",
+  "metaDescription": "Practice 100+ F5 BIG-IP interview questions covering Local Traffic Manager (LTM), virtual servers, SSL offload, SNAT, iRules, and HA failover diagnostics.",
   "h1": "100+ Top F5 Interview Questions to ace your Interview",
-  "excerpt": "Explore the best F5 interview questions. Elevate your preparation with our top 100+ F5 interview questions guide for success.",
+  "excerpt": "Practice 100+ F5 BIG-IP interview questions covering Local Traffic Manager (LTM), virtual servers, SSL offload, SNAT, iRules, and HA failover diagnostics.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/F5%20Interview%20Questions.png",
     "alt": "F5 Interview Questions",

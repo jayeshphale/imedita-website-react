@@ -328,5 +328,5 @@ export const ccnpEnterprise: Course = {
     "cisco-sda-training"
   ],
   "metaTitle": "Cisco CCNP Training | CCNP Course | CCNP Enterprise",
-  "metaDescription": "Unlock Success with Cisco CCNP Training. Learn enterprise tech & earn certification. Expert-led training & hands-on labs included"
+  "metaDescription": "Master Cisco CCNP Enterprise (ENCOR 350-401 and ENARSI 300-410) with 24×7 physical router/switch racks, CCIE mentors, and classroom or live online batches."
 };

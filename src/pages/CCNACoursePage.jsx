@@ -9,7 +9,6 @@ import {
   Network,
   Cpu,
   Layers,
-  Lock,
   Terminal,
   Download,
   ArrowRight,
@@ -18,19 +17,15 @@ import {
   Users,
   BookOpen,
   CheckCircle2,
-  FileText,
   Sparkles,
   PhoneCall,
   Briefcase,
-  HelpCircle,
-  ExternalLink,
   Laptop,
   User,
   Mail,
   ShieldCheck,
   Check,
   Flame,
-  Zap,
   Globe,
   GitFork,
   Route,
@@ -42,7 +37,6 @@ import {
   Mic,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
   MessageSquare
 } from 'lucide-react';
 import { safeJsonLd, upsertCanonical, upsertMeta } from '../utils/seoHelpers';
@@ -55,7 +49,8 @@ import { CareerGrowthRoadmap } from '../components/career/CareerGrowthRoadmap';
 import { CampusLife } from '../components/campus/CampusLife';
 import { PlacementPartners } from '../components/partners/PlacementPartners';
 import { GoogleReviews } from '../components/reviews/GoogleReviews';
-import { CCNAFaqSection, faqsData } from '../components/faq/CCNAFaqSection';
+import { CCNAFaqSection } from '../components/faq/CCNAFaqSection';
+import { faqsData } from '../components/faq/ccnaFaqData';
 import { CourseCurriculum } from '../components/courses/CourseCurriculum';
 import styles from './CCNACoursePage.module.css';
 
@@ -501,34 +496,6 @@ const handsOnLabCategories = [
   }
 ];
 
-// Physical Lab Devices Used
-const labDevices = [
-  {
-    category: 'Enterprise Routers',
-    name: 'Cisco ISR 4331 & 2911',
-    specs: 'Gigabit WAN interfaces, multi-service voice/data modules, hardware encryption acceleration for IPSec VPNs.',
-    status: '100% Dedicated Hardware'
-  },
-  {
-    category: 'Catalyst Switches',
-    name: 'Cisco Catalyst 9300 & 2960-X',
-    specs: 'Layer 2/Layer 3 full enterprise switching, 802.3at PoE+, StackWise-480, and hardware NetFlow telemetry.',
-    status: 'Physical Racks in Pune'
-  },
-  {
-    category: 'Security Appliances',
-    name: 'Cisco ASA 5506-X Firewalls',
-    specs: 'Next-Gen Firewall with FirePOWER services, stateful packet inspection, and remote-access VPN pods.',
-    status: 'Hands-on CLI Labs'
-  },
-  {
-    category: 'Wireless Controller',
-    name: 'Cisco 2504 WLC & APs',
-    specs: 'Centralized wireless LAN controller with Cisco Aironet 1850 Wave 2 dual-band 802.11ac Access Points.',
-    status: 'Live Topology'
-  }
-];
-
 // Upcoming Live Batches Data
 const upcomingBatches = [
   {
@@ -812,7 +779,7 @@ export function CCNACoursePage() {
   }, []);
 
   return (
-    <main
+    <div
       className={styles.coursePageRoot}
       id="main-content"
       itemScope
@@ -2320,7 +2287,7 @@ export function CCNACoursePage() {
           </div>
         </div>
       </footer>
-    </main>
+    </div>
   );
 }
 

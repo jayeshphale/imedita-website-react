@@ -1,9 +1,6 @@
 import React from 'react';
 import { 
-  Check, 
-  X, 
-  HelpCircle, 
-  Scale, 
+
   User, 
   Users,
   Lightbulb

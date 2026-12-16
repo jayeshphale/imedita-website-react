@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Career & Tools",
   "categorySlug": "listicle-tool",
   "title": "10 Top Networking Courses -Take Your Career to Next Level",
-  "metaDescription": "Explore the Top Networking Courses that Elevate Your Skills. Join Now for Expert-Led Sessions and Networking Opportunities.",
+  "metaDescription": "Compare 10 structured networking and cybersecurity courses—from CCNA and CCNP Enterprise to Palo Alto, Fortinet, AWS Networking, and Ansible automation.",
   "h1": "10 Top Networking Courses to Take Your Career to the Next Level",
-  "excerpt": "Explore the Top Networking Courses that Elevate Your Skills. Join Now for Expert-Led Sessions and Networking Opportunities.",
+  "excerpt": "Compare 10 structured networking and cybersecurity courses—from CCNA and CCNP Enterprise to Palo Alto, Fortinet, AWS Networking, and Ansible automation.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/10%20Top%20Networking%20Courses.png",
     "alt": "10 Top Networking Courses",

@@ -14,7 +14,7 @@ export const ccnaBootcamp: GeoLandingPageData = {
 
   seoTitle: 'Cisco CCNA Bootcamp - CCNA 200-301 Bootcamp | I-Medita',
   metaDescription:
-    'Accelerate your Cisco 200-301 readiness in I-Medita’s 15-day / 80-hour intensive CCNA Bootcamp. 60% live instruction, 40% hands-on rack labs & 3 days of CCNA mock labs.',
+    'Accelerate Cisco 200-301 readiness in I-Medita’s 15-day / 80-hour CCNA Bootcamp featuring live instruction, 40% rack labs, and 3 CCNA mock lab days.',
   canonicalUrl: 'https://www.imedita.com/ccna-bootcamp/',
   ogTitle: 'Cisco CCNA Bootcamp - CCNA 200-301 Bootcamp | I-Medita',
   ogDescription:

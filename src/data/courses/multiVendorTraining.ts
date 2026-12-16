@@ -10,14 +10,14 @@ export const multiVendorTraining: Course = {
   "category": "Firewall Technologies",
   "certification": "Multi-Vendor Security Specialist",
   "heroHeading": "Network Security Engineer Multi-Vendor Training",
-  "heroDescription": "Welcome to the ultimate journey towards becoming a Network Security Engineer! Our comprehensive course, “Network Security Engineer Multi-Vendor Training,” is carefully designed to empower you with cutting-edge and demanding skills. With expert instructors, 24*7 access to real labs, and a curriculum endorsed by various vendors, we cover multiple vendors to ensure you’re ready for any challenge. Plus, our commitment extends beyond training, offering placement assistance to kickstart your career. Embark on this transformative learning experience, and secure a brighter future in the dynamic field of network security.",
-  "heroImage": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071317/Network-Security-Engineer-Multi-Vendor-Training.png",
+  "heroDescription": "Comprehensive 5–6 month security track spanning Cisco ASA/FTD, Palo Alto PAN-OS, Check Point Gaia, Fortinet FortiGate, and VPN topologies with 24×7 lab access and career placement assistance.",
+  "heroImage": "/assets/courses/multivendor-firewall.svg",
   "heroImageAlt": "Network Security Multi-Vendor Training at I-Medita",
   "highlights": [
     "Total Duration : 5-6 Months",
     "Batches : Weekdays/Weekends",
     "Training Level : Advanced",
-    "Lab Access: Yes, 24*7",
+    "Lab Access: Yes, 24×7",
     "Training Mode: Classroom & Online",
     "Language: English, Hindi"
   ],
@@ -804,5 +804,5 @@ export const multiVendorTraining: Course = {
     "job-guaranteed-training-for-cyber-security-engineers"
   ],
   "metaTitle": "Network Security Engineer Multi-Vendor Training",
-  "metaDescription": "Launch your career as Network Security Engineer with our Network Security Engineer Multi-Vendor Training ! Elevate your skills and become employable."
+  "metaDescription": "Master Palo Alto, Check Point, Fortinet, and Cisco FTD firewalls in one practical multi-vendor Network Security program with 24×7 labs and placement guidance."
 };

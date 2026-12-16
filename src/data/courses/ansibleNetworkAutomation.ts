@@ -323,5 +323,5 @@ export const ansibleNetworkAutomation: Course = {
     "ccnp-training"
   ],
   "metaTitle": "Red Hat Ansible Network Automation Training",
-  "metaDescription": "Explore the power of Ansible with our Ansible Network Automation Training. Master network automation techniques and elevate your skills."
+  "metaDescription": "Automate Cisco, multi-vendor switches, and enterprise routers using Red Hat Ansible playbooks, Jinja2 templates, and NetDevOps workflows in guided labs."
 };

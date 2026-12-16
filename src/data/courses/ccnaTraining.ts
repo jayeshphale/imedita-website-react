@@ -12,11 +12,10 @@ export const ccnaTraining: Course = {
   certification: 'CCNA 200-301 Global Certification',
   examCode: '200-301 CCNA (120 Minutes · Pearson VUE)',
 
-  heroHeading: 'Cisco CCNA Training 200-301 CCNA',
+  heroHeading: 'Cisco CCNA (200-301) Networking & Lab Training',
   heroDescription:
     'Master enterprise networking with hands-on Cisco CCNA 200-301 training. Learn routing, switching, IPv4/IPv6, network security, and automation through real Cisco labs while preparing for the globally recognized CCNA certification.',
-  heroImage:
-    'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071403/Cisco-CCNA-Training-imedita.png',
+  heroImage: '/assets/courses/ccna-200-301.svg',
   heroImageAlt: 'Cisco CCNA 200-301 Training Program at I-Medita',
 
   highlights: [

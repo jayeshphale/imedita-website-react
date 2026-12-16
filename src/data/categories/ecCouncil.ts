@@ -12,9 +12,9 @@ export const ecCouncilCategory: CourseCategoryData = {
   heroImageAlt: 'EC-Council CEH Ethical Hacking & Red Team Architecture',
   sourceUrl: 'https://www.imedita.com/course-category/ec-council-certifications/',
   canonicalUrl: 'https://www.imedita.com/course-category/ec-council-certifications/',
-  metaTitle: 'EC-Council Certifications | Certified Ethical Hacker (CEH v13) | I-Medita',
+  metaTitle: 'EC-Council Courses | Ethical Hacker CEH v13 | I-Medita',
   metaDescription:
-    'Prepare for EC-Council Certified Ethical Hacker (CEH v13) at I-Medita with 20 practical ethical hacking modules, penetration testing labs, and official EC-Council curriculum.',
+    'Prepare for EC-Council Certified Ethical Hacker (CEH v13) at I-Medita with 20 practical penetration testing modules and official ATC curriculum.',
   enableDiscoveryControls: false,
   listings: [
     {

@@ -6,8 +6,7 @@ import {
   CheckCircle2, 
   ArrowRight, 
   BookOpen, 
-  PhoneCall,
-  Sparkles,
+
   ShieldCheck
 } from 'lucide-react';
 import styles from './AWSTrainingIMedita.module.css';

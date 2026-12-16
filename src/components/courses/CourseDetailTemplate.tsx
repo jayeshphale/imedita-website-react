@@ -57,7 +57,7 @@ import {
   buildDomainCareerSteps,
   buildDomainComparisonConfig
 } from '../../utils/domainContentHelpers';
-import { buildBreadcrumbListSchema, safeJsonLd, upsertCanonical } from '../../utils/seoHelpers';
+import { buildBreadcrumbListSchema, safeJsonLd, upsertCanonical, upsertMeta } from '../../utils/seoHelpers';
 import styles from '../../pages/CCNACoursePage.module.css';
 import relStyles from './RelatedPrograms.module.css';
 
@@ -81,16 +81,6 @@ const SQUIRCLE_GRADIENTS = [
   'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
   'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)'
 ];
-
-function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
-  let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`);
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute(attrName, attrValue);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute('content', content);
-}
 
 function getRelatedCourseVisual(rc: Course): string {
   const localSvgMap: Record<string, string> = {
@@ -756,7 +746,7 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
   const CurrentStageIcon = currentStage.tabIcon;
 
   return (
-    <main className={styles.coursePageRoot} id="main-content" itemScope itemType="https://schema.org/Course">
+    <div className={styles.coursePageRoot} id="main-content" itemScope itemType="https://schema.org/Course">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(courseJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }} />
       {faqJsonLd && (
@@ -1457,10 +1447,10 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
                           <div
                             key={`st-${stIdx}`}
                             style={{
-                              padding: '0.85rem 1rem',
+                              padding: '0.9rem 1.05rem',
                               background: '#f8fafc',
-                              borderLeft: '3px solid #0066cc',
-                              borderRadius: '0.5rem'
+                              border: '1px solid #bfdbfe',
+                              borderRadius: '0.65rem'
                             }}
                           >
                             <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', fontWeight: 750, color: '#0b1f3a' }}>
@@ -2076,7 +2066,7 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
           </div>
         </div>
       </footer>
-    </main>
+    </div>
   );
 };
 

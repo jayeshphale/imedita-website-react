@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { 
   Server, 
-  Award, 
   Calendar, 
   ShieldCheck, 
   Star, 
@@ -57,6 +56,7 @@ const PERKS = [
 ];
 
 export function DemoRequestSection({ selectedCourse = '' }) {
+  const [prevSelectedCourse, setPrevSelectedCourse] = useState(selectedCourse);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -68,14 +68,15 @@ export function DemoRequestSection({ selectedCourse = '' }) {
     inquiry: selectedCourse ? `I am interested in attending a live demo session for: ${selectedCourse}.` : ''
   });
 
-  React.useEffect(() => {
+  if (selectedCourse !== prevSelectedCourse) {
+    setPrevSelectedCourse(selectedCourse);
     if (selectedCourse) {
       setFormData((prev) => ({
         ...prev,
         inquiry: `I am interested in attending a live demo session for: ${selectedCourse}.`
       }));
     }
-  }, [selectedCourse]);
+  }
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);

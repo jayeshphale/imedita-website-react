@@ -12,9 +12,9 @@ export const networkAutomationCategory: CourseCategoryData = {
   heroImageAlt: 'Network Automation Python & Ansible Topology Blueprint',
   sourceUrl: 'https://www.imedita.com/course-category/network-automation-certifications/',
   canonicalUrl: 'https://www.imedita.com/course-category/network-automation-certifications/',
-  metaTitle: 'Network Automation | Cisco DevNet & Ansible Certification | I-Medita',
+  metaTitle: 'Network Automation | DevNet & Ansible | I-Medita',
   metaDescription:
-    'Explore Network Automation training at I-Medita: Cisco DevNet Associate Certification (200-901 DEVASC) and RedHat Ansible Network Automation Training (EX457).',
+    'Explore Network Automation training at I-Medita covering Cisco DevNet Associate (200-901 DEVASC) and Red Hat Ansible Network Automation (EX457).',
   enableDiscoveryControls: false,
   listings: [
     {

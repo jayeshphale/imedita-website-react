@@ -65,9 +65,9 @@ async function resolveRouteSpec(routePath: string): Promise<{
   }
 
   if (cleanPath === '/') {
-    const title = "I-MEDITA | India's Premier Cisco & Cybersecurity Training Academy (Baner, Pune)";
+    const title = 'I-Medita | Cisco & Cybersecurity Training Academy in Pune';
     const description =
-      'Master Cisco CCNA, CCNP, CCIE, Next-Gen Firewalls, and Cloud Networking with 24/7 dedicated Cisco rack hardware labs, CCIE-certified instructors, and dedicated placement assistance.';
+      'Learn Cisco CCNA, CCNP, CCIE, Next-Gen Firewalls & Cloud Networking in Baner, Pune or Live Online with 24/7 hardware rack labs & CCIE-certified mentors.';
     return {
       preload,
       head: {
@@ -83,9 +83,9 @@ async function resolveRouteSpec(routePath: string): Promise<{
   }
 
   if (cleanPath === '/about-us/') {
-    const title = "About Us | I-Medita — Maharashtra's Premier Cisco & Cyber Security Academy (Pune)";
+    const title = 'About I-Medita | Cisco & Cybersecurity Academy Since 2014';
     const description =
-      "Founded in 2014 in Baner, Pune, I-Medita is Maharashtra's premier physical Cisco datacenter training academy with 0% simulators, Dual & Triple CCIE architects, and a decade of educational trust.";
+      'Founded in 2014 in Baner, Pune, I-Medita trains engineers on physical Cisco hardware racks with Dual & Triple CCIE mentors—zero simulator shortcuts.';
     return {
       preload,
       head: {
@@ -109,9 +109,9 @@ async function resolveRouteSpec(routePath: string): Promise<{
   }
 
   if (cleanPath === '/contact/') {
-    const title = 'Contact I-Medita | Training Center in Pune, Phone, Email & Support';
+    const title = 'Contact I-Medita | Baner Pune Campus, Phone & Support';
     const description =
-      'Contact I-Medita Learning Solutions in Baner, Pune. Reach us at +91 8750004411 or info@imedita.com for Cisco CCNA, CCNP, Cyber Security training, demo classes, and admissions.';
+      'Reach I-Medita in Baner, Pune at +91 8750004411 or info@imedita.com for Cisco CCNA, CCNP, CCIE, and Cybersecurity batches, demos, and admissions.';
     return {
       preload,
       head: {
@@ -135,9 +135,9 @@ async function resolveRouteSpec(routePath: string): Promise<{
   }
 
   if (cleanPath === '/success-stories/') {
-    const title = 'Success Stories | I-Medita Alumni Placements, Reviews & Career Journeys';
+    const title = 'Alumni Success Stories & Reviews | I-Medita Placements';
     const description =
-      'Explore 685+ verified I-Medita alumni success stories, video journeys, CCIE & multi-vendor certification milestones, and 4.8 rating across 2,000+ Google reviews.';
+      'Explore verified I-Medita alumni stories, video journeys, CCIE certification milestones, and 4.8-star Google reviews across networking.';
     return {
       preload,
       head: {
@@ -173,9 +173,9 @@ async function resolveRouteSpec(routePath: string): Promise<{
 
   if (cleanPath === '/courses/') {
     const allCourses = getAllCourses();
-    const title = 'All Courses | Cisco, Cybersecurity, Firewalls & Cloud Training | I-Medita';
+    const title = 'All Networking & Cybersecurity Courses | I-Medita';
     const description =
-      'Browse all 23 instructor-led Cisco CCNA, CCNP, CCIE, Firewall (Palo Alto, Check Point, Fortinet), F5, AWS, Network Automation, and Job Guaranteed courses at I-Medita.';
+      'Browse 23 instructor-led Cisco CCNA, CCNP, CCIE, Firewall, F5, AWS, and Network Automation courses with Baner Pune and Live Online batches.';
     return {
       preload,
       head: {
@@ -213,16 +213,53 @@ async function resolveRouteSpec(routePath: string): Promise<{
     const course = getCourseBySlug(slug);
     if (course) {
       const canonical = normalizeCanonicalUrl(course.canonicalUrl || cleanPath);
+      const resolvedImage = course.heroImage?.startsWith('http')
+        ? course.heroImage
+        : `https://www.imedita.com${course.heroImage || '/assets/cinematic/still_networking_lab.webp'}`;
       const courseSchema = {
         '@context': 'https://schema.org',
         '@type': 'Course',
         name: course.shortTitle,
         description: course.metaDescription,
+        url: canonical,
+        image: resolvedImage,
         provider: {
-          '@type': 'Organization',
+          '@type': 'EducationalOrganization',
+          '@id': 'https://www.imedita.com/#organization',
           name: 'I-Medita Learning Solutions',
           sameAs: 'https://www.imedita.com/'
-        }
+        },
+        ...(course.highlights?.length ? { teaches: course.highlights.slice(0, 6) } : {}),
+        hasCourseInstance: [
+          {
+            '@type': 'CourseInstance',
+            courseMode: 'Online',
+            courseSchedule: {
+              '@type': 'Schedule',
+              repeatFrequency: 'P1W'
+            },
+            instructor: {
+              '@type': 'Organization',
+              name: 'I-Medita CCIE Certified Faculty'
+            }
+          },
+          {
+            '@type': 'CourseInstance',
+            courseMode: 'Onsite',
+            location: {
+              '@type': 'Place',
+              name: 'I-Medita Baner Campus, Pune',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: '3rd Floor, Aditi Samruddhi Building, Baner Road, Baner',
+                addressLocality: 'Pune',
+                addressRegion: 'Maharashtra',
+                postalCode: '411045',
+                addressCountry: 'IN'
+              }
+            }
+          }
+        ]
       };
       return {
         preload,
@@ -292,9 +329,9 @@ async function resolveRouteSpec(routePath: string): Promise<{
   }
 
   if (cleanPath === '/blog/') {
-    const title = 'I-Medita Technical Blog: Networking, Cybersecurity & Cloud Guides';
+    const title = 'Technical Blog | Networking, Cybersecurity & Cloud | I-Medita';
     const description =
-      'Explore 41 complete engineering blogs by I-Medita mentors covering certification costs, CCNA/CCNP/CCIE interview Q&As, resume templates, and lab simulation tools.';
+      'Explore 41 engineering guides by I-Medita mentors covering certification costs, CCNA/CCNP/CCIE interview Q&As, resume samples, and lab tools.';
     return {
       preload,
       head: {
@@ -444,8 +481,19 @@ async function resolveRouteSpec(routePath: string): Promise<{
     const trainer = findTrainerBySlug(trainerSlug);
     if (trainer) {
       const canonical = normalizeCanonicalUrl(cleanPath);
-      const title = `${trainer.name} (${trainer.credentials}) — Faculty Profile | I-Medita`;
-      const description = `${trainer.name} is an I-Medita faculty mentor with ${trainer.experience} experience specializing in ${trainer.specialization}.`;
+      const shortBadge = trainer.isTripleCCIE
+        ? 'Triple CCIE'
+        : trainer.credentials.includes('CCIE')
+          ? 'CCIE Certified'
+          : trainer.credentials.includes('CCSI')
+            ? 'Cisco CCSI'
+            : 'Master Mentor';
+      const title = `${trainer.name} — ${shortBadge} | I-Medita Faculty`;
+      const rawDescription = `${trainer.name} (${trainer.credentials}) brings ${trainer.experience} experience mentoring ${trainer.specialization} at I-Medita.`;
+      const description =
+        rawDescription.length > 160
+          ? `${trainer.name} brings ${trainer.experience} experience mentoring ${trainer.specialization} at I-Medita.`
+          : rawDescription;
       return {
         preload,
         head: {
@@ -587,6 +635,11 @@ export async function renderPrerenderRoute(routePath: string): Promise<{
   }
   html += decoder.decode();
 
+  const rawOgImg = head.ogImage || 'https://www.imedita.com/assets/cinematic/still_networking_lab.webp';
+  const resolvedOgImg = rawOgImg.startsWith('http')
+    ? rawOgImg
+    : `https://www.imedita.com${rawOgImg.startsWith('/') ? '' : '/'}${rawOgImg}`;
+
   const tagParts = [
     `<meta name="robots" content="${escapeAttr(head.robots)}" />`,
     ...(head.canonical
@@ -598,12 +651,11 @@ export async function renderPrerenderRoute(routePath: string): Promise<{
     ...(head.canonical
       ? [`<meta property="og:url" content="${escapeAttr(head.canonical)}" />`]
       : []),
-    ...(head.ogImage
-      ? [`<meta property="og:image" content="${escapeAttr(head.ogImage)}" />`]
-      : []),
+    `<meta property="og:image" content="${escapeAttr(resolvedOgImg)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeAttr(head.title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(head.description)}" />`,
+    `<meta name="twitter:image" content="${escapeAttr(resolvedOgImg)}" />`,
     ...head.jsonLdScripts.map(
       (s) => `<script id="${escapeAttr(s.id)}" type="application/ld+json">${safeJsonLd(s.data)}</script>`
     )

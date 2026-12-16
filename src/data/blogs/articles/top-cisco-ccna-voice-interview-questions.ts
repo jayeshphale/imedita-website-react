@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Interview Questions",
   "categorySlug": "interview-qa",
   "title": "Top 50+ Cisco Voice Interview Questions",
-  "metaDescription": "Discover the top 50+ Cisco Voice Interview Questions to prepare thoroughly. Elevate your interview performance with key insights and expert tips.",
+  "metaDescription": "Prepare for Cisco Collaboration & Voice interviews with 50+ Q&As covering CUCM call flow, SIP/SCCP signaling, codecs, CME, PoE IP phones, and QoS.",
   "h1": "Top 50+ Cisco Voice Interview Questions",
-  "excerpt": "Discover the top 50+ Cisco Voice Interview Questions to prepare thoroughly. Elevate your interview performance with key insights and expert tips.",
+  "excerpt": "Prepare for Cisco Collaboration & Voice interviews with 50+ Q&As covering CUCM call flow, SIP/SCCP signaling, codecs, CME, PoE IP phones, and QoS.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/top%20Cisco%20Voice%20Interview%20Questions.png",
     "alt": "top Cisco Voice Interview Questions",

@@ -9,6 +9,7 @@ import {
 } from '../data/vouchers/manifest';
 import { VoucherPostTemplate } from '../components/voucher-system/VoucherPostTemplate';
 import { SsrPreloadContext } from '../context/SsrPreloadContext';
+import { PRELOADED_VOUCHER_PAGES } from '../routeRegistry';
 import { upsertMeta } from '../utils/seoHelpers';
 import styles from '../components/voucher-system/VoucherPage.module.css';
 
@@ -59,9 +60,11 @@ export function VoucherPage({ explicitPath }: VoucherPageProps) {
   }, [manifestEntry]);
 
   const preloadedVoucher =
-    manifestEntry && ssrPreload?.voucherData?.slug === manifestEntry.slug
+    (manifestEntry &&
+      (PRELOADED_VOUCHER_PAGES as Record<string, VoucherPageData>)[manifestEntry.slug]) ||
+    (manifestEntry && ssrPreload?.voucherData?.slug === manifestEntry.slug
       ? ssrPreload.voucherData
-      : null;
+      : null);
 
   const voucherData =
     (manifestEntry && loadedState?.slug === manifestEntry.slug && !loadedState.error

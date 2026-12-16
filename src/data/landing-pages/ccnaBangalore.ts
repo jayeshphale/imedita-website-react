@@ -12,7 +12,7 @@ export const ccnaBangalore: GeoLandingPageData = {
   regionLabel: 'Bengaluru, Karnataka, India',
   hasLocalClassroom: false,
 
-  seoTitle: 'Best CCNA Training in Bangalore - CCNA Institute in Bangalore | I-Medita',
+  seoTitle: 'CCNA Training in Bangalore | Live Online Labs | I-Medita',
   metaDescription:
     'Prepare for Cisco CCNA 200-301 from Bengaluru via live online training, 24x7 real Cisco router/switch labs, 80+ hours training & placement guidance.',
   canonicalUrl: 'https://www.imedita.com/ccna-training-bangalore/',

@@ -14,7 +14,7 @@ export const ccnaChennai: GeoLandingPageData = {
 
   seoTitle: 'Best CCNA Course in Chennai - CCNA Classes in Chennai | I-Medita',
   metaDescription:
-    'Learn Cisco CCNA 200-301 from Chennai via live instructor-led online classes, 24x7 remote Cisco IOS labs, 80-90 hrs training & placement guidance. Classroom campus in Pune.',
+    'Learn Cisco CCNA 200-301 from Chennai via live online classes, 24x7 remote Cisco IOS racks, 80-90 hrs training, and placement guidance.',
   canonicalUrl: 'https://www.imedita.com/ccna-course-chennai/',
   ogTitle: 'Best CCNA Course in Chennai - CCNA Classes in Chennai | I-Medita',
   ogDescription:

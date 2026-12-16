@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Interview Questions",
   "categorySlug": "interview-qa",
   "title": "150+ Top CCNP Interview Questions for Network Engineers",
-  "metaDescription": "Elevate your networking knowledge with our 150+ Top CCNP Interview Questions for Network Engineers . Excel in your CCNP-related interviews",
+  "metaDescription": "Study 150+ CCNP Enterprise interview questions covering BGP attributes, OSPF LSA types, EIGRP feasibility, DMVPN, VRF, SD-WAN, and Layer 2/3 redundancy.",
   "h1": "150+ Top CCNP Interview Questions for Network Engineers",
-  "excerpt": "Elevate your networking knowledge with our 150+ Top CCNP Interview Questions for Network Engineers . Excel in your CCNP-related interviews",
+  "excerpt": "Study 150+ CCNP Enterprise interview questions covering BGP attributes, OSPF LSA types, EIGRP feasibility, DMVPN, VRF, SD-WAN, and Layer 2/3 redundancy.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/Top-CCNP-Interview-Questions.png",
     "alt": "Top CCNP Interview Questions",

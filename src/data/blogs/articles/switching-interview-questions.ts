@@ -8,9 +8,9 @@ const articleData: BlogArticleData = {
   "category": "Interview Questions",
   "categorySlug": "interview-qa",
   "title": "100+ Top Switching Interview Questions",
-  "metaDescription": "Elevate your networking expertise with our list of 100+ top switching interview questions. Prepare effectively with expert answers.",
+  "metaDescription": "Review 100+ Layer 2 switching interview questions covering 802.1Q VLAN trunking, Spanning Tree (RSTP/MSTP), EtherChannel LACP, VTP, and Catalyst security.",
   "h1": "100+ Top Switching Interview Questions",
-  "excerpt": "Elevate your networking expertise with our list of 100+ top switching interview questions. Prepare effectively with expert answers.",
+  "excerpt": "Review 100+ Layer 2 switching interview questions covering 802.1Q VLAN trunking, Spanning Tree (RSTP/MSTP), EtherChannel LACP, VTP, and Catalyst security.",
   "heroImage": {
     "src": "https://d3vr4wgwlsdw9o.cloudfront.net/website/Top-Switching-Interview-Questions.png",
     "alt": "Top Switching Interview Questions",

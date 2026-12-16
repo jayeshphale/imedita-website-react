@@ -14,9 +14,9 @@ export const awsCategory: CourseCategoryData = {
   heroImageAlt: 'AWS Cloud Architecture and Hybrid Networking Blueprint at I-Medita',
   sourceUrl: 'https://www.imedita.com/course-category/aws-certifications/',
   canonicalUrl: 'https://www.imedita.com/course-category/aws-certifications/',
-  metaTitle: 'AWS All Courses | Solutions Architect & Advanced Networking | I-Medita',
+  metaTitle: 'AWS Courses | Solutions Architect & Networking | I-Medita',
   metaDescription:
-    'Explore AWS All Courses at I-Medita: AWS Advanced Networking Specialty Training (ANS-C01) and AWS Solutions Architect Associate Training with live cloud labs.',
+    'Explore AWS certification training at I-Medita: Solutions Architect Associate (SAA-C03) and Advanced Networking Specialty (ANS-C01) with guided cloud labs.',
   introSection: {
     eyebrow: 'AWS Learning Pathway · Associate to Specialty',
     heading: 'Master Production Cloud Architecture & Enterprise AWS Connectivity',

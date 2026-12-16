@@ -95,9 +95,7 @@
 }
 
 .titleGradient {
-  background: linear-gradient(135deg, #0c6bf5 0%, #0284c7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-blue, #0c6bf5);
 }
 
 .sectionSubtext {

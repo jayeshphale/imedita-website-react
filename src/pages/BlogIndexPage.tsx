@@ -3,6 +3,9 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, BookOpen, Clock, Search } from 'lucide-react';
 import { BLOG_MANIFEST } from '../data/blogs/manifest';
 import { BlogBreadcrumbs } from '../components/blog-common/BlogBreadcrumbs';
+import { CampusLife } from '../components/campus/CampusLife';
+import { AuthorizedPartnersSection } from '../components/partners/AuthorizedPartnersSection';
+import { LogoMarquee } from '../components/marquee/LogoMarquee';
 import { DemoRequestSection } from '../components/demo/DemoRequestSection';
 import {
   buildBreadcrumbListSchema,
@@ -28,9 +31,9 @@ export function BlogIndexPage() {
 
   useEffect(() => {
     const prevTitle = document.title;
-    const title = 'I-Medita Technical Blog: Networking, Cybersecurity & Cloud Guides';
+    const title = 'Technical Blog | Networking, Cybersecurity & Cloud | I-Medita';
     const desc =
-      'Explore 41 complete engineering blogs by I-Medita mentors covering certification costs, CCNA/CCNP/CCIE interview Q&As, resume templates, and lab simulation tools.';
+      'Explore 41 engineering guides by I-Medita mentors covering certification costs, CCNA/CCNP/CCIE interview Q&As, resume samples, and lab tools.';
     document.title = title;
     const canonical = upsertCanonical('/blog/');
     upsertMeta('name', 'description', desc);
@@ -122,7 +125,7 @@ export function BlogIndexPage() {
         </div>
       </section>
 
-      <main className={styles.mainShell}>
+      <div className={styles.mainShell}>
         <div className={styles.indexToolbar}>
           <div className={styles.indexSearchWrap}>
             <Search size={16} className={styles.qaSearchIcon} aria-hidden="true" />
@@ -130,7 +133,7 @@ export function BlogIndexPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search 41 blogs (e.g., CCNA, BGP, Palo Alto, Fortinet, MPLS, Resume)..."
+              placeholder="Search 41 guides (CCNA, BGP, Palo Alto, Fortinet, Resume)..."
               aria-label="Search blog articles"
               className={styles.qaSearchInput}
             />
@@ -211,7 +214,11 @@ export function BlogIndexPage() {
             </button>
           </div>
         )}
-      </main>
+      </div>
+
+      <CampusLife surface="muted" />
+      <AuthorizedPartnersSection surface="white" />
+      <LogoMarquee surface="muted" />
 
       <DemoRequestSection />
     </div>

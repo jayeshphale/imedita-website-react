@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Home, Sparkles, Star } from 'lucide-react';
+import { ChevronRight, Home,  Star } from 'lucide-react';
 import styles from './PageHero.module.css';
 
 /**

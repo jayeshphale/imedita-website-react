@@ -1,10 +1,9 @@
 import React, { useState, useId } from 'react';
 import { 
   Calculator, 
-  DollarSign, 
-  Sparkles, 
+
   RotateCcw, 
-  HelpCircle,
+  
   CheckCircle2,
   TrendingDown
 } from 'lucide-react';

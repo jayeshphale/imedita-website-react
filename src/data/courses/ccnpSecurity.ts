@@ -10,15 +10,15 @@ export const ccnpSecurity: Course = {
   "category": "Cisco Security",
   "certification": "CCNP Security Certification",
   "examCode": "350-701 SCOR + Concentration",
-  "heroHeading": "Cisco CCNP Security Training – CCNP Security Course",
-  "heroDescription": "Welcome to the gateway of cybersecurity expertise with I-Medita’s CCNP Security Training! Embark on a transformative journey where cutting-edge knowledge meets hands-on experience. Our comprehensive CCNP Security Training is meticulously designed to empower you with the skills needed in today’s dynamic cybersecurity landscape.",
-  "heroImage": "https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/06/10071315/Cisco-CCNP-Security-Training-CCNP-Security-Course-CCNP-Security-Certification.png",
+  "heroHeading": "Cisco CCNP Security (SCOR 350-701) & Firewalls Training",
+  "heroDescription": "Build enterprise network defense skills across Cisco Firepower Threat Defense (FTD), ASA, ISE, and secure VPN topologies—preparing systematically for SCOR 350-701 and CCNP Security concentration exams.",
+  "heroImage": "/assets/courses/cisco-ftd.svg",
   "heroImageAlt": "CCNP Security Training at I-Medita",
   "highlights": [
     "Total Duration : 130 Hrs (3/4 Months)",
     "Batches : Weekdays/Weekends",
     "Training Level : Advanced",
-    "Lab Access: Yes, 24*7",
+    "Lab Access: Yes, 24×7",
     "Training Mode: Classroom & Online",
     "Language: English, Hindi"
   ],
@@ -343,5 +343,5 @@ export const ccnpSecurity: Course = {
     "palo-alto-firewall-training"
   ],
   "metaTitle": "Cisco CCNP Security Training | CCNP Security Course",
-  "metaDescription": "Elevate your career with practical CCNP Security Training. Master the skills to protect networks and data. Join now!"
+  "metaDescription": "Master Cisco CCNP Security (SCOR 350-701, FTD firewalls, ISE, and VPNs) on live security labs with CCIE Security mentors in Baner, Pune or live online."
 };

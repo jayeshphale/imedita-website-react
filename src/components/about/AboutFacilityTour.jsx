@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Server, 
   Shield, 
@@ -7,13 +7,7 @@ import {
   CheckCircle2, 
   ArrowRight,
   Sparkles,
-  MapPin,
-  Cpu,
-  Layers,
-  ChevronRight,
-  Radio,
-  Zap,
-  Info
+  MapPin
 } from 'lucide-react';
 import styles from './AboutFacilityTour.module.css';
 
@@ -29,7 +23,6 @@ export function AboutFacilityTour({ onOpenDemo }) {
   const [activeZone, setActiveZone] = useState(0);
   const [activeHotspot, setActiveHotspot] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
-  const timerRef = useRef(null);
 
   const zones = [
     {

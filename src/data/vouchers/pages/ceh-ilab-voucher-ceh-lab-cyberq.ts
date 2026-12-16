@@ -554,7 +554,7 @@ const voucherPageData: VoucherPageData = {
       "title": "CND Exam Voucher",
       "url": "/voucher/cnd-certified-network-defender/",
       "badge": "312-38",
-      "desc": "Get your CND exam voucher!Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
+      "desc": "Get your CND exam voucher! Affordable CND voucher cost for network defense professionals. Training bundles available — start defending today!"
     }
   ],
   "relatedCoursesAndGuides": [

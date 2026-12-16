@@ -14,7 +14,7 @@ export const cyberSecurityBootcamp: GeoLandingPageData = {
 
   seoTitle: 'Best Cyber Security Bootcamp - Learn Cyber Security | I-Medita',
   metaDescription:
-    'Join I-Medita’s intensive Cyber Security Bootcamp aligned with official EC-Council CEH v13 (312-50). 20 modules, 60 hours (40% hands-on ethical hacking labs) & voucher option.',
+    'Join I-Medita’s Cyber Security Bootcamp aligned with official EC-Council CEH v13 (312-50): 20 modules, 60 hours of hands-on ethical hacking labs.',
   canonicalUrl: 'https://www.imedita.com/cyber-security-bootcamp/',
   ogTitle: 'Best Cyber Security Bootcamp - Learn Cyber Security | I-Medita',
   ogDescription:

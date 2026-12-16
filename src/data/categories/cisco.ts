@@ -12,9 +12,9 @@ export const ciscoCategory: CourseCategoryData = {
   heroImageAlt: 'Cisco Certification Training Architecture Blueprint',
   sourceUrl: 'https://www.imedita.com/course-category/cisco-certifications/',
   canonicalUrl: 'https://www.imedita.com/course-category/cisco-certifications/',
-  metaTitle: 'Cisco All Courses | CCNA, CCNP, CCIE & Security Certifications | I-Medita',
+  metaTitle: 'Cisco Courses | CCNA, CCNP, CCIE & Security | I-Medita',
   metaDescription:
-    'Browse all 11 official Cisco certification training programs at I-Medita including CCNA 200-301, CCNP Enterprise, CCIE Enterprise Infrastructure, CCIE Security, SD-WAN, ISE, SDA, and SVPN.',
+    'Browse 11 official Cisco certification courses at I-Medita covering CCNA 200-301, CCNP, CCIE Enterprise Infrastructure, CCIE Security, SD-WAN, ISE, and DevNet.',
   enableDiscoveryControls: true,
   listings: [
     {

@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import styles from './FAQAccordion.module.css';
 
-export function FAQAccordion({ items = [] }) {
-  // Open first FAQ by default
-  const [openIndices, setOpenIndices] = useState([0]);
+export function FAQAccordion({ items = [], defaultOpenAll = false }) {
+  // Open first FAQ by default (or all items when requested by page template)
+  const [openIndices, setOpenIndices] = useState(() =>
+    defaultOpenAll ? items.map((_, idx) => idx) : [0]
+  );
 
   const toggleIndex = (index) => {
     if (openIndices.includes(index)) {

@@ -60,9 +60,7 @@
 }
 
 .gradientAccent {
-  background: linear-gradient(135deg, #0056e0 0%, #0066ff 50%, #0284c7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-brand-blue, #0c6bf5);
   display: inline-block;
 }
 

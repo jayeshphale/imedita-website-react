@@ -470,9 +470,8 @@
 
 /* Readiness Benchmark Note */
 .readinessNote {
-  background: #ffffff;
-  border: 1px solid #dbeafe;
-  border-left: 4px solid #0c6bf5;
+  background: var(--color-brand-tint, #eff6ff);
+  border: 1px solid var(--color-brand-border-soft, #bfdbfe);
   border-radius: 12px;
   padding: 1rem 1.25rem;
   display: flex;
@@ -503,8 +502,7 @@
 /* ================= 3. EXAM DAY TIPS ================= */
 .examDayTips {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid #0c6bf5;
+  border: 1px solid #cbd5e1;
   border-radius: 18px;
   padding: 2.25rem;
   color: #0f172a;

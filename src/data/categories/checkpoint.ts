@@ -12,9 +12,9 @@ export const checkpointCategory: CourseCategoryData = {
   heroImageAlt: 'Check Point Firewall Quantum Gateway Architecture',
   sourceUrl: 'https://www.imedita.com/course-category/checkpoint-certifications/',
   canonicalUrl: 'https://www.imedita.com/course-category/checkpoint-certifications/',
-  metaTitle: 'Checkpoint All Courses | CCSA & CCSE Firewall Training | I-Medita',
+  metaTitle: 'Check Point Courses | CCSA & CCSE Firewalls | I-Medita',
   metaDescription:
-    'Explore Check Point Firewall CCSA & CCSE certification training at I-Medita with real Quantum Gateway labs, Gaia OS, ClusterXL, and SmartConsole R81 workflows.',
+    'Explore Check Point CCSA and CCSE firewall training at I-Medita with real Quantum Gateway labs, Gaia OS, ClusterXL, and SmartConsole R81 workflows.',
   enableDiscoveryControls: false,
   listings: [
     {

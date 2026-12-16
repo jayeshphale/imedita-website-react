@@ -12,9 +12,9 @@ export const f5NetworksCategory: CourseCategoryData = {
   heroImageAlt: 'F5 BIG-IP Load Balancer & DNS Traffic Architecture',
   sourceUrl: 'https://www.imedita.com/course-category/f5-networks-certifications/',
   canonicalUrl: 'https://www.imedita.com/course-category/f5-networks-certifications/',
-  metaTitle: 'F5 Networks Certifications | F5 BIG-IP LTM & DNS Training | I-Medita',
+  metaTitle: 'F5 Networks Courses | BIG-IP LTM & DNS | I-Medita',
   metaDescription:
-    'Explore F5 Networks Certification Training at I-Medita featuring BIG-IP LTM and DNS load balancing, iRules programming, SSL offload, and TMOS administration.',
+    'Explore F5 Networks training at I-Medita covering BIG-IP LTM and DNS load balancing, iRules automation, SSL offload, and TMOS administration.',
   enableDiscoveryControls: false,
   listings: [
     {
