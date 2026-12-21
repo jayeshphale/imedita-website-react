@@ -3,7 +3,6 @@ import { Link, useOutletContext } from 'react-router-dom';
 import {
   Award,
   Clock,
-  Calendar,
   Server,
   Shield,
   Network,
@@ -43,6 +42,7 @@ import { safeJsonLd, upsertCanonical, upsertMeta } from '../utils/seoHelpers';
 import { submitEnquiry } from '../utils/enquiryClient';
 import { LogoMarquee } from '../components/marquee/LogoMarquee';
 import { CourseStickyNav } from '../components/navigation/CourseStickyNav';
+import { BatchSchedule } from '../components/batches/BatchSchedule';
 import { TrainersSection } from '../components/trainers/TrainersSection';
 import { ComparisonSection } from '../components/comparison/ComparisonSection';
 import { CareerGrowthRoadmap } from '../components/career/CareerGrowthRoadmap';
@@ -493,37 +493,6 @@ const handsOnLabCategories = [
       'Syslog',
       'SD-WAN'
     ]
-  }
-];
-
-// Upcoming Live Batches Data
-const upcomingBatches = [
-  {
-    id: 'b-1',
-    startDate: '14th Nov 2026',
-    type: 'Weekend Batch',
-    mode: 'Classroom & Online Live',
-    timing: '10:00 AM – 02:00 PM (Sat & Sun)',
-    duration: '8 Weeks',
-    seats: '4 Seats Left'
-  },
-  {
-    id: 'b-2',
-    startDate: '18th Nov 2026',
-    type: 'Weekday Regular',
-    mode: 'Online Live Interactive',
-    timing: '08:00 PM – 10:00 PM (Mon to Thu)',
-    duration: '6 Weeks',
-    seats: 'Filling Fast'
-  },
-  {
-    id: 'b-3',
-    startDate: '28th Nov 2026',
-    type: 'Weekend Batch',
-    mode: 'Classroom (Pune Campus)',
-    timing: '02:30 PM – 06:30 PM (Sat & Sun)',
-    duration: '8 Weeks',
-    seats: 'Admissions Open'
   }
 ];
 
@@ -2159,84 +2128,17 @@ export function CCNACoursePage() {
       </section>
 
       {/* =========================================================================
-          11. UPCOMING LIVE BATCHES SCHEDULE
+          11. UPCOMING LIVE BATCHES SCHEDULE (LIVE GOOGLE SHEETS FEED)
           ========================================================================= */}
-      <section
-        className={styles.contentSection}
-        id="batches"
-        aria-labelledby="batches-heading"
-        style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0' }}
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeaderCenter}>
-            <div className={styles.sectionEyebrow}>
-              <Calendar size={13} aria-hidden="true" />
-              <span>Enrollment Schedule</span>
-            </div>
-            <h2 className={styles.sectionTitle} id="batches-heading">Upcoming Cisco CCNA Live Batches</h2>
-            <p className={styles.sectionSubtext}>
-              Flexible weekend and weekday batches available in classroom and interactive live online formats.
-            </p>
-          </div>
-
-          <div className={styles.tableScrollHint} aria-hidden="true">
-            <ArrowRight size={13} />
-            <span>Scroll horizontally to view complete batch schedule</span>
-          </div>
-          <div className={styles.batchesTableWrapper}>
-            <table className={styles.batchesTable} aria-label="Upcoming Cisco CCNA Live Batches Schedule">
-              <thead>
-                <tr>
-                  <th scope="col">Start Date</th>
-                  <th scope="col">Batch Type</th>
-                  <th scope="col">Training Mode</th>
-                  <th scope="col">Timings</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {upcomingBatches.map((batch) => (
-                  <tr key={batch.id} itemScope itemType="https://schema.org/CourseInstance">
-                    <td>
-                      <meta itemProp="name" content={`Cisco CCNA 200-301 - ${batch.startDate} (${batch.type})`} />
-                      <meta itemProp="courseMode" content={batch.mode} />
-                      <div style={{ fontWeight: 750, color: '#0f172a' }}>{batch.startDate}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{batch.duration}</div>
-                    </td>
-                    <td>
-                      <span className={styles.batchBadge} style={{ background: '#f1f5f9', color: '#334155' }}>
-                        {batch.type}
-                      </span>
-                    </td>
-                    <td>
-                      <span className={`${styles.batchBadge} ${batch.mode.includes('Classroom') ? styles.batchBadgeClassroom : styles.batchBadgeLive}`}>
-                        {batch.mode}
-                      </span>
-                    </td>
-                    <td style={{ color: '#475569', fontWeight: 600 }}>{batch.timing}</td>
-                    <td>
-                      <span style={{ color: '#059669', fontWeight: 700, fontSize: '0.75rem' }}>
-                        ● {batch.seats}
-                      </span>
-                    </td>
-                    <td>
-                      <button
-                        type="button"
-                        className={styles.enrollBtnSmall}
-                        onClick={() => handleOpenDemo(`Cisco CCNA - ${batch.startDate}`)}
-                        aria-label={`Book Seat for ${batch.startDate} ${batch.type}`}
-                      >
-                        Book Seat
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+      <BatchSchedule
+        variant="course"
+        courseSlug="ccna-training"
+        courseName="Cisco CCNA (200-301)"
+        sectionId="batches"
+        heading="Upcoming Cisco CCNA Live Batches"
+        subtext="Flexible weekend and weekday batches available in classroom and interactive live online formats."
+        onOpenDemo={handleOpenDemo}
+      />
 
       {/* =========================================================================
           13. FREQUENTLY ASKED QUESTIONS (STICKY TAB #faq)

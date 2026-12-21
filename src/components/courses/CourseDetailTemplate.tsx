@@ -8,7 +8,6 @@ import {
   Award,
   BookOpen,
   Briefcase,
-  Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -53,6 +52,7 @@ import { PlacementPartners } from '../partners/PlacementPartners';
 import { GoogleReviews } from '../reviews/GoogleReviews';
 import { CCNAFaqSection } from '../faq/CCNAFaqSection';
 import { CourseCurriculum } from './CourseCurriculum';
+import { BatchSchedule } from '../batches/BatchSchedule';
 import {
   buildDomainCareerSteps,
   buildDomainComparisonConfig
@@ -66,12 +66,6 @@ interface CourseDetailTemplateProps {
   relatedCourses: Course[];
   onOpenDemo: (courseLabel?: string) => void;
 }
-
-const START_OF_TODAY = (() => {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d;
-})();
 
 const SQUIRCLE_GRADIENTS = [
   'linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)',
@@ -624,14 +618,6 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
     };
   }, [course, labCategories, activeLabCatIdx]);
 
-  // Filter upcoming batches dynamically against START_OF_TODAY
-  const validBatches = useMemo(() => {
-    return (course.upcomingBatches || []).filter((b) => {
-      const dt = new Date(b.isoDate);
-      return !Number.isNaN(dt.getTime()) && dt >= START_OF_TODAY;
-    });
-  }, [course.upcomingBatches]);
-
   const stickyNavItems = useMemo(
     () => [
       { id: 'overview', label: 'Overview', icon: Layers },
@@ -722,14 +708,14 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
   const faqJsonLd =
     course.faqs.length > 0
       ? {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: course.faqs.map((f) => ({
-            '@type': 'Question',
-            name: f.question,
-            acceptedAnswer: { '@type': 'Answer', text: f.answer }
-          }))
-        }
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: course.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer }
+        }))
+      }
       : null;
 
   const whatsappDispatchUrl = `https://wa.me/918750004411?text=${encodeURIComponent(
@@ -1867,81 +1853,17 @@ export const CourseDetailTemplate: React.FC<CourseDetailTemplateProps> = ({
       </section>
 
       {/* =========================================================================
-          12. UPCOMING LIVE BATCHES SCHEDULE (VALID FUTURE DATES ONLY)
+          12. UPCOMING LIVE BATCHES SCHEDULE (LIVE GOOGLE SHEETS FEED)
           ========================================================================= */}
-      <section
-        className={styles.contentSection}
-        id="batches"
-        aria-labelledby="batches-heading"
-        style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0' }}
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeaderCenter}>
-            <div className={styles.sectionEyebrow}>
-              <Calendar size={13} aria-hidden="true" />
-              <span>Enrollment Schedule</span>
-            </div>
-            <h2 className={styles.sectionTitle} id="batches-heading">Upcoming {course.shortTitle} Batches</h2>
-            <p className={styles.sectionSubtext}>
-              Flexible weekday and weekend schedules available in {course.trainingModes.join(' / ')} modes.
-            </p>
-          </div>
-
-          <div className={styles.batchesTableWrapper}>
-            <table className={styles.batchesTable} aria-label={`${course.shortTitle} Batches Schedule`}>
-              <thead>
-                <tr>
-                  <th scope="col">Schedule</th>
-                  <th scope="col">Batch Type</th>
-                  <th scope="col">Training Mode</th>
-                  <th scope="col">Duration</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {validBatches.length > 0 ? (
-                  validBatches.map((batch, idx) => (
-                    <tr key={idx}>
-                      <td><div style={{ fontWeight: 750, color: '#0f172a' }}>{batch.dateLabel}</div></td>
-                      <td><span className={styles.batchBadge} style={{ background: '#f1f5f9', color: '#334155' }}>Upcoming Batch</span></td>
-                      <td><span className={`${styles.batchBadge} ${styles.batchBadgeClassroom}`}>{batch.mode || course.trainingModes.join(' / ')}</span></td>
-                      <td style={{ color: '#475569', fontWeight: 600 }}>{course.duration || 'Flexible'}</td>
-                      <td><span style={{ color: '#059669', fontWeight: 700, fontSize: '0.75rem' }}>● Open</span></td>
-                      <td>
-                        <button
-                          type="button"
-                          className={styles.enrollBtnSmall}
-                          onClick={() => handleOpenCourseDemo(`${course.shortTitle} - ${batch.dateLabel}`)}
-                        >
-                          Book Seat
-                        </button>
-                      </td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td><div style={{ fontWeight: 750, color: '#0f172a' }}>Rolling Upcoming Batches</div></td>
-                    <td><span className={styles.batchBadge} style={{ background: '#f1f5f9', color: '#334155' }}>Weekday &amp; Weekend</span></td>
-                    <td><span className={`${styles.batchBadge} ${styles.batchBadgeClassroom}`}>{course.trainingModes.join(' / ')}</span></td>
-                    <td style={{ color: '#475569', fontWeight: 600 }}>{course.duration || 'Flexible Schedule'}</td>
-                    <td><span style={{ color: '#059669', fontWeight: 700, fontSize: '0.75rem' }}>● Inquire Now</span></td>
-                    <td>
-                      <button
-                        type="button"
-                        className={styles.enrollBtnSmall}
-                        onClick={() => handleOpenCourseDemo(`${course.shortTitle} Batch Enquiry`)}
-                      >
-                        Check Next Date
-                      </button>
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+      <BatchSchedule
+        variant="course"
+        courseSlug={course.slug}
+        courseName={course.shortTitle}
+        sectionId="batches"
+        heading={`Upcoming ${course.shortTitle} Batches`}
+        subtext={`Flexible weekday and weekend schedules available in ${course.trainingModes.join(' / ')} modes.`}
+        onOpenDemo={handleOpenCourseDemo}
+      />
 
       {/* =========================================================================
           13. FREQUENTLY ASKED QUESTIONS (EXACT SPLIT-SCREEN MASTER READER)
