@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { NotFoundPage } from './NotFoundPage';
 import {
@@ -10,6 +10,9 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Search,
+  X,
+  Home,
   Clock,
   Cpu,
   Layers,
@@ -21,7 +24,10 @@ import {
   Users
 } from 'lucide-react';
 import { trainersData, findTrainerBySlug } from '../data/trainersData';
-import { TrainersSection } from '../components/trainers/TrainersSection';
+import { GoogleReviewsSection } from '../components/reviews/GoogleReviewsSection';
+import { CampusLife } from '../components/campus/CampusLife';
+import { AuthorizedPartnersSection } from '../components/partners/AuthorizedPartnersSection';
+import { DemoRequestSection } from '../components/demo/DemoRequestSection';
 import { buildBreadcrumbListSchema, safeJsonLd, upsertCanonical, upsertMeta } from '../utils/seoHelpers';
 import styles from './TrainerProfilePage.module.css';
 
@@ -40,6 +46,72 @@ export function TrainerProfilePage() {
 
   const isDirectoryView = !trainerId;
   const trainer = trainerId ? findTrainerBySlug(trainerId) : null;
+  const [dirFilter, setDirFilter] = useState('all');
+  const [dirSearch, setDirSearch] = useState('');
+
+  const dirCategories = useMemo(
+    () => [
+      { id: 'all', label: 'All Faculty', count: trainersData.length },
+      {
+        id: 'triple',
+        label: 'Triple CCIE',
+        count: trainersData.filter((t) => t.isTripleCCIE).length
+      },
+      {
+        id: 'cisco',
+        label: 'Routing & Enterprise',
+        count: trainersData.filter((t) =>
+          `${t.categoryLabel} ${t.specialization} ${t.credentials}`
+            .toLowerCase()
+            .match(/ccie|ccnp|ccna|routing|switching|sd-wan|collaboration|service provider/)
+        ).length
+      },
+      {
+        id: 'security',
+        label: 'Security & Firewalls',
+        count: trainersData.filter((t) =>
+          `${t.categoryLabel} ${t.specialization} ${t.credentials}`
+            .toLowerCase()
+            .match(/security|firewall|palo alto|fortinet|check point|cyber|ceh|ise|soc/)
+        ).length
+      },
+      {
+        id: 'cloud',
+        label: 'Cloud & Automation',
+        count: trainersData.filter((t) =>
+          `${t.categoryLabel} ${t.specialization} ${t.credentials}`
+            .toLowerCase()
+            .match(/aws|cloud|automation|ansible|python|devnet|f5|linux/)
+        ).length
+      }
+    ],
+    []
+  );
+
+  const filteredDirectoryTrainers = useMemo(() => {
+    const q = dirSearch.trim().toLowerCase();
+    return trainersData.filter((t) => {
+      const hay = `${t.name} ${t.roleTitle} ${t.credentials} ${t.categoryLabel} ${t.specialization} ${(t.certBadges || []).map((b) => b.label || b).join(' ')}`.toLowerCase();
+      if (dirFilter === 'triple' && !t.isTripleCCIE) return false;
+      if (
+        dirFilter === 'cisco' &&
+        !hay.match(/ccie|ccnp|ccna|routing|switching|sd-wan|collaboration|service provider/)
+      )
+        return false;
+      if (
+        dirFilter === 'security' &&
+        !hay.match(/security|firewall|palo alto|fortinet|check point|cyber|ceh|ise|soc/)
+      )
+        return false;
+      if (
+        dirFilter === 'cloud' &&
+        !hay.match(/aws|cloud|automation|ansible|python|devnet|f5|linux/)
+      )
+        return false;
+      if (!q) return true;
+      return hay.includes(q);
+    });
+  }, [dirFilter, dirSearch]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -104,6 +176,103 @@ export function TrainerProfilePage() {
       { name: 'Elite Faculty', url: 'https://www.imedita.com/trainers/' }
     ]);
 
+    const tripleCcieCount = trainersData.filter((t) => t.isTripleCCIE).length;
+    const totalCcieCount = trainersData.filter((t) => t.credentials.includes('CCIE')).length;
+
+    const teachingStandards = [
+      {
+        num: '01',
+        title: 'Physical Rack Instruction',
+        desc: 'Configure Cisco Catalyst, Nexus, ISR, Palo Alto, Check Point, and FortiGate hardware topologies rather than passive simulator-only slides.'
+      },
+      {
+        num: '02',
+        title: 'CCIE Debugging Discipline',
+        desc: 'Build systematic packet-flow inspection, BGP/OSPF adjacency troubleshooting, and production root-cause isolation habits.'
+      },
+      {
+        num: '03',
+        title: 'Mock Lab & Topology Reviews',
+        desc: 'Validate high-availability failover, multi-area routing, and firewall policy design in timed lab reviews mentored by senior CCIEs.'
+      },
+      {
+        num: '04',
+        title: 'Interview & Career Readiness',
+        desc: 'Pair technical rack mastery with dedicated technical mock panels, ATS resume structure, and corporate communication grooming.'
+      }
+    ];
+
+    const trackOwnership = [
+      {
+        badge: 'Cisco Enterprise Core',
+        title: 'CCNA, CCNP Enterprise & CCIE EI',
+        desc: 'Switching, dynamic OSPF/BGP/MPLS routing, SD-WAN overlays, and enterprise campus fabrics.',
+        courseHref: '/courses/ccna-training/',
+        courseLabel: 'Explore CCNA & CCIE Tracks',
+        mentors: [
+          { id: 'saurabh-yadav', name: 'Saurabh Yadav (Triple CCIE #46962)' },
+          { id: 'surendra-singh', name: 'Surendra Singh (CCIE #60346)' },
+          { id: 'vikas-nichal', name: 'Vikas Nichal' }
+        ]
+      },
+      {
+        badge: 'Perimeter & Security',
+        title: 'Next-Gen Firewalls & CCIE Security',
+        desc: 'Palo Alto PAN-OS, Check Point CCSA/CCSE, Fortinet FortiGate, Cisco ASA/FTD & ISE access control.',
+        courseHref: '/courses/multi-vendor-training/',
+        courseLabel: 'Explore Multi-Vendor Firewalls',
+        mentors: [
+          { id: 'baldev-singh', name: 'Baldev Singh (CCIE Sec #37094)' },
+          { id: 'shubham-singh', name: 'Shubham Singh (CCIE Sec #58858)' },
+          { id: 'sudhanshu-bhat', name: 'Sudhanshu Bhat (CCIE #41212)' }
+        ]
+      },
+      {
+        badge: 'Automation & Data Center',
+        title: 'Data Center, DevNet & Ansible NetDevOps',
+        desc: 'Multi-vendor infrastructure automation with Python, REST APIs, Ansible playbooks, Linux & DC fabrics.',
+        courseHref: '/courses/ansible-network-automation-training/',
+        courseLabel: 'Explore Network Automation',
+        mentors: [
+          { id: 'praveen-mishra', name: 'Praveen Mishra (Triple CCIE #43614)' },
+          { id: 'deep-lepcha', name: 'Deep Lepcha' }
+        ]
+      },
+      {
+        badge: 'Offensive & SOC Defense',
+        title: 'Cyber Security & Certified Ethical Hacking',
+        desc: 'Vulnerability testing, network defense architectures, threat analysis, and SOC incident workflows.',
+        courseHref: '/courses/cyber-security-training/',
+        courseLabel: 'Explore Cyber Security Track',
+        mentors: [
+          { id: 'sudhanshu-bhat', name: 'Sudhanshu Bhat (CCIE, CEH, CEI)' },
+          { id: 'deep-lepcha', name: 'Deep Lepcha (CEH, Linux)' }
+        ]
+      },
+      {
+        badge: 'Cloud & ADC Delivery',
+        title: 'AWS Cloud Architecture & F5 BIG-IP',
+        desc: 'Multi-cloud VPC networking, cloud security hardening, and F5 LTM/DNS application delivery controllers.',
+        courseHref: '/courses/aws-solution-architect-associate-training/',
+        courseLabel: 'Explore AWS & Cloud Tracks',
+        mentors: [
+          { id: 'rahul-kamble', name: 'Rahul Kamble (AWS, Azure, GCP)' },
+          { id: 'sudhanshu-bhat', name: 'Sudhanshu Bhat (CCIE, AWS)' }
+        ]
+      },
+      {
+        badge: 'Career & Foundations',
+        title: 'Systems Foundations & Placement Grooming',
+        desc: 'Linux/Windows administration, authorized Cisco CCSI foundations, HR panels & interview communication.',
+        courseHref: '/course-category/job-guarantee-courses/',
+        courseLabel: 'Explore Job Guarantee Tracks',
+        mentors: [
+          { id: 'sugandh-kansal', name: 'Sugandh Kansal (CCSI #33871)' },
+          { id: 'shweta-goswami', name: 'Shweta Goswami (Master Trainer)' }
+        ]
+      }
+    ];
+
     return (
       <div className={styles.profilePage}>
         <script
@@ -114,66 +283,310 @@ export function TrainerProfilePage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(directoryBreadcrumbJsonLd) }}
         />
-        <TrainersSection />
 
-        <section className={styles.directoryDirectorySection} aria-label="Complete Instructor Profiles Directory">
+        {/* 1. Flagship Dark Faculty Directory Hero Banner */}
+        <section className={styles.dirHeroBanner} aria-label="I-Medita Faculty Overview">
+          <div className={styles.heroGridBg} aria-hidden="true" />
+          <div className={styles.heroGlowBlue} aria-hidden="true" />
+          <div className={styles.heroGlowCyan} aria-hidden="true" />
           <div className={styles.container}>
-            <div className={styles.directoryHeader}>
-              <span className={styles.sectionEyebrow}>
-                <Users size={13} />
-                <span>Full Faculty Profiles ({trainersData.length} Instructors)</span>
+            <nav className={styles.dirBreadcrumbs} aria-label="Breadcrumb">
+              <Link to="/" className={styles.breadcrumbLink}>
+                <Home size={13} aria-hidden="true" />
+                <span>Home</span>
+              </Link>
+              <ChevronRight size={13} className={styles.breadcrumbSep} aria-hidden="true" />
+              <span className={styles.breadcrumbCurrent} aria-current="page">
+                Elite Faculty Directory
               </span>
-              <h1 className={styles.directoryTitle}>Explore Individual Mentor Dossiers</h1>
+            </nav>
+
+            <div className={styles.dirHeroTopGrid}>
+              <div className={styles.dirHeroCopy}>
+                <span className={styles.dirHeroEyebrow}>
+                  <Award size={14} aria-hidden="true" />
+                  <span>CCIE &amp; Multi-Vendor Principal Architects</span>
+                </span>
+                <h1 className={styles.dirHeroTitle}>
+                  Learn Directly From Certified Network &amp; Security Architects
+                </h1>
+                <p className={styles.dirHeroSubtitle}>
+                  Inspect our verified Cisco CCIE, Security, Cloud, NetDevOps, and Soft Skills
+                  instructors mentoring batches across physical Baner, Pune hardware labs and live
+                  online sessions.
+                </p>
+
+                <div className={styles.dirHeroActions}>
+                  <button
+                    type="button"
+                    className={styles.primaryCtaBtn}
+                    onClick={() => handleOpenDemo('Free Live Demo Session with I-Medita Faculty')}
+                  >
+                    <PhoneCall size={16} aria-hidden="true" />
+                    <span>Book a Free Live Demo</span>
+                  </button>
+                  <a href="#faculty-roster" className={styles.dirSecondaryBtn}>
+                    <span>Explore {trainersData.length} Mentor Dossiers</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className={styles.dirStatsGrid}>
+                <div className={styles.dirStatCard}>
+                  <span className={styles.dirStatLabel}>Verified Mentors</span>
+                  <strong className={styles.dirStatVal}>{trainersData.length} Senior Faculty</strong>
+                </div>
+                <div className={styles.dirStatCard}>
+                  <span className={styles.dirStatLabel}>CCIE Architects</span>
+                  <strong className={styles.dirStatVal}>
+                    {tripleCcieCount} Triple CCIE • {totalCcieCount} Total CCIE
+                  </strong>
+                </div>
+                <div className={styles.dirStatCard}>
+                  <span className={styles.dirStatLabel}>Lab Mentorship</span>
+                  <strong className={styles.dirStatVal}>Physical Racks + Online</strong>
+                </div>
+                <div className={styles.dirStatCard}>
+                  <span className={styles.dirStatLabel}>Track Coverage</span>
+                  <strong className={styles.dirStatVal}>Cisco, Security, AWS &amp; DevNet</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Single Authoritative Filterable Faculty Roster (SLATE SURFACE) */}
+        <section
+          id="faculty-roster"
+          className={styles.directoryDirectorySection}
+          aria-label="Complete Instructor Profiles Directory"
+        >
+          <div className={styles.container}>
+            <div className={styles.dirFilterHeader}>
+              <div>
+                <span className={styles.sectionEyebrow}>
+                  <Users size={13} aria-hidden="true" />
+                  <span>
+                    Verified Faculty Directory ({filteredDirectoryTrainers.length} of{' '}
+                    {trainersData.length})
+                  </span>
+                </span>
+                <h2 className={styles.directoryTitle}>
+                  Explore Individual Mentor Credentials &amp; Dossiers
+                </h2>
+                <p className={styles.directorySub}>
+                  Filter by technology track or search any mentor name, CCIE number, or vendor
+                  platform to inspect their full career dossier.
+                </p>
+              </div>
+            </div>
+
+            <div className={styles.dirToolbar}>
+              <div className={styles.dirSearchWrap}>
+                <Search size={16} className={styles.dirSearchIcon} aria-hidden="true" />
+                <input
+                  type="search"
+                  className={styles.dirSearchInput}
+                  placeholder="Search instructor name, CCIE #, Palo Alto, AWS, BGP..."
+                  value={dirSearch}
+                  onChange={(e) => setDirSearch(e.target.value)}
+                  aria-label="Search faculty mentors"
+                />
+                {dirSearch && (
+                  <button
+                    type="button"
+                    className={styles.dirSearchClear}
+                    onClick={() => setDirSearch('')}
+                    aria-label="Clear search"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+
+              <div className={styles.dirPillsRow} role="tablist" aria-label="Filter faculty dossiers">
+                {dirCategories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={dirFilter === cat.id}
+                    className={`${styles.dirFilterPill} ${
+                      dirFilter === cat.id ? styles.dirFilterPillActive : ''
+                    }`}
+                    onClick={() => setDirFilter(cat.id)}
+                  >
+                    <span>{cat.label}</span>
+                    <span className={styles.dirFilterCount}>{cat.count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {filteredDirectoryTrainers.length > 0 ? (
+              <div className={styles.dirCardsGrid}>
+                {filteredDirectoryTrainers.map((item) => {
+                  const certChips = (item.focusDomains || []).slice(0, 3);
+                  return (
+                    <Link
+                      key={item.id}
+                      to={`/trainers/${item.id}/`}
+                      className={styles.dirProfileCard}
+                    >
+                      <div className={styles.dirCardTopRow}>
+                        <img
+                          src={item.imageUrl}
+                          alt={item.name}
+                          className={styles.dirCardAvatar}
+                          loading="lazy"
+                        />
+                        <div className={styles.dirCardIdentity}>
+                          <div className={styles.dirCardBadges}>
+                            <span
+                              className={
+                                item.isTripleCCIE ? styles.dirBadgeTriple : styles.dirBadgeStandard
+                              }
+                            >
+                              <Award size={12} aria-hidden="true" />
+                              <span>{getShortBadge(item)}</span>
+                            </span>
+                            <span className={styles.dirBadgeExp}>
+                              <Clock size={12} aria-hidden="true" />
+                              <span>{item.experience}</span>
+                            </span>
+                          </div>
+                          <h3 className={styles.dirCardName}>{item.name}</h3>
+                          <p className={styles.dirCardRole}>{item.roleTitle}</p>
+                        </div>
+                      </div>
+
+                      <div className={styles.dirCardCredStrip}>
+                        <ShieldCheck size={14} aria-hidden="true" />
+                        <span>{item.credentials}</span>
+                      </div>
+
+                      <p className={styles.dirCardSpec}>{item.specialization}</p>
+
+                      {certChips.length > 0 && (
+                        <div className={styles.dirCardDomainTags}>
+                          {certChips.map((d) => (
+                            <span key={d.title || d} className={styles.dirDomainChip}>
+                              {d.title || d}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <span className={styles.dirCardFooter}>
+                        <span>Open Full Mentor Dossier</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className={styles.dirEmptyState}>
+                <p>No faculty profiles match “{dirSearch}”.</p>
+                <button
+                  type="button"
+                  className={styles.dirResetBtn}
+                  onClick={() => {
+                    setDirFilter('all');
+                    setDirSearch('');
+                  }}
+                >
+                  Show All {trainersData.length} Instructors
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* 3. Academic Mentorship Model & Certification Track Ownership Matrix (WHITE SURFACE) */}
+        <section
+          className={styles.dirStandardsSection}
+          aria-label="Academic Mentorship Methodology and Track Ownership"
+        >
+          <div className={styles.container}>
+            <div className={styles.dirSectionHeader}>
+              <span className={styles.sectionEyebrow}>
+                <Cpu size={13} aria-hidden="true" />
+                <span>Mentorship Methodology</span>
+              </span>
+              <h2 className={styles.directoryTitle}>How I-Medita Faculty Train Engineers</h2>
               <p className={styles.directorySub}>
-                Open any mentor&apos;s dedicated page to inspect verified CCIE and vendor credentials,
-                technical focus domains, and practical lab mentorship highlights.
+                Every batch pairs real datacenter rack practice with direct troubleshooting
+                guidance from certified multi-vendor architects.
               </p>
             </div>
 
-            <div className={styles.allProfilesGrid}>
-              {trainersData.map((item) => (
-                <Link
-                  key={item.id}
-                  to={`/trainers/${item.id}`}
-                  className={styles.directoryCard}
-                >
-                  <div className={styles.directoryCardTop}>
-                    <div className={styles.directoryAvatarBox}>
-                      <img
-                        src={item.imageUrl}
-                        alt={item.name}
-                        className={styles.directoryAvatarImg}
-                      />
-                    </div>
-                    <div className={styles.directoryCardMeta}>
-                      <span
-                        className={
-                          item.isTripleCCIE ? styles.badgeTriplePill : styles.badgeStandardPill
-                        }
+            <div className={styles.dirStandardsGrid}>
+              {teachingStandards.map((item) => (
+                <div key={item.num} className={styles.dirStandardCard}>
+                  <span className={styles.dirStandardNum}>{item.num}</span>
+                  <h3 className={styles.dirStandardTitle}>{item.title}</h3>
+                  <p className={styles.dirStandardDesc}>{item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className={styles.dirMatrixHeader}>
+              <div>
+                <span className={styles.sectionEyebrow}>
+                  <Layers size={13} aria-hidden="true" />
+                  <span>Program-to-Faculty Mapping</span>
+                </span>
+                <h2 className={styles.directoryTitle}>Certification Track Ownership Matrix</h2>
+              </div>
+              <Link to="/courses/" className={styles.dirMatrixCoursesBtn}>
+                <span>View All 23 Courses</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className={styles.dirMatrixGrid}>
+              {trackOwnership.map((track) => (
+                <div key={track.title} className={styles.dirMatrixCard}>
+                  <span className={styles.dirMatrixBadge}>{track.badge}</span>
+                  <h3 className={styles.dirMatrixTitle}>{track.title}</h3>
+                  <p className={styles.dirMatrixDesc}>{track.desc}</p>
+
+                  <div className={styles.dirMatrixMentors}>
+                    {track.mentors.map((m) => (
+                      <Link
+                        key={m.id + track.title}
+                        to={`/trainers/${m.id}/`}
+                        className={styles.dirMatrixMentorChip}
                       >
-                        <Award size={12} />
-                        <span>{getShortBadge(item)}</span>
-                      </span>
-                      <span className={styles.directoryExp}>
-                        <Clock size={12} />
-                        <span>{item.experience}</span>
-                      </span>
-                    </div>
+                        <span>{m.name}</span>
+                        <ArrowUpRight size={12} aria-hidden="true" />
+                      </Link>
+                    ))}
                   </div>
 
-                  <h2 className={styles.directoryCardName}>{item.name}</h2>
-                  <p className={styles.directoryCardCreds}>{item.credentials}</p>
-                  <p className={styles.directoryCardSpec}>{item.specialization}</p>
-
-                  <span className={styles.directoryCardLink}>
-                    <span>Open Full Profile</span>
-                    <ArrowRight size={14} />
-                  </span>
-                </Link>
+                  <Link to={track.courseHref} className={styles.dirMatrixCourseLink}>
+                    <span>{track.courseLabel}</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
               ))}
             </div>
           </div>
         </section>
+
+        {/* 4. Authentic Student Outcomes & Mentor Reviews (DARK SURFACE) */}
+        <GoogleReviewsSection />
+
+        {/* 5. Campus & Physical Hardware Infrastructure (WHITE SURFACE) */}
+        <CampusLife surface="white" />
+
+        {/* 6. Enterprise Recognition & Hiring Alliances (MUTED SLATE SURFACE) */}
+        <AuthorizedPartnersSection surface="muted" />
+
+        {/* 7. Flagship Live Lab Demo Request Section Above Footer (DARK NAVY SURFACE) */}
+        <DemoRequestSection selectedCourse="Free Live Demo Class with I-Medita CCIE Faculty" />
       </div>
     );
   }

@@ -4,11 +4,6 @@
  * Strictly Zero Emojis | 100% SVG Vector Icons
  */
 
-import saurabhPortrait from '../assets/trainers/saurabh-yadav.webp';
-import baldevPortrait from '../assets/trainers/baldev-singh.webp';
-import sudhanshuPortrait from '../assets/trainers/sudhanshu-bhat.webp';
-import surendraPortrait from '../assets/trainers/surendra-singh.webp';
-
 export const trainersData = [
   {
     id: 'saurabh-yadav',
@@ -42,7 +37,7 @@ export const trainersData = [
       }
     ],
     profileUrl: 'https://www.imedita.com/trainers/saurabh-yadav-triple-ccie-46962/',
-    imageUrl: saurabhPortrait,
+    imageUrl: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071401/Saurabh-Yadav-imedita.svg',
     isTripleCCIE: true
   },
   {
@@ -112,7 +107,7 @@ export const trainersData = [
       }
     ],
     profileUrl: 'https://www.imedita.com/trainers/baldev-singh-ccie-security-37094/',
-    imageUrl: baldevPortrait,
+    imageUrl: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2024/01/10071335/Baldev-Singh-imedita-3-1.svg',
     isTripleCCIE: false
   },
   {
@@ -147,7 +142,7 @@ export const trainersData = [
       }
     ],
     profileUrl: 'https://www.imedita.com/trainers/sudhanshu-bhat-cisco-ccie-41212/',
-    imageUrl: sudhanshuPortrait,
+    imageUrl: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071359/Sudhanshu-Bhat-imedita.svg',
     isTripleCCIE: false
   },
   {
@@ -182,7 +177,7 @@ export const trainersData = [
       }
     ],
     profileUrl: 'https://www.imedita.com/trainers/surendra-singh-ccie-ei-60346/',
-    imageUrl: surendraPortrait,
+    imageUrl: 'https://imeditaoffload.s3.ap-south-1.amazonaws.com/wp-content/uploads/2023/12/10071358/surendra-singh-imedita.svg',
     isTripleCCIE: false
   },
   {

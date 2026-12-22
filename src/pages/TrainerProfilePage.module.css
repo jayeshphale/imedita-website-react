@@ -1009,3 +1009,721 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* =====================================================================
+   ENHANCED TRAINERS DIRECTORY HERO, FILTER TOOLBAR & CARDS (/trainers/)
+   ===================================================================== */
+.dirHeroBanner {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.75rem, 5vw, 4.25rem) 1.5rem clamp(2rem, 3.5vw, 2.75rem);
+  background: linear-gradient(135deg, #040c1e 0%, #071734 55%, #0a2048 100%);
+  color: #f8fafc;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.dirBreadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.dirBreadcrumbs .breadcrumbLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dirHeroTopGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.dirHeroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  margin-bottom: 14px;
+}
+
+.dirHeroTitle {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 3.4vw, 2.95rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.dirHeroSubtitle {
+  margin: 0 0 24px;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.dirHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dirSecondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.65);
+  color: #e2e8f0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.dirSecondaryBtn:hover {
+  border-color: #38bdf8;
+  background: rgba(30, 41, 59, 0.85);
+  color: #ffffff;
+}
+
+.dirStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dirStatCard {
+  padding: 16px 18px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-top: 2px solid rgba(56, 189, 248, 0.52);
+  backdrop-filter: blur(10px);
+}
+
+.dirStatLabel {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 5px;
+}
+
+.dirStatVal {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.dirFilterHeader {
+  margin-bottom: 20px;
+}
+
+.dirToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+.dirSearchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dirSearchIcon {
+  position: absolute;
+  left: 13px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.dirSearchInput {
+  width: 100%;
+  padding: 10px 36px 10px 38px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.93rem;
+  font-family: inherit;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dirSearchInput:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #0c6bf5;
+  box-shadow: 0 0 0 3px rgba(12, 107, 245, 0.14);
+}
+
+.dirSearchClear {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: #e2e8f0;
+  color: #334155;
+  cursor: pointer;
+}
+
+.dirPillsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dirFilterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.dirFilterPill:hover {
+  border-color: #0c6bf5;
+  color: #0c6bf5;
+}
+
+.dirFilterPillActive {
+  background: #0c6bf5;
+  border-color: #0c6bf5;
+  color: #ffffff;
+}
+
+.dirFilterPillActive:hover {
+  color: #ffffff;
+}
+
+.dirFilterCount {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dirFilterPillActive .dirFilterCount {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.dirCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 18px;
+}
+
+.dirProfileCard {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dirProfileCard:hover {
+  transform: translateY(-3px);
+  border-color: #0c6bf5;
+  box-shadow: 0 16px 32px rgba(12, 107, 245, 0.1);
+}
+
+.dirCardTopRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dirCardAvatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.dirCardIdentity {
+  min-width: 0;
+}
+
+.dirCardBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.dirBadgeTriple {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.dirBadgeStandard {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #0c6bf5;
+  border: 1px solid #bfdbfe;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.dirBadgeExp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dirCardName {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dirCardRole {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.dirCardCredStrip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.dirCardCredStrip svg {
+  color: #0c6bf5;
+  flex-shrink: 0;
+}
+
+.dirCardSpec {
+  margin: 0 0 12px;
+  font-size: 0.87rem;
+  line-height: 1.52;
+  color: #475569;
+  flex: 1;
+}
+
+.dirCardDomainTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.dirDomainChip {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.dirCardFooter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0c6bf5;
+}
+
+.dirEmptyState {
+  text-align: center;
+  padding: 36px 16px;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  color: #475569;
+}
+
+.dirEmptyState p {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.dirResetBtn {
+  padding: 9px 18px;
+  border-radius: 9px;
+  border: none;
+  background: #0c6bf5;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dirDemoCallout {
+  margin-top: 32px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #06152d 0%, #0d2b57 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dirDemoCopy {
+  max-width: 640px;
+}
+
+.dirDemoEyebrow {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 6px;
+}
+
+.dirDemoTitle {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.dirDemoText {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.dirDemoActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dirDemoOutlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  color: #f8fafc;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 960px) {
+  .dirHeroTopGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .dirStatsGrid,
+  .dirCardsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dirProfileCard,
+  .dirSecondaryBtn {
+    transition: none;
+  }
+
+  .dirProfileCard:hover {
+    transform: none;
+  }
+}
+
+
+/* =====================================================================
+   ACADEMIC MENTORSHIP STANDARDS & TRACK OWNERSHIP MATRIX (/trainers/)
+   ===================================================================== */
+.dirStandardsSection {
+  padding: clamp(3rem, 5vw, 4.5rem) 1.5rem;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dirSectionHeader {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.dirStandardsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: clamp(2.75rem, 4.5vw, 4rem);
+}
+
+.dirStandardCard {
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #0c6bf5;
+}
+
+.dirStandardNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  border-radius: 8px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #0c6bf5;
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 12px;
+}
+
+.dirStandardTitle {
+  margin: 0 0 8px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dirStandardDesc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #475569;
+}
+
+.dirMatrixHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.dirMatrixCoursesBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.dirMatrixCoursesBtn:hover {
+  background: #0c6bf5;
+  transform: translateY(-1px);
+}
+
+.dirMatrixGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dirMatrixCard {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dirMatrixCard:hover {
+  border-color: #0c6bf5;
+  box-shadow: 0 12px 28px rgba(12, 107, 245, 0.08);
+}
+
+.dirMatrixBadge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #0c6bf5;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.dirMatrixTitle {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dirMatrixDesc {
+  margin: 0 0 14px;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: #475569;
+  flex: 1;
+}
+
+.dirMatrixMentors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.dirMatrixMentorChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.dirMatrixMentorChip:hover {
+  background: #eff6ff;
+  border-color: #0c6bf5;
+  color: #0c6bf5;
+}
+
+.dirMatrixCourseLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0c6bf5;
+  text-decoration: none;
+}
+
+.dirMatrixCourseLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1080px) {
+  .dirStandardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dirMatrixGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .dirStandardsGrid,
+  .dirMatrixGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
