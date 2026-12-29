@@ -1,6 +1,7 @@
 import React from 'react';
 import { Server, Calendar, ShieldCheck, Star, Sparkles } from 'lucide-react';
 import { ContactEnquiryForm } from '../contact/ContactEnquiryForm';
+import { HubSpotEmbedForm } from './HubSpotEmbedForm';
 import styles from './DemoRequestSection.module.css';
 
 const PERKS = [
@@ -21,7 +22,7 @@ const PERKS = [
   }
 ];
 
-export function DemoRequestSection({ selectedCourse = '' }) {
+export function DemoRequestSection({ selectedCourse = '', useHubSpotEmbed = false }) {
   return (
     <section className={styles.demoSection} id="request-demo" aria-label="Request For Demo">
       <span
@@ -111,16 +112,24 @@ export function DemoRequestSection({ selectedCourse = '' }) {
               </p>
             </div>
 
-            <ContactEnquiryForm
-              compact
-              formType="contact"
-              defaultCourse={selectedCourse || ''}
-              submitLabel="Submit Request for Demo"
-              submittingLabel="Submitting Request..."
-              resetLabel="Book Another Demo"
-              messagePlaceholder="Specify course demo interest, city/country, or questions..."
-              trustText="Your privacy is protected. We will never share or sell your details."
-            />
+            {useHubSpotEmbed ? (
+              <HubSpotEmbedForm
+                portalId="5585301"
+                formId="a0591ce1-04aa-40da-9b68-19210fe939d4"
+                region="na2"
+              />
+            ) : (
+              <ContactEnquiryForm
+                compact
+                formType="contact"
+                defaultCourse={selectedCourse || ''}
+                submitLabel="Submit Request for Demo"
+                submittingLabel="Submitting Request..."
+                resetLabel="Book Another Demo"
+                messagePlaceholder="Specify course demo interest, city/country, or questions..."
+                trustText="Your privacy is protected. We will never share or sell your details."
+              />
+            )}
           </div>
         </div>
       </div>

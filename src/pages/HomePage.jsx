@@ -146,7 +146,7 @@ export function HomePage() {
       <EditorialJournalSection surface="muted" />
 
       {/* 13. EXPERIENCE I-MEDITA EXCELLENCE / FREE LIVE DEMO FORM (DARK NAVY — RIGHT ABOVE FOOTER) */}
-      <DemoRequestSection selectedCourse={selectedCourse} />
+      <DemoRequestSection selectedCourse={selectedCourse} useHubSpotEmbed />
     </>
   );
 }
