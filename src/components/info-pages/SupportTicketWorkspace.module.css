@@ -1,0 +1,814 @@
+.workspaceRoot {
+  background: #f8fafc;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* =====================================================================
+   1. SLA RESOLUTION WORKFLOW STRIP
+   ===================================================================== */
+.slaStrip {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1.25rem 0;
+}
+
+.slaStepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.slaStepCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.slaStepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #0c6bf5;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.slaStepBody strong {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 3px;
+}
+
+.slaStepBody span {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #475569;
+}
+
+/* =====================================================================
+   2. MAIN 2-COLUMN WORKSPACE
+   ===================================================================== */
+.mainSection {
+  padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.guideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.panelCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.035);
+}
+
+.panelHeaderRow {
+  margin-bottom: 16px;
+}
+
+.panelEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #0c6bf5;
+  margin-bottom: 6px;
+}
+
+.panelHeading {
+  margin: 0 0 6px;
+  font-size: clamp(1.15rem, 1.8vw, 1.38rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.panelLead {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+/* Interactive Department Tiles */
+.categoryTilesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.categoryTile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease,
+    background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.categoryTile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.categoryTile:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  background: #ffffff;
+  box-shadow: 0 10px 20px rgba(12, 107, 245, 0.07);
+}
+
+.categoryTileActive {
+  background: #eff6ff;
+  border-color: #0c6bf5;
+  box-shadow: 0 8px 20px rgba(12, 107, 245, 0.12);
+}
+
+.categoryTileTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.categoryIconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  color: #0c6bf5;
+}
+
+.categoryTileActive .categoryIconBox {
+  background: #0c6bf5;
+  border-color: #0c6bf5;
+  color: #ffffff;
+}
+
+.categorySlaTag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.categoryTileActive .categorySlaTag {
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
+.categoryTitle {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.categorySummary {
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+/* Guidelines Panel */
+.guidelineHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.guidelineNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #0c6bf5;
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.guidelineBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guidelinePara {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.66;
+  color: #334155;
+}
+
+.checklist {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #1e293b;
+}
+
+.checklist svg {
+  color: #0c6bf5;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Instant Self-Help Accordion */
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faqItem {
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #f8fafc;
+  overflow: hidden;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.faqItemOpen {
+  background: #ffffff;
+  border-color: #bfdbfe;
+}
+
+.faqTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.faqChevron {
+  color: #64748b;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faqItemOpen .faqChevron {
+  transform: rotate(180deg);
+  color: #0c6bf5;
+}
+
+.faqAnswer {
+  margin: 0;
+  padding: 0 14px 13px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* =====================================================================
+   RIGHT COLUMN: STICKY TICKET INTAKE CARD
+   ===================================================================== */
+.formColumn {
+  position: sticky;
+  top: 88px;
+  min-width: 0;
+}
+
+.ticketCard {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.1);
+}
+
+.ticketHeader {
+  padding: 22px 24px;
+  background: linear-gradient(135deg, #05132c 0%, #0b244b 58%, #0f2f63 100%);
+  color: #f8fafc;
+}
+
+.ticketHeaderTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ticketLivePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+.ticketTopicBadge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #e0f2fe;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ticketTitle {
+  margin: 0 0 6px;
+  font-size: clamp(1.25rem, 2vw, 1.48rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ticketSubtitle {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.ticketBody {
+  padding: 22px 24px 24px;
+}
+
+.honeypotField {
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  overflow: hidden;
+}
+
+.formField {
+  margin-bottom: 14px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.compactTopicsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.compactTopicChip {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.compactTopicChipActive {
+  background: #0c6bf5;
+  border-color: #0c6bf5;
+  color: #ffffff;
+}
+
+.priorityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.priorityChip {
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.priorityChipActive {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.inputsTwoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inputControl,
+.textareaControl {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.91rem;
+  font-family: inherit;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.inputControl:focus,
+.textareaControl:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #0c6bf5;
+  box-shadow: 0 0 0 3px rgba(12, 107, 245, 0.14);
+}
+
+.submitTicketBtn {
+  width: 100%;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 11px;
+  border: 1px solid #0c6bf5;
+  background: linear-gradient(135deg, #0c6bf5 0%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 10px 24px rgba(12, 107, 245, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.submitTicketBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(12, 107, 245, 0.36);
+}
+
+.submitTicketBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ticketCardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cardFooterLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #334155;
+  text-decoration: none;
+}
+
+.cardFooterLink:hover {
+  color: #0c6bf5;
+}
+
+.errorBox {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.successBox {
+  padding: 18px;
+  border-radius: 13px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.fallbackBox {
+  padding: 18px;
+  border-radius: 13px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
+.statusHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.refIdPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-size: 0.82rem;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.statusText {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.fallbackButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.whatsappBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.emailBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.resetTicketBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #0c6bf5;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: inherit;
+}
+
+/* =====================================================================
+   3. ALTERNATE CHANNELS FOOTER BAND
+   ===================================================================== */
+.channelsBand {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.channelsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.channelCard {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.channelIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #0c6bf5;
+  margin-bottom: 12px;
+}
+
+.channelTitle {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.channelDesc {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #475569;
+  flex: 1;
+}
+
+.channelLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0c6bf5;
+  text-decoration: none;
+}
+
+.channelLink:hover {
+  text-decoration: underline;
+}
+
+.channelQuickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.channelMiniLink {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.channelMiniLink:hover {
+  border-color: #0c6bf5;
+  color: #0c6bf5;
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS (1024px -> 960px Form-First -> 640px -> 360px)
+   ===================================================================== */
+@media (max-width: 960px) {
+  .workspaceGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  /* Put the Create Support Ticket form immediately at top on tablet/mobile */
+  .formColumn {
+    position: static;
+    order: -1;
+  }
+
+  .slaStepsGrid,
+  .channelsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .categoryTilesGrid,
+  .inputsTwoCol,
+  .priorityGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticketHeader,
+  .ticketBody {
+    padding: 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoryTile,
+  .submitTicketBtn,
+  .faqChevron {
+    transition: none;
+  }
+
+  .categoryTile:hover,
+  .submitTicketBtn:hover:not(:disabled) {
+    transform: none;
+  }
+}

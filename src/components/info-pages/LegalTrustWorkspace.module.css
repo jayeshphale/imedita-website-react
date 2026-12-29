@@ -1,0 +1,650 @@
+.legalRoot {
+  background: #f8fafc;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* =====================================================================
+   1. GOVERNANCE & PAYMENT PORTAL SWITCHER BAR
+   ===================================================================== */
+.switcherBar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.85rem 0;
+}
+
+.switcherInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.switcherTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.switcherTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.switcherTab:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #0c6bf5;
+}
+
+.switcherTabActive {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.switcherTabActive:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.gatewayQuickLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #0c6bf5;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.gatewayQuickLink:hover {
+  background: #0c6bf5;
+  border-color: #0c6bf5;
+  color: #ffffff;
+}
+
+/* =====================================================================
+   2. AT-A-GLANCE HIGHLIGHTS BAND
+   ===================================================================== */
+.highlightsBand {
+  padding: 1.5rem 0 0;
+}
+
+.highlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.highlightCard {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.highlightBadge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0c6bf5;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.highlightTitle {
+  margin: 0 0 5px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.highlightDetail {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+/* =====================================================================
+   3. TWO-COLUMN DOCUMENT READER WORKSPACE
+   ===================================================================== */
+.readerSection {
+  padding: 1.75rem 0 clamp(2.75rem, 5vw, 4rem);
+}
+
+.readerGrid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sidebarCol {
+  position: sticky;
+  top: 88px;
+  min-width: 0;
+}
+
+.sidebarCard {
+  padding: 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.045);
+}
+
+.sidebarTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sidebarEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0c6bf5;
+}
+
+.printBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.printBtn:hover {
+  border-color: #0c6bf5;
+  color: #0c6bf5;
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 8px 28px 8px 30px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.83rem;
+  font-family: inherit;
+}
+
+.searchInput:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #0c6bf5;
+  box-shadow: 0 0 0 3px rgba(12, 107, 245, 0.14);
+}
+
+.clearBtn {
+  position: absolute;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: none;
+  background: #e2e8f0;
+  color: #334155;
+  cursor: pointer;
+}
+
+.tocList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tocItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #334155;
+  font-size: 0.82rem;
+  line-height: 1.38;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tocItem:hover {
+  background: #f1f5f9;
+  color: #0c6bf5;
+}
+
+.tocItemActive {
+  background: #eff6ff;
+  color: #0c6bf5;
+}
+
+.tocNum {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0c6bf5;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+  flex-shrink: 0;
+}
+
+.tocLabel {
+  font-weight: 600;
+}
+
+.entityCard {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.entityLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 5px;
+}
+
+.entityName {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.entityAddr {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 7px;
+  font-size: 0.77rem;
+  line-height: 1.48;
+  color: #475569;
+}
+
+.entityAddr svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.entityMail {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0c6bf5;
+  text-decoration: none;
+}
+
+.entityMail:hover {
+  text-decoration: underline;
+}
+
+/* Unified Editorial Document Sheet */
+.documentCol {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.documentSheet {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045);
+}
+
+.documentSheetHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px clamp(1.25rem, 3vw, 2.25rem);
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.docBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.docBadge svg {
+  color: #0c6bf5;
+}
+
+.docJurisdiction {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.clausesStack {
+  padding: 0 clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.clauseBlock {
+  padding: clamp(1.4rem, 2.8vw, 2rem) 0;
+  border-bottom: 1px solid #e2e8f0;
+  scroll-margin-top: 96px;
+}
+
+.clauseBlock:last-child {
+  border-bottom: none;
+}
+
+.clauseTopRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.clauseTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clauseNumBadge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #0c6bf5;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.clauseHeading {
+  margin: 0;
+  font-size: clamp(1.18rem, 1.85vw, 1.44rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.copyAnchorBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.copyAnchorBtn:hover {
+  border-color: #0c6bf5;
+  color: #0c6bf5;
+  background: #eff6ff;
+}
+
+.clauseContent {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.clausePara {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #334155;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+.subClauseBox {
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.subClauseLead {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.inlineDocLink {
+  color: #0c6bf5;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.clauseBulletList {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.clauseBulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: #1e293b;
+}
+
+.bulletIcon {
+  color: #0c6bf5;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.emptySearchState {
+  text-align: center;
+  padding: 40px 16px;
+  color: #475569;
+}
+
+.emptySearchState p {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.resetBtn {
+  padding: 9px 18px;
+  border-radius: 9px;
+  border: none;
+  background: #0c6bf5;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Bottom Callout */
+.bottomCallout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(1.35rem, 2.8vw, 1.85rem);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #061733 0%, #0d2b57 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.bottomCalloutText {
+  max-width: 580px;
+}
+
+.bottomEyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  margin-bottom: 5px;
+}
+
+.bottomTitle {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.bottomDesc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.bottomActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: #0c6bf5;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 232, 240, 0.34);
+  color: #f8fafc;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+  .highlightsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .readerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebarCol {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .highlightsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
@@ -13,14 +13,11 @@ import {
   ExternalLink,
   FileText,
   Globe,
-  Headphones,
   Home,
   Mail,
-  MapPin,
   Phone,
   PlayCircle,
   QrCode,
-  Scale,
   Search,
   Send,
   ShieldCheck,
@@ -31,6 +28,9 @@ import {
 import type { InfoActionButton, InfoPageConfig } from '../../types/infoPage';
 import type { BlogManifestEntry } from '../../types/blog';
 import { FAQAccordion } from '../blog-common/FAQAccordion';
+import { SupportTicketWorkspace } from './SupportTicketWorkspace';
+import { LegalTrustWorkspace } from './LegalTrustWorkspace';
+import { PaymentModesWorkspace } from './PaymentModesWorkspace';
 import { trainersData } from '../../data/trainersData';
 import { getAllCourses } from '../../data/courses';
 import { getAllCategories } from '../../data/categories';
@@ -50,13 +50,6 @@ interface InfoPageTemplateProps {
   page: InfoPageConfig;
   allInfoPages?: InfoPageConfig[];
 }
-
-const LEGAL_POLICY_LINKS = [
-  { label: 'Privacy Policy', href: '/privacy-policy/', slug: 'privacy-policy' },
-  { label: 'Terms of Use', href: '/terms-and-policies/', slug: 'terms-and-policies' },
-  { label: 'Payment & Refund Policy', href: '/refund-policy/', slug: 'refund-policy' },
-  { label: 'Payment Modes', href: '/payment-modes/', slug: 'payment-modes' }
-];
 
 const SUPPORT_TOPICS = [
   'Lab & Rack Access',
@@ -121,7 +114,6 @@ function renderPaymentIcon(badge?: string, label?: string) {
 }
 
 export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplateProps) {
-  const location = useLocation();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -263,9 +255,16 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
     }
 
     const trimmedNotes = notes.trim();
+    if (trimmedNotes.length < 5) {
+      setErrorMsg('Please briefly enter your requirement or message (minimum 5 characters).');
+      return;
+    }
+
+    const learningMode =
+      page.slug === 'corporate-training' ? 'Corporate Training' : 'Online Live Interactive';
     const finalMessage =
       page.slug === 'submit-support-ticket'
-        ? `[Support Topic: ${supportTopic}]${trimmedNotes ? ` ${trimmedNotes}` : ''}`
+        ? `[Support Topic: ${supportTopic}] ${trimmedNotes}`
         : trimmedNotes;
 
     setIsSubmitting(true);
@@ -276,6 +275,7 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
         phone: cleanPhone,
         email: cleanEmail,
         course: page.h1,
+        mode: learningMode,
         message: finalMessage,
         sourceUrl:
           typeof window !== 'undefined' ? window.location.href : canonicalFallback(page.url),
@@ -436,6 +436,14 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
         { label: 'Support Desk', value: '+91 87500 04411' }
       ];
     }
+    if (page.slug === 'payment-modes') {
+      return [
+        { label: 'Bank Partner', value: 'Kotak Mahindra Bank (Baner)' },
+        { label: 'Wire Transfers', value: 'NEFT, RTGS, IMPS & SWIFT' },
+        { label: 'Digital Gateways', value: 'UPI, Cards, NetBanking & EMI' },
+        { label: 'Corporate B2B', value: 'Purchase Orders & Cheques' }
+      ];
+    }
     if (page.isHtmlSitemap && sitemapData) {
       return [
         { label: 'Total Destinations', value: `${sitemapData.totalUrls} Indexed Routes` },
@@ -471,6 +479,7 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
 
   const isLegalPage = page.kind === 'legal';
   const isMyFeesPage = page.slug === 'myfees';
+  const isPaymentModesPage = page.slug === 'payment-modes';
   const isSupportTicketPage = page.slug === 'submit-support-ticket';
   const isFreeCoursesPage = page.slug === 'free-courses';
 
@@ -846,40 +855,7 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
       </section>
 
       {/* =====================================================================
-          LEGAL DOCUMENT CROSS-NAVIGATION RIBBON
-          ===================================================================== */}
-      {isLegalPage && (
-        <div className={styles.legalSwitcherBand}>
-          <div className={styles.legalSwitcherInner}>
-            <span className={styles.legalSwitcherLabel}>
-              <Scale size={14} aria-hidden="true" />
-              <span>Official Policies:</span>
-            </span>
-            <nav className={styles.legalSwitcherNav} aria-label="Legal and compliance pages">
-              {LEGAL_POLICY_LINKS.map((item) => {
-                const isActive =
-                  page.slug === item.slug ||
-                  location.pathname.replace(/\/+$/, '') === item.href.replace(/\/+$/, '');
-                return (
-                  <Link
-                    key={item.slug}
-                    to={item.href}
-                    className={`${styles.legalNavPill} ${
-                      isActive ? styles.legalNavPillActive : ''
-                    }`}
-                    aria-current={isActive ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-        </div>
-      )}
-
-      {/* =====================================================================
-          MYFEES SECURITY TRUST BAR & SUPPORT SLA WORKFLOW STRIP
+          MYFEES SECURITY TRUST BAR
           ===================================================================== */}
       {isMyFeesPage && (
         <div className={styles.utilityTrustStrip}>
@@ -904,78 +880,18 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
         </div>
       )}
 
-      {isSupportTicketPage && (
-        <div className={styles.slaWorkflowStrip}>
-          <div className={styles.slaWorkflowInner}>
-            <div className={styles.slaStepCard}>
-              <span className={styles.slaStepNum}>01</span>
-              <div>
-                <strong>Log Support Ticket</strong>
-                <span>Select topic category and share batch details</span>
-              </div>
-            </div>
-            <div className={styles.slaStepCard}>
-              <span className={styles.slaStepNum}>02</span>
-              <div>
-                <strong>Lab &amp; Ops Triage</strong>
-                <span>Assigned to rack engineers or batch coordinators</span>
-              </div>
-            </div>
-            <div className={styles.slaStepCard}>
-              <span className={styles.slaStepNum}>03</span>
-              <div>
-                <strong>Resolution Within 24–48h</strong>
-                <span>Direct WhatsApp or email confirmation from support</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* =====================================================================
-          MAIN WORKSPACE LAYOUT
-          - Legal: Sticky Clause Sidebar + Editorial Clause Reader
-          - Other Pages: Content Main Column (+ Sticky Enquiry Aside when enabled)
-          ===================================================================== */}
-      <div
-        className={`${styles.contentLayout} ${
-          page.showEnquiryForm ? styles.contentLayoutWithAside : ''
-        } ${isLegalPage ? styles.legalWorkspace : ''}`}
-      >
-        {isLegalPage && (
-          <aside className={styles.legalSidebar} aria-label="Document clauses index">
-            <div className={styles.legalIndexCard}>
-              <span className={styles.legalIndexEyebrow}>Document Navigation</span>
-              <h2 className={styles.legalIndexTitle}>Clause Directory</h2>
-              <nav className={styles.legalAnchorList} aria-label="Policy section jumps">
-                {page.sections.map((section, idx) => (
-                  <a key={section.id} href={`#${section.id}`} className={styles.legalAnchorItem}>
-                    <span className={styles.legalAnchorNum}>
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className={styles.legalAnchorText}>{section.heading}</span>
-                  </a>
-                ))}
-              </nav>
-
-              <div className={styles.legalEntityBox}>
-                <span className={styles.legalEntityHeading}>Registered Entity</span>
-                <p className={styles.legalEntityName}>
-                  I-MEDITA Learning Solutions Private Limited
-                </p>
-                <p className={styles.legalEntityAddr}>
-                  <MapPin size={13} aria-hidden="true" />
-                  <span>2nd Floor, Aditi Samruddhi Building, Baner Road, Pune – 411045</span>
-                </p>
-                <a href="mailto:info@imedita.com" className={styles.legalEntityLink}>
-                  <Mail size={13} aria-hidden="true" />
-                  <span>info@imedita.com</span>
-                </a>
-              </div>
-            </div>
-          </aside>
-        )}
-
+      {isSupportTicketPage ? (
+        <SupportTicketWorkspace page={page} />
+      ) : isLegalPage ? (
+        <LegalTrustWorkspace page={page} />
+      ) : isPaymentModesPage ? (
+        <PaymentModesWorkspace />
+      ) : (
+        <div
+          className={`${styles.contentLayout} ${
+            page.showEnquiryForm ? styles.contentLayoutWithAside : ''
+          }`}
+        >
         <div className={styles.mainColumn}>
           {page.sections.map((section, sIdx) => renderSectionContent(section, sIdx))}
 
@@ -1312,31 +1228,6 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
               )}
             </section>
           )}
-
-          {/* LEGAL BOTTOM SUPPORT CALLOUT */}
-          {isLegalPage && (
-            <section className={styles.crossCalloutCard} aria-label="Policy Support">
-              <div className={styles.crossCalloutBody}>
-                <span className={styles.crossCalloutEyebrow}>Compliance &amp; Admissions Help</span>
-                <h2 className={styles.crossCalloutHeading}>
-                  Questions About These Terms or Student Policies?
-                </h2>
-                <p className={styles.crossCalloutText}>
-                  Reach I-Medita’s official support desk for clarification regarding batch fees,
-                  enrollment rules, or personal data privacy inquiries.
-                </p>
-              </div>
-              <div className={styles.crossCalloutActions}>
-                <Link to="/submit-support-ticket/" className={styles.btnDarkPrimary}>
-                  <Headphones size={15} aria-hidden="true" />
-                  <span>Open Support Desk</span>
-                </Link>
-                <Link to="/contact/" className={styles.btnLightOutline}>
-                  <span>Contact Campus</span>
-                </Link>
-              </div>
-            </section>
-          )}
         </div>
 
         {/* =====================================================================
@@ -1498,11 +1389,14 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
 
                     <div className={styles.formGroup}>
                       <label htmlFor={`notes-${page.slug}`} className={styles.formLabel}>
-                        {isSupportTicketPage ? 'Issue Description & Batch Code' : 'Requirement / Message'}
+                        {isSupportTicketPage
+                          ? 'Issue Description & Batch Code *'
+                          : 'Requirement / Message *'}
                       </label>
                       <textarea
                         id={`notes-${page.slug}`}
                         rows={3}
+                        required
                         className={styles.formTextarea}
                         placeholder={
                           isSupportTicketPage
@@ -1541,7 +1435,8 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
             </div>
           </aside>
         )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

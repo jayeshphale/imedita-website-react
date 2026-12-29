@@ -17,7 +17,7 @@ export function VoucherEnquiryForm({
   voucherName,
   examCode,
   formId = 'voucher-hero-enquiry-form',
-  formType = 'voucher_hero'
+  formType: _formType = 'voucher_hero'
 }: VoucherEnquiryFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -52,17 +52,24 @@ export function VoucherEnquiryForm({
       return;
     }
 
+    const trimmedMessage = message.trim();
+    const orderTag =
+      orderType === 'bulk' ? '[Corporate / Bulk Voucher Order (5+)] ' : '[Individual Voucher] ';
+    const formattedMessage =
+      trimmedMessage.length >= 5
+        ? `${orderTag}${trimmedMessage}`
+        : `${orderTag}Voucher quote requested for ${voucherName}.`;
+
     setIsSubmitting(true);
     try {
-      const orderTag =
-        orderType === 'bulk' ? '[Corporate / Bulk Voucher Order (5+)] ' : '[Individual Voucher] ';
       const res = await submitEnquiry({
-        formType,
+        formType: 'contact',
         name: cleanName,
         email: cleanEmail,
         phone: cleanPhone,
         course: examCode ? `${voucherName} (${examCode})` : voucherName,
-        message: `${orderTag}${message.trim()}`.trim()
+        mode: orderType === 'bulk' ? 'Corporate Training' : 'Online Live Interactive',
+        message: formattedMessage
       });
       setResult(res);
     } finally {

@@ -1,74 +1,35 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  Award,
-  Building2,
-  Calendar,
-  CheckCircle2,
-  Laptop,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  User,
-  X
-} from 'lucide-react';
-import { submitEnquiry } from '../../utils/enquiryClient';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Award, Server, ShieldCheck, X } from 'lucide-react';
+import { ContactEnquiryForm } from '../contact/ContactEnquiryForm';
 import styles from './DemoBookingModal.module.css';
 
-const DEFAULT_COURSES = [
-  'Cisco CCNA (200-301) & Enterprise Security',
-  'CCNP Enterprise (ENCOR + ENARSI)',
-  'CCNP Security & Cisco Firepower',
-  'Multi-Track Job Guarantee Network Engineer',
-  'Cyber Security Job Guarantee Track',
-  'Palo Alto Networks Firewall (PCNSA / PCNSE)',
-  'Fortinet FortiGate Firewall (NSE 4-7)',
-  'Check Point Quantum Security (CCSA / CCSE)',
-  'EC-Council CEH v13 (Certified Ethical Hacker)',
-  'Cisco SD-WAN (ENSDWI) & SD-Access',
-  'Red Hat Ansible Network Automation',
-  'AWS Solutions Architect & Advanced Networking'
-];
-
-const COUNTRY_CODES = ['+91', '+1', '+44', '+971', '+65', '+61', '+49', '+966'];
-
 export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) => {
-  const coursesOptions = useMemo(() => {
-    const trimmed = typeof preselectedCourse === 'string' ? preselectedCourse.trim() : '';
-    if (!trimmed) return DEFAULT_COURSES;
-    const exactMatch = DEFAULT_COURSES.find((c) => c.toLowerCase() === trimmed.toLowerCase());
-    if (exactMatch) return DEFAULT_COURSES;
-    return [trimmed, ...DEFAULT_COURSES];
-  }, [preselectedCourse]);
-
-  const [selectedCourseOverride, setSelectedCourseOverride] = useState(null);
-  const [mode, setMode] = useState('classroom');
-  const [batchPref, setBatchPref] = useState('Weekday Batch');
-  const [name, setName] = useState('');
-  const [countryCode, setCountryCode] = useState('+91');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
-  const [formError, setFormError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitResult, setSubmitResult] = useState(null);
-
-  const course =
-    selectedCourseOverride ??
-    ((typeof preselectedCourse === 'string' && preselectedCourse.trim()) || DEFAULT_COURSES[0]);
+  const [livePreview, setLivePreview] = useState({
+    name: '',
+    program: preselectedCourse?.trim() || 'Cisco CCNA (200-301) & Network Security',
+    learningMode: 'Classroom (Pune Center)'
+  });
+  const [submittedState, setSubmittedState] = useState({
+    submitted: false,
+    persisted: false
+  });
 
   const handleCloseModal = useCallback(() => {
-    setSelectedCourseOverride(null);
-    setFormError('');
-    setSubmitted(false);
+    setSubmittedState({ submitted: false, persisted: false });
     onClose();
   }, [onClose]);
 
-  // Lock body scroll & close cleanly on Escape key while open
+  const handleLiveValuesChange = useCallback((values) => {
+    setLivePreview(values);
+  }, []);
+
+  const handleSubmittedChange = useCallback((submitted, result) => {
+    setSubmittedState({
+      submitted,
+      persisted: Boolean(result?.persisted)
+    });
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return undefined;
 
@@ -90,57 +51,12 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const cleanName = name.trim();
-    const cleanDigits = phone.replace(/\D/g, '');
-    if (cleanName.length < 2) {
-      setFormError('Please enter your full name.');
-      return;
-    }
-    if (cleanDigits.length < 7) {
-      setFormError('Please enter a valid mobile / WhatsApp number.');
-      return;
-    }
-    setFormError('');
-    setSubmitting(true);
-    const result = await submitEnquiry({
-      formType: 'demo_modal',
-      name: cleanName,
-      email: email.trim(),
-      phone: `${countryCode} ${phone.trim()}`,
-      course,
-      mode: mode === 'classroom' ? `Classroom (${batchPref})` : `Live Online (${batchPref})`,
-      sourceUrl: typeof window !== 'undefined' ? window.location.href : 'https://www.imedita.com/'
-    });
-    setSubmitResult(result);
-    setSubmitting(false);
-    setSubmitted(true);
-  };
-
-  const handleReset = () => {
-    setSubmitted(false);
-    setSubmitResult(null);
-    setSelectedCourseOverride(null);
-    setName('');
-    setPhone('');
-    setEmail('');
-    setFormError('');
-    onClose();
-  };
-
-  const modeLabel = mode === 'classroom' ? 'Classroom (Baner, Pune)' : 'Live Online + 24×7 Lab';
-  const whatsappUrl = `https://wa.me/918750004411?text=${encodeURIComponent(
-    `Hi I-Medita Team! I booked a Free Demo Pass.\nName: ${name}\nCourse: ${course}\nMode: ${modeLabel}\nBatch: ${batchPref}\nPhone: ${countryCode} ${phone}`
-  )}`;
-
   return (
     <div
       className={styles.backdrop}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
-          if (submitted) handleReset();
-          else handleCloseModal();
+          handleCloseModal();
         }
       }}
     >
@@ -176,27 +92,27 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
             <div className={styles.passHeader}>
               <span>I-Medita Demo Pass</span>
               <span className={styles.passStatusTag}>
-                {submitted ? (submitResult?.persisted ? 'Received' : 'Ready to Send') : 'Instant Preview'}
+                {submittedState.submitted
+                  ? submittedState.persisted
+                    ? 'Received'
+                    : 'Ready to Send'
+                  : 'Instant Preview'}
               </span>
             </div>
             <div className={styles.passRows}>
               <div className={styles.passRow}>
                 <span className={styles.passKey}>Track</span>
-                <span className={styles.passVal} title={course}>
-                  {course}
+                <span className={styles.passVal} title={livePreview.program}>
+                  {livePreview.program}
                 </span>
               </div>
               <div className={styles.passRow}>
                 <span className={styles.passKey}>Format</span>
-                <span className={styles.passVal}>{modeLabel}</span>
-              </div>
-              <div className={styles.passRow}>
-                <span className={styles.passKey}>Schedule</span>
-                <span className={styles.passVal}>{batchPref}</span>
+                <span className={styles.passVal}>{livePreview.learningMode}</span>
               </div>
               <div className={styles.passRow}>
                 <span className={styles.passKey}>Attendee</span>
-                <span className={styles.passVal}>{name.trim() || 'Your Name'}</span>
+                <span className={styles.passVal}>{livePreview.name.trim() || 'Your Name'}</span>
               </div>
             </div>
           </div>
@@ -223,20 +139,20 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
           </div>
         </aside>
 
-        {/* Right Interactive Booking Form / Confirmation */}
+        {/* Right Interactive Booking Form (Unified Contact HubSpot Form) */}
         <div className={styles.rightPanel}>
           <div className={styles.headerRow}>
             <div>
               <h3 id="demo-modal-title" className={styles.modalTitle}>
-                {submitted
-                  ? submitResult?.persisted
+                {submittedState.submitted
+                  ? submittedState.persisted
                     ? 'Demo Request Received!'
                     : 'Complete Your Demo Request'
                   : 'Book Your Free Practical Demo'}
               </h3>
               <p className={styles.modalSubtitle}>
-                {submitted
-                  ? submitResult?.persisted
+                {submittedState.submitted
+                  ? submittedState.persisted
                     ? 'Counselor & lab orientation details are ready below.'
                     : 'CRM storage is inactive here — send your pre-filled details via WhatsApp or Email below.'
                   : 'Fill in your details below — takes less than 20 seconds.'}
@@ -244,7 +160,7 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
             </div>
             <button
               type="button"
-              onClick={submitted ? handleReset : handleCloseModal}
+              onClick={handleCloseModal}
               className={`${styles.closeBtn} ${styles.closeBtnFloatingMobile}`}
               aria-label="Close booking dialog"
             >
@@ -252,232 +168,19 @@ export const DemoBookingModal = ({ isOpen, onClose, preselectedCourse = '' }) =>
             </button>
           </div>
 
-          {submitted ? (
-            <div className={styles.successWrap}>
-              <div className={styles.successBadge} aria-hidden="true">
-                <CheckCircle2 size={34} />
-              </div>
-              <h4 className={styles.successTitle}>
-                {submitResult?.persisted ? `Demo Request Received, ${name.trim()}!` : `CRM Not Connected — Send Manually`}
-              </h4>
-              <p className={styles.successSub}>
-                {submitResult?.persisted ? (
-                  <>
-                    Your demo request for <strong>{course}</strong> has been saved
-                    {submitResult.referenceId ? ` (Ref: ${submitResult.referenceId})` : ''}. Lab and batch details will be shared via WhatsApp/Call at{' '}
-                    <strong>{countryCode} {phone}</strong>.
-                  </>
-                ) : (
-                  <>
-                    Hi <strong>{name.trim()}</strong>, automatic CRM submission is not connected in this preview so your details for{' '}
-                    <strong>{course}</strong> were not stored remotely. Click WhatsApp or Email below to send directly to Admissions (+91 87500 04411):
-                  </>
-                )}
-              </p>
-
-              <div className={styles.ticketBox}>
-                <div className={styles.ticketLine}>
-                  <Calendar size={16} color="#0b63e5" aria-hidden="true" />
-                  <span>Preferred Schedule: {batchPref}</span>
-                </div>
-                <div className={styles.ticketLine}>
-                  <MapPin size={16} color="#0b63e5" aria-hidden="true" />
-                  <span>
-                    {mode === 'classroom'
-                      ? '2nd Floor, Aditi Samruddhi, Baner Road, Pune'
-                      : 'Live Interactive Zoom + 24×7 Remote Rack Lab'}
-                  </span>
-                </div>
-              </div>
-
-              <div className={styles.successActions}>
-                <a
-                  href={submitResult?.whatsappUrl || whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.whatsappBtn}
-                >
-                  <MessageCircle size={16} aria-hidden="true" />
-                  <span>Send via WhatsApp</span>
-                </a>
-                {submitResult?.mailtoUrl && (
-                  <a href={submitResult.mailtoUrl} className={styles.doneBtn} style={{ textDecoration: 'none', textAlign: 'center' }}>
-                    Send via Email
-                  </a>
-                )}
-                <button type="button" onClick={handleReset} className={styles.doneBtn}>
-                  Done, Back to Page
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className={styles.form} noValidate>
-              <div className={styles.fieldGroup}>
-                <label htmlFor="demo-course-select" className={styles.fieldLabel}>
-                  Course or Program Interest
-                </label>
-                <div className={styles.inputShell}>
-                  <span className={styles.inputIcon} aria-hidden="true">
-                    <Sparkles size={15} />
-                  </span>
-                  <select
-                    id="demo-course-select"
-                    value={course}
-                    onChange={(e) => setSelectedCourseOverride(e.target.value)}
-                    className={styles.selectInput}
-                  >
-                    {coursesOptions.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className={styles.fieldGroup}>
-                <span className={styles.fieldLabel}>Training Mode</span>
-                <div className={styles.modeGrid} role="group" aria-label="Select training mode">
-                  <button
-                    type="button"
-                    onClick={() => setMode('classroom')}
-                    aria-pressed={mode === 'classroom'}
-                    className={`${styles.modeCard} ${mode === 'classroom' ? styles.modeCardActive : ''}`}
-                  >
-                    <span className={styles.modeIconBox} aria-hidden="true">
-                      <Building2 size={16} />
-                    </span>
-                    <span>
-                      <span className={styles.modeTitle}>Classroom</span>
-                      <span className={styles.modeSub}>Baner, Pune Campus</span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setMode('online')}
-                    aria-pressed={mode === 'online'}
-                    className={`${styles.modeCard} ${mode === 'online' ? styles.modeCardActive : ''}`}
-                  >
-                    <span className={styles.modeIconBox} aria-hidden="true">
-                      <Laptop size={16} />
-                    </span>
-                    <span>
-                      <span className={styles.modeTitle}>Live Online</span>
-                      <span className={styles.modeSub}>Instructor + 24×7 Lab</span>
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              <div className={styles.fieldGroup}>
-                <span className={styles.fieldLabel}>Preferred Batch Timing</span>
-                <div className={styles.batchPills} role="group" aria-label="Batch preference">
-                  {['Weekday Batch', 'Weekend Batch', '1-on-1 Fast Track'].map((slot) => (
-                    <button
-                      key={slot}
-                      type="button"
-                      onClick={() => setBatchPref(slot)}
-                      aria-pressed={batchPref === slot}
-                      className={`${styles.batchPill} ${batchPref === slot ? styles.batchPillActive : ''}`}
-                    >
-                      {slot}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className={styles.fieldGroup}>
-                <label htmlFor="demo-name-input" className={styles.fieldLabel}>
-                  Full Name
-                </label>
-                <div className={styles.inputShell}>
-                  <span className={styles.inputIcon} aria-hidden="true">
-                    <User size={15} />
-                  </span>
-                  <input
-                    id="demo-name-input"
-                    type="text"
-                    placeholder="e.g. Rahul Sharma"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                    className={styles.textInput}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.fieldGroup}>
-                <label htmlFor="demo-phone-input" className={styles.fieldLabel}>
-                  Mobile Number / WhatsApp
-                </label>
-                <div className={styles.phoneRow}>
-                  <select
-                    aria-label="Country dial code"
-                    value={countryCode}
-                    onChange={(e) => setCountryCode(e.target.value)}
-                    className={styles.countrySelect}
-                  >
-                    {COUNTRY_CODES.map((code) => (
-                      <option key={code} value={code}>
-                        {code}
-                      </option>
-                    ))}
-                  </select>
-                  <div className={styles.inputShell}>
-                    <span className={styles.inputIcon} aria-hidden="true">
-                      <Phone size={15} />
-                    </span>
-                    <input
-                      id="demo-phone-input"
-                      type="tel"
-                      placeholder="e.g. 98765 43210"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      required
-                      className={styles.textInput}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className={styles.fieldGroup}>
-                <label htmlFor="demo-email-input" className={styles.fieldLabel}>
-                  <span>Email Address (for Syllabus PDF)</span>
-                  <span className={styles.optionalHint}>Optional</span>
-                </label>
-                <div className={styles.inputShell}>
-                  <span className={styles.inputIcon} aria-hidden="true">
-                    <Mail size={15} />
-                  </span>
-                  <input
-                    id="demo-email-input"
-                    type="email"
-                    placeholder="e.g. rahul@company.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className={styles.textInput}
-                  />
-                </div>
-              </div>
-
-              {formError && (
-                <p className={styles.errorMsg} role="alert">
-                  {formError}
-                </p>
-              )}
-
-              <button type="submit" className={styles.submitBtn} disabled={submitting}>
-                <span>{submitting ? 'Preparing Request...' : 'Request Free Demo Pass'}</span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </button>
-
-              <div className={styles.trustFoot}>
-                <ShieldCheck size={15} aria-hidden="true" />
-                <span>100% Free Practical Session • Zero Spam Assurance</span>
-              </div>
-            </form>
-          )}
+          <ContactEnquiryForm
+            compact
+            formType="contact"
+            defaultCourse={preselectedCourse}
+            submitLabel="Request Free Demo Pass"
+            submittingLabel="Preparing Request..."
+            resetLabel="Done, Back to Page"
+            messagePlaceholder="Preferred batch timing (Weekday / Weekend) or lab questions..."
+            trustText="100% Free Practical Session • Zero Spam Assurance"
+            onLiveValuesChange={handleLiveValuesChange}
+            onSubmittedChange={handleSubmittedChange}
+            onSuccessReset={handleCloseModal}
+          />
         </div>
       </div>
     </div>

@@ -117,17 +117,22 @@ function getRelatedCourseVisual(rc: Course): string {
   return localSvgMap[rc.slug] || rc.heroImage;
 }
 
+const mapGeoModeToContactMode = (mode?: string): string =>
+  mode && mode.toLowerCase().includes('classroom')
+    ? 'Classroom (Pune Center)'
+    : 'Online Live Interactive';
+
 export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, onOpenDemo }) => {
   const [activeRoadmapStage, setActiveRoadmapStage] = useState(0);
   const [activeSlice, setActiveSlice] = useState(0);
   const [activeLabCatIdx, setActiveLabCatIdx] = useState(0);
 
-  // Hero Lead Form State (Matches Global CourseDetailTemplate / CCNACoursePage UI + Geo Enquiry Dispatch)
+  // Hero Lead Form State (Matches Global CourseDetailTemplate / Contact HubSpot Schema + Geo Enquiry Dispatch)
   const [heroForm, setHeroForm] = useState({
     name: '',
     email: '',
     phone: '',
-    mode: data.defaultModeOption as string
+    mode: mapGeoModeToContactMode(data.defaultModeOption)
   });
   const [heroError, setHeroError] = useState<string | null>(null);
   const [heroSubmitted, setHeroSubmitted] = useState(false);
@@ -214,13 +219,13 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
       location: data.defaultLocation
     });
     const result = await submitEnquiry({
-      formType: 'geo_hero',
+      formType: 'contact',
       name: heroForm.name.trim(),
       email: heroForm.email.trim(),
       phone: `+91 ${cleanDigits}`,
       course: data.defaultCourseOption,
       mode: heroForm.mode,
-      city: data.cityName,
+      message: `[Location: ${data.cityName}] ${data.defaultCourseOption} enquiry (${heroForm.mode}).`,
       sourceUrl: data.canonicalUrl
     });
     setHeroResult(result);
@@ -721,7 +726,12 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
                       onClick={() => {
                         setHeroSubmitted(false);
                         setHeroResult(null);
-                        setHeroForm({ name: '', email: '', phone: '', mode: data.defaultModeOption });
+                        setHeroForm({
+                          name: '',
+                          email: '',
+                          phone: '',
+                          mode: mapGeoModeToContactMode(data.defaultModeOption)
+                        });
                       }}
                     >
                       Edit Enquiry Details
@@ -820,9 +830,10 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
                             onChange={(e) => setHeroForm({ ...heroForm, mode: e.target.value })}
                           >
                             {data.hasLocalClassroom && (
-                              <option value="Classroom (Baner, Pune)">Baner, Pune Classroom</option>
+                              <option value="Classroom (Pune Center)">Baner, Pune Classroom</option>
                             )}
-                            <option value="Live Online + 24×7 Remote Lab">Live Online + Remote Labs</option>
+                            <option value="Online Live Interactive">Live Online + Remote Labs</option>
+                            <option value="Corporate Training">Corporate Team Training</option>
                           </select>
                         </div>
                       </div>

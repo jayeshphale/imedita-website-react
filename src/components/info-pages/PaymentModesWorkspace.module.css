@@ -1,0 +1,598 @@
+.paymentRoot {
+  background: #f8fafc;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* =====================================================================
+   1. SWITCHER BAR
+   ===================================================================== */
+.switcherBar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.85rem 0;
+}
+
+.switcherInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.switcherTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.switcherTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.switcherTab:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #0c6bf5;
+}
+
+.switcherTabActive {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.switcherTabActive:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.gatewayQuickLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #0c6bf5;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.gatewayQuickLink:hover {
+  background: #0c6bf5;
+  border-color: #0c6bf5;
+  color: #ffffff;
+}
+
+/* =====================================================================
+   2. CORPORATE BANK WIRE SHOWCASE
+   ===================================================================== */
+.bankSection {
+  padding: clamp(2rem, 4vw, 3.25rem) 0;
+}
+
+.bankGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.bankVisualCard {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #05132b 0%, #0a2247 55%, #0f3066 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 24px 48px rgba(4, 13, 30, 0.22);
+}
+
+.bankVisualGlow {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bankVisualTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.bankVerifiedPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.bankCornerIcon {
+  color: rgba(125, 211, 252, 0.75);
+}
+
+.bankVisualBody {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 24px;
+}
+
+.bankEntityEyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.bankBrandTitle {
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.bankHolderText {
+  margin: 0 0 22px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.bankVisualCodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.bankVisualCodes span {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 3px;
+}
+
+.bankVisualCodes strong {
+  display: block;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #38bdf8;
+  word-break: break-all;
+}
+
+.bankVisualFooter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bankModesPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bankModesPills span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.copyAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(12, 107, 245, 0.92);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.copyAllBtn:hover {
+  background: #0c6bf5;
+}
+
+/* Right Copyable Specs Panel */
+.bankSpecsPanel {
+  padding: clamp(1.35rem, 2.8vw, 1.9rem);
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.045);
+}
+
+.bankSpecsHeader {
+  margin-bottom: 16px;
+}
+
+.specsEyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #0c6bf5;
+  margin-bottom: 6px;
+}
+
+.specsHeading {
+  margin: 0 0 6px;
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.specsLead {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.bankFieldsList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bankFieldRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.bankFieldText {
+  min-width: 0;
+}
+
+.bankFieldLabel {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.bankFieldVal {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.copyFieldBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.copyFieldBtn:hover {
+  border-color: #0c6bf5;
+  color: #0c6bf5;
+}
+
+.copyFieldBtnDone {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+}
+
+/* =====================================================================
+   3. ACCEPTED CHANNELS GRID
+   ===================================================================== */
+.channelsSection {
+  padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(2.75rem, 5vw, 4rem);
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.sectionHeader {
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.channelsHeading {
+  margin: 0 0 8px;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.018em;
+  color: #0f172a;
+}
+
+.channelsSub {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.channelsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.channelCard {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease,
+    background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.channelCard:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+  border-color: #0c6bf5;
+  box-shadow: 0 14px 28px rgba(12, 107, 245, 0.08);
+}
+
+.channelCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.channelIconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #0c6bf5;
+}
+
+.channelBadge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.channelTitle {
+  margin: 0 0 8px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.channelDesc {
+  margin: 0 0 16px;
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: #475569;
+  flex: 1;
+}
+
+.channelAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0c6bf5;
+  text-decoration: none;
+}
+
+.channelAction:hover {
+  text-decoration: underline;
+}
+
+/* Bottom Confirmation Band */
+.confirmBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #061733 0%, #0d2b57 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.confirmEyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  margin-bottom: 6px;
+}
+
+.confirmHeading {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.confirmDesc {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.58;
+  color: #cbd5e1;
+  max-width: 64ch;
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.confirmPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #0c6bf5;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.confirmSecondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  color: #f8fafc;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.confirmContactBar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.confirmMetaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.confirmMetaLink:hover {
+  color: #38bdf8;
+}
+
+@media (max-width: 1024px) {
+  .bankGrid,
+  .confirmBand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .channelsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .bankVisualCodes,
+  .channelsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .channelCard {
+    transition: none;
+  }
+
+  .channelCard:hover {
+    transform: none;
+  }
+}
+

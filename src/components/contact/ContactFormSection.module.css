@@ -701,3 +701,55 @@
 .registerDemoBtn:hover .promoArrow {
   transform: translateX(4px);
 }
+
+/* Compact overrides when reused inside modal or dark showcase cards */
+.compactForm {
+  gap: 0.85rem;
+}
+
+.compactForm .inputField,
+.compactForm .selectField,
+.compactForm .countrySelect {
+  height: 2.55rem;
+  font-size: 0.85rem;
+}
+
+.compactForm .textareaField {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  min-height: 4.25rem;
+}
+
+.compactForm .submitBtn {
+  height: 2.85rem;
+  font-size: 0.92rem;
+}
+
+.compactSuccess {
+  padding: 1.5rem 0.5rem;
+}
+
+.manualFallbackActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.whatsappFallbackBtn {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border-color: #16a34a !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.emailFallbackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}

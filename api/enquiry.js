@@ -483,6 +483,14 @@ export default async function handler(req, res) {
 
   try {
     if (route?.formGuid) {
+      const locationParts = [city, country].filter(Boolean);
+      const formattedMessage = [
+        locationParts.length > 0 ? `[Location: ${locationParts.join(', ')}]` : '',
+        message
+      ]
+        .filter(Boolean)
+        .join(' ');
+
       const hsPayload = {
         submittedAt: Date.now(),
         fields: [
@@ -491,9 +499,7 @@ export default async function handler(req, res) {
           { name: 'email', value: email },
           { name: 'course_interest', value: course },
           ...(mode ? [{ name: 'training_mode', value: mode }] : []),
-          ...(city ? [{ name: 'city', value: city }] : []),
-          ...(country ? [{ name: 'country', value: country }] : []),
-          ...(message ? [{ name: 'message', value: message }] : [])
+          ...(formattedMessage ? [{ name: 'message', value: formattedMessage }] : [])
         ],
         context: { pageUri: sourceUrl, pageName: `${formType} - ${course}` }
       };
