@@ -377,17 +377,17 @@ export default async function handler(req, res) {
       error: 'The form type is not supported.'
     });
   }
-  if (!/^[\p{L}' -]{2,120}$/u.test(name) || /https?:\/\/|www\.|\.com|\.org|\.net|graph\.org/i.test(name)) {
+  if (!/^[\p{L}.' -]{2,120}$/u.test(name) || /https?:\/\/|www\.|\.com|\.org|\.net|graph\.org|[<>]/i.test(name)) {
     return json(res, 400, {
       ok: false, persisted: false, code: 'VALIDATION_ERROR',
-      error: 'Please enter a valid full name.'
+      error: 'Please enter a valid full name using letters only (no numbers or links).'
     });
   }
 
   const phoneDigits = phone.replace(/\D/g, '');
   let validPhone = false;
-  if (/^\+91\s/.test(phone)) {
-    validPhone = /^\+91\s?[6-9]\d{9}$/.test(phone);
+  if (/^\+91(?:\s|$)/.test(phone) || phone.startsWith('+91')) {
+    validPhone = /^91[6-9]\d{9}$/.test(phoneDigits);
   } else if (phone.startsWith('+')) {
     validPhone = phoneDigits.length >= 8 && phoneDigits.length <= 15;
   } else {

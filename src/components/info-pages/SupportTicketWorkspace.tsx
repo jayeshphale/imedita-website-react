@@ -169,10 +169,14 @@ export function SupportTicketWorkspace({ page }: SupportTicketWorkspaceProps) {
 
     setIsSubmitting(true);
     try {
+      const digitsOnly = cleanPhone.replace(/\D/g, '');
+      const formattedPhone = cleanPhone.startsWith('+')
+        ? `+${digitsOnly}`
+        : digitsOnly;
       const res = await submitEnquiry({
         formType: 'contact',
         name: cleanName,
-        phone: cleanPhone,
+        phone: formattedPhone,
         email: cleanEmail,
         course: cleanBatch ? `${page.h1} (${cleanBatch})` : page.h1,
         mode: 'Online Live Interactive',
@@ -184,8 +188,12 @@ export function SupportTicketWorkspace({ page }: SupportTicketWorkspaceProps) {
         companyTrap,
         ...(captchaToken ? { captchaToken } : {})
       });
-      setSubmitResult(res);
       setCaptchaReset((c) => c + 1);
+      if (!res.persisted && res.httpStatus && res.httpStatus >= 400 && res.httpStatus < 500) {
+        setErrorMsg(res.statusMessage);
+        return;
+      }
+      setSubmitResult(res);
     } catch {
       setErrorMsg('Network error submitting your ticket. Please retry or email info@imedita.com.');
     } finally {

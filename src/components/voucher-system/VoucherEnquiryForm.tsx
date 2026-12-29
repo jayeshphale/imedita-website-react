@@ -69,18 +69,26 @@ export function VoucherEnquiryForm({
 
     setIsSubmitting(true);
     try {
+      const digitsOnly = cleanPhone.replace(/\D/g, '');
+      const formattedPhone = cleanPhone.startsWith('+')
+        ? `+${digitsOnly}`
+        : digitsOnly;
       const res = await submitEnquiry({
         formType: 'contact',
         name: cleanName,
         email: cleanEmail,
-        phone: cleanPhone,
+        phone: formattedPhone,
         course: examCode ? `${voucherName} (${examCode})` : voucherName,
         mode: orderType === 'bulk' ? 'Corporate Training' : 'Online Live Interactive',
         message: formattedMessage,
         ...(captchaToken ? { captchaToken } : {})
       });
-      setResult(res);
       setCaptchaReset((c) => c + 1);
+      if (!res.persisted && res.httpStatus && res.httpStatus >= 400 && res.httpStatus < 500) {
+        setErrorMsg(res.statusMessage);
+        return;
+      }
+      setResult(res);
     } finally {
       setIsSubmitting(false);
     }

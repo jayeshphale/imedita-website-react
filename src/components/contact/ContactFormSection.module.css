@@ -753,3 +753,14 @@
   gap: 6px;
   text-decoration: none;
 }
+
+.submitErrorAlert {
+  padding: 0.72rem 0.9rem;
+  border-radius: 0.65rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+}

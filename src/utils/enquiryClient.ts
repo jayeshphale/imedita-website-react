@@ -30,6 +30,8 @@ export interface EnquiryPayload {
 
 export interface EnquirySubmissionResult {
   persisted: boolean;
+  httpStatus?: number;
+  errorCode?: string;
   referenceId?: string;
   provider?: string;
   statusMessage: string;
@@ -83,6 +85,8 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquirySub
     if (!contentType.includes('application/json')) {
       return {
         persisted: false,
+        httpStatus: response.status,
+        errorCode: 'NON_JSON_RESPONSE',
         statusMessage:
           'Automated CRM backend is not connected in this preview environment. Your details have not been saved remotely — please send your pre-filled enquiry directly via WhatsApp, Email, or Phone below.',
         whatsappUrl,
@@ -94,6 +98,7 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquirySub
     if (response.ok && data?.persisted === true) {
       return {
         persisted: true,
+        httpStatus: response.status,
         referenceId: data.referenceId,
         provider: data.provider,
         statusMessage: 'Your enquiry has been received by I-Medita Admissions.',
@@ -104,6 +109,8 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquirySub
 
     return {
       persisted: false,
+      httpStatus: response.status,
+      errorCode: data?.code,
       statusMessage:
         data?.error ||
         'CRM endpoint returned unconfigured status. Your enquiry was not stored automatically — please dispatch it via WhatsApp, Email, or Phone below.',

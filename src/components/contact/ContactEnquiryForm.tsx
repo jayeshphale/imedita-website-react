@@ -146,6 +146,7 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
   }
 
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
+  const [submitError, setSubmitError] = useState('');
   const [captchaToken, setCaptchaToken] = useState('');
   const [captchaResetSignal, setCaptchaResetSignal] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -162,10 +163,14 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
 
   const validate = () => {
     const errs: Record<string, string> = {};
-    if (!formData.name.trim()) {
+    const trimmedName = formData.name.trim();
+    if (!trimmedName) {
       errs.name = 'Full name is required';
-    } else if (formData.name.trim().length < 2) {
-      errs.name = 'Please enter a valid full name';
+    } else if (
+      !/^[\p{L}.' -]{2,120}$/u.test(trimmedName) ||
+      /https?:\/\/|www\.|\.com|\.org|\.net|graph\.org|[<>]/i.test(trimmedName)
+    ) {
+      errs.name = 'Please enter a valid full name using letters only (e.g. Rahul Sharma)';
     }
 
     if (!formData.email.trim()) {
@@ -174,10 +179,18 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
       errs.email = 'Please enter a valid email address';
     }
 
+    const normalizedPhoneDigits = formData.phone.replace(/\D/g, '');
     if (!formData.phone.trim()) {
       errs.phone = 'Phone number is required';
-    } else if (!/^\d{7,14}$/.test(formData.phone.replace(/[\s-]/g, ''))) {
-      errs.phone = 'Please enter a valid 7 to 14 digit mobile number';
+    } else if (
+      formData.countryCode === '+91'
+        ? !/^[6-9]\d{9}$/.test(normalizedPhoneDigits)
+        : normalizedPhoneDigits.length < 7 || normalizedPhoneDigits.length > 14
+    ) {
+      errs.phone =
+        formData.countryCode === '+91'
+          ? 'Please enter a valid 10-digit Indian mobile number'
+          : 'Please enter a valid 7 to 14 digit mobile number';
     }
 
     if (!formData.message.trim()) {
@@ -199,6 +212,7 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setSubmitError('');
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
@@ -213,16 +227,18 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
     if (formData.companyTrap.trim().length > 0) return;
     if (!validate()) return;
 
+    setSubmitError('');
     setIsSubmitting(true);
     const resolvedSourceUrl =
       sourceUrl ||
       (typeof window !== 'undefined' ? window.location.href : 'https://www.imedita.com/contact/');
 
+    const cleanPhoneDigits = formData.phone.replace(/\D/g, '');
     const result = await submitEnquiry({
       formType,
       name: formData.name.trim(),
       email: formData.email.trim(),
-      phone: `${formData.countryCode} ${formData.phone.trim()}`,
+      phone: `${formData.countryCode} ${cleanPhoneDigits}`,
       course: formData.program,
       mode: formData.learningMode,
       message: formData.message.trim(),
@@ -231,10 +247,21 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
       ...(captchaToken ? { captchaToken } : {})
     });
 
-    setSubmitResult(result);
     setIsSubmitting(false);
-    setIsSubmitted(true);
     setCaptchaResetSignal((c) => c + 1);
+
+    if (
+      !result.persisted &&
+      result.httpStatus &&
+      result.httpStatus >= 400 &&
+      result.httpStatus < 500
+    ) {
+      setSubmitError(result.statusMessage);
+      return;
+    }
+
+    setSubmitResult(result);
+    setIsSubmitted(true);
     onSubmittedChange?.(true, result, formData.name.trim());
   };
 
@@ -250,6 +277,7 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
       companyTrap: ''
     });
     setErrors({});
+    setSubmitError('');
     setSubmitResult(null);
     setIsSubmitted(false);
     setCaptchaToken('');
@@ -512,6 +540,12 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
             }}
           />
           {errors.captcha && <span className={styles.fieldErrorText}>{errors.captcha}</span>}
+        </div>
+      )}
+
+      {submitError && (
+        <div className={styles.submitErrorAlert} role="alert">
+          {submitError}
         </div>
       )}
 

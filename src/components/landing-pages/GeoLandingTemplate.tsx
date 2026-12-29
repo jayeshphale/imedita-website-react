@@ -236,10 +236,14 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
       sourceUrl: data.canonicalUrl,
       ...(heroCaptchaToken ? { captchaToken: heroCaptchaToken } : {})
     });
-    setHeroResult(result);
     setHeroLoading(false);
-    setHeroSubmitted(true);
     setHeroCaptchaReset((c) => c + 1);
+    if (!result.persisted && result.httpStatus && result.httpStatus >= 400 && result.httpStatus < 500) {
+      setHeroError(result.statusMessage);
+      return;
+    }
+    setHeroResult(result);
+    setHeroSubmitted(true);
   };
 
   const headlineParts = useMemo(() => splitGeoHeroHeadline(data.h1), [data.h1]);

@@ -276,10 +276,14 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
 
     setIsSubmitting(true);
     try {
+      const digitsOnly = cleanPhone.replace(/\D/g, '');
+      const formattedPhone = cleanPhone.startsWith('+')
+        ? `+${digitsOnly}`
+        : digitsOnly;
       const res = await submitEnquiry({
         formType: 'contact',
         name: cleanName,
-        phone: cleanPhone,
+        phone: formattedPhone,
         email: cleanEmail,
         course: page.h1,
         mode: learningMode,
@@ -289,8 +293,12 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
         companyTrap,
         ...(captchaToken ? { captchaToken } : {})
       });
-      setSubmitResult(res);
       setCaptchaReset((c) => c + 1);
+      if (!res.persisted && res.httpStatus && res.httpStatus >= 400 && res.httpStatus < 500) {
+        setErrorMsg(res.statusMessage);
+        return;
+      }
+      setSubmitResult(res);
     } catch {
       setErrorMsg('Network error submitting your request. Please retry or email info@imedita.com.');
     } finally {
