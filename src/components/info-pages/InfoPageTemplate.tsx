@@ -38,6 +38,7 @@ import { getAllGeoLandingPages } from '../../data/landing-pages';
 import { BLOG_MANIFEST } from '../../data/blogs/manifest';
 import { VOUCHER_MANIFEST } from '../../data/vouchers/manifest';
 import { EnquirySubmissionResult, submitEnquiry } from '../../utils/enquiryClient';
+import { getTurnstileSiteKey, TurnstileWidget } from '../contact/TurnstileWidget';
 import {
   buildBreadcrumbListSchema,
   safeJsonLd,
@@ -120,6 +121,8 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
   const [notes, setNotes] = useState('');
   const [supportTopic, setSupportTopic] = useState<string>('Lab & Rack Access');
   const [companyTrap, setCompanyTrap] = useState('');
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaReset, setCaptchaReset] = useState(0);
   const [errorState, setErrorState] = useState<{ slug: string; msg: string }>({
     slug: page.slug,
     msg: ''
@@ -259,18 +262,22 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
       setErrorMsg('Please briefly enter your requirement or message (minimum 5 characters).');
       return;
     }
+    if (getTurnstileSiteKey() && !captchaToken) {
+      setErrorMsg('Please complete the security verification check.');
+      return;
+    }
 
     const learningMode =
       page.slug === 'corporate-training' ? 'Corporate Training' : 'Online Live Interactive';
     const finalMessage =
       page.slug === 'submit-support-ticket'
         ? `[Support Topic: ${supportTopic}] ${trimmedNotes}`
-        : trimmedNotes;
+        : `[${page.h1}] ${trimmedNotes}`;
 
     setIsSubmitting(true);
     try {
       const res = await submitEnquiry({
-        formType: page.enquiryFormSource || 'info_page',
+        formType: 'contact',
         name: cleanName,
         phone: cleanPhone,
         email: cleanEmail,
@@ -279,9 +286,11 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
         message: finalMessage,
         sourceUrl:
           typeof window !== 'undefined' ? window.location.href : canonicalFallback(page.url),
-        companyTrap
+        companyTrap,
+        ...(captchaToken ? { captchaToken } : {})
       });
       setSubmitResult(res);
+      setCaptchaReset((c) => c + 1);
     } catch {
       setErrorMsg('Network error submitting your request. Please retry or email info@imedita.com.');
     } finally {
@@ -1407,6 +1416,14 @@ export function InfoPageTemplate({ page, allInfoPages = [] }: InfoPageTemplatePr
                         onChange={(e) => setNotes(e.target.value)}
                       />
                     </div>
+
+                    {getTurnstileSiteKey() && (
+                      <TurnstileWidget
+                        size="compact"
+                        resetSignal={captchaReset}
+                        onTokenChange={setCaptchaToken}
+                      />
+                    )}
 
                     <button type="submit" disabled={isSubmitting} className={styles.submitBtn}>
                       <Send size={15} aria-hidden="true" />

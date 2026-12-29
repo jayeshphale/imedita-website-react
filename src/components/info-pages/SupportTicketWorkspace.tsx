@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import type { InfoPageConfig } from '../../types/infoPage';
 import { EnquirySubmissionResult, submitEnquiry } from '../../utils/enquiryClient';
+import { getTurnstileSiteKey, TurnstileWidget } from '../contact/TurnstileWidget';
 import styles from './SupportTicketWorkspace.module.css';
 
 interface SupportTicketWorkspaceProps {
@@ -107,6 +108,8 @@ export function SupportTicketWorkspace({ page }: SupportTicketWorkspaceProps) {
   const [batchCode, setBatchCode] = useState('');
   const [notes, setNotes] = useState('');
   const [companyTrap, setCompanyTrap] = useState('');
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaReset, setCaptchaReset] = useState(0);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState<EnquirySubmissionResult | null>(null);
@@ -150,6 +153,10 @@ export function SupportTicketWorkspace({ page }: SupportTicketWorkspaceProps) {
       setErrorMsg('Please briefly describe your issue (minimum 6 characters) so engineers can assist.');
       return;
     }
+    if (getTurnstileSiteKey() && !captchaToken) {
+      setErrorMsg('Please complete the security verification check.');
+      return;
+    }
 
     const formattedMessage = [
       `[Topic: ${selectedCategory}]`,
@@ -163,7 +170,7 @@ export function SupportTicketWorkspace({ page }: SupportTicketWorkspaceProps) {
     setIsSubmitting(true);
     try {
       const res = await submitEnquiry({
-        formType: 'support_ticket',
+        formType: 'contact',
         name: cleanName,
         phone: cleanPhone,
         email: cleanEmail,
@@ -174,9 +181,11 @@ export function SupportTicketWorkspace({ page }: SupportTicketWorkspaceProps) {
           typeof window !== 'undefined'
             ? window.location.href
             : 'https://www.imedita.com/submit-support-ticket/',
-        companyTrap
+        companyTrap,
+        ...(captchaToken ? { captchaToken } : {})
       });
       setSubmitResult(res);
+      setCaptchaReset((c) => c + 1);
     } catch {
       setErrorMsg('Network error submitting your ticket. Please retry or email info@imedita.com.');
     } finally {
@@ -548,6 +557,14 @@ export function SupportTicketWorkspace({ page }: SupportTicketWorkspaceProps) {
                           onChange={(e) => setNotes(e.target.value)}
                         />
                       </div>
+
+                      {getTurnstileSiteKey() && (
+                        <TurnstileWidget
+                          size="compact"
+                          resetSignal={captchaReset}
+                          onTokenChange={setCaptchaToken}
+                        />
+                      )}
 
                       <button type="submit" disabled={isSubmitting} className={styles.submitTicketBtn}>
                         <Send size={15} aria-hidden="true" />

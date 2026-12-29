@@ -25,6 +25,7 @@ export interface EnquiryPayload {
   message?: string;
   sourceUrl?: string;
   companyTrap?: string;
+  captchaToken?: string;
 }
 
 export interface EnquirySubmissionResult {
@@ -71,7 +72,11 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<EnquirySub
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: controller.signal,
-      body: JSON.stringify({ ...payload, sourceUrl })
+      body: JSON.stringify({
+        ...payload,
+        sourceUrl,
+        ...(payload.captchaToken ? { captchaToken: payload.captchaToken } : {})
+      })
     });
 
     const contentType = response.headers.get('content-type') || '';

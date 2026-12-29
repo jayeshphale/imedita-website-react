@@ -4,6 +4,7 @@ import {
   EnquirySubmissionResult,
   submitEnquiry
 } from '../../utils/enquiryClient';
+import { getTurnstileSiteKey, TurnstileWidget } from '../contact/TurnstileWidget';
 import styles from './VoucherPage.module.css';
 
 interface VoucherEnquiryFormProps {
@@ -25,6 +26,8 @@ export function VoucherEnquiryForm({
   const [orderType, setOrderType] = useState<'single' | 'bulk'>('single');
   const [message, setMessage] = useState('');
   const [companyTrap, setCompanyTrap] = useState('');
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaReset, setCaptchaReset] = useState(0);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<EnquirySubmissionResult | null>(null);
@@ -51,6 +54,10 @@ export function VoucherEnquiryForm({
       setErrorMsg('Please enter a valid email address for voucher delivery details.');
       return;
     }
+    if (getTurnstileSiteKey() && !captchaToken) {
+      setErrorMsg('Please complete the security verification check.');
+      return;
+    }
 
     const trimmedMessage = message.trim();
     const orderTag =
@@ -69,9 +76,11 @@ export function VoucherEnquiryForm({
         phone: cleanPhone,
         course: examCode ? `${voucherName} (${examCode})` : voucherName,
         mode: orderType === 'bulk' ? 'Corporate Training' : 'Online Live Interactive',
-        message: formattedMessage
+        message: formattedMessage,
+        ...(captchaToken ? { captchaToken } : {})
       });
       setResult(res);
+      setCaptchaReset((c) => c + 1);
     } finally {
       setIsSubmitting(false);
     }
@@ -226,6 +235,14 @@ export function VoucherEnquiryForm({
               className={styles.formInput}
             />
           </div>
+
+          {getTurnstileSiteKey() && (
+            <TurnstileWidget
+              size="compact"
+              resetSignal={captchaReset}
+              onTokenChange={setCaptchaToken}
+            />
+          )}
 
           {errorMsg && (
             <div className={styles.formError} role="alert">

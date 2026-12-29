@@ -13,6 +13,7 @@ import {
   User
 } from 'lucide-react';
 import { EnquiryPayload, EnquirySubmissionResult, submitEnquiry } from '../../utils/enquiryClient';
+import { getTurnstileSiteKey, TurnstileWidget } from './TurnstileWidget';
 import styles from './ContactFormSection.module.css';
 
 const CONTACT_COUNTRY_CODES = [
@@ -145,6 +146,8 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
   }
 
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaResetSignal, setCaptchaResetSignal] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitResult, setSubmitResult] = useState<EnquirySubmissionResult | null>(null);
@@ -181,6 +184,10 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
       errs.message = 'Please provide a brief message or question';
     } else if (formData.message.trim().length < 5) {
       errs.message = 'Message should be at least 5 characters';
+    }
+
+    if (getTurnstileSiteKey() && !captchaToken) {
+      errs.captcha = 'Please complete the security verification check';
     }
 
     setErrors(errs);
@@ -220,12 +227,14 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
       mode: formData.learningMode,
       message: formData.message.trim(),
       sourceUrl: resolvedSourceUrl,
-      companyTrap: formData.companyTrap
+      companyTrap: formData.companyTrap,
+      ...(captchaToken ? { captchaToken } : {})
     });
 
     setSubmitResult(result);
     setIsSubmitting(false);
     setIsSubmitted(true);
+    setCaptchaResetSignal((c) => c + 1);
     onSubmittedChange?.(true, result, formData.name.trim());
   };
 
@@ -243,6 +252,8 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
     setErrors({});
     setSubmitResult(null);
     setIsSubmitted(false);
+    setCaptchaToken('');
+    setCaptchaResetSignal((c) => c + 1);
     onSubmittedChange?.(false, null, '');
     onSuccessReset?.();
   };
@@ -487,6 +498,22 @@ export const ContactEnquiryForm: React.FC<ContactEnquiryFormProps> = ({
         />
         {errors.message && <span className={styles.fieldErrorText}>{errors.message}</span>}
       </div>
+
+      {getTurnstileSiteKey() && (
+        <div className={styles.fieldGroup}>
+          <TurnstileWidget
+            size={compact ? 'compact' : 'flexible'}
+            resetSignal={captchaResetSignal}
+            onTokenChange={(token) => {
+              setCaptchaToken(token);
+              if (token && errors.captcha) {
+                setErrors((prev) => ({ ...prev, captcha: undefined }));
+              }
+            }}
+          />
+          {errors.captcha && <span className={styles.fieldErrorText}>{errors.captcha}</span>}
+        </div>
+      )}
 
       {/* Submit Button */}
       <button type="submit" disabled={isSubmitting} className={styles.submitBtn}>

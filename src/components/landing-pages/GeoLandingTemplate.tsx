@@ -54,6 +54,7 @@ import {
 import { LogoMarquee } from '../marquee/LogoMarquee';
 import { CourseStickyNav } from '../navigation/CourseStickyNav';
 import { submitEnquiry, type EnquirySubmissionResult } from '../../utils/enquiryClient';
+import { getTurnstileSiteKey, TurnstileWidget } from '../contact/TurnstileWidget';
 import { CourseCurriculum } from '../courses/CourseCurriculum';
 import { TrainersSection } from '../trainers/TrainersSection';
 import { ComparisonSection } from '../comparison/ComparisonSection';
@@ -138,6 +139,8 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
   const [heroSubmitted, setHeroSubmitted] = useState(false);
   const [heroLoading, setHeroLoading] = useState(false);
   const [heroResult, setHeroResult] = useState<EnquirySubmissionResult | null>(null);
+  const [heroCaptchaToken, setHeroCaptchaToken] = useState('');
+  const [heroCaptchaReset, setHeroCaptchaReset] = useState(0);
 
   const slicesDeckRef = useRef<HTMLDivElement | null>(null);
 
@@ -210,6 +213,10 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
       setHeroError('Please enter a valid 10-digit Indian mobile number.');
       return;
     }
+    if (getTurnstileSiteKey() && !heroCaptchaToken) {
+      setHeroError('Please complete the security verification check.');
+      return;
+    }
     setHeroError(null);
     setHeroLoading(true);
     trackLandingEvent('enquiry_form_submit', {
@@ -226,11 +233,13 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
       course: data.defaultCourseOption,
       mode: heroForm.mode,
       message: `[Location: ${data.cityName}] ${data.defaultCourseOption} enquiry (${heroForm.mode}).`,
-      sourceUrl: data.canonicalUrl
+      sourceUrl: data.canonicalUrl,
+      ...(heroCaptchaToken ? { captchaToken: heroCaptchaToken } : {})
     });
     setHeroResult(result);
     setHeroLoading(false);
     setHeroSubmitted(true);
+    setHeroCaptchaReset((c) => c + 1);
   };
 
   const headlineParts = useMemo(() => splitGeoHeroHeadline(data.h1), [data.h1]);
@@ -837,6 +846,17 @@ export const GeoLandingTemplate: React.FC<GeoLandingTemplateProps> = ({ data, on
                           </select>
                         </div>
                       </div>
+
+                      {getTurnstileSiteKey() && (
+                        <TurnstileWidget
+                          size="compact"
+                          resetSignal={heroCaptchaReset}
+                          onTokenChange={(tok) => {
+                            setHeroCaptchaToken(tok);
+                            if (tok && heroError?.includes('security verification')) setHeroError(null);
+                          }}
+                        />
+                      )}
 
                       {heroError && (
                         <p role="alert" style={{ color: '#dc2626', fontSize: '0.78rem', fontWeight: 650, margin: '-4px 0 4px' }}>
